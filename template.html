@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRH in Lean 4: a skeleton map of the proof</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+  --line: #c2c2c2; --hair: #e7e7e7; --accent: #257de0; --bone: #f4efe4; --bone-edge: #8a8271;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --line: #474747; --hair: #303030; --accent: #338ced; --bone: #d9d2c2; --bone-edge: #8a8271; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 18px 24px 8px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 6px; }
+h3 { font-size: 14px; margin: 16px 0 4px; color: var(--ink2); font-weight: 600; }
+p { margin: 6px 0; }
+.sub { color: var(--ink2); }
+nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
+nav button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 8px 12px; color: var(--ink2); cursor: pointer; }
+nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+main { padding: 16px 24px 40px; }
+section[hidden] { display: none; }
+.split { display: grid; grid-template-columns: minmax(420px, 1.7fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; }
+svg { width: 100%; height: auto; display: block; }
+.bone { cursor: pointer; }
+.bone .shape { fill: var(--bone); stroke: var(--bone-edge); stroke-width: 2; }
+.bone line.shape { stroke: var(--bone); stroke-width: 18; stroke-linecap: round; fill: none; }
+.bone line.edge { stroke: var(--bone-edge); stroke-width: 22; stroke-linecap: round; }
+.bone text { fill: var(--ink); font-size: 18px; }
+.bone text.part { fill: var(--ink2); font-size: 14px; }
+.bone:hover .shape, .bone:focus .shape { stroke: var(--accent); }
+.bone:hover line.shape, .bone:focus line.shape { stroke: var(--bone); }
+.bone:hover line.edge, .bone:focus line.edge { stroke: var(--accent); }
+.bone:focus { outline: none; }
+.bone.sel .shape { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 4; }
+.bone.sel line.shape { stroke: var(--bone); fill-opacity: 1; }
+.bone.sel line.edge { stroke: var(--accent); }
+.bone.sel text.name { font-weight: 700; }
+.walk { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+button.btn, input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface); color: var(--ink); }
+button.btn { cursor: pointer; }
+input[type=search] { width: min(520px, 100%); }
+code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--page);
+  padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+a.f { cursor: pointer; text-decoration: underline; }
+ul { margin: 4px 0; padding-left: 20px; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); margin-bottom: 18px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--hair); }
+th { color: var(--ink2); font-weight: 600; font-size: 14px; }
+.tag { display: inline-block; font-size: 12px; color: var(--ink2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0 8px; margin-right: 6px; }
+.row { padding: 5px 0; border-bottom: 1px solid var(--hair); }
+details { margin: 4px 0; }
+summary { cursor: pointer; }
+footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GRH in Lean 4: a skeleton map of the proof</h1>
+  <p class="sub" id="lede"></p>
+</header>
+<nav role="tablist">
+  <button role="tab" data-tab="skeleton" aria-selected="true">Skeleton</button>
+  <button role="tab" data-tab="files">Files</button>
+  <button role="tab" data-tab="glossary">Glossary</button>
+  <button role="tab" data-tab="results">Results and sources</button>
+</nav>
+<main>
+<section id="skeleton">
+  <div class="split">
+    <div class="card">
+      <div class="walk">
+        <button class="btn" id="prev">&larr; Bone below</button>
+        <button class="btn" id="next">Bone above &rarr;</button>
+        <span class="sub" id="pos"></span>
+      </div>
+      <svg id="skel" viewBox="-130 0 1230 975" role="group" aria-label="Skeleton of the proof. Each bone is one part of the argument."></svg>
+      <p class="sub">The proof is read from the ground up: each bone rests on the bones below it. Click a bone, or walk with the two buttons or the arrow keys.</p>
+    </div>
+    <div class="card" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+<section id="files" hidden>
+  <p><input type="search" id="fq" placeholder="Search files by path or title" aria-label="Search files"></p>
+  <div class="split"><div class="card" id="flist"></div><div class="card" id="fdetail"><p class="sub">Select a file.</p></div></div>
+</section>
+<section id="glossary" hidden>
+  <p><input type="search" id="gq" placeholder="Filter the glossary" aria-label="Filter the glossary"></p>
+  <div id="gtables"></div>
+</section>
+<section id="results" hidden>
+  <p><input type="search" id="rq" placeholder="Filter results, files and sources" aria-label="Filter results"></p>
+  <div id="rtables"></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script>
+const DATA = __DATA__;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const byPath = new Map(DATA.files.map((f) => [f.path, f]));
+const usedBy = new Map();
+DATA.files.forEach((f) => f.imports.forEach((i) => { if (!usedBy.has(i)) usedBy.set(i, []); usedBy.get(i).push(f.path); }));
+const src = (path, line) => `${DATA.remote}/blob/${DATA.commit}/grh/src/${path}.lean${line ? "#L" + line : ""}`;
+const fileLink = (p) => byPath.has(p) ? `<a class="f" data-file="${esc(p)}"><code>${esc(p)}</code></a>` : `<code>${esc(p)}</code>`;
+const md = (s) => esc(s).replace(/`([^`]+)`/g, (_, c) => byPath.has(c) ? fileLink(c) : `<code>${c}</code>`);
+const num = (n) => n.toLocaleString("en-US");
+
+/* ---- the bones, listed from the ground up ---- */
+const BONES = [
+  { id: "ground", part: "The ground", title: "Background library (Lib)", folder: "Lib/",
+    say: "Results classed as known in the literature and missing from Mathlib, with the steps of their proofs. Lib imports nothing from New. Mathlib lies below it.",
+    lean: [], up: ["lfoot", "rfoot"] },
+  { id: "lfoot", part: "Left foot", title: "Derivatives of theta functions", folder: "New/Derivatives/",
+    say: "Derivatives that count primes, the field and its characters, the formal group, the integral vacuum, and the proof that the bound is attained.",
+    lean: [], up: ["lshin"] },
+  { id: "lshin", part: "Left shin", title: "Spanning: a second moment", folder: "New/Spanning/",
+    say: "The second moment and the spanning theorem: translates of Poincaré series spread over the target forms.",
+    lean: [], up: ["lthigh"] },
+  { id: "lthigh", part: "Left thigh", title: "Upper bound: a composite lift", folder: "New/UpperBound/",
+    say: "Theta kernels, source and target forms, chains of lifts, the seesaw identity, and the divisibility and size of the composite lift.",
+    lean: [["D.seesaw_identity", "New/UpperBound/Seesaw/SeesawIdentity", 0]], up: ["lhip"] },
+  { id: "lhip", part: "Left hip", title: "Theorems A and B: short forms, enough forms",
+    say: "Theorem A: a multiple of the projected Poincaré series has short lifts and small index. Theorem B: few translates span almost all of the target forms. Together they bound the covolume from above.",
+    lean: [["span_short_integralRamified_eq_top", "New/Reduction/ShortAndEnough", 254], ["indexLe_normalizedPoincare", "New/Reduction/ShortAndEnough", 373], ["enough_forms", "New/Reduction/ShortAndEnough", 448]],
+    reach: "New/Reduction/ShortAndEnough", up: ["pelvis"] },
+  { id: "rfoot", part: "Right foot", title: "Lower bound: congruences", folder: "New/Congruences/",
+    say: "The choice of twists, congruences and Galois representations, anticyclotomic twists with small Selmer groups, the local loss, and lifting of crystalline extension classes.",
+    lean: [], up: ["rshin"] },
+  { id: "rshin", part: "Right shin", title: "Lower bound: one lift", folder: "New/OneLift/",
+    say: "One lift and Hecke values, the comparison operator, periods of false lifts, and Hecke L-values as squared norms.",
+    lean: [], up: ["rthigh"] },
+  { id: "rthigh", part: "Right thigh", title: "Lower bound: the determinant", folder: "New/Determinant/",
+    say: "A twist for each prime, norms of theta lifts, the exchange identity, the norm of a chain of lifts, and auxiliary forms.",
+    lean: [["Exchange.exchange_identity", "New/Determinant/Exchange/TheoremForPartners", 0]], up: ["rhip"] },
+  { id: "rhip", part: "Right hip", title: "Theorem C: integral forms are long",
+    say: "The lower bound: covolume and twice the index together are at least about the main amount. It uses a twist for each prime and the product formula for heights.",
+    lean: [["integral_forms_long", "New/Determinant/Twist/LongForms", 214], ["TwistedLattice.covolume_add_index_nonneg", "New/Reduction/Lattices/TwistedLattice", 477], ["HeightLe.nonneg_of_one", "New/Reduction/Lattices/Heights", 191]],
+    reach: "New/Determinant/Twist/LongForms", up: ["pelvis"] },
+  { id: "pelvis", part: "Pelvis", title: "The main inequality (star_inequality)", short: "star_inequality",
+    say: "One covolume, corrected by an index, is bounded from both sides: mainAmount ≤ (V + 2δ)/dim ≤ mainAmount − (n/dim)·m·rem, up to errors. The main amount cancels, which leaves m·rem ≤ f·a·log⁵ b.",
+    lean: [["star_inequality", "New/Reduction/MainInequality", 87]], reach: "New/Reduction/MainInequality", up: ["lumbar"] },
+  { id: "lumbar", part: "Lower spine", title: "From the total remainder to R(x)", short: "Remainder to R(x)",
+    say: "The total remainder is written through the prime remainders R at the two cut-offs x and x₁. Dividing the main inequality gives R(x) ≤ φ(q₀)·log⁶ b / m + |R(x₁)| + log b·|R₁(x₁)|.",
+    lean: [["Data.primeRemainder_le", "New/Reduction/OneSidedBound", 33], ["totalRemainder_eq", "New/Reduction/PrimeSums", 177]], up: ["ribcage"] },
+  { id: "rhand", part: "Right hand", title: "The parameters q₀ and d",
+    say: "A multiple q₀ of 18480 and a prime d ≡ q₀/2 − 1 mod q₀. They fix the field E = K(ζ), its infinite places and its roots of unity.",
+    lean: [["Parameters", "New/Reduction/Data/FieldsAndPlaces", 64]], up: ["rforearm"] },
+  { id: "rforearm", part: "Right forearm", title: "Admissible data",
+    say: "A term D : Data P bundles every choice the main inequality needs: the scales x, x₁, b, the number m of lifts, the a-places and b-places, and the primes for the levels.",
+    lean: [["Data", "New/Reduction/Data/AdmissibleData", 77]], up: ["rarm"] },
+  { id: "rarm", part: "Right upper arm", title: "Admissible data exist at every large x",
+    say: "For 0 < ε < 1/100 and every large integer x there are data with D.x = x, log b ≤ 2x^ε and √x ≤ m.",
+    lean: [["eventually_exists_data", "New/Reduction/Data/Existence", 898], ["eventually_exists_data_scales", "New/Reduction/OneSidedBound", 74]],
+    reach: "New/Reduction/Data/Existence", up: ["ribcage"] },
+  { id: "sternum", part: "Breastbone", title: "The prime number theorem for the remainders", short: "Prime number theorem",
+    say: "A known result, used at the second cut-off x₁: |R_q(y)| ≤ 1 / log^B y for large y.",
+    lean: [["eventually_abs_primeRemainder_le", "New/Reduction/Zeros/PrimeNumberTheorem", 217], ["eventually_abs_primeRemainder_exp_le", "New/Reduction/OneSidedBound", 95]],
+    reach: "New/Reduction/Zeros/PrimeNumberTheorem", up: ["ribcage"] },
+  { id: "ribcage", part: "Ribcage", title: "The one-sided bound",
+    say: "For q₀ a multiple of 18480, a prime d ≡ q₀/2 − 1 mod q₀ and ε > 0: R(y) ≤ y^(−1/2 + ε) for all large real y, where R = primeRemainder d q₀.",
+    lean: [["eventually_primeRemainder_le_rpow", "New/Reduction/OneSidedBound", 200], ["eventually_primeRemainder_natCast_le", "New/Reduction/OneSidedBound", 125]], up: ["collar"] },
+  { id: "lfingers", part: "Left fingers", title: "A quadratic twist with no zero nearby",
+    say: "The choice of d: among the primes of a residue class there is one for which no twisted L-function entireL (quadTwist χ d) vanishes in the box β ≤ re s, |im s| ≤ H.",
+    lean: [["exists_entireL_quadTwist_ne_zero", "Lib/Analytic/QuadraticTwist", 796], ["quadTwist", "Lib/General/NumberTheory/ImaginaryQuadraticField", 64]], up: ["lhand"] },
+  { id: "lhand", part: "Left hand", title: "The prime remainder and its poles",
+    say: "R_q(x) = ∑_{n ≤ x} λ(n)(1/n − 1/x) − log x/φ(q) − c_q with λ(n) = Λ(n)(1 − (n/d)) for n ≡ 1 mod q. Its transform is polar: the poles sit at zeros of L-functions.",
+    lean: [["primeRemainder", "New/Reduction/Zeros/PrimeError", 65], ["isPolar_primeRemainder", "New/Reduction/Zeros/PrimeError", 414], ["IsPolar", "Lib/Analytic/EntireLFunction", 76]], up: ["lforearm"] },
+  { id: "lforearm", part: "Left forearm", title: "Landau's lemma",
+    say: "If E(v) ≤ e^((β−1)v) for large v and the residues at real points right of β have real part ≥ 0, the transform of E has no pole in re s > β.",
+    lean: [["IsPolar.landau", "Lib/Analytic/Landau", 217]], up: ["larm"] },
+  { id: "larm", part: "Left upper arm", title: "The one-sided criterion",
+    say: "An eventual upper bound R_q(x) ≤ x^(β−1), for all primes d of a suitable class, excludes zeros s ≠ 1 of every L(s, ψ), ψ mod q, in re s > β.",
+    lean: [["LFunction_ne_zero_of_primeRemainder_le", "New/Reduction/Zeros/Criterion", 37]], reach: "New/Reduction/Zeros/Criterion", up: ["collar"] },
+  { id: "collar", part: "Collarbone", title: "grh: no zero right of 1/2",
+    say: "The main theorem in half-plane form: no Dirichlet L-function vanishes in re s > 1/2 (with s ≠ 1 for a principal character). The criterion is applied to the character modulo 18480·q induced by χ.",
+    lean: [["grh", "New/Reduction/OneSidedBound", 239]], up: ["neck"] },
+  { id: "neck", part: "Neck", title: "From the half-plane to the critical line",
+    say: "The symmetry s ↦ 1 − s of the zeros (the functional equation) turns non-vanishing in re s > 1/2 into: every zero in 0 < re s < 1 has re s = 1/2.",
+    lean: [["New.zeros_on_line", "New/Main", 28], ["New.zeta_zeros_on_line", "New/Main", 47]], up: ["skull"] },
+  { id: "skull", part: "Skull", title: "The five theorems",
+    say: "The statements are fixed in Statements.lean, which imports only Mathlib. riemannHypothesis has Mathlib's type RiemannHypothesis.",
+    lean: [["riemannHypothesis", "Main", 5], ["riemannZeta_eq_zero_re", "Main", 8], ["LFunction_ne_zero_of_half_lt_re", "Main", 13], ["LFunction_eq_zero_re", "Main", 17], ["LFunction_eq_zero_re_of_isPrimitive", "Main", 21], ["DirichletLNonvanishingRightOfHalf", "Statements", 6]], up: [] },
+];
+const B = new Map(BONES.map((b) => [b.id, b]));
+const below = (id) => BONES.filter((b) => b.up.includes(id)).map((b) => b.id);
+
+/* geometry: [kind, coordinates..., label x, label y, anchor] */
+const GEO = {
+  skull: ["circle", 500, 78, 54, 570, 60, "start"],
+  neck: ["rect", 488, 134, 24, 40, 476, 148, "end"],
+  collar: ["rect", 340, 176, 320, 24, 690, 172, "start"],
+  ribcage: ["rect", 380, 212, 240, 164, 500, 240, "middle"],
+  sternum: ["rect", 490, 268, 20, 56, 500, 350, "middle"],
+  lumbar: ["rect", 488, 388, 24, 60, 524, 418, "start"],
+  pelvis: ["rect", 400, 454, 200, 44, 500, 481, "middle"],
+  larm: ["line", 340, 192, 284, 322, 268, 250, "end"],
+  lforearm: ["line", 280, 344, 252, 456, 236, 396, "end"],
+  lhand: ["circle", 246, 486, 17, 218, 478, "end"],
+  lfingers: ["rect", 232, 510, 28, 36, 218, 532, "end"],
+  rarm: ["line", 660, 192, 716, 322, 734, 258, "start"],
+  rforearm: ["line", 720, 344, 748, 456, 768, 396, "start"],
+  rhand: ["circle", 754, 486, 17, 782, 482, "start"],
+  lhip: ["circle", 432, 520, 19, 400, 580, "end"],
+  lthigh: ["line", 428, 550, 410, 690, 384, 640, "end"],
+  lshin: ["line", 408, 716, 402, 858, 378, 786, "end"],
+  lfoot: ["ellipse", 386, 894, 44, 15, 330, 892, "end"],
+  rhip: ["circle", 568, 520, 19, 600, 580, "start"],
+  rthigh: ["line", 572, 550, 590, 690, 616, 640, "start"],
+  rshin: ["line", 592, 716, 598, 858, 622, 786, "start"],
+  rfoot: ["ellipse", 614, 894, 44, 15, 670, 892, "start"],
+  ground: ["rect", 250, 928, 500, 30, 500, 948, "middle"],
+};
+
+function drawSkeleton() {
+  let s = "";
+  for (const b of [B.get("ribcage"), ...BONES.filter((x) => x.id !== "ribcage")]) {
+    const g = GEO[b.id];
+    let shape = "";
+    if (g[0] === "circle") shape = `<circle class="shape" cx="${g[1]}" cy="${g[2]}" r="${g[3]}"/>`;
+    if (g[0] === "ellipse") shape = `<ellipse class="shape" cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`;
+    if (g[0] === "rect") shape = `<rect class="shape" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[4]}" rx="10"/>`;
+    if (g[0] === "line") shape = `<line class="edge" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/><line class="shape" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/>`;
+    const [lx, ly, anchor] = g.slice(-3);
+    const inside = b.id === "pelvis" || b.id === "ground";
+    const label = inside
+      ? `<text class="name" x="${lx}" y="${ly}" text-anchor="middle">${esc(b.short || b.title)}</text>`
+      : `<text class="part" x="${lx}" y="${ly - 9}" text-anchor="${anchor}">${esc(b.part)}</text><text class="name" x="${lx}" y="${ly + 9}" text-anchor="${anchor}">${esc(b.short || b.title)}</text>`;
+    s += `<g class="bone" id="bone-${b.id}" data-bone="${b.id}" tabindex="0" role="button" aria-label="${esc(b.part + ": " + b.title)}">${shape}${label}</g>`;
+  }
+  $("#skel").innerHTML = s;
+}
+
+let current = "ground";
+function folderStats(prefix) {
+  const fs = DATA.files.filter((f) => f.path.startsWith(prefix));
+  const groups = new Map();
+  fs.forEach((f) => { const k = f.group || f.section; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); });
+  return { fs, groups };
+}
+function selectBone(id, focus) {
+  current = id;
+  const b = B.get(id);
+  document.querySelectorAll(".bone").forEach((e) => e.classList.toggle("sel", e.dataset.bone === id));
+  const i = BONES.indexOf(b);
+  $("#pos").textContent = `Bone ${i + 1} of ${BONES.length}, counted from the ground`;
+  const link = (x) => `<a class="f" data-bone="${x}">${esc(B.get(x).part.toLowerCase())}</a> (${esc(B.get(x).title)})`;
+  let h = `<span class="tag">${esc(b.part)}</span><h2>${esc(b.title)}</h2><p>${esc(b.say)}</p>`;
+  if (b.up.length) h += `<h3>Holds up</h3><ul>${b.up.map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
+  if (below(id).length) h += `<h3>Rests on</h3><ul>${below(id).map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
+  if (b.lean.length) h += `<h3>Where it is in the Lean text</h3><ul>${b.lean.map(([n, p, l]) =>
+    `<li><code>${esc(n)}</code> in ${fileLink(p)}${l ? `, <a href="${src(p, l)}" target="_blank" rel="noopener">line ${l}</a>` : ""}</li>`).join("")}</ul>`;
+  if (b.folder) {
+    const { fs, groups } = folderStats(b.folder);
+    h += `<h3>Folder <code>${esc(b.folder)}</code>: ${num(fs.length)} files, ${num(fs.reduce((a, f) => a + f.code, 0))} code lines</h3>`;
+    for (const [k, list] of groups) h += `<details><summary>${md(k)} (${list.length})</summary><ul>${list.map((f) =>
+      `<li>${fileLink(f.path)} ${md(f.title)}</li>`).join("")}</ul></details>`;
+  }
+  if (b.reach && DATA.reach[b.reach]) {
+    const r = DATA.reach[b.reach];
+    const lib = Object.entries(r).filter(([k]) => k.startsWith("Lib/")).reduce((a, [, v]) => a + v, 0);
+    h += `<h3>Files that ${fileLink(b.reach)} imports, directly or indirectly</h3><ul>` +
+      Object.entries(r).filter(([k]) => !k.startsWith("Lib/")).map(([k, v]) => `<li><code>${esc(k)}</code>: ${v}</li>`).join("") +
+      `<li><code>Lib</code>: ${lib}</li></ul>`;
+  }
+  $("#panel").innerHTML = h;
+  if (focus) $("#bone-" + id).focus();
+  history.replaceState(null, "", "#" + id);
+}
+function step(d) { const i = BONES.findIndex((b) => b.id === current) + d; if (i >= 0 && i < BONES.length) selectBone(BONES[i].id, true); }
+
+/* ---- files ---- */
+function showFile(p) {
+  const f = byPath.get(p); if (!f) return;
+  const by = usedBy.get(p) || [];
+  $("#fdetail").innerHTML = `<h2><code>${esc(p)}.lean</code></h2><p>${md(f.title)}</p>
+    <p class="sub">${esc([f.root, f.section, f.group].filter(Boolean).join(" / "))}</p>
+    <p>${f.code ? num(f.code) + " code lines, " : ""}${num(f.lines)} lines in the file. <a href="${src(p)}" target="_blank" rel="noopener">Open the source</a></p>
+    <h3>Imports (${f.imports.length})</h3><ul>${f.imports.map((i) => `<li>${fileLink(i)}</li>`).join("") || "<li class='sub'>Mathlib only</li>"}</ul>
+    <h3>Imported by (${by.length})</h3><ul>${by.map((i) => `<li>${fileLink(i)}</li>`).join("") || "<li class='sub'>no listed file</li>"}</ul>`;
+}
+function listFiles() {
+  const q = $("#fq").value.trim().toLowerCase();
+  const hit = DATA.files.filter((f) => !q || (f.path + " " + f.title).toLowerCase().includes(q));
+  $("#flist").innerHTML = `<p class="sub">${num(hit.length)} of ${num(DATA.files.length)} files${hit.length > 300 ? ", first 300 shown" : ""}</p>` +
+    hit.slice(0, 300).map((f) => `<div class="row">${fileLink(f.path)}<br><span class="sub">${md(f.title)}</span></div>`).join("");
+}
+
+/* ---- tables from GUIDE.md and INDEX.md ---- */
+function renderTables(el, tables, q) {
+  q = q.trim().toLowerCase();
+  el.innerHTML = tables.map((t) => {
+    const rows = t.rows.filter((r) => !q || r.join(" ").toLowerCase().includes(q));
+    if (!rows.length) return "";
+    return `<h2>${md(t.heading)}</h2><table><thead><tr>${t.head.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>` +
+      rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+  }).join("") || "<p class='sub'>No row matches.</p>";
+}
+
+/* ---- wiring ---- */
+function showTab(name) {
+  document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== name));
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-tab],[data-bone],[data-file]");
+  if (!t) return;
+  if (t.dataset.tab) showTab(t.dataset.tab);
+  else if (t.dataset.bone) { showTab("skeleton"); selectBone(t.dataset.bone); }
+  else if (t.dataset.file) { showTab("files"); showFile(t.dataset.file); }
+});
+document.addEventListener("keydown", (e) => {
+  if ($("#skeleton").hidden || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowUp" || e.key === "ArrowRight") { step(1); e.preventDefault(); }
+  if (e.key === "ArrowDown" || e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.bone) { selectBone(e.target.dataset.bone); e.preventDefault(); }
+});
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+$("#fq").oninput = listFiles;
+$("#gq").oninput = () => renderTables($("#gtables"), DATA.guide, $("#gq").value);
+$("#rq").oninput = () => renderTables($("#rtables"), DATA.index, $("#rq").value);
+
+const code = DATA.files.reduce((a, f) => a + f.code, 0);
+$("#lede").innerHTML = `A guide to the readable edition of <a href="${DATA.remote}" target="_blank" rel="noopener">grh-lean</a>: ` +
+  `${num(DATA.files.length)} Lean files, ${num(code)} code lines. Each bone of the skeleton is one part of the argument.`;
+$("#foot").innerHTML = `Built from <code>grh/CONTENTS.md</code>, <code>grh/GUIDE.md</code>, <code>grh/INDEX.md</code> and the import lines of the Lean files, ` +
+  `at commit <code>${DATA.commit.slice(0, 7)}</code> (${DATA.date}). The order of the leg bones follows the table in section 1 of <code>GUIDE.md</code>; ` +
+  `files of different folders import each other in both directions. File titles, glossary and results are text of that repository (Apache 2.0, Copyright 2026 Anthropic, PBC).`;
+drawSkeleton();
+listFiles();
+renderTables($("#gtables"), DATA.guide, "");
+renderTables($("#rtables"), DATA.index, "");
+selectBone(B.has(location.hash.slice(1)) ? location.hash.slice(1) : "ground");
+</script>
+</body>
+</html>
