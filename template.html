@@ -3,82 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRH in Lean 4: a skeleton map of the proof</title>
+<title>Formal Proof Skeletons: Millennium Challenges &amp; Alpöge 41</title>
 <style>
 :root {
   color-scheme: light;
-  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
-  --line: #c2c2c2; --hair: #e7e7e7; --accent: #257de0; --bone: #f4efe4; --bone-edge: #8a8271;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
+  --bone-closed: #ccefd7; --bone-closed-edge: #1e733b; --bone-closed-sel: #128a3d;
+  --bone-sorry: #dce0e6; --bone-sorry-edge: #6f7785; --bone-sorry-sel: #4a5363;
+  --green-bg: #daf5e3; --green-ink: #14532d; --green-bd: #86efac;
+  --gray-bg: #ebedf0; --gray-ink: #3f4652; --gray-bd: #cbd2db;
 }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark;
-    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
-    --line: #474747; --hair: #303030; --accent: #338ced; --bone: #d9d2c2; --bone-edge: #8a8271; }
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
+    --bone-closed: #173d25; --bone-closed-edge: #4ade80; --bone-closed-sel: #86efac;
+    --bone-sorry: #2b303a; --bone-sorry-edge: #8e96a3; --bone-sorry-sel: #cbd5e1;
+    --green-bg: #143622; --green-ink: #86efac; --green-bd: #22c55e;
+    --gray-bg: #262a33; --gray-ink: #cbd2db; --gray-bd: #4b5362;
+  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink);
   font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-header { padding: 18px 24px 8px; }
-h1 { font-size: 22px; margin: 0 0 4px; }
+header { padding: 16px 24px 10px; border-bottom: 1px solid var(--hair); background: var(--surface); }
+h1 { font-size: 21px; margin: 0 0 4px; }
 h2 { font-size: 17px; margin: 0 0 6px; }
-h3 { font-size: 14px; margin: 16px 0 4px; color: var(--ink2); font-weight: 600; }
+h3 { font-size: 14px; margin: 14px 0 4px; color: var(--ink2); font-weight: 600; }
 p { margin: 6px 0; }
-.sub { color: var(--ink2); }
-nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
+.sub { color: var(--ink2); font-size: 14px; }
+.switcher { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; padding: 5px 12px; border: 0; background: var(--surface);
+  color: var(--ink2); cursor: pointer; font-weight: 500; }
+.seg button.active { background: var(--accent); color: #fff; }
+select, input[type=search], button.btn { font: inherit; font-size: 14px; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+select { max-width: min(480px, 100%); }
+button.btn { cursor: pointer; }
+button.btn:hover { border-color: var(--accent); }
+input[type=search] { width: min(520px, 100%); }
+nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--hair);
+  background: var(--surface); flex-wrap: wrap; }
 nav button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent;
-  padding: 8px 12px; color: var(--ink2); cursor: pointer; }
+  padding: 9px 13px; color: var(--ink2); cursor: pointer; font-weight: 500; }
 nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 main { padding: 16px 24px 40px; }
 section[hidden] { display: none; }
-.split { display: grid; grid-template-columns: minmax(420px, 1.7fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
-@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+.split { display: grid; grid-template-columns: minmax(420px, 1.65fr) minmax(320px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; }
 svg { width: 100%; height: auto; display: block; }
 .bone { cursor: pointer; }
-.bone .shape { fill: var(--bone); stroke: var(--bone-edge); stroke-width: 2; }
-.bone line.shape { stroke: var(--bone); stroke-width: 18; stroke-linecap: round; fill: none; }
-.bone line.edge { stroke: var(--bone-edge); stroke-width: 22; stroke-linecap: round; }
-.bone text { fill: var(--ink); font-size: 18px; }
-.bone text.part { fill: var(--ink2); font-size: 14px; }
-.bone:hover .shape, .bone:focus .shape { stroke: var(--accent); }
-.bone:hover line.shape, .bone:focus line.shape { stroke: var(--bone); }
-.bone:hover line.edge, .bone:focus line.edge { stroke: var(--accent); }
+.bone text { fill: var(--ink); font-size: 17px; }
+.bone text.part { fill: var(--ink2); font-size: 13px; }
 .bone:focus { outline: none; }
-.bone.sel .shape { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 4; }
-.bone.sel line.shape { stroke: var(--bone); fill-opacity: 1; }
-.bone.sel line.edge { stroke: var(--accent); }
+/* Closed = Green */
+.bone.closed .shape { fill: var(--bone-closed); stroke: var(--bone-closed-edge); stroke-width: 2.2; }
+.bone.closed line.shape { stroke: var(--bone-closed); stroke-width: 18; stroke-linecap: round; fill: none; }
+.bone.closed line.edge { stroke: var(--bone-closed-edge); stroke-width: 23; stroke-linecap: round; }
+/* Sorry / Open = Gray */
+.bone.sorry .shape { fill: var(--bone-sorry); stroke: var(--bone-sorry-edge); stroke-width: 2.2; }
+.bone.sorry line.shape { stroke: var(--bone-sorry); stroke-width: 18; stroke-linecap: round; fill: none; }
+.bone.sorry line.edge { stroke: var(--bone-sorry-edge); stroke-width: 23; stroke-linecap: round; }
+/* Hover & Selection */
+.bone:hover .shape, .bone:focus .shape { stroke: var(--accent); stroke-width: 3; }
+.bone:hover line.edge, .bone:focus line.edge { stroke: var(--accent); }
+.bone.closed.sel .shape { stroke: var(--bone-closed-sel); stroke-width: 4.5; filter: drop-shadow(0 0 4px rgba(30,138,61,.35)); }
+.bone.closed.sel line.edge { stroke: var(--bone-closed-sel); stroke-width: 26; }
+.bone.sorry.sel .shape { stroke: var(--accent); stroke-width: 4.5; }
+.bone.sorry.sel line.edge { stroke: var(--accent); stroke-width: 26; }
 .bone.sel text.name { font-weight: 700; }
+
 .walk { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
-button.btn, input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--line);
-  border-radius: 6px; background: var(--surface); color: var(--ink); }
-button.btn { cursor: pointer; }
-input[type=search] { width: min(520px, 100%); }
-code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--page);
-  padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.legend { display: inline-flex; gap: 12px; align-items: center; font-size: 13px; margin-left: auto; flex-wrap: wrap; }
+.swatch { display: inline-flex; align-items: center; gap: 5px; }
+.swatch i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 2px solid; }
+.swatch.closed i { background: var(--bone-closed); border-color: var(--bone-closed-edge); }
+.swatch.sorry i { background: var(--bone-sorry); border-color: var(--bone-sorry-edge); }
+
+.badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin-right: 6px; border: 1px solid; }
+.badge.closed { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-bd); }
+.badge.sorry { background: var(--gray-bg); color: var(--gray-ink); border-color: var(--gray-bd); }
+.tag { display: inline-block; font-size: 12px; color: var(--ink2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 1px 8px; margin-right: 6px; }
+code, pre { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--page);
+  border-radius: 4px; overflow-wrap: anywhere; }
+code { padding: 1px 5px; }
+pre { padding: 8px 10px; white-space: pre-wrap; border: 1px solid var(--hair); margin: 6px 0; }
 a { color: var(--accent); }
 a.f { cursor: pointer; text-decoration: underline; }
 ul { margin: 4px 0; padding-left: 20px; }
-table { border-collapse: collapse; width: 100%; background: var(--surface); margin-bottom: 18px; }
-th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--hair); }
-th { color: var(--ink2); font-weight: 600; font-size: 14px; }
-.tag { display: inline-block; font-size: 12px; color: var(--ink2); border: 1px solid var(--line);
-  border-radius: 10px; padding: 0 8px; margin-right: 6px; }
-.row { padding: 5px 0; border-bottom: 1px solid var(--hair); }
+table { border-collapse: collapse; width: 100%; background: var(--surface); margin-bottom: 18px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--hair); }
+th { color: var(--ink2); font-weight: 600; font-size: 13px; position: sticky; top: 0; background: var(--surface); }
+.row { padding: 6px 0; border-bottom: 1px solid var(--hair); }
+.pill { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 12px; margin: 1px 3px 1px 0;
+  background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-bd); }
+.pill.dim { background: var(--page); color: var(--ink2); border-color: var(--hair); }
 details { margin: 4px 0; }
 summary { cursor: pointer; }
-footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 14px; }
+footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 13px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>GRH in Lean 4: a skeleton map of the proof</h1>
+  <h1>Formal Proof Skeletons: Millennium Challenges &amp; Alpöge's 41 Statements</h1>
   <p class="sub" id="lede"></p>
+  <div class="switcher">
+    <div class="seg" role="group" aria-label="Skeleton Collection">
+      <button id="grp-millennium" class="active" type="button">Millennium Challenges</button>
+      <button id="grp-alpoge" type="button">Alpöge 41 Statements</button>
+    </div>
+    <select id="skel-select" aria-label="Select Skeleton"></select>
+    <button class="btn" id="prev-skel" title="Previous skeleton">&lsaquo; Prev</button>
+    <button class="btn" id="next-skel" title="Next skeleton">Next &rsaquo;</button>
+    <span id="skel-summary" class="sub"></span>
+  </div>
 </header>
 <nav role="tablist">
   <button role="tab" data-tab="skeleton" aria-selected="true">Skeleton</button>
-  <button role="tab" data-tab="files">Files</button>
+  <button role="tab" data-tab="matrix">41 &times; GRH Ground Matrix</button>
+  <button role="tab" data-tab="files">Files &amp; Modules</button>
   <button role="tab" data-tab="glossary">Glossary</button>
-  <button role="tab" data-tab="results">Results and sources</button>
+  <button role="tab" data-tab="results">Results &amp; Sources</button>
 </nav>
 <main>
 <section id="skeleton">
@@ -88,16 +138,25 @@ footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 14px; }
         <button class="btn" id="prev">&larr; Bone below</button>
         <button class="btn" id="next">Bone above &rarr;</button>
         <span class="sub" id="pos"></span>
+        <div class="legend">
+          <span class="swatch closed"><i></i> Closed (0 sorry, 0 axioms)</span>
+          <span class="swatch sorry"><i></i> Sorry / External / Open</span>
+        </div>
       </div>
-      <svg id="skel" viewBox="-130 0 1230 975" role="group" aria-label="Skeleton of the proof. Each bone is one part of the argument."></svg>
-      <p class="sub">The proof is read from the ground up: each bone rests on the bones below it. Click a bone, or walk with the two buttons or the arrow keys.</p>
+      <svg id="skel" viewBox="-130 0 1230 975" role="group" aria-label="Proof dependency skeleton. Each bone is one layer of the argument."></svg>
+      <p class="sub">Read from the ground up: each bone rests on the bones below it. <strong>Green</strong> = verified closed; <strong>Gray</strong> = <code>sorry</code>, external data, or open conjecture. Click any bone or use arrow keys.</p>
     </div>
     <div class="card" id="panel" aria-live="polite"></div>
   </div>
 </section>
+<section id="matrix" hidden>
+  <p class="sub">How each of Levent Alpöge's 41 Lean 4 statement files maps onto Anthropic's closed <code>grh-lean</code> <code>Lib/</code> ground modules and verified <code>openai/math</code> theorems. Click any statement row to inspect its skeleton.</p>
+  <p><input type="search" id="mq" placeholder="Filter 41 statements by name, GRH ground module, or OpenAI match" aria-label="Filter 41 statements"></p>
+  <div id="mwrap"></div>
+</section>
 <section id="files" hidden>
-  <p><input type="search" id="fq" placeholder="Search files by path or title" aria-label="Search files"></p>
-  <div class="split"><div class="card" id="flist"></div><div class="card" id="fdetail"><p class="sub">Select a file.</p></div></div>
+  <p><input type="search" id="fq" placeholder="Search files / modules in current skeleton (or all grh-lean files)" aria-label="Search files"></p>
+  <div class="split"><div class="card" id="flist"></div><div class="card" id="fdetail"><p class="sub">Select a file or module.</p></div></div>
 </section>
 <section id="glossary" hidden>
   <p><input type="search" id="gq" placeholder="Filter the glossary" aria-label="Filter the glossary"></p>
@@ -113,94 +172,19 @@ footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 14px; }
 const DATA = __DATA__;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const byPath = new Map(DATA.files.map((f) => [f.path, f]));
-const usedBy = new Map();
-DATA.files.forEach((f) => f.imports.forEach((i) => { if (!usedBy.has(i)) usedBy.set(i, []); usedBy.get(i).push(f.path); }));
-const src = (path, line) => `${DATA.remote}/blob/${DATA.commit}/grh/src/${path}.lean${line ? "#L" + line : ""}`;
-const fileLink = (p) => byPath.has(p) ? `<a class="f" data-file="${esc(p)}"><code>${esc(p)}</code></a>` : `<code>${esc(p)}</code>`;
-const md = (s) => esc(s).replace(/`([^`]+)`/g, (_, c) => byPath.has(c) ? fileLink(c) : `<code>${c}</code>`);
-const num = (n) => n.toLocaleString("en-US");
+const num = (n) => Number(n || 0).toLocaleString("en-US");
 
-/* ---- the bones, listed from the ground up ---- */
-const BONES = [
-  { id: "ground", part: "The ground", title: "Background library (Lib)", folder: "Lib/",
-    say: "Results classed as known in the literature and missing from Mathlib, with the steps of their proofs. Lib imports nothing from New. Mathlib lies below it.",
-    lean: [], up: ["lfoot", "rfoot"] },
-  { id: "lfoot", part: "Left foot", title: "Derivatives of theta functions", folder: "New/Derivatives/",
-    say: "Derivatives that count primes, the field and its characters, the formal group, the integral vacuum, and the proof that the bound is attained.",
-    lean: [], up: ["lshin"] },
-  { id: "lshin", part: "Left shin", title: "Spanning: a second moment", folder: "New/Spanning/",
-    say: "The second moment and the spanning theorem: translates of Poincaré series spread over the target forms.",
-    lean: [], up: ["lthigh"] },
-  { id: "lthigh", part: "Left thigh", title: "Upper bound: a composite lift", folder: "New/UpperBound/",
-    say: "Theta kernels, source and target forms, chains of lifts, the seesaw identity, and the divisibility and size of the composite lift.",
-    lean: [["D.seesaw_identity", "New/UpperBound/Seesaw/SeesawIdentity", 0]], up: ["lhip"] },
-  { id: "lhip", part: "Left hip", title: "Theorems A and B: short forms, enough forms",
-    say: "Theorem A: a multiple of the projected Poincaré series has short lifts and small index. Theorem B: few translates span almost all of the target forms. Together they bound the covolume from above.",
-    lean: [["span_short_integralRamified_eq_top", "New/Reduction/ShortAndEnough", 254], ["indexLe_normalizedPoincare", "New/Reduction/ShortAndEnough", 373], ["enough_forms", "New/Reduction/ShortAndEnough", 448]],
-    reach: "New/Reduction/ShortAndEnough", up: ["pelvis"] },
-  { id: "rfoot", part: "Right foot", title: "Lower bound: congruences", folder: "New/Congruences/",
-    say: "The choice of twists, congruences and Galois representations, anticyclotomic twists with small Selmer groups, the local loss, and lifting of crystalline extension classes.",
-    lean: [], up: ["rshin"] },
-  { id: "rshin", part: "Right shin", title: "Lower bound: one lift", folder: "New/OneLift/",
-    say: "One lift and Hecke values, the comparison operator, periods of false lifts, and Hecke L-values as squared norms.",
-    lean: [], up: ["rthigh"] },
-  { id: "rthigh", part: "Right thigh", title: "Lower bound: the determinant", folder: "New/Determinant/",
-    say: "A twist for each prime, norms of theta lifts, the exchange identity, the norm of a chain of lifts, and auxiliary forms.",
-    lean: [["Exchange.exchange_identity", "New/Determinant/Exchange/TheoremForPartners", 0]], up: ["rhip"] },
-  { id: "rhip", part: "Right hip", title: "Theorem C: integral forms are long",
-    say: "The lower bound: covolume and twice the index together are at least about the main amount. It uses a twist for each prime and the product formula for heights.",
-    lean: [["integral_forms_long", "New/Determinant/Twist/LongForms", 214], ["TwistedLattice.covolume_add_index_nonneg", "New/Reduction/Lattices/TwistedLattice", 477], ["HeightLe.nonneg_of_one", "New/Reduction/Lattices/Heights", 191]],
-    reach: "New/Determinant/Twist/LongForms", up: ["pelvis"] },
-  { id: "pelvis", part: "Pelvis", title: "The main inequality (star_inequality)", short: "star_inequality",
-    say: "One covolume, corrected by an index, is bounded from both sides: mainAmount ≤ (V + 2δ)/dim ≤ mainAmount − (n/dim)·m·rem, up to errors. The main amount cancels, which leaves m·rem ≤ f·a·log⁵ b.",
-    lean: [["star_inequality", "New/Reduction/MainInequality", 87]], reach: "New/Reduction/MainInequality", up: ["lumbar"] },
-  { id: "lumbar", part: "Lower spine", title: "From the total remainder to R(x)", short: "Remainder to R(x)",
-    say: "The total remainder is written through the prime remainders R at the two cut-offs x and x₁. Dividing the main inequality gives R(x) ≤ φ(q₀)·log⁶ b / m + |R(x₁)| + log b·|R₁(x₁)|.",
-    lean: [["Data.primeRemainder_le", "New/Reduction/OneSidedBound", 33], ["totalRemainder_eq", "New/Reduction/PrimeSums", 177]], up: ["ribcage"] },
-  { id: "rhand", part: "Right hand", title: "The parameters q₀ and d",
-    say: "A multiple q₀ of 18480 and a prime d ≡ q₀/2 − 1 mod q₀. They fix the field E = K(ζ), its infinite places and its roots of unity.",
-    lean: [["Parameters", "New/Reduction/Data/FieldsAndPlaces", 64]], up: ["rforearm"] },
-  { id: "rforearm", part: "Right forearm", title: "Admissible data",
-    say: "A term D : Data P bundles every choice the main inequality needs: the scales x, x₁, b, the number m of lifts, the a-places and b-places, and the primes for the levels.",
-    lean: [["Data", "New/Reduction/Data/AdmissibleData", 77]], up: ["rarm"] },
-  { id: "rarm", part: "Right upper arm", title: "Admissible data exist at every large x",
-    say: "For 0 < ε < 1/100 and every large integer x there are data with D.x = x, log b ≤ 2x^ε and √x ≤ m.",
-    lean: [["eventually_exists_data", "New/Reduction/Data/Existence", 898], ["eventually_exists_data_scales", "New/Reduction/OneSidedBound", 74]],
-    reach: "New/Reduction/Data/Existence", up: ["ribcage"] },
-  { id: "sternum", part: "Breastbone", title: "The prime number theorem for the remainders", short: "Prime number theorem",
-    say: "A known result, used at the second cut-off x₁: |R_q(y)| ≤ 1 / log^B y for large y.",
-    lean: [["eventually_abs_primeRemainder_le", "New/Reduction/Zeros/PrimeNumberTheorem", 217], ["eventually_abs_primeRemainder_exp_le", "New/Reduction/OneSidedBound", 95]],
-    reach: "New/Reduction/Zeros/PrimeNumberTheorem", up: ["ribcage"] },
-  { id: "ribcage", part: "Ribcage", title: "The one-sided bound",
-    say: "For q₀ a multiple of 18480, a prime d ≡ q₀/2 − 1 mod q₀ and ε > 0: R(y) ≤ y^(−1/2 + ε) for all large real y, where R = primeRemainder d q₀.",
-    lean: [["eventually_primeRemainder_le_rpow", "New/Reduction/OneSidedBound", 200], ["eventually_primeRemainder_natCast_le", "New/Reduction/OneSidedBound", 125]], up: ["collar"] },
-  { id: "lfingers", part: "Left fingers", title: "A quadratic twist with no zero nearby",
-    say: "The choice of d: among the primes of a residue class there is one for which no twisted L-function entireL (quadTwist χ d) vanishes in the box β ≤ re s, |im s| ≤ H.",
-    lean: [["exists_entireL_quadTwist_ne_zero", "Lib/Analytic/QuadraticTwist", 796], ["quadTwist", "Lib/General/NumberTheory/ImaginaryQuadraticField", 64]], up: ["lhand"] },
-  { id: "lhand", part: "Left hand", title: "The prime remainder and its poles",
-    say: "R_q(x) = ∑_{n ≤ x} λ(n)(1/n − 1/x) − log x/φ(q) − c_q with λ(n) = Λ(n)(1 − (n/d)) for n ≡ 1 mod q. Its transform is polar: the poles sit at zeros of L-functions.",
-    lean: [["primeRemainder", "New/Reduction/Zeros/PrimeError", 65], ["isPolar_primeRemainder", "New/Reduction/Zeros/PrimeError", 414], ["IsPolar", "Lib/Analytic/EntireLFunction", 76]], up: ["lforearm"] },
-  { id: "lforearm", part: "Left forearm", title: "Landau's lemma",
-    say: "If E(v) ≤ e^((β−1)v) for large v and the residues at real points right of β have real part ≥ 0, the transform of E has no pole in re s > β.",
-    lean: [["IsPolar.landau", "Lib/Analytic/Landau", 217]], up: ["larm"] },
-  { id: "larm", part: "Left upper arm", title: "The one-sided criterion",
-    say: "An eventual upper bound R_q(x) ≤ x^(β−1), for all primes d of a suitable class, excludes zeros s ≠ 1 of every L(s, ψ), ψ mod q, in re s > β.",
-    lean: [["LFunction_ne_zero_of_primeRemainder_le", "New/Reduction/Zeros/Criterion", 37]], reach: "New/Reduction/Zeros/Criterion", up: ["collar"] },
-  { id: "collar", part: "Collarbone", title: "grh: no zero right of 1/2",
-    say: "The main theorem in half-plane form: no Dirichlet L-function vanishes in re s > 1/2 (with s ≠ 1 for a principal character). The criterion is applied to the character modulo 18480·q induced by χ.",
-    lean: [["grh", "New/Reduction/OneSidedBound", 239]], up: ["neck"] },
-  { id: "neck", part: "Neck", title: "From the half-plane to the critical line",
-    say: "The symmetry s ↦ 1 − s of the zeros (the functional equation) turns non-vanishing in re s > 1/2 into: every zero in 0 < re s < 1 has re s = 1/2.",
-    lean: [["New.zeros_on_line", "New/Main", 28], ["New.zeta_zeros_on_line", "New/Main", 47]], up: ["skull"] },
-  { id: "skull", part: "Skull", title: "The five theorems",
-    say: "The statements are fixed in Statements.lean, which imports only Mathlib. riemannHypothesis has Mathlib's type RiemannHypothesis.",
-    lean: [["riemannHypothesis", "Main", 5], ["riemannZeta_eq_zero_re", "Main", 8], ["LFunction_ne_zero_of_half_lt_re", "Main", 13], ["LFunction_eq_zero_re", "Main", 17], ["LFunction_eq_zero_re_of_isPrimitive", "Main", 21], ["DirichletLNonvanishingRightOfHalf", "Statements", 6]], up: [] },
-];
-const B = new Map(BONES.map((b) => [b.id, b]));
-const below = (id) => BONES.filter((b) => b.up.includes(id)).map((b) => b.id);
+const grhByPath = new Map(DATA.grh.files.map((f) => [f.path, f]));
+const grhUsedBy = new Map();
+DATA.grh.files.forEach((f) => f.imports.forEach((i) => {
+  if (!grhUsedBy.has(i)) grhUsedBy.set(i, []);
+  grhUsedBy.get(i).push(f.path);
+}));
+const grhSrc = (path, line) => `${DATA.grh.remote}/blob/${DATA.grh.commit}/grh/src/${path}.lean${line ? "#L" + line : ""}`;
+const grhFileLink = (p) => grhByPath.has(p) ? `<a class="f" data-grh-file="${esc(p)}"><code>${esc(p)}</code></a>` : `<code>${esc(p)}</code>`;
+const md = (s) => esc(s).replace(/`([^`]+)`/g, (_, c) => grhByPath.has(c) ? grhFileLink(c) : `<code>${c}</code>`);
 
-/* geometry: [kind, coordinates..., label x, label y, anchor] */
+/* Geometry coordinates for 23-bone human skeleton (from lsernau/grh-lean map) */
 const GEO = {
   skull: ["circle", 500, 78, 54, 570, 60, "start"],
   neck: ["rect", 488, 134, 24, 40, 476, 148, "end"],
@@ -227,10 +211,70 @@ const GEO = {
   ground: ["rect", 250, 928, 500, 30, 500, 948, "middle"],
 };
 
+const SKELS = DATA.skeletons;
+const skelById = new Map(SKELS.map((s) => [s.id, s]));
+let activeGroup = "millennium";
+let activeSkel = SKELS[0];
+let B = new Map();
+let currentBone = "ground";
+
+function below(id) {
+  return activeSkel.bones.filter((b) => (b.up || []).includes(id)).map((b) => b.id);
+}
+
+function populateSelector(group) {
+  activeGroup = group;
+  $("#grp-millennium").classList.toggle("active", group === "millennium");
+  $("#grp-alpoge").classList.toggle("active", group === "alpoge");
+  const list = SKELS.filter((s) => s.group === group);
+  const sel = $("#skel-select");
+  if (group === "alpoge") {
+    // Group by primary_ground
+    const clusters = new Map();
+    for (const s of list) {
+      const g = s.primary_ground || "Other";
+      if (!clusters.has(g)) clusters.set(g, []);
+      clusters.get(g).push(s);
+    }
+    sel.innerHTML = Array.from(clusters.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([g, items]) =>
+      `<optgroup label="Ground: ${esc(g)} (${items.length})">` +
+      items.map((s) => `<option value="${esc(s.id)}">${esc(s.name)} [${s.closed_count}/23 green]</option>`).join("") +
+      `</optgroup>`
+    ).join("");
+  } else {
+    sel.innerHTML = list.map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${s.closed_count}/23 green)</option>`).join("");
+  }
+  if (!list.some((s) => s.id === activeSkel.id)) {
+    loadSkeleton(list[0].id, "ground");
+  } else {
+    sel.value = activeSkel.id;
+  }
+}
+
+function loadSkeleton(skelId, boneId = "ground") {
+  const sk = skelById.get(skelId) || SKELS[0];
+  activeSkel = sk;
+  B = new Map(sk.bones.map((b) => [b.id, b]));
+  if (sk.group !== activeGroup) {
+    activeGroup = sk.group;
+    populateSelector(activeGroup);
+  }
+  $("#skel-select").value = sk.id;
+  const closedN = sk.bones.filter((b) => b.status === "closed").length;
+  const sorryN = sk.bones.length - closedN;
+  $("#skel-summary").innerHTML = `<span class="badge closed">${closedN} green</span><span class="badge sorry">${sorryN} gray</span> <a href="${esc(sk.repo_url)}" target="_blank" rel="noopener">${esc(sk.repo_label)}</a>`;
+  drawSkeleton();
+  selectBone(B.has(boneId) ? boneId : (B.has("ground") ? "ground" : sk.bones[0].id));
+  listFiles();
+  updateHash();
+}
+
 function drawSkeleton() {
+  const ordered = [B.get("ribcage"), ...activeSkel.bones.filter((x) => x.id !== "ribcage")].filter(Boolean);
   let s = "";
-  for (const b of [B.get("ribcage"), ...BONES.filter((x) => x.id !== "ribcage")]) {
+  for (const b of ordered) {
     const g = GEO[b.id];
+    if (!g) continue;
     let shape = "";
     if (g[0] === "circle") shape = `<circle class="shape" cx="${g[1]}" cy="${g[2]}" r="${g[3]}"/>`;
     if (g[0] === "ellipse") shape = `<ellipse class="shape" cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`;
@@ -238,115 +282,218 @@ function drawSkeleton() {
     if (g[0] === "line") shape = `<line class="edge" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/><line class="shape" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/>`;
     const [lx, ly, anchor] = g.slice(-3);
     const inside = b.id === "pelvis" || b.id === "ground";
+    const disp = b.short || b.title;
+    const cls = b.status === "closed" ? "closed" : "sorry";
     const label = inside
-      ? `<text class="name" x="${lx}" y="${ly}" text-anchor="middle">${esc(b.short || b.title)}</text>`
-      : `<text class="part" x="${lx}" y="${ly - 9}" text-anchor="${anchor}">${esc(b.part)}</text><text class="name" x="${lx}" y="${ly + 9}" text-anchor="${anchor}">${esc(b.short || b.title)}</text>`;
-    s += `<g class="bone" id="bone-${b.id}" data-bone="${b.id}" tabindex="0" role="button" aria-label="${esc(b.part + ": " + b.title)}">${shape}${label}</g>`;
+      ? `<text class="name" x="${lx}" y="${ly}" text-anchor="middle">${esc(disp)}</text>`
+      : `<text class="part" x="${lx}" y="${ly - 9}" text-anchor="${anchor}">${esc(b.part)}</text><text class="name" x="${lx}" y="${ly + 9}" text-anchor="${anchor}">${esc(disp)}</text>`;
+    s += `<g class="bone ${cls}" id="bone-${b.id}" data-bone="${b.id}" tabindex="0" role="button" aria-label="${esc(b.part + ': ' + b.title + ' [' + cls + ']')}">${shape}${label}</g>`;
   }
   $("#skel").innerHTML = s;
 }
 
-let current = "ground";
-function folderStats(prefix) {
-  const fs = DATA.files.filter((f) => f.path.startsWith(prefix));
-  const groups = new Map();
-  fs.forEach((f) => { const k = f.group || f.section; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); });
-  return { fs, groups };
-}
-function selectBone(id, focus) {
-  current = id;
+function selectBone(id, focus = false) {
+  currentBone = id;
   const b = B.get(id);
+  if (!b) return;
   document.querySelectorAll(".bone").forEach((e) => e.classList.toggle("sel", e.dataset.bone === id));
-  const i = BONES.indexOf(b);
-  $("#pos").textContent = `Bone ${i + 1} of ${BONES.length}, counted from the ground`;
-  const link = (x) => `<a class="f" data-bone="${x}">${esc(B.get(x).part.toLowerCase())}</a> (${esc(B.get(x).title)})`;
-  let h = `<span class="tag">${esc(b.part)}</span><h2>${esc(b.title)}</h2><p>${esc(b.say)}</p>`;
-  if (b.up.length) h += `<h3>Holds up</h3><ul>${b.up.map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
-  if (below(id).length) h += `<h3>Rests on</h3><ul>${below(id).map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
-  if (b.lean.length) h += `<h3>Where it is in the Lean text</h3><ul>${b.lean.map(([n, p, l]) =>
-    `<li><code>${esc(n)}</code> in ${fileLink(p)}${l ? `, <a href="${src(p, l)}" target="_blank" rel="noopener">line ${l}</a>` : ""}</li>`).join("")}</ul>`;
-  if (b.folder) {
-    const { fs, groups } = folderStats(b.folder);
-    h += `<h3>Folder <code>${esc(b.folder)}</code>: ${num(fs.length)} files, ${num(fs.reduce((a, f) => a + f.code, 0))} code lines</h3>`;
-    for (const [k, list] of groups) h += `<details><summary>${md(k)} (${list.length})</summary><ul>${list.map((f) =>
-      `<li>${fileLink(f.path)} ${md(f.title)}</li>`).join("")}</ul></details>`;
+  const i = activeSkel.bones.indexOf(b);
+  $("#pos").textContent = `${activeSkel.short_name || activeSkel.name} · Bone ${i + 1} of ${activeSkel.bones.length}`;
+  const isClosed = b.status === "closed";
+  const link = (x) => {
+    const ob = B.get(x);
+    if (!ob) return esc(x);
+    const dot = ob.status === "closed" ? "●" : "○";
+    return `<a class="f" data-bone="${esc(x)}">${dot} ${esc(ob.part.toLowerCase())}</a> (${esc(ob.title)})`;
+  };
+
+  let h = `<div style="margin-bottom:6px"><span class="badge ${isClosed ? "closed" : "sorry"}">${isClosed ? "CLOSED · 0 SORRY" : "SORRY / EXTERNAL / OPEN"}</span><span class="tag">${esc(b.part)}</span>${b.source_tag ? `<span class="tag">${esc(b.source_tag)}</span>` : ""}</div>`;
+  h += `<h2>${esc(b.title)}</h2><p>${esc(b.say)}</p>`;
+  if (b.snippet) h += `<pre>${esc(b.snippet)}</pre>`;
+
+  if (b.up && b.up.length) h += `<h3>Holds up</h3><ul>${b.up.map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
+  const r_below = below(id);
+  if (r_below.length) h += `<h3>Rests on</h3><ul>${r_below.map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
+
+  if (b.refs && b.refs.length) {
+    h += `<h3>References &amp; Lean locations</h3><ul>` + b.refs.map((r) => {
+      const label = r.label || r.decl || r.path;
+      const urlHtml = r.url ? ` — <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url_text || "open source")}</a>` : "";
+      const meta = r.meta ? ` <span class="sub">(${esc(r.meta)})</span>` : "";
+      const grhJump = (r.grh_file && grhByPath.has(r.grh_file)) ? ` · ${grhFileLink(r.grh_file)}` : "";
+      return `<li><code>${esc(label)}</code>${grhJump}${meta}${urlHtml}</li>`;
+    }).join("") + `</ul>`;
   }
-  if (b.reach && DATA.reach[b.reach]) {
-    const r = DATA.reach[b.reach];
+
+  if (b.lean && b.lean.length) {
+    h += `<h3>Where it is in grh-lean</h3><ul>` + b.lean.map(([n, p, l]) =>
+      `<li><code>${esc(n)}</code> in ${grhFileLink(p)}${l ? `, <a href="${grhSrc(p, l)}" target="_blank" rel="noopener">line ${l}</a>` : ""}</li>`
+    ).join("") + `</ul>`;
+  }
+
+  if (b.folder && activeSkel.id === "grh-anthropic") {
+    const fs = DATA.grh.files.filter((f) => f.path.startsWith(b.folder));
+    const groups = new Map();
+    fs.forEach((f) => { const k = f.group || f.section; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); });
+    h += `<h3>Folder <code>${esc(b.folder)}</code>: ${num(fs.length)} files, ${num(fs.reduce((a, f) => a + f.code, 0))} code lines</h3>`;
+    for (const [k, list] of groups) {
+      h += `<details><summary>${md(k)} (${list.length})</summary><ul>${list.map((f) => `<li>${grhFileLink(f.path)} ${md(f.title)}</li>`).join("")}</ul></details>`;
+    }
+  }
+
+  if (b.reach && DATA.grh.reach[b.reach] && activeSkel.id === "grh-anthropic") {
+    const r = DATA.grh.reach[b.reach];
     const lib = Object.entries(r).filter(([k]) => k.startsWith("Lib/")).reduce((a, [, v]) => a + v, 0);
-    h += `<h3>Files that ${fileLink(b.reach)} imports, directly or indirectly</h3><ul>` +
+    h += `<h3>Files that ${grhFileLink(b.reach)} imports, directly or indirectly</h3><ul>` +
       Object.entries(r).filter(([k]) => !k.startsWith("Lib/")).map(([k, v]) => `<li><code>${esc(k)}</code>: ${v}</li>`).join("") +
       `<li><code>Lib</code>: ${lib}</li></ul>`;
   }
-  $("#panel").innerHTML = h;
-  if (focus) $("#bone-" + id).focus();
-  history.replaceState(null, "", "#" + id);
-}
-function step(d) { const i = BONES.findIndex((b) => b.id === current) + d; if (i >= 0 && i < BONES.length) selectBone(BONES[i].id, true); }
 
-/* ---- files ---- */
-function showFile(p) {
-  const f = byPath.get(p); if (!f) return;
-  const by = usedBy.get(p) || [];
+  if (b.subdir_stats && b.subdir_stats.length) {
+    h += `<h3>Module inventory</h3><ul>` + b.subdir_stats.map((st) =>
+      `<li><span class="badge ${st.status === 'closed' ? 'closed' : 'sorry'}" style="font-size:11px;padding:0 6px">${st.status}</span> ` +
+      (st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener"><code>${esc(st.path)}</code></a>` : `<code>${esc(st.path)}</code>`) +
+      `: ${num(st.files)} files, ${num(st.lines)} lines, sorry=${st.sorry}, axiom=${st.axiom}</li>`
+    ).join("") + `</ul>`;
+  }
+
+  $("#panel").innerHTML = h;
+  if (focus && $("#bone-" + id)) $("#bone-" + id).focus();
+  updateHash();
+}
+
+function step(d) {
+  const i = activeSkel.bones.findIndex((b) => b.id === currentBone) + d;
+  if (i >= 0 && i < activeSkel.bones.length) selectBone(activeSkel.bones[i].id, true);
+}
+
+function stepSkel(d) {
+  const list = SKELS.filter((s) => s.group === activeGroup);
+  const idx = list.findIndex((s) => s.id === activeSkel.id);
+  if (idx >= 0) {
+    const nxt = list[(idx + d + list.length) % list.length];
+    loadSkeleton(nxt.id, currentBone);
+  }
+}
+
+function updateHash() {
+  history.replaceState(null, "", `#${activeSkel.id}:${currentBone}`);
+}
+
+/* ---- Matrix for 41 Alpoge statements ---- */
+function renderMatrix() {
+  const q = ($("#mq").value || "").trim().toLowerCase();
+  const rows = DATA.alpoge_matrix.filter((r) => !q ||
+    (r.filename + " " + r.primary_ground + " " + r.top_grounds.join(" ") + " " + (r.oai_label || "")).toLowerCase().includes(q));
+  let h = `<table><thead><tr><th>#</th><th>Statement (Alpöge)</th><th>Lines</th><th>Primary <code>grh-lean</code> Ground</th><th>Top Ground Modules</th><th>Closed <code>openai/math</code> Counterpart</th><th>Source</th></tr></thead><tbody>`;
+  for (const r of rows) {
+    const grs = r.top_grounds.map((g) => `<span class="pill">${esc(g.replace("Lib/", ""))}</span>`).join("");
+    const oai = r.oai_url
+      ? `<span class="pill">0 sorry</span> <a href="${esc(r.oai_url)}" target="_blank" rel="noopener">${esc(r.oai_label)}</a>`
+      : `<span class="pill dim">open / partial tooling</span>`;
+    h += `<tr><td>${r.index}</td>` +
+      `<td><a class="f" data-skel="${esc(r.skel_id)}"><strong>${esc(r.id)}</strong></a><br><span class="sub">${esc(r.summary || "")}</span></td>` +
+      `<td>${r.lines}</td>` +
+      `<td><code>${esc(r.primary_ground)}</code></td>` +
+      `<td>${grs}</td>` +
+      `<td>${oai}</td>` +
+      `<td><a href="${esc(r.hf_url)}" target="_blank" rel="noopener">Lean (sorry)</a></td></tr>`;
+  }
+  h += `</tbody></table>`;
+  $("#mwrap").innerHTML = h;
+}
+
+/* ---- Files & Modules Tab ---- */
+function showGrhFile(p) {
+  const f = grhByPath.get(p); if (!f) return;
+  const by = grhUsedBy.get(p) || [];
   $("#fdetail").innerHTML = `<h2><code>${esc(p)}.lean</code></h2><p>${md(f.title)}</p>
     <p class="sub">${esc([f.root, f.section, f.group].filter(Boolean).join(" / "))}</p>
-    <p>${f.code ? num(f.code) + " code lines, " : ""}${num(f.lines)} lines in the file. <a href="${src(p)}" target="_blank" rel="noopener">Open the source</a></p>
-    <h3>Imports (${f.imports.length})</h3><ul>${f.imports.map((i) => `<li>${fileLink(i)}</li>`).join("") || "<li class='sub'>Mathlib only</li>"}</ul>
-    <h3>Imported by (${by.length})</h3><ul>${by.map((i) => `<li>${fileLink(i)}</li>`).join("") || "<li class='sub'>no listed file</li>"}</ul>`;
-}
-function listFiles() {
-  const q = $("#fq").value.trim().toLowerCase();
-  const hit = DATA.files.filter((f) => !q || (f.path + " " + f.title).toLowerCase().includes(q));
-  $("#flist").innerHTML = `<p class="sub">${num(hit.length)} of ${num(DATA.files.length)} files${hit.length > 300 ? ", first 300 shown" : ""}</p>` +
-    hit.slice(0, 300).map((f) => `<div class="row">${fileLink(f.path)}<br><span class="sub">${md(f.title)}</span></div>`).join("");
+    <p>${f.code ? num(f.code) + " code lines, " : ""}${num(f.lines)} lines in the file. <a href="${grhSrc(p)}" target="_blank" rel="noopener">Open on GitHub</a></p>
+    <h3>Imports (${f.imports.length})</h3><ul>${f.imports.map((i) => `<li>${grhFileLink(i)}</li>`).join("") || "<li class='sub'>Mathlib only</li>"}</ul>
+    <h3>Imported by (${by.length})</h3><ul>${by.map((i) => `<li>${grhFileLink(i)}</li>`).join("") || "<li class='sub'>no listed file</li>"}</ul>`;
 }
 
-/* ---- tables from GUIDE.md and INDEX.md ---- */
+function listFiles() {
+  const q = ($("#fq").value || "").trim().toLowerCase();
+  if (activeSkel.id === "grh-anthropic" || !activeSkel.modules || !activeSkel.modules.length) {
+    const hit = DATA.grh.files.filter((f) => !q || (f.path + " " + f.title).toLowerCase().includes(q));
+    $("#flist").innerHTML = `<p class="sub"><code>lsernau/grh-lean</code>: ${num(hit.length)} of ${num(DATA.grh.files.length)} files${hit.length > 300 ? ", first 300 shown" : ""}</p>` +
+      hit.slice(0, 300).map((f) => `<div class="row">${grhFileLink(f.path)}<br><span class="sub">${md(f.title)}</span></div>`).join("");
+    return;
+  }
+  const mods = activeSkel.modules.filter((m) => !q || (m.path + " " + (m.desc || "")).toLowerCase().includes(q));
+  $("#flist").innerHTML = `<p class="sub">${esc(activeSkel.name)} (${esc(activeSkel.repo_label)}): ${mods.length} module entries</p>` +
+    mods.map((m) => `<div class="row"><span class="badge ${m.status === 'closed' ? 'closed' : 'sorry'}" style="font-size:11px;padding:0 6px">${m.status}</span> ` +
+      (m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener"><code>${esc(m.path)}</code></a>` : `<code>${esc(m.path)}</code>`) +
+      `<br><span class="sub">${esc(m.desc || "")} (${num(m.files)} files, ${num(m.lines)} lines, sorry=${m.sorry}, axiom=${m.axiom})</span></div>`).join("");
+}
+
 function renderTables(el, tables, q) {
-  q = q.trim().toLowerCase();
+  q = (q || "").trim().toLowerCase();
   el.innerHTML = tables.map((t) => {
     const rows = t.rows.filter((r) => !q || r.join(" ").toLowerCase().includes(q));
     if (!rows.length) return "";
     return `<h2>${md(t.heading)}</h2><table><thead><tr>${t.head.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>` +
-      rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+      rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
   }).join("") || "<p class='sub'>No row matches.</p>";
 }
 
-/* ---- wiring ---- */
 function showTab(name) {
   document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== name));
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
 }
+
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-tab],[data-bone],[data-file]");
+  const t = e.target.closest("[data-tab],[data-bone],[data-grh-file],[data-skel]");
   if (!t) return;
   if (t.dataset.tab) showTab(t.dataset.tab);
+  else if (t.dataset.skel) { showTab("skeleton"); loadSkeleton(t.dataset.skel, "ground"); }
   else if (t.dataset.bone) { showTab("skeleton"); selectBone(t.dataset.bone); }
-  else if (t.dataset.file) { showTab("files"); showFile(t.dataset.file); }
+  else if (t.dataset.grhFile) { showTab("files"); showGrhFile(t.dataset.grhFile); }
 });
+
 document.addEventListener("keydown", (e) => {
-  if ($("#skeleton").hidden || e.target.tagName === "INPUT") return;
+  if ($("#skeleton").hidden || ["INPUT", "SELECT"].includes(e.target.tagName)) return;
   if (e.key === "ArrowUp" || e.key === "ArrowRight") { step(1); e.preventDefault(); }
   if (e.key === "ArrowDown" || e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.bone) { selectBone(e.target.dataset.bone); e.preventDefault(); }
 });
+
+$("#grp-millennium").onclick = () => populateSelector("millennium");
+$("#grp-alpoge").onclick = () => populateSelector("alpoge");
+$("#skel-select").onchange = (e) => loadSkeleton(e.target.value, "ground");
+$("#prev-skel").onclick = () => stepSkel(-1);
+$("#next-skel").onclick = () => stepSkel(1);
 $("#prev").onclick = () => step(-1);
 $("#next").onclick = () => step(1);
 $("#fq").oninput = listFiles;
-$("#gq").oninput = () => renderTables($("#gtables"), DATA.guide, $("#gq").value);
-$("#rq").oninput = () => renderTables($("#rtables"), DATA.index, $("#rq").value);
+$("#mq").oninput = renderMatrix;
+$("#gq").oninput = () => renderTables($("#gtables"), DATA.glossary_tables, $("#gq").value);
+$("#rq").oninput = () => renderTables($("#rtables"), DATA.source_tables, $("#rq").value);
 
-const code = DATA.files.reduce((a, f) => a + f.code, 0);
-$("#lede").innerHTML = `A guide to the readable edition of <a href="${DATA.remote}" target="_blank" rel="noopener">grh-lean</a>: ` +
-  `${num(DATA.files.length)} Lean files, ${num(code)} code lines. Each bone of the skeleton is one part of the argument.`;
-$("#foot").innerHTML = `Built from <code>grh/CONTENTS.md</code>, <code>grh/GUIDE.md</code>, <code>grh/INDEX.md</code> and the import lines of the Lean files, ` +
-  `at commit <code>${DATA.commit.slice(0, 7)}</code> (${DATA.date}). The order of the leg bones follows the table in section 1 of <code>GUIDE.md</code>; ` +
-  `files of different folders import each other in both directions. File titles, glossary and results are text of that repository (Apache 2.0, Copyright 2026 Anthropic, PBC).`;
-drawSkeleton();
-listFiles();
-renderTables($("#gtables"), DATA.guide, "");
-renderTables($("#rtables"), DATA.index, "");
-selectBone(B.has(location.hash.slice(1)) ? location.hash.slice(1) : "ground");
+$("#lede").innerHTML = `${SKELS.length} interactive Lean 4 proof skeletons (${SKELS.filter((s) => s.group === "millennium").length} Millennium Challenge views + 41 Alpöge conjecture statements). <strong>Green</strong> = closed (0 <code>sorry</code>, 0 custom axioms); <strong>Gray</strong> = <code>sorry</code>, external numerical certificate, or open problem.`;
+$("#foot").innerHTML = `Sources: <a href="${DATA.grh.remote}" target="_blank" rel="noopener">lsernau/grh-lean</a> (<code>${DATA.grh.commit.slice(0,7)}</code>, ${DATA.grh.date}), ` +
+  `<a href="https://github.com/openai/math" target="_blank" rel="noopener">openai/math</a> (<code>${DATA.commits.oai.slice(0,7)}</code>), ` +
+  `<a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">tristanbuckmaster/navier-stokes</a> (<code>${DATA.commits.ns.slice(0,7)}</code>), and ` +
+  `<a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements" target="_blank" rel="noopener">nielsr/alpoge-lean-statements</a> / <a href="https://alpo.ge/statements_only.tar.gz" target="_blank" rel="noopener">alpo.ge</a>.`;
+
+populateSelector("millennium");
+renderMatrix();
+renderTables($("#gtables"), DATA.glossary_tables, "");
+renderTables($("#rtables"), DATA.source_tables, "");
+
+// Restore hash #skelId:boneId or #boneId
+const rawHash = location.hash.slice(1);
+if (rawHash.includes(":")) {
+  const [sid, bid] = rawHash.split(":");
+  if (skelById.has(sid)) loadSkeleton(sid, bid);
+  else loadSkeleton("grh-anthropic", "ground");
+} else if (rawHash && skelById.get("grh-anthropic").bones.some((b) => b.id === rawHash)) {
+  loadSkeleton("grh-anthropic", rawHash);
+} else {
+  loadSkeleton("grh-anthropic", "ground");
+}
 </script>
 </body>
 </html>
