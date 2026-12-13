@@ -105,6 +105,29 @@ th { color: var(--ink2); font-weight: 600; font-size: 13px; position: sticky; to
 .pill.dim { background: var(--page); color: var(--ink2); border-color: var(--hair); }
 details { margin: 4px 0; }
 summary { cursor: pointer; }
+[hidden] { display: none !important; }
+.gallery-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.gal-heading { font-size: 16px; margin: 18px 0 10px; color: var(--ink); display: flex; align-items: baseline; gap: 8px; }
+.gal-heading:first-child { margin-top: 4px; }
+.skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .skel-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; } }
+.skel-card { display: flex; flex-direction: column; align-items: stretch; text-align: left; font: inherit; color: inherit;
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 10px 12px; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .12s; }
+.skel-card:hover, .skel-card:focus-visible { border-color: var(--accent); box-shadow: 0 2px 10px rgba(37,125,224,.15);
+  transform: translateY(-1px); outline: none; }
+.skel-card-svg { height: 155px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+svg.mini-skel { width: auto; height: 100%; max-width: 100%; display: block; }
+.skel-card-title { font-size: 13px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere; }
+.skel-card-sub { font-size: 12px; color: var(--ink2); margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skel-card-meta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
+.mbone.closed .shape { fill: var(--bone-closed); stroke: var(--bone-closed-edge); stroke-width: 7; }
+.mbone.closed line.shape { stroke: var(--bone-closed); stroke-width: 20; stroke-linecap: round; fill: none; }
+.mbone.closed line.edge { stroke: var(--bone-closed-edge); stroke-width: 32; stroke-linecap: round; }
+.mbone.sorry .shape { fill: var(--bone-sorry); stroke: var(--bone-sorry-edge); stroke-width: 7; }
+.mbone.sorry line.shape { stroke: var(--bone-sorry); stroke-width: 20; stroke-linecap: round; fill: none; }
+.mbone.sorry line.edge { stroke: var(--bone-sorry-edge); stroke-width: 32; stroke-linecap: round; }
+.btn-back { font-weight: 600; }
 footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 13px; }
 </style>
 </head>
@@ -112,7 +135,8 @@ footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 13px; }
 <header>
   <h1>Formal Proof Skeletons: Millennium Challenges &amp; Alpöge's 41 Statements</h1>
   <p class="sub" id="lede"></p>
-  <div class="switcher">
+  <div class="switcher" id="skel-switcher" hidden>
+    <button class="btn btn-back" id="back-to-grid" type="button">&larr; All skeletons</button>
     <div class="seg" role="group" aria-label="Skeleton Collection">
       <button id="grp-millennium" class="active" type="button">Millennium Challenges</button>
       <button id="grp-alpoge" type="button">Alpöge 41 Statements</button>
@@ -124,7 +148,7 @@ footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 13px; }
   </div>
 </header>
 <nav role="tablist">
-  <button role="tab" data-tab="skeleton" aria-selected="true">Skeleton</button>
+  <button role="tab" data-tab="skeleton" aria-selected="true">Skeletons</button>
   <button role="tab" data-tab="matrix">41 &times; GRH Ground Matrix</button>
   <button role="tab" data-tab="files">Files &amp; Modules</button>
   <button role="tab" data-tab="glossary">Glossary</button>
@@ -132,21 +156,38 @@ footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 13px; }
 </nav>
 <main>
 <section id="skeleton">
-  <div class="split">
-    <div class="card">
-      <div class="walk">
-        <button class="btn" id="prev">&larr; Bone below</button>
-        <button class="btn" id="next">Bone above &rarr;</button>
-        <span class="sub" id="pos"></span>
-        <div class="legend">
-          <span class="swatch closed"><i></i> Closed (0 sorry, 0 axioms)</span>
-          <span class="swatch sorry"><i></i> Sorry / External / Open</span>
-        </div>
+  <div id="skel-gallery">
+    <div class="gallery-bar">
+      <div class="seg" role="group" aria-label="Filter Skeleton Collection">
+        <button id="gal-all" class="active" type="button" data-gal-group="all">All</button>
+        <button id="gal-millennium" type="button" data-gal-group="millennium">Millennium Challenges</button>
+        <button id="gal-alpoge" type="button" data-gal-group="alpoge">Alpöge 41 Statements</button>
       </div>
-      <svg id="skel" viewBox="-130 0 1230 975" role="group" aria-label="Proof dependency skeleton. Each bone is one layer of the argument."></svg>
-      <p class="sub">Read from the ground up: each bone rests on the bones below it. <strong>Green</strong> = verified closed; <strong>Gray</strong> = <code>sorry</code>, external data, or open conjecture. Click any bone or use arrow keys.</p>
+      <input type="search" id="gal-q" placeholder="Filter skeletons by name or ground..." aria-label="Filter skeletons">
+      <div class="legend">
+        <span class="swatch closed"><i></i> Closed (0 sorry, 0 axioms)</span>
+        <span class="swatch sorry"><i></i> Sorry / External / Open</span>
+      </div>
     </div>
-    <div class="card" id="panel" aria-live="polite"></div>
+    <div id="gal-grid"></div>
+  </div>
+  <div id="skel-detail" hidden>
+    <div class="split">
+      <div class="card">
+        <div class="walk">
+          <button class="btn" id="prev">&larr; Bone below</button>
+          <button class="btn" id="next">Bone above &rarr;</button>
+          <span class="sub" id="pos"></span>
+          <div class="legend">
+            <span class="swatch closed"><i></i> Closed (0 sorry, 0 axioms)</span>
+            <span class="swatch sorry"><i></i> Sorry / External / Open</span>
+          </div>
+        </div>
+        <svg id="skel" viewBox="-130 0 1230 975" role="group" aria-label="Proof dependency skeleton. Each bone is one layer of the argument."></svg>
+        <p class="sub">Read from the ground up: each bone rests on the bones below it. <strong>Green</strong> = verified closed; <strong>Gray</strong> = <code>sorry</code>, external data, or open conjecture. Click any bone or use arrow keys.</p>
+      </div>
+      <div class="card" id="panel" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 <section id="matrix" hidden>
@@ -213,6 +254,8 @@ const GEO = {
 
 const SKELS = DATA.skeletons;
 const skelById = new Map(SKELS.map((s) => [s.id, s]));
+let viewMode = "gallery";
+let galleryGroup = "all";
 let activeGroup = "millennium";
 let activeSkel = SKELS[0];
 let B = new Map();
@@ -220,6 +263,83 @@ let currentBone = "ground";
 
 function below(id) {
   return activeSkel.bones.filter((b) => (b.up || []).includes(id)).map((b) => b.id);
+}
+
+function buildBoneShape(g) {
+  if (g[0] === "circle") return `<circle class="shape" cx="${g[1]}" cy="${g[2]}" r="${g[3]}"/>`;
+  if (g[0] === "ellipse") return `<ellipse class="shape" cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`;
+  if (g[0] === "rect") return `<rect class="shape" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[4]}" rx="10"/>`;
+  if (g[0] === "line") return `<line class="edge" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/><line class="shape" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/>`;
+  return "";
+}
+
+function miniSkeletonSvg(sk) {
+  const bm = new Map(sk.bones.map((b) => [b.id, b]));
+  const ordered = [bm.get("ribcage"), ...sk.bones.filter((x) => x.id !== "ribcage")].filter(Boolean);
+  let inner = "";
+  for (const b of ordered) {
+    const g = GEO[b.id];
+    if (!g) continue;
+    const cls = b.status === "closed" ? "closed" : "sorry";
+    inner += `<g class="mbone ${cls}">${buildBoneShape(g)}</g>`;
+  }
+  return `<svg class="mini-skel" viewBox="200 10 600 965" aria-hidden="true">${inner}</svg>`;
+}
+
+function renderGallery() {
+  const q = ($("#gal-q").value || "").trim().toLowerCase();
+  const matches = (s) => {
+    if (galleryGroup !== "all" && s.group !== galleryGroup) return false;
+    if (!q) return true;
+    return `${s.name} ${s.short_name || ""} ${s.primary_ground || ""} ${s.repo_label || ""}`.toLowerCase().includes(q);
+  };
+  const renderCard = (s) => {
+    const totalN = s.bones.length;
+    const closedN = s.bones.filter((b) => b.status === "closed").length;
+    const sorryN = totalN - closedN;
+    const sub = s.primary_ground ? s.primary_ground : s.repo_label;
+    return `<button type="button" class="skel-card" data-skel="${esc(s.id)}">` +
+      `<div class="skel-card-svg">${miniSkeletonSvg(s)}</div>` +
+      `<div class="skel-card-title">${esc(s.name)}</div>` +
+      `<div class="skel-card-sub">${esc(sub)}</div>` +
+      `<div class="skel-card-meta"><span class="badge ${closedN > 0 ? "closed" : "sorry"}">${closedN}/${totalN} green</span>` +
+      `<span class="sub">${sorryN > 0 ? `${sorryN} gray` : "all closed"}</span></div></button>`;
+  };
+  const groups = [
+    ["millennium", "Millennium Challenges"],
+    ["alpoge", "Alpöge's 41 Statements"],
+  ];
+  let html = "";
+  for (const [grp, label] of groups) {
+    const items = SKELS.filter((s) => s.group === grp && matches(s));
+    if (!items.length) continue;
+    html += `<h2 class="gal-heading">${esc(label)} <span class="sub">(${items.length})</span></h2>`;
+    html += `<div class="skel-grid">${items.map(renderCard).join("")}</div>`;
+  }
+  $("#gal-grid").innerHTML = html || `<p class="sub">No skeletons match your filter.</p>`;
+}
+
+function showGallery() {
+  viewMode = "gallery";
+  $("#skel-gallery").hidden = false;
+  $("#skel-detail").hidden = true;
+  $("#skel-switcher").hidden = true;
+  try {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  } catch (_) {}
+}
+
+function openSkeleton(skelId, boneId = "ground") {
+  viewMode = "detail";
+  $("#skel-gallery").hidden = true;
+  $("#skel-detail").hidden = false;
+  $("#skel-switcher").hidden = false;
+  loadSkeleton(skelId, boneId);
+  try {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (_) {
+    window.scrollTo(0, 0);
+  }
 }
 
 function populateSelector(group) {
@@ -245,7 +365,7 @@ function populateSelector(group) {
     sel.innerHTML = list.map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${s.closed_count}/23 green)</option>`).join("");
   }
   if (!list.some((s) => s.id === activeSkel.id)) {
-    loadSkeleton(list[0].id, "ground");
+    if (viewMode === "detail") loadSkeleton(list[0].id, "ground");
   } else {
     sel.value = activeSkel.id;
   }
@@ -266,7 +386,7 @@ function loadSkeleton(skelId, boneId = "ground") {
   drawSkeleton();
   selectBone(B.has(boneId) ? boneId : (B.has("ground") ? "ground" : sk.bones[0].id));
   listFiles();
-  updateHash();
+  if (viewMode === "detail") updateHash();
 }
 
 function drawSkeleton() {
@@ -275,11 +395,7 @@ function drawSkeleton() {
   for (const b of ordered) {
     const g = GEO[b.id];
     if (!g) continue;
-    let shape = "";
-    if (g[0] === "circle") shape = `<circle class="shape" cx="${g[1]}" cy="${g[2]}" r="${g[3]}"/>`;
-    if (g[0] === "ellipse") shape = `<ellipse class="shape" cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`;
-    if (g[0] === "rect") shape = `<rect class="shape" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[4]}" rx="10"/>`;
-    if (g[0] === "line") shape = `<line class="edge" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/><line class="shape" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/>`;
+    const shape = buildBoneShape(g);
     const [lx, ly, anchor] = g.slice(-3);
     const inside = b.id === "pelvis" || b.id === "ground";
     const disp = b.short || b.title;
@@ -296,7 +412,7 @@ function selectBone(id, focus = false) {
   currentBone = id;
   const b = B.get(id);
   if (!b) return;
-  document.querySelectorAll(".bone").forEach((e) => e.classList.toggle("sel", e.dataset.bone === id));
+  document.querySelectorAll("#skel .bone").forEach((e) => e.classList.toggle("sel", e.dataset.bone === id));
   const i = activeSkel.bones.indexOf(b);
   $("#pos").textContent = `${activeSkel.short_name || activeSkel.name} · Bone ${i + 1} of ${activeSkel.bones.length}`;
   const isClosed = b.status === "closed";
@@ -359,7 +475,7 @@ function selectBone(id, focus = false) {
 
   $("#panel").innerHTML = h;
   if (focus && $("#bone-" + id)) $("#bone-" + id).focus();
-  updateHash();
+  if (viewMode === "detail") updateHash();
 }
 
 function step(d) {
@@ -445,24 +561,43 @@ function showTab(name) {
 }
 
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-tab],[data-bone],[data-grh-file],[data-skel]");
+  const t = e.target.closest("[data-tab],[data-bone],[data-grh-file],[data-skel],[data-gal-group]");
   if (!t) return;
-  if (t.dataset.tab) showTab(t.dataset.tab);
-  else if (t.dataset.skel) { showTab("skeleton"); loadSkeleton(t.dataset.skel, "ground"); }
-  else if (t.dataset.bone) { showTab("skeleton"); selectBone(t.dataset.bone); }
-  else if (t.dataset.grhFile) { showTab("files"); showGrhFile(t.dataset.grhFile); }
+  if (t.dataset.tab) {
+    if (t.dataset.tab === "skeleton" && !$("#skeleton").hidden && viewMode === "detail") showGallery();
+    else showTab(t.dataset.tab);
+  } else if (t.dataset.galGroup) {
+    galleryGroup = t.dataset.galGroup;
+    document.querySelectorAll("[data-gal-group]").forEach((btn) =>
+      btn.classList.toggle("active", btn.dataset.galGroup === galleryGroup)
+    );
+    renderGallery();
+  } else if (t.dataset.skel) {
+    showTab("skeleton");
+    openSkeleton(t.dataset.skel, "ground");
+  } else if (t.dataset.bone) {
+    showTab("skeleton");
+    if (viewMode !== "detail") openSkeleton(activeSkel.id, t.dataset.bone);
+    else selectBone(t.dataset.bone);
+  } else if (t.dataset.grhFile) {
+    showTab("files");
+    showGrhFile(t.dataset.grhFile);
+  }
 });
 
 document.addEventListener("keydown", (e) => {
-  if ($("#skeleton").hidden || ["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  if ($("#skeleton").hidden || $("#skel-detail").hidden || ["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === "Escape") { showGallery(); e.preventDefault(); return; }
   if (e.key === "ArrowUp" || e.key === "ArrowRight") { step(1); e.preventDefault(); }
   if (e.key === "ArrowDown" || e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.bone) { selectBone(e.target.dataset.bone); e.preventDefault(); }
 });
 
+$("#back-to-grid").onclick = () => showGallery();
+$("#gal-q").oninput = renderGallery;
 $("#grp-millennium").onclick = () => populateSelector("millennium");
 $("#grp-alpoge").onclick = () => populateSelector("alpoge");
-$("#skel-select").onchange = (e) => loadSkeleton(e.target.value, "ground");
+$("#skel-select").onchange = (e) => openSkeleton(e.target.value, "ground");
 $("#prev-skel").onclick = () => stepSkel(-1);
 $("#next-skel").onclick = () => stepSkel(1);
 $("#prev").onclick = () => step(-1);
@@ -472,27 +607,37 @@ $("#mq").oninput = renderMatrix;
 $("#gq").oninput = () => renderTables($("#gtables"), DATA.glossary_tables, $("#gq").value);
 $("#rq").oninput = () => renderTables($("#rtables"), DATA.source_tables, $("#rq").value);
 
-$("#lede").innerHTML = `${SKELS.length} interactive Lean 4 proof skeletons (${SKELS.filter((s) => s.group === "millennium").length} Millennium Challenge views + 41 Alpöge conjecture statements). <strong>Green</strong> = closed (0 <code>sorry</code>, 0 custom axioms); <strong>Gray</strong> = <code>sorry</code>, external numerical certificate, or open problem.`;
+const milCount = SKELS.filter((s) => s.group === "millennium").length;
+const alpCount = SKELS.filter((s) => s.group === "alpoge").length;
+$("#gal-all").textContent = `All (${SKELS.length})`;
+$("#gal-millennium").textContent = `Millennium Challenges (${milCount})`;
+$("#gal-alpoge").textContent = `Alpöge ${alpCount} Statements (${alpCount})`;
+
+$("#lede").innerHTML = `${SKELS.length} interactive Lean 4 proof skeletons (${milCount} Millennium Challenge views + ${alpCount} Alpöge conjecture statements). Browse all skeletons in the array and click any skeleton to inspect its layers. <strong>Green</strong> = closed (0 <code>sorry</code>, 0 custom axioms); <strong>Gray</strong> = <code>sorry</code>, external numerical certificate, or open problem.`;
 $("#foot").innerHTML = `Sources: <a href="${DATA.grh.remote}" target="_blank" rel="noopener">lsernau/grh-lean</a> (<code>${DATA.grh.commit.slice(0,7)}</code>, ${DATA.grh.date}), ` +
   `<a href="https://github.com/openai/math" target="_blank" rel="noopener">openai/math</a> (<code>${DATA.commits.oai.slice(0,7)}</code>), ` +
   `<a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">tristanbuckmaster/navier-stokes</a> (<code>${DATA.commits.ns.slice(0,7)}</code>), and ` +
   `<a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements" target="_blank" rel="noopener">nielsr/alpoge-lean-statements</a> / <a href="https://alpo.ge/statements_only.tar.gz" target="_blank" rel="noopener">alpo.ge</a>.`;
 
 populateSelector("millennium");
+renderGallery();
 renderMatrix();
 renderTables($("#gtables"), DATA.glossary_tables, "");
 renderTables($("#rtables"), DATA.source_tables, "");
+listFiles();
 
-// Restore hash #skelId:boneId or #boneId
+// Restore hash #skelId:boneId, #skelId, or #boneId
 const rawHash = location.hash.slice(1);
 if (rawHash.includes(":")) {
   const [sid, bid] = rawHash.split(":");
-  if (skelById.has(sid)) loadSkeleton(sid, bid);
-  else loadSkeleton("grh-anthropic", "ground");
+  if (skelById.has(sid)) openSkeleton(sid, bid);
+  else showGallery();
+} else if (rawHash && skelById.has(rawHash)) {
+  openSkeleton(rawHash, "ground");
 } else if (rawHash && skelById.get("grh-anthropic").bones.some((b) => b.id === rawHash)) {
-  loadSkeleton("grh-anthropic", rawHash);
+  openSkeleton("grh-anthropic", rawHash);
 } else {
-  loadSkeleton("grh-anthropic", "ground");
+  showGallery();
 }
 </script>
 </body>
