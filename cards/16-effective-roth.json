@@ -103,9 +103,7 @@
       "label": "General degree-d effective Liouville bound",
       "coq": "P204_ClassicalHandSolved.liouville_effective_bound",
       "explain": "From integer clearing $1 \\le q^d M |\\alpha - p/q|$, deduces the explicit lower bound $(1/M)/q^d \\le |\\alpha - p/q|$ (Thm. 2.1 of `papers/effective-roth.pdf`).",
-      "deps": [
-        "N2"
-      ]
+      "deps": []
     },
     {
       "id": "N10",
@@ -245,7 +243,7 @@
       "node": "N10",
       "statement": "Explain how `nonsquare_nat_irrational_Z` proves $p^2 \\ne D q^2$ using `Nat.gcd` coprimality (`papers/effective-roth.pdf`) without needing unique prime factorization.",
       "hint": "Write $m = g m'$ and $q = g q'$ with $\\gcd(m', q') = 1$; then $q' \\mid m'^2$ forces $q' = 1$, making $D = m'^2$.",
-      "solution": "Dividing $|p| = g m'$ and $q = g q'$ by $g = \\gcd(|p|, q)$ yields $m'^2 = D q'^2$ with $\\gcd(m', q') = 1$, hence `Nat.gauss` forces $q' \\mid m'$ and $q' = 1$, so $D = m'^2$, contradicting non-square $D$."
+      "solution": "Dividing $|p| = g m'$ and $q = g q'$ by $g = \\gcd(|p|, q)$ yields $m'^2 = D q'^2$ with $\\gcd(m', q') = 1$, `Nat.gauss` applied to $q' \\mid m' \\cdot m'$ gives $q' \\mid m'$, and coprimality then gives $q' = 1$, so $D = m'^2$, contradicting non-square $D$."
     },
     {
       "id": "3.2",
@@ -268,9 +266,9 @@
       "Coq formalization"
     ],
     "items": [
-      "Discharge the DomainAffineWitness premise of `usb_witness_closes_roth` (P120c_UniversalWitness_BombieriLangToMordell.v:218-224).",
+      "Discharge the DomainAffineWitness premise of `usb_witness_closes_roth` (P120c_UniversalWitness_BombieriLangToMordell.v:217).",
       "Prove `roth_statement` for algebraic irrationals of degree at least 3 without `abc_conjecture`; P110_Roth.v:29-32 records that this is not claimed.",
-      "Discharge the premise `abc_conjecture` of `abc_implies_roth_nth_root` (P110_Roth.v:158-163)."
+      "Discharge the premise `abc_conjecture` of `abc_implies_roth_nth_root` (P110_Roth.v:158)."
     ]
   },
   "classical_paper": {

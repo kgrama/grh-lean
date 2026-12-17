@@ -239,5 +239,5 @@
     ]
   },
   "literature": "Ouaknine and Worrell (2014, SODA / J. ACM) proved decidability of the Positivity Problem for linear recurrences of order $\\le 5$ and established Diophantine hardness at order $6$; general decidability is open.",
-  "main_node": "N9"
+  "main_node": "N5"
 }

@@ -23,7 +23,7 @@ Let $K$ be a number field and $C$ a smooth projective curve over $K$ of genus $g
 The engine states the bound as a predicate, \texttt{effective\_\allowbreak{}faltings\_\allowbreak{}pinpoint}, on an abstract point type with an abstract height \texttt{h\_\allowbreak{}pt} and an abstract bound \texttt{B\_\allowbreak{}of}. \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}effective\_\allowbreak{}mordell\_\allowbreak{}and\_\allowbreak{}faltings} proves that predicate from one \texttt{DomainAffineWitness} per curve and $c_1(g) > 0$ for $g \ge 2$, and \texttt{effective\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}faltings} proves it from the sharp Mordell predicate. Both results take hypotheses. \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} concludes the Faltings predicate with no hypothesis beyond $0 < \ln B$, but only for shtuka-loss heights with $c_1 = 1$ and $c_2 = 0$.
 
 Special case: \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:490-544, part 4) gives \texttt{effective\_\allowbreak{}faltings\_\allowbreak{}pinpoint} for shtuka-loss heights and $c_1=1$, $c_2=0$, assuming only $0<\ln B$. The general pinpoint is conditional on the per-curve witnesses of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}effective\_\allowbreak{}mordell\_\allowbreak{}and\_\allowbreak{}faltings} (P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v:138-164).
-\paragraph{Deciding Coq declaration.} \texttt{P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}effective\_\allowbreak{}mordell\_\allowbreak{}and\_\allowbreak{}faltings} (\texttt{engine/P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v}:138; stdlib axioms only).
+\paragraph{Deciding Coq declaration.} \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (\texttt{engine/P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}:490; stdlib axioms only).
 \paragraph{Difference from the classical statement.} The engine has no number field, no curve and no finiteness claim: the bound \texttt{B\_\allowbreak{}of} is an input. The witness hypothesis is equivalent to the bound itself, because \texttt{kuttaka\_\allowbreak{}rebase\_\allowbreak{}is\_\allowbreak{}affine} tests $|P| \le |Q|$ and here $P = \exp h$, $Q = \exp B$. In the unconditional instance, a point is a pair $(C, t)$, its height is \texttt{sc\_\allowbreak{}total\_\allowbreak{}loss\_\allowbreak{}rho} of an absolute shtuka family at the primes up to $t$, and the bound is $1 \cdot h_F(C) + 0$, with $h_F$ built from the same family (\texttt{sc\_\allowbreak{}matrix\_\allowbreak{}entropy\_\allowbreak{}cost\_\allowbreak{}rho}). Only those engine-defined heights are covered.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
@@ -106,7 +106,7 @@ Lemma pos_guard_eq : forall v : R, 0 < v -> pos_guard v = v.
 \subsection*{2. Core lemmas}
 \textbf{N4 Height ceiling feasibility.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.height\_\allowbreak{}ceiling\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:92; stdlib axioms only). Uses: N1, N2.
 
-The polyhedron $\{u : u \le B, -u \le -h\}$ is feasible if and only if $h \le B$. The Coq proof closes each direction with \texttt{lra}.
+The polyhedron $\{u : u \le B, -u \le -h\}$ is feasible if and only if $h \le B$.
 \begin{lstlisting}
 Theorem height_ceiling_polyhedron_feasible_iff : forall hP B : R,
   (exists u, in_polyhedron (height_ceiling_polyhedron hP B) [u]) <-> hP <= B.
@@ -226,7 +226,7 @@ Let $h$ and $B$ be real numbers. Show that the set $\{u \in \mathbb{R} : u \le B
 
 \emph{Hint.} A point of the set satisfies $h \le u \le B$.
 
-\emph{Solution.} ($\Rightarrow$) If $u \le B$ and $-u \le -h$, then $h \le u \le B$, so $h \le B$. ($\Leftarrow$) If $h \le B$, take $u = h$. Then $u \le B$ holds, and $-u \le -h$ holds with equality. The Coq proof does the same two steps with \texttt{lra}.
+\emph{Solution.} ($\Rightarrow$) If $u \le B$ and $-u \le -h$, then $h \le u \le B$, so $h \le B$. ($\Leftarrow$) If $h \le B$, take $u = h$. Then $u \le B$ holds, and $-u \le -h$ holds with equality.
 
 \paragraph{1.2 Affinity test forces the bound.} {\small (Coq: \texttt{P116f\_\allowbreak{}NDNavierStokesKuttakaCF.kuttaka\_\allowbreak{}rebase\_\allowbreak{}is\_\allowbreak{}affine})}
 
@@ -243,7 +243,7 @@ Let $\mathrm{genus}$, $\mathrm{on}_C$, $h$ and $B$ be given. Show that the Falti
 
 \emph{Hint.} Apply exercise 1.1 under each quantifier.
 
-\emph{Solution.} The pinpoint says: for all $C$ with genus at least 2, for all $P$ on $C$, there is $u$ with $u$ in the polyhedron for $(h(P), B(C))$. By exercise 1.1 the existence of such $u$ is equivalent to $h(P) \le B(C)$. The equivalence holds pointwise, so it passes through the quantifiers over $C$ and $P$. This is the Coq proof, which uses \texttt{height\_\allowbreak{}ceiling\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} in both directions.
+\emph{Solution.} The pinpoint says: for all $C$ with genus at least 2, for all $P$ on $C$, there is $u$ with $u$ in the polyhedron for $(h(P), B(C))$. By exercise 1.1 the existence of such $u$ is equivalent to $h(P) \le B(C)$. The equivalence holds pointwise, so it passes through the quantifiers over $C$ and $P$.
 
 \paragraph{2.2 Sharp Mordell implies a Faltings bound.} {\small (Coq: \texttt{P202j\_\allowbreak{}Alpoge41StructuralCollapse.effective\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}faltings})}
 
@@ -251,7 +251,7 @@ Assume that for each $g \ge 2$ there are $c_1(g) > 0$ and $c_2(g)$ such that $h(
 
 \emph{Hint.} Use the hypothesis at $g = \mathrm{genus}(C)$.
 
-\emph{Solution.} Let $C$ have genus $g \ge 2$ and let $P$ be on $C$. The hypothesis at $g$ gives $h(P) \le c_1(g)\,h_F(C) + c_2(g)$, and the right side is $B(C)$ by definition. The Coq proof is the same, passing through \texttt{effective\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}pinpoint\_\allowbreak{}iff} and \texttt{effective\_\allowbreak{}faltings\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}bound}.
+\emph{Solution.} Let $C$ have genus $g \ge 2$ and let $P$ be on $C$. The hypothesis at $g$ gives $h(P) \le c_1(g)\,h_F(C) + c_2(g)$, and the right side is $B(C)$ by definition.
 
 \paragraph{2.3 Genus below 2 gives no condition.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}pinpoint})}
 

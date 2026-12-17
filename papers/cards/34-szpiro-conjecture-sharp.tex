@@ -20,18 +20,18 @@
 Szpiro's conjecture in the exponent $6+\varepsilon$ form: for every $\varepsilon > 0$ there is a constant $C(\varepsilon)$ such that every elliptic curve E over Q with minimal discriminant $\Delta(E)$ and conductor N(E) satisfies $|\Delta(E)| \le C(\varepsilon)\,N(E)^{6+\varepsilon}$. This is the same statement as card 33. It is open.
 \paragraph{Literature.} Szpiro (1990, Asterisque 183), Frey (1989), and Masser-Oesterle (1985/1988): modified Szpiro conjecture with exponent $6+\varepsilon$ on conductor $N_E$.
 \section*{What the Coq engine proves}
-Part 2 of the shtuka closure \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:490-544) proves \texttt{szpiro\_\allowbreak{}sharp\_\allowbreak{}pinpoint} for an arbitrary predicate \texttt{is\_\allowbreak{}ec} and for $\Delta$ and $N_{cond}$ defined from arbitrary shtuka families, with no hypothesis beyond $0<\ln B$. The pinpoint for the Weierstrass data is reached only from a DomainAffineWitness family or from \texttt{abc\_\allowbreak{}conjecture}.
+Part 2 of the shtuka closure \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:490-544, Szpiro conjunct at line 522) proves \texttt{szpiro\_\allowbreak{}sharp\_\allowbreak{}pinpoint} for an arbitrary predicate \texttt{is\_\allowbreak{}ec} and for $\Delta$ and $N_{cond}$ defined from arbitrary shtuka families, with no hypothesis beyond $0<\ln B$. The Weierstrass-data pinpoint is reached from \texttt{abc\_\allowbreak{}conjecture} (\texttt{abc\_\allowbreak{}implies\_\allowbreak{}weierstrass\_\allowbreak{}szpiro\_\allowbreak{}sharp}, P202n\_\allowbreak{}FrontierCrossClosures.v:77-92) or from a DomainAffineWitness family (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:214-236).
 
-Special case: \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:490-544, part 2) gives \texttt{szpiro\_\allowbreak{}sharp\_\allowbreak{}pinpoint} for shtuka-loss $\Delta$ and $N_{cond}$, assuming only $0<\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}szpiro\_\allowbreak{}sharp} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:214-236) or on \texttt{abc\_\allowbreak{}conjecture}.
-\paragraph{Deciding Coq declaration.} \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}szpiro\_\allowbreak{}sharp} (\texttt{engine/P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}:214; stdlib axioms only).
-\paragraph{Difference from the classical statement.} There is no separate sharp predicate: this card uses the same declaration as card 33 (\texttt{szpiro\_\allowbreak{}sharp\_\allowbreak{}pinpoint}, P115c\_\allowbreak{}VariantPinpoints.v:177-179), and the engine encodes only the exponent $6+\varepsilon$. The pinpoint is over an abstract predicate is\_\allowbreak{}ec, not elliptic curves over Q with their conductor. In part 2 of the shtuka closure, $\Delta$ and $N_{cond}$ are the shtuka-loss functions of arbitrary families (P120e:500-503), an instantiation of the abstract pinpoint. For Weierstrass data the engine uses $\Delta = 4A^3 + 27B^2$ (not the minimal discriminant) and $N = 6\,\mathrm{rad}(A)\,\mathrm{rad}(B)\,\mathrm{rad}(D)$ (a radical proxy, not the conductor). On the DomainAffineWitness route the affine condition on each admissible E is the pinpoint inequality (usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}log\_\allowbreak{}slope, P120\_\allowbreak{}USW:262-279), so \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}szpiro\_\allowbreak{}sharp} only reformulates its hypothesis.
+Special case: \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:490-544, Szpiro conjunct at line 522) gives \texttt{szpiro\_\allowbreak{}sharp\_\allowbreak{}pinpoint} for shtuka-loss $\Delta$ and $N_{cond}$, assuming only $0<\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}szpiro\_\allowbreak{}sharp} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:214-236) or on \texttt{abc\_\allowbreak{}conjecture}.
+\paragraph{Deciding Coq declaration.} \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (\texttt{engine/P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}:490; stdlib axioms only).
+\paragraph{Difference from the classical statement.} There is no separate sharp predicate: this card uses the same declaration as card 33 (\texttt{szpiro\_\allowbreak{}sharp\_\allowbreak{}pinpoint}, P115c\_\allowbreak{}VariantPinpoints.v:177-179), and the engine encodes only the exponent $6+\varepsilon$. The pinpoint is over an abstract predicate is\_\allowbreak{}ec, not elliptic curves over Q with their conductor. In part 2 of the shtuka closure, $\Delta$ and $N_{cond}$ are the shtuka-loss functions of arbitrary families (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:500-503), an instantiation of the abstract pinpoint. For Weierstrass data the engine uses $\Delta = 4A^3 + 27B^2$ (not the minimal discriminant) and $N = 6\,\mathrm{rad}(A)\,\mathrm{rad}(B)\,\mathrm{rad}(D)$ (a radical proxy, not the conductor). On the DomainAffineWitness route the affine condition on each admissible E is the pinpoint inequality (usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}log\_\allowbreak{}slope, P120\_\allowbreak{}UniversalSolverWitness.v:262-279), so \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}szpiro\_\allowbreak{}sharp} only reformulates its hypothesis.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
 \item Add elliptic curves over Q with minimal discriminant and conductor. The engine has only the abstract predicate is\_\allowbreak{}ec (P115c\_\allowbreak{}VariantPinpoints.v:176-179) and the Weierstrass proxy $4A^3+27B^2$ with a radical proxy for N (P202n\_\allowbreak{}FrontierCrossClosures.v:77-84).
 \item Discharge the DomainAffineWitness family hypothesis of usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}szpiro\_\allowbreak{}sharp (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:214-220), or the abc\_\allowbreak{}conjecture hypothesis of abc\_\allowbreak{}implies\_\allowbreak{}weierstrass\_\allowbreak{}szpiro\_\allowbreak{}sharp (P202n\_\allowbreak{}FrontierCrossClosures.v:77-92).
 \item No engine theorem concludes the pinpoint for elliptic curves over Q with minimal discriminant and conductor.
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P115c\_\allowbreak{}VariantPinpoints.v}, \texttt{P120\_\allowbreak{}UniversalSolverWitness.v}, \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}, \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P111\_\allowbreak{}MordellShafarevich.v}, \texttt{P202n\_\allowbreak{}FrontierCrossClosures.v}
+\paragraph{Coq modules.} \texttt{P115c\_\allowbreak{}VariantPinpoints.v}, \texttt{P120\_\allowbreak{}UniversalSolverWitness.v}, \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}, \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P111\_\allowbreak{}MordellShafarevich.v}, \texttt{P202n\_\allowbreak{}FrontierCrossClosures.v}, \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Szpiro sharp polyhedron.} \texttt{P115c\_\allowbreak{}VariantPinpoints.szpiro\_\allowbreak{}sharp\_\allowbreak{}polyhedron} (\texttt{engine/P115c\_\allowbreak{}VariantPinpoints.v}:176; stdlib axioms only). Uses: N7.
@@ -153,7 +153,7 @@ Lemma pos_guard_eq : forall v : R, 0 < v -> pos_guard v = v.
 \subsection*{3. Main results}
 \textbf{N4 Sharp implies weak exponent.} \texttt{P115c\_\allowbreak{}VariantPinpoints.szpiro\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}szpiro\_\allowbreak{}weak} (\texttt{engine/P115c\_\allowbreak{}VariantPinpoints.v}:187; stdlib axioms only). Uses: N1, N5, N6.
 
-If the Szpiro polyhedron has a point for admissible E at exponent $\varepsilon$ with a constant $C_0$, then the same $C_0$ gives $\Delta(E) \le C_0 N(E)^{6+\varepsilon'}$ and a polyhedron point at exponent $\varepsilon'$, for every $\varepsilon' \ge \varepsilon$.
+If the Szpiro polyhedron has a point for admissible E at exponent $\varepsilon$ with a constant $C_0$, then some $C_0 > 0$ gives $\Delta(E) \le C_0 N(E)^{6+\varepsilon'}$ and a polyhedron point at exponent $\varepsilon'$, for every $\varepsilon' \ge \varepsilon$.
 \begin{lstlisting}
 Theorem szpiro_sharp_implies_szpiro_weak : forall (is_ec : nat -> Prop) (Delta N_cond : nat -> R) (eps eps' : R), 0 < eps -> eps <= eps' ->
   (exists C0 : R, 0 < C0 /\ forall E : nat, is_ec E -> 0 < Delta E -> 1 <= N_cond E -> exists u_D u_N, in_polyhedron (szpiro_sharp_polyhedron (Delta E) (N_cond E) C0 eps) [u_D; u_N]) ->
@@ -172,18 +172,41 @@ Theorem usb_witness_closes_szpiro_sharp :
          (fun E => is_ec E /\ 0 < Delta E /\ 1 <= N_cond E)) ->
   szpiro_sharp_pinpoint is_ec Delta N_cond.
 \end{lstlisting}
-\textbf{N15 ABC implies the Weierstrass Szpiro bound.} \texttt{P202n\_\allowbreak{}FrontierCrossClosures.abc\_\allowbreak{}implies\_\allowbreak{}weierstrass\_\allowbreak{}szpiro\_\allowbreak{}sharp} (\texttt{engine/P202n\_\allowbreak{}FrontierCrossClosures.v}:77; stdlib axioms only). Uses: N2, N3, N5, N12, N13.
+\textbf{N15 Shtuka chain gives the Szpiro pinpoint.} \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (\texttt{engine/P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}:490; stdlib axioms only). Uses: N1, N2, N8, N10.
 
-Under abc\_\allowbreak{}conjecture, and for every E with is\_\allowbreak{}ec E and the gcd condition on $(A(E),B(E))$, the Szpiro pinpoint holds for the Weierstrass data $\Delta = D(A,B)$ and $N = 6\,\mathrm{rad}(A)\,\mathrm{rad}(B)\,\mathrm{rad}(D)$.
+The chained closure of P120e, conjunct 2. Its Szpiro conjunct is \texttt{szpiro\_\allowbreak{}sharp\_\allowbreak{}pinpoint is\_\allowbreak{}ec Delta N\_\allowbreak{}cond} with \texttt{is\_\allowbreak{}ec} arbitrary and the shtuka-loss functions Delta and N\_\allowbreak{}cond for a shtuka family, under the only hypothesis 0 \textless{} ln B.
 \begin{lstlisting}
-Theorem abc_implies_weierstrass_szpiro_sharp :
-  forall (is_ec : nat -> Prop) (A B : nat -> nat),
-    (forall E, is_ec E ->
-       (1 <= A E)%nat /\ (1 <= B E)%nat /\ Nat.gcd (4 * (A E) ^ 3) (27 * (B E) ^ 2) = 1%nat) ->
-    abc_conjecture ->
-    szpiro_sharp_pinpoint is_ec
-      (fun E => INR (weierstrass_disc_core (A E) (B E)))
-      (fun E => INR (6 * rad (A E) * rad (B E) * rad (weierstrass_disc_core (A E) (B E)))).
+Theorem usb_absolute_shtuka_unconditional_chained_closure :
+  forall (deg : nat -> nat) (is_ec : nat -> Prop)
+         (fam2 : nat -> nat -> AbsoluteShtuka) (fam1 : nat -> AbsoluteShtuka)
+         (lnB : R) (M : nat) (genus : nat -> nat),
+    0 < lnB ->
+    let H_K := fun K t => exp (shtuka_weighted_loss_sum (abs_system (fam2 K t))
+                                 (P02b_PrimePositionCylinder.primes_up_to (K + t))) in
+    let R_K := fun K t => Rmax 1 (exp (shtuka_matrix_entropy_cost (abs_mat_bounds (fam2 K t))
+                                                                   (rfs_weights (abs_system (fam2 K t))))) in
+    let D_K := fun _ : nat => 1 in
+    let Delta := fun E => exp (shtuka_weighted_loss_sum (abs_system (fam1 E))
+                                 (P02b_PrimePositionCylinder.primes_up_to E)) in
+    let N_cond := fun E => Rmax 1 (exp (shtuka_matrix_entropy_cost (abs_mat_bounds (fam1 E))
+                                                                   (rfs_weights (abs_system (fam1 E))))) in
+    let cost_rho := fun X => sc_matrix_entropy_cost_rho lnB (abs_mat_bounds (fam1 X))
+                                                          (rfs_weights (abs_system (fam1 X))) in
+    let h_loss := fun X P => sc_total_loss_rho lnB (abs_system (fam1 X))
+                                 (P02b_PrimePositionCylinder.primes_up_to P) in
+    let h_F_pos := fun X => Rmax 1 (cost_rho X) in
+    let h_F := fun X => Rmax 0 (cost_rho X) in
+    let on_C := fun C (P : nat * nat) => fst P = C in
+    let h_pt := fun (P : nat * nat) => h_loss (fst P) (snd P) in
+    (* 1. ABC Relative & Fields witnesses + pinpoints *)
+    ((forall (d : nat), (1 <= d)%nat -> forall eps : R, 0 < eps ->
+        DomainAffineWitness (abc_relative_usb H_K R_K D_K 1 eps)
+          (fun '(K, t) => deg K = d /\ True /\ 0 < H_K K t /\ 1 <= R_K K t /\ 1 <= D_K K)) /\
+     abc_relative_pinpoint deg (fun _ _ => True) H_K R_K D_K /\
+     abc_fields_pinpoint (fun _ _ => True) H_K R_K) /\
+    (* 2. Szpiro Sharp witness + Weak Szpiro chain *)
+    ((forall eps : R, 0 < eps ->
+  (* ... truncated ... *)
 \end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Polyhedron and the power criterion}

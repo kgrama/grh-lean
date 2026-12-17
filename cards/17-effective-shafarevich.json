@@ -178,7 +178,7 @@
       "band": 0,
       "label": "Short Weierstrass good reduction outside S",
       "coq": "P203_ExplicitCardClosures.weierstrass_good_outside",
-      "explain": "Concrete genus-1 reduction predicate on encoded pairs $(A,B)$: $A,B \\ge 1$, $\\gcd(4A^3,27B^2)=1$, and $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(4A^3+27B^2) \\le S_{\\mathrm{prod}}$.",
+      "explain": "On an encoded pair $(d,\\mathrm{code})$: $d=1$ and $\\mathrm{code}=\\mathrm{cantor\\_pair}(A,B)$ with $A,B\\ge1$, $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(4A^3+27B^2)\\le\\prod S$.",
       "deps": [
         "N1",
         "N4"
@@ -354,8 +354,8 @@
       ],
       "node": "N16",
       "statement": "Explain how `abc_implies_shafarevich_varieties_g1` converts the coordinate bounds $A \\le M, B \\le M$ of `abc_implies_shafarevich_g1_bounded` into an explicit finite list of encoded curves.",
-      "hint": "Pair $(A,B)$ with $A,B \\le M$ maps bijectively/injectively into natural codes via Cantor pairing bounded by $(2M+2)^2$.",
-      "solution": "Choosing $R_0 = \\prod_{p\\in S}(p+1)+1$, `abc_implies_shafarevich_g1_bounded` bounds $A,B \\le M$, bounding their Cantor code by `code <= B S`. Listing `0..B S` proves `shafarevich_varieties_pinpoint weierstrass_good_outside`."
+      "hint": "Map $(A,B)$ with $A,B\\le K$ to a code, and bound the code by the Cantor code of $(K,K)$.",
+      "solution": "Choosing $R_0=\\max(1,\\prod S)$, `abc_implies_shafarevich_g1_bounded` gives $M$ with $A,B\\le M$. Put $K=\\lceil M\\rceil$. The Cantor pairing is increasing in each argument, so $\\mathrm{cantor\\_pair}(A,B)\\le\\mathrm{cantor\\_pair}(K,K)$. The list `seq 0 (cantor_pair K K + 1)` therefore contains every code of a good pair, which proves `shafarevich_varieties_pinpoint weierstrass_good_outside`."
     }
   ],
   "expansion": {

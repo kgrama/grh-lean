@@ -22,8 +22,8 @@ Let K be a number field with ring of integers O\_\allowbreak{}K. For every $\var
 \section*{What the Coq engine proves}
 The shtuka closure \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} proves \texttt{abc\_\allowbreak{}fields\_\allowbreak{}pinpoint} with predicate True and heights given by the shtuka weighted loss, from arbitrary \texttt{AbsoluteShtuka} families and $0<\ln B$. The general field pinpoint is reached only from a DomainAffineWitness family over all $K$ and $\varepsilon$ (\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields}). No number field is formalized.
 
-Special case: \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:490-544, part 1) gives \texttt{abc\_\allowbreak{}fields\_\allowbreak{}pinpoint} with predicate True and heights $H_K$ equal to the shtuka loss, assuming only $0<\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:37-47).
-\paragraph{Deciding Coq declaration.} \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields} (\texttt{engine/P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}:37; stdlib axioms only).
+Special case: \texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:490-544, part 1; node N15) gives \texttt{abc\_\allowbreak{}fields\_\allowbreak{}pinpoint} with predicate True and heights $H_K$ equal to the shtuka loss, assuming only $0<\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:37-47; node N12).
+\paragraph{Deciding Coq declaration.} \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (\texttt{engine/P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}:490; stdlib axioms only).
 \paragraph{Difference from the classical statement.} The Coq data are arbitrary functions of a natural number K and an index t, and \texttt{is\_\allowbreak{}triple} is an arbitrary predicate. There is no ring of integers, no height and no norm of a radical, so no number field is formalized. The witness condition $H \le C_0 R^{1+\varepsilon}$ is the pinpoint inequality itself, so the closure restates it. Instantiation: $H_K$ is the shtuka weighted loss and \texttt{is\_\allowbreak{}triple} is True.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
@@ -134,27 +134,7 @@ Definition abc_relative_pinpoint (deg : nat -> nat) (is_triple : nat -> nat -> P
     forall K t : nat, deg K = d -> is_triple K t -> 0 < H_K K t -> 1 <= R_K K t -> 1 <= D_K K ->
       exists u_h u_r u_d, in_polyhedron (abc_relative_polyhedron (H_K K t) (R_K K t) (D_K K) C0 eps) [u_h; u_r; u_d].
 \end{lstlisting}
-\textbf{N15 Monotone powers.} \texttt{P115c\_\allowbreak{}VariantPinpoints.rpower\_\allowbreak{}le\_\allowbreak{}mono\_\allowbreak{}exp} (\texttt{engine/P115c\_\allowbreak{}VariantPinpoints.v}:66; stdlib axioms only). Uses: none.
-
-For $b \ge 1$ and $x \le y$ one has $b^x \le b^y$.
-\begin{lstlisting}
-Lemma rpower_le_mono_exp : forall b x y : R, 1 <= b -> x <= y -> Rpower b x <= Rpower b y.
-\end{lstlisting}
-\textbf{N16 Witness gives the power bound and a polyhedron point.} \texttt{P120\_\allowbreak{}UniversalSolverWitness.usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}log\_\allowbreak{}slope} (\texttt{engine/P120\_\allowbreak{}UniversalSolverWitness.v}:262; stdlib axioms only). Uses: N8.
-
-For $m \ge 0$ and $C_0 > 0$, if the numerator is $X$ and the denominator is $C_0 Y^m$ with $X, Y > 0$ on the admissible set, a DomainAffineWitness gives $X \le C_0 Y^m$ and a point of the slope polyhedron with lhs $\ln X$, rhs $\ln Y$, slope $m$ and offset $\ln C_0$.
-\begin{lstlisting}
-Theorem usb_affine_witness_log_slope :
-  forall (U : UniversalSolverBase) (adm : usb_dom U -> Prop)
-         (X Y : usb_dom U -> R) (m C0 : R),
-  0 <= m -> 0 < C0 ->
-  (forall x, adm x -> usb_P U x = X x /\ usb_Q_den U x = C0 * Rpower (Y x) m /\ 0 < X x /\ 0 < Y x) ->
-  DomainAffineWitness U adm ->
-  forall x : usb_dom U, adm x ->
-    X x <= C0 * Rpower (Y x) m /\
-    exists u1 u2, in_polyhedron (slope_polyhedron_2 (ln (X x)) (ln (Y x)) m (ln C0)) [u1; u2].
-\end{lstlisting}
-\textbf{N17 Relative pinpoint as a power inequality.} \texttt{P115c\_\allowbreak{}VariantPinpoints.abc\_\allowbreak{}relative\_\allowbreak{}pinpoint\_\allowbreak{}iff} (\texttt{engine/P115c\_\allowbreak{}VariantPinpoints.v}:103; stdlib axioms only). Uses: N13.
+\textbf{N16 Relative pinpoint as a power inequality.} \texttt{P115c\_\allowbreak{}VariantPinpoints.abc\_\allowbreak{}relative\_\allowbreak{}pinpoint\_\allowbreak{}iff} (\texttt{engine/P115c\_\allowbreak{}VariantPinpoints.v}:103; stdlib axioms only). Uses: N13.
 
 The relative pinpoint is equivalent to: for each $d \ge 1$ and $\varepsilon > 0$ there is $C_0 > 0$ with $H(K,t) \le C_0 (R(K,t)\,D(K))^{1+\varepsilon}$ whenever $\deg K = d$ and the admissible conditions hold.
 \begin{lstlisting}
@@ -163,7 +143,7 @@ Theorem abc_relative_pinpoint_iff : forall deg is_triple H_K R_K D_K, abc_relati
      forall K t : nat, deg K = d -> is_triple K t -> 0 < H_K K t -> 1 <= R_K K t -> 1 <= D_K K -> H_K K t <= C0 * Rpower (R_K K t * D_K K) (1 + eps)).
 \end{lstlisting}
 \subsection*{3. Main results}
-\textbf{N12 Witnesses close the field pinpoint.} \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields} (\texttt{engine/P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}:37; stdlib axioms only). Uses: N6, N7, N8, N10, N11, N16.
+\textbf{N12 Witnesses close the field pinpoint.} \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields} (\texttt{engine/P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}:37; stdlib axioms only). Uses: N6, N7, N8, N10, N11.
 
 If for each K and $\varepsilon > 0$ some $C_0 > 0$ makes the field family a DomainAffineWitness, then the field pinpoint holds and the power bound holds.
 \begin{lstlisting}
@@ -179,7 +159,7 @@ Theorem usb_witness_closes_abc_fields :
        forall t : nat, is_triple K t -> 0 < H_K K t -> 1 <= R_K K t ->
          H_K K t <= C0 * Rpower (R_K K t) (1 + eps)).
 \end{lstlisting}
-\textbf{N14 Relative pinpoint restricted to one field.} \texttt{P202j\_\allowbreak{}Alpoge41StructuralCollapse.abc\_\allowbreak{}relative\_\allowbreak{}implies\_\allowbreak{}abc\_\allowbreak{}fields\_\allowbreak{}at\_\allowbreak{}field} (\texttt{engine/P202j\_\allowbreak{}Alpoge41StructuralCollapse.v}:46; stdlib axioms only). Uses: N3, N5, N13, N17.
+\textbf{N14 Relative pinpoint restricted to one field.} \texttt{P202j\_\allowbreak{}Alpoge41StructuralCollapse.abc\_\allowbreak{}relative\_\allowbreak{}implies\_\allowbreak{}abc\_\allowbreak{}fields\_\allowbreak{}at\_\allowbreak{}field} (\texttt{engine/P202j\_\allowbreak{}Alpoge41StructuralCollapse.v}:46; stdlib axioms only). Uses: N3, N5, N13, N16.
 
 If the relative pinpoint holds, then for a fixed K with $\deg K \ge 1$ and $D(K) \ge 1$ the field polyhedron has a point for each admissible t, with a constant depending on $\varepsilon$.
 \begin{lstlisting}
@@ -195,6 +175,42 @@ Theorem abc_relative_implies_abc_fields_at_field :
         is_triple K t -> 0 < H_K K t -> 1 <= R_K K t ->
         exists u_h u_r,
           in_polyhedron (abc_fields_polyhedron (H_K K t) (R_K K t) C0 eps) [u_h; u_r].
+\end{lstlisting}
+\textbf{N15 Unconditional closure for shtuka families.} \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} (\texttt{engine/P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}:490; stdlib axioms only). Uses: none.
+
+For arbitrary families of absolute shtuka data and $0<\ln B$, part 1 of the closure gives the field pinpoint with predicate True and heights $H_K$ equal to the shtuka weighted loss.
+\begin{lstlisting}
+Theorem usb_absolute_shtuka_unconditional_chained_closure :
+  forall (deg : nat -> nat) (is_ec : nat -> Prop)
+         (fam2 : nat -> nat -> AbsoluteShtuka) (fam1 : nat -> AbsoluteShtuka)
+         (lnB : R) (M : nat) (genus : nat -> nat),
+    0 < lnB ->
+    let H_K := fun K t => exp (shtuka_weighted_loss_sum (abs_system (fam2 K t))
+                                 (P02b_PrimePositionCylinder.primes_up_to (K + t))) in
+    let R_K := fun K t => Rmax 1 (exp (shtuka_matrix_entropy_cost (abs_mat_bounds (fam2 K t))
+                                                                   (rfs_weights (abs_system (fam2 K t))))) in
+    let D_K := fun _ : nat => 1 in
+    let Delta := fun E => exp (shtuka_weighted_loss_sum (abs_system (fam1 E))
+                                 (P02b_PrimePositionCylinder.primes_up_to E)) in
+    let N_cond := fun E => Rmax 1 (exp (shtuka_matrix_entropy_cost (abs_mat_bounds (fam1 E))
+                                                                   (rfs_weights (abs_system (fam1 E))))) in
+    let cost_rho := fun X => sc_matrix_entropy_cost_rho lnB (abs_mat_bounds (fam1 X))
+                                                          (rfs_weights (abs_system (fam1 X))) in
+    let h_loss := fun X P => sc_total_loss_rho lnB (abs_system (fam1 X))
+                                 (P02b_PrimePositionCylinder.primes_up_to P) in
+    let h_F_pos := fun X => Rmax 1 (cost_rho X) in
+    let h_F := fun X => Rmax 0 (cost_rho X) in
+    let on_C := fun C (P : nat * nat) => fst P = C in
+    let h_pt := fun (P : nat * nat) => h_loss (fst P) (snd P) in
+    (* 1. ABC Relative & Fields witnesses + pinpoints *)
+    ((forall (d : nat), (1 <= d)%nat -> forall eps : R, 0 < eps ->
+        DomainAffineWitness (abc_relative_usb H_K R_K D_K 1 eps)
+          (fun '(K, t) => deg K = d /\ True /\ 0 < H_K K t /\ 1 <= R_K K t /\ 1 <= D_K K)) /\
+     abc_relative_pinpoint deg (fun _ _ => True) H_K R_K D_K /\
+     abc_fields_pinpoint (fun _ _ => True) H_K R_K) /\
+    (* 2. Szpiro Sharp witness + Weak Szpiro chain *)
+    ((forall eps : R, 0 < eps ->
+  (* ... truncated ... *)
 \end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Polyhedron and the power criterion}
@@ -256,12 +272,12 @@ Assume the field pinpoint holds. Show that for each K and $\varepsilon > 0$ ther
 
 \emph{Solution.} The forward direction of abc\_\allowbreak{}fields\_\allowbreak{}pinpoint\_\allowbreak{}iff takes the field pinpoint and returns, for each K and $\varepsilon > 0$, a constant $C_0 > 0$ such that every admissible t satisfies $H \le C_0 R^{1+\varepsilon}$. This is the required statement, so the second conjunct of usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields follows from the pinpoint (the first conjunct) through that iff.
 
-\paragraph{1.8 Monotonicity of powers with base at least one.} {\small (Coq: \texttt{P115c\_\allowbreak{}VariantPinpoints.rpower\_\allowbreak{}le\_\allowbreak{}mono\_\allowbreak{}exp})}
+\paragraph{1.8 Field pinpoint from the unconditional closure.} {\small (Coq: \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure}, \texttt{P115c\_\allowbreak{}VariantPinpoints.abc\_\allowbreak{}fields\_\allowbreak{}pinpoint})}
 
-Let $b \ge 1$ and $x \le y$ be real, and write $b^x = \exp(x\ln b)$. Show that $b^x \le b^y$.
+Let $0<\ln B$ and let fam1, fam2 be arbitrary families of AbsoluteShtuka. With $H_K(K,t)$ and $R_K(K,t)$ the shtuka expressions of the closure, state the field pinpoint that the closure gives with is\_\allowbreak{}triple the constant True, and list every hypothesis the closure uses.
 
-\emph{Hint.} Show $\ln b \ge 0$ and then use that exp is increasing.
+\emph{Hint.} Read the first block of the conclusion and the premise of the closure.
 
-\emph{Solution.} Since $\ln$ is increasing and $\ln 1 = 0$, the hypothesis $b \ge 1$ gives $\ln b \ge 0$. Then $(y-x)\ln b \ge 0$, so $x\ln b \le y\ln b$. Since exp is increasing, $\exp(x\ln b) \le \exp(y\ln b)$, which is $b^x \le b^y$.
+\emph{Solution.} The closure has one premise, $0<\ln B$. Its first block contains abc\_\allowbreak{}fields\_\allowbreak{}pinpoint (fun \_\allowbreak{} \_\allowbreak{} =\textgreater{} True) H\_\allowbreak{}K R\_\allowbreak{}K, where the let-bindings give $H_K(K,t)=\exp(\text{shtuka\_weighted\_loss\_sum})$ and $R_K(K,t)=\mathrm{Rmax}(1,\exp(\cdots))$. This is the pinpoint abc\_\allowbreak{}fields\_\allowbreak{}pinpoint (N6) with is\_\allowbreak{}triple fixed to True and the heights fixed to the shtuka formulas. No other premise is used, so the closure gives a special case and not the general field pinpoint.
 
 \end{document}

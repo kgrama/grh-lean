@@ -20,10 +20,10 @@
 Uniform torsion bound (Merel's theorem, 1996): for every integer $d\ge 1$ there is a constant $B(d)$ such that every elliptic curve $E$ over every number field $K$ with $[K:\mathbb{Q}]=d$ has at most $B(d)$ torsion points in $E(K)$. The engine calls this statement the Torsion Conjecture.
 \paragraph{Literature.} Mazur (1977, Publ. Math. IHES 47) for $\mathbb{Q}$, Kamienny (1992) for quadratics, and Merel (1996, Invent. Math. 124:437-449) proved uniform boundedness $B(d)$ of torsion on elliptic curves over degree-$d$ number fields.
 \section*{What the Coq engine proves}
-\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion} proves \texttt{torsion\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} from a DomainAffineWitness family for each $d\ge 1$. No torsion bound is proved otherwise.
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion} proves \texttt{torsion\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} from a DomainAffineWitness family for each $d\ge 1$. No unconditional bound on tors\_\allowbreak{}order is proved. torsion\_\allowbreak{}bounded\_\allowbreak{}by\_\allowbreak{}selmer\_\allowbreak{}cylinder bounds Selmer cocycle counts only.
 
 Conditional: \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:271-294) concludes \texttt{torsion\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} from a DomainAffineWitness family for each $d\ge 1$ (hypothesis at P120d:272-279). That family is equivalent to the bound, so the result is conditional on it. \texttt{torsion\_\allowbreak{}bounded\_\allowbreak{}by\_\allowbreak{}selmer\_\allowbreak{}cylinder} concerns cocycles, not torsion points.
-\paragraph{Deciding Coq declaration.} \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.usb\_\allowbreak{}torsion\_\allowbreak{}selmer\_\allowbreak{}unconditional\_\allowbreak{}witness} (\texttt{engine/P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}:250; stdlib axioms only).
+\paragraph{Deciding Coq declaration.} \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion} (\texttt{engine/P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}:271; stdlib axioms only).
 \paragraph{Difference from the classical statement.} \texttt{tors\_\allowbreak{}order} is an arbitrary function of two natural numbers. The engine has no number fields, no elliptic curves over them and no torsion groups. The proved bound counts reduced cocycle vectors with entries in $\mathbb{Z}/m$ on $r$ generators.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
@@ -182,7 +182,7 @@ Theorem usb_witness_closes_torsion :
          (fun _ => True)) ->
   torsion_conjecture_pinpoint tors_order.
 \end{lstlisting}
-\textbf{N5 Selmer witness with count bound.} \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.usb\_\allowbreak{}torsion\_\allowbreak{}selmer\_\allowbreak{}unconditional\_\allowbreak{}witness} (\texttt{engine/P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}:250; stdlib axioms only). Uses: N2, N4, N8, N9, N13, N15.
+\textbf{N5 Selmer witness with count bound.} \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.usb\_\allowbreak{}torsion\_\allowbreak{}selmer\_\allowbreak{}unconditional\_\allowbreak{}witness} (\texttt{engine/P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}:250; stdlib axioms only). Uses: N2, N4, N8, N9, N13.
 
 The conjunction of a \texttt{DomainAffineWitness} for \texttt{torsion\_\allowbreak{}usb} on the single index $k=\mathrm{length}\,cs$ and the bound $\mathrm{length}\,cs\le m^{r}$, under the Selmer hypotheses.
 \begin{lstlisting}

@@ -30,12 +30,23 @@ main { max-width: 1400px; }
 .card .num { font-size: 12px; color: var(--ink2); font-weight: 700; }
 .card h3 { margin: 0; font-size: 15.5px; }
 .card p { margin: 0; font-size: 13.5px; color: var(--ink2); }
-.card .acts { margin-top: auto; display: flex; gap: 10px; font-size: 13.5px; font-weight: 600; padding-top: 4px; }
+.card .acts, .special-card .acts { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 13.5px; font-weight: 600; padding-top: 4px; }
 .split { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 .row { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .row span { color: var(--ink2); font-size: 13px; }
 [hidden] { display: none !important; }
+.st-note > summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink); padding: 2px 0; }
+.st-note > p { margin: 4px 0 0; }
+.legend-card { background: var(--page); border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; margin-bottom: 16px; }
+.legend-card > summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.lg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 6px 24px; margin-top: 10px; }
+.lg-grid h4 { margin: 8px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); }
+.lg-row { display: grid; grid-template-columns: 220px 1fr; gap: 8px; align-items: start; font-size: 13.5px; padding: 3px 0; }
+.lg-row > span:last-child { color: var(--ink2); }
+.help { max-width: 980px; font-size: 14.5px; }
+.help h2 { margin-top: 22px; }
+.help pre { white-space: pre-wrap; }
 footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--ink2); font-size: 13px; }
 </style>
 </head>
@@ -48,6 +59,7 @@ footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--i
   <button data-tab="statements" aria-selected="true">Statements</button>
   <button data-tab="decls" aria-selected="false">Declarations</button>
   <button data-tab="modules" aria-selected="false">Coq modules</button>
+  <button data-tab="help" aria-selected="false">Help</button>
   <span class="ext" id="ext"></span>
 </nav>
 <main>
@@ -57,6 +69,7 @@ footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--i
     <select id="cl"></select>
     <input type="search" id="q" placeholder="Filter by name or Coq module" aria-label="Filter statements">
   </div>
+  <div id="legend-card"></div>
   <div id="special-cards"></div>
   <div id="cards"></div>
 </section>
@@ -68,6 +81,7 @@ footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--i
   <div class="bar-row"><input type="search" id="mq" placeholder="Filter Coq modules" aria-label="Filter modules"></div>
   <div class="split"><div class="box" id="mlist"></div><div class="box" id="mdetail"><p class="legend">Select a module.</p></div></div>
 </section>
+<section id="help" hidden><div id="help-body" class="help"></div></section>
 </main>
 <footer id="foot"></footer>
 <script>
@@ -82,6 +96,11 @@ const AX = { "closed": "no axioms", "std-axioms": "stdlib axioms only", "section
 const CARDS = DATA.cards;
 const SPECIAL = DATA.special || [];
 const ALL_CARDS = [...SPECIAL, ...CARDS];
+const noteBlock = (s) => {
+  const m = /^([^:]{1,40}):\s*(.*)$/s.exec(s || "");
+  const head = m ? m[1] : "Details", body = m ? m[2] : (s || "");
+  return `<details class="st-note"><summary>${esc(head)}</summary><p>${prose(body)}</p></details>`;
+};
 const MODS = new Map(DATA.modules.map((m) => [m.name, m]));
 const USED = new Map(DATA.modules.map((m) => [m.name, []]));
 DATA.modules.forEach((m) => m.imports.forEach((i) => USED.get(i) && USED.get(i).push(m.name)));
@@ -90,6 +109,68 @@ const math = (el) => window.renderMathInElement && renderMathInElement(el, { del
   { left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
 const page = (c, kind) => `papers/cards/${c.slug}${kind}`;
 const modLink = (n) => MODS.has(n) ? `<a href="#" data-mod="${esc(n)}"><code>${esc(n)}</code></a>` : `<code>${esc(n)}</code>`;
+
+const chip = (cls, txt) => `<span class="chip ${cls}">${txt}</span>`;
+const lgRow = (k, v) => `<div class="lg-row"><span>${k}</span><span>${v}</span></div>`;
+function legendHTML() {
+  return `<div class="lg-grid"><div>` +
+    `<h4>Status: what Coq concludes</h4>` +
+    lgRow(chip("st-proved", STATUS["proved"]), "A theorem with no hypotheses (numeric side conditions only) concludes the card's predicate for general parameters.") +
+    lgRow(chip("st-special-case", STATUS["special-case"]), "A theorem with no hypotheses concludes the predicate, but only for fixed data (instantiated functions, constants or predicates).") +
+    lgRow(chip("st-conditional", STATUS["conditional"]), "A theorem concludes the predicate from a named hypothesis. Often the hypothesis is a <code>DomainAffineWitness</code>, which is equivalent to the target inequality.") +
+    lgRow(chip("st-stated-only", STATUS["stated-only"]), "The predicate is defined in Coq; no theorem concludes it.") +
+    `<h4>Assumptions of a declaration</h4>` +
+    lgRow(chip("ax-closed", AX["closed"]), "<code>Print Assumptions</code> reports: closed under the global context.") +
+    lgRow(chip("ax-std-axioms", AX["std-axioms"]), "Uses only Stdlib axioms: <code>functional_extensionality_dep</code>, <code>sig_forall_dec</code>, <code>sig_not_dec</code>, <code>classic</code>.") +
+    lgRow(chip("ax-section-vars", AX["section-vars"]), "Depends on section variables or hypotheses.") +
+    lgRow(chip("ax-extra-axioms", AX["extra-axioms"]), "Uses an axiom outside the Stdlib list.") +
+    lgRow(chip("ax-missing", AX["missing"]), "The declaration name was not found in the compiled engine.") +
+    `</div><div>` +
+    `<h4>Other chips</h4>` +
+    lgRow(chip("xp-yes", "Specialist expansion: open"), "The card lists concrete tasks: (a) a classical object missing from Coq, (b) a hypothesis that could be discharged, (c) a literature statement not yet checked, (d) a predicate no theorem concludes.") +
+    lgRow(chip("xp-no", "Specialist expansion: none identified"), "No such task was found.") +
+    lgRow(chip("chip-classical", "Hand-solved PDF"), "The card also has a classical paper with hand proofs, workbook and flowchart.") +
+    lgRow(chip("chip-monograph", "Standalone Monograph"), "A multi-section paper with its own Coq workbook and flowchart.") +
+    `<h4>Parts of a card</h4>` +
+    lgRow("&#9656; Special case / Conditional", "Click the arrow to open the status note: which theorem decides the status, with file:line.") +
+    lgRow("<code>Module.name</code> · <code>file:line</code>", "The deciding declaration. The name opens its flowchart node; the chip gives its assumptions.") +
+    lgRow("&#9656; Explicit Coq statement", "The Coq source of that declaration.") +
+    lgRow("<code>P120a_…</code> chips", "Coq modules the card uses. Click one to open it in the Coq modules tab.") +
+    lgRow("Workbook · Flowchart · PDF", "Exercises with solutions; the dependency graph of the card's declarations; a printable PDF of the card.") +
+    `</div></div>`;
+}
+function renderLegend() {
+  const open = localStorage.getItem("legend_open") !== "0";
+  $("#legend-card").innerHTML = `<details class="legend-card"${open ? " open" : ""}><summary>Legend: how to read a card</summary>${legendHTML()}</details>`;
+  $("#legend-card details").addEventListener("toggle", (e) => localStorage.setItem("legend_open", e.target.open ? "1" : "0"));
+}
+function renderHelp() {
+  const recipe = "cd engine\nprintf 'Require SBP.P120a_UniversalWitness_AbcAndArtin.\\nCheck SBP.P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_abc_fields.\\nPrint Assumptions SBP.P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_abc_fields.\\n' | coqtop -q -R . SBP";
+  $("#help-body").innerHTML =
+    `<h2 style="margin-top:4px">What this site is</h2>` +
+    `<p>Each card takes one classical statement (ABC, Bombieri–Lang, Vojta, ERH, …) and records what the Coq/Rocq 9.1.1 engine in <code>engine/</code> proves about it. ` +
+    `The card text refers only to Coq declarations; every declaration is listed with its file, line and the output of <code>Print Assumptions</code>.</p>` +
+    `<h2>Tabs</h2>` +
+    lgRow("Statements", "All cards, grouped by cluster. Filter by status with the buttons, by cluster with the menu, or by text (title, module or declaration name).") +
+    lgRow("Declarations", "One row per Coq declaration cited by any card: card, status, declaration, source file:line and assumptions.") +
+    lgRow("Coq modules", `All ${DATA.modules.length} engine modules. Select one to see the cards that use it, what it requires and what requires it.`) +
+    lgRow("Help", "This page.") +
+    `<h2>Legend</h2>${legendHTML()}` +
+    `<h2>Card pages</h2>` +
+    lgRow("Workbook", "Classical statement, what Coq proves, the difference from the classical statement, specialist expansion tasks, the dependency chain of Coq declarations (N1, N2, …), then exercises. Tick an exercise to mark it solved; progress is kept in this browser. <em>Next unsolved</em>, <em>Show hints</em> and <em>Reset</em> act on the exercise list.") +
+    lgRow("Flowchart", "The card's declarations in bands. Arrows run from a declaration to the declarations whose proofs use it. Click a node, or use the arrow keys, to see its statement, source and assumptions.") +
+    lgRow("PDF", "The card as a printable document: statement, what Coq proves, the gap, expansion tasks, dependency chain and exercises with solutions.") +
+    `<h2>Reading a conditional card</h2>` +
+    `<p>Most closure theorems take a <code>DomainAffineWitness</code> (<code>P120_UniversalSolverWitness.v:87-91</code>): a positive denominator and <code>|P x| ≤ |Q_den x|</code> on the admissible set. ` +
+    `For many cards that hypothesis is equivalent to the target inequality, so the theorem restates the conjecture in witness form. The card's status note names the hypothesis and its file:line.</p>` +
+    `<h2>Checking a declaration yourself</h2>` +
+    `<p>From the repository root, after building <code>engine/</code>:</p><pre>${esc(recipe)}</pre>` +
+    `<p><code>Check</code> prints the statement with all hypotheses; <code>Print Assumptions</code> lists the axioms it depends on.</p>` +
+    `<h2>Rebuilding</h2>` +
+    `<pre>cd engine && make\ncd .. && python3 build_cards.py && python3 build_index.py</pre>` +
+    `<p>Card sources are <code>cards/*.json</code>; their format is in <code>cards/SCHEMA.md</code>.</p>`;
+  math($("#help-body"));
+}
 
 function renderSpecial(q) {
   const host = $("#special-cards");
@@ -107,8 +188,8 @@ function renderSpecial(q) {
       `<div><span class="chip chip-monograph">${esc(c.badge || "Standalone Monograph")}</span> ` +
       `<span class="chip st-${c.status}">${STATUS[c.status]}</span>` +
       (c.expansion && c.expansion.scope ? ` <span class="chip xp-yes" title="${esc(c.expansion.areas.join(", "))}">Specialist expansion: open</span>` : "") + `</div>` +
-      `<p><strong>Status:</strong> ${prose(c.status_note)}</p>` +
-      (overview ? `<div class="lbl">Full Detailed Explanation</div><div class="mono-overview">${overview}</div>` : "") +
+      noteBlock(c.status_note) +
+      (overview ? `<details class="st-note"><summary>Full detailed explanation</summary><div class="mono-overview">${overview}</div></details>` : "") +
       (secRows ? `<details class="mono-sections"><summary>Monograph sections (${c.monograph_sections.length} sections — full chapter guide)</summary>` +
         `<table><thead><tr><th>Section</th><th>Topic</th><th>Summary</th></tr></thead><tbody>${secRows}</tbody></table></details>` : "") +
       (md ? `<div class="coq-decl-bar"><a href="${page(c, "-flowchart.html")}#${esc(md.id)}"><code>${esc(md.coq)}</code></a>` +
@@ -141,7 +222,7 @@ function renderCards() {
       (cp ? ` <span class="chip chip-classical">Hand-solved PDF</span>` : "") +
       (c.expansion ? (c.expansion.scope ? ` <span class="chip xp-yes" title="${esc(c.expansion.areas.join(", "))}">Specialist expansion: open</span>`
         : ` <span class="chip xp-no">Specialist expansion: none identified</span>`) : "") + `</div>` +
-      `<p>${prose(c.status_note)}</p>` +
+      noteBlock(c.status_note) +
       (md ? `<div class="coq-decl-bar"><a href="${page(c, "-flowchart.html")}#${esc(md.id)}"><code>${esc(md.coq)}</code></a>` +
         ` · <a href="${esc(md.file)}"><code>${esc(md.file)}:${md.line}</code></a>` +
         ` <span class="chip ax-${md.ax}">${AX[md.ax]}</span></div>` +
@@ -200,7 +281,7 @@ function showTab(t) {
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-tab],[data-mod],[data-st]");
   if (!t) return;
-  if (t.dataset.tab) showTab(t.dataset.tab);
+  if (t.dataset.tab) { showTab(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); }
   else if (t.dataset.mod) { e.preventDefault(); showTab("modules"); showMod(t.dataset.mod); }
   else if (t.dataset.st) {
     stFilter = t.dataset.st;
@@ -229,6 +310,7 @@ $("#foot").innerHTML = `Coq sources: <code>engine/</code> (${DATA.modules.length
 $("#q").oninput = renderCards; $("#cl").onchange = renderCards;
 $("#dq").oninput = renderDecls; $("#mq").oninput = listMods;
 document.addEventListener("DOMContentLoaded", () => { renderCards(); renderDecls(); });
+renderLegend(); renderHelp(); if (["decls", "modules", "help"].includes(location.hash.slice(1))) showTab(location.hash.slice(1));
 renderCards(); renderDecls(); listMods();
 </script>
 </body>

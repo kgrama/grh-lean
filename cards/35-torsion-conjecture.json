@@ -5,7 +5,7 @@
   "title": "Uniform bound on torsion of elliptic curves",
   "cluster": "Heights & Elliptic Curves",
   "classical_statement": "Uniform torsion bound (Merel's theorem, 1996): for every integer $d\\ge 1$ there is a constant $B(d)$ such that every elliptic curve $E$ over every number field $K$ with $[K:\\mathbb{Q}]=d$ has at most $B(d)$ torsion points in $E(K)$. The engine calls this statement the Torsion Conjecture.",
-  "coq_summary": "`usb_witness_closes_torsion` proves `torsion_conjecture_pinpoint` from a DomainAffineWitness family for each $d\\ge 1$. No torsion bound is proved otherwise.",
+  "coq_summary": "`usb_witness_closes_torsion` proves `torsion_conjecture_pinpoint` from a DomainAffineWitness family for each $d\\ge 1$. No unconditional bound on tors_order is proved. torsion_bounded_by_selmer_cylinder bounds Selmer cocycle counts only.",
   "status": "conditional",
   "status_note": "Conditional: `usb_witness_closes_torsion` (P120d_UniversalWitness_AlpogeRemaining.v:271-294) concludes `torsion_conjecture_pinpoint` from a DomainAffineWitness family for each $d\\ge 1$ (hypothesis at P120d:272-279). That family is equivalent to the bound, so the result is conditional on it. `torsion_bounded_by_selmer_cylinder` concerns cocycles, not torsion points.",
   "gap": "`tors_order` is an arbitrary function of two natural numbers. The engine has no number fields, no elliptic curves over them and no torsion groups. The proved bound counts reduced cocycle vectors with entries in $\\mathbb{Z}/m$ on $r$ generators.",
@@ -80,8 +80,7 @@
         "N4",
         "N8",
         "N9",
-        "N13",
-        "N15"
+        "N13"
       ]
     },
     {
@@ -320,5 +319,5 @@
     ]
   },
   "literature": "Mazur (1977, Publ. Math. IHES 47) for $\\mathbb{Q}$, Kamienny (1992) for quadratics, and Merel (1996, Invent. Math. 124:437-449) proved uniform boundedness $B(d)$ of torsion on elliptic curves over degree-$d$ number fields.",
-  "main_node": "N5"
+  "main_node": "N3"
 }

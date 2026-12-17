@@ -187,7 +187,7 @@ Theorem usb_witness_closes_zilber_pink_heights_and_conjecture :
 \end{lstlisting}
 \textbf{N16 Chained closures for Zilber-Pink.} \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.usb\_\allowbreak{}mordell\_\allowbreak{}uniform\_\allowbreak{}and\_\allowbreak{}zp\_\allowbreak{}chains} (\texttt{engine/P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}:368; stdlib axioms only). Uses: N1, N6, N8, N11, N15.
 
-The third conjunct repeats the witness closure: heights pinpoint, and Zilber-Pink pinpoint under the two extra hypotheses.
+The third conjunct takes a DomainAffineWitness for each $X$ and gives the heights pinpoint. Under the singleton-special and Northcott hypotheses it also gives the Zilber-Pink pinpoint.
 \begin{lstlisting}
 Theorem usb_mordell_uniform_and_zp_chains :
   (forall {Pt : Type} (genus : nat -> nat) (on_C : nat -> Pt -> Prop)

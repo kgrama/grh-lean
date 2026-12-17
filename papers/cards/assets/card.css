@@ -46,6 +46,7 @@ h3 { font-size: 15px; margin: 14px 0 4px; }
 .st-conditional { background: var(--cond-bg); color: var(--cond-ink); border-color: var(--cond-bd); }
 .st-special-case { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd); }
 .xp-yes { background: var(--page); color: var(--cond-ink); border: 1px dashed var(--cond-bd); }
+.st-stated-only, .xp-no { background: var(--page); color: var(--ink2); border-color: var(--line); }
 .ax-closed, .ax-std-axioms { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
 .ax-section-vars { background: var(--cond-bg); color: var(--cond-ink); border-color: var(--cond-bd); }
 .ax-extra-axioms, .ax-missing { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd); }

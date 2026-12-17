@@ -6,8 +6,8 @@
   "cluster": "Skolem & Combinatorics",
   "classical_statement": "Fueter and Polya (1923) proved that the only quadratic polynomial pairing functions $\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ are the two Cantor polynomials $\\frac{(x+y)(x+y+1)}{2}+y$ and $\\frac{(x+y)(x+y+1)}{2}+x$. For polynomials of degree at least $3$ (Lew and Rosenberg 1978 ruled out degrees $3$ and $4$), the existence question remains open in general.",
   "coq_summary": "The engine proves that `cantor_pair` is injective and surjective, hence a bijection $\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ (`cantor_pair_injective`, `cantor_pair_surjective`), that the swapped map is a bijection (`cantor_swap_bijective`), and the identity $2\\,\\mathrm{cantor\\_pair}(x,y)=(x+y)(x+y+1)+2y$ (`cantor_pair_double`). No declaration states that another polynomial is not a pairing function, so the uniqueness half of the classical statement is absent.",
-  "status": "special-case",
-  "status_note": "Special case: `cantor_pair_surjective` (P202g_FueterPolya.v:67) and the injectivity lemma of the same file give the pairing property for the two Cantor polynomials with no hypotheses; `usb_unconditional_skolem_and_fueter_polya` (P120d_UniversalWitness_AlpogeRemaining.v:144-163) packs the bijection. The uniqueness claim is not in the engine.",
+  "status": "stated-only",
+  "status_note": "Stated only: no declaration proves the classification. `cantor_pair_surjective` (P202g_FueterPolya.v:67) and `cantor_pair_injective` give the pairing property for the Cantor polynomial, and `cantor_swap_bijective` (P202g_FueterPolya.v:83) for its swap, but these are two specific pairings, not the uniqueness claim. `usb_unconditional_skolem_and_fueter_polya` (P120d_UniversalWitness_AlpogeRemaining.v:144) packs them with no hypotheses.",
   "gap": "The engine shows that two specific polynomials are pairing functions. It does not show that no other quadratic polynomial, and no polynomial of degree at least 3, is a pairing function, so the uniqueness statement is not formalized. Instantiation: the two Cantor polynomials only.",
   "expansion": {
     "scope": true,
@@ -93,7 +93,7 @@
       "band": 2,
       "label": "Bundled Cantor and sum-product closures",
       "coq": "P202j_Alpoge41StructuralCollapse.alpoge41_unconditional_sbp_closures",
-      "explain": "A conjunction of closed statements in the Alpoge file. Clause (2) is the injectivity and surjectivity of `cantor_pair`, next to the Skolem positivity clause, the sum-product clauses for progressions, a hypersurface degree clause (P202j_Alpoge41StructuralCollapse.v:182-183) and a Selmer-cylinder torsion bound (P202j_Alpoge41StructuralCollapse.v:184-189).",
+      "explain": "A conjunction of closed statements in the Alpoge file. Clause (2) is the injectivity and surjectivity of `cantor_pair`, next to the Skolem positivity clause, the sum-product clauses for progressions, a hypersurface degree clause (P202j_Alpoge41StructuralCollapse.v:183) and a Selmer-cylinder torsion bound (P202j_Alpoge41StructuralCollapse.v:185-189).",
       "deps": [
         "N4",
         "N5"
@@ -104,7 +104,7 @@
       "band": 2,
       "label": "Four-term relation (different equation)",
       "coq": "P202g_FueterPolya.im_fueter_polya_4term",
-      "explain": "A definition, not a theorem: for a natural $n$ (a parameter), the relation $\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,x)+3\\,\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,y)=\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,u)+3\\,\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,v)$ on integer master states. It is not a pairing function, and no declaration in the engine uses it. It is listed to mark the gap with card 23.",
+      "explain": "A definition, not a theorem: for a natural $n$ (a parameter), the relation $\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,x)+3\\,\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,y)=\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,u)+3\\,\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,v)$ on integer master states. It is not a pairing function. It is used only by the card 23 declarations in `P203_ExplicitCardClosures`, not by any pairing result.",
       "deps": []
     }
   ],
@@ -217,5 +217,5 @@
     }
   ],
   "literature": "Fueter and Polya (1923, Vierteljschr. Naturforsch. Ges. Zurich 68:380-386) proved Cantor polynomials are the unique quadratic pairing polynomials $\\mathbb{N}^2 \\to \\mathbb{N}$; Lew and Rosenberg (1978, SIAM J. Math. Anal. 9) ruled out degrees $3$ and $4$.",
-  "main_node": "N7"
+  "main_node": "N6"
 }

@@ -6,8 +6,8 @@
   "cluster": "Skolem & Combinatorics",
   "classical_statement": "In Fueter and Polya's classification of polynomial pairing functions $\\mathbb{N}^2 \\to \\mathbb{N}$ (1923), excluding higher-degree polynomial bijections reduces to showing Diophantine four-term equations lack nontrivial solutions. On integer master states, the engine defines the weighted four-term relation $x^n + 3y^n = u^n + 3v^n$ (`im_fueter_polya_4term`). For $n=1$ this is a linear equation $x+3y = u+3v$; for $n \\ge 1$, all solutions satisfy congruence $x^n \\equiv u^n \\pmod 3$, symmetry $(x,y)\\leftrightarrow(u,v)$, and equality $x=u \\iff y=v$.",
   "coq_summary": "`P202g_FueterPolya` defines `im_fueter_polya_4term` on integer master states ($x^n+3y^n = u^n+3v^n$), and `P203_ExplicitCardClosures` proves six explicit structural theorems about its solutions: diagonal existence (`im_fueter_polya_4term_diag`), swap symmetry (`im_fueter_polya_4term_symm`), mod-$3$ congruence (`im_fueter_polya_4term_mod3`), uniqueness of $y$ given $x=u$ (`im_fueter_polya_4term_unique_y`), uniqueness of $x$ given $y=v$ (`im_fueter_polya_4term_unique_x`), and the exact $n=1$ linear characterization (`im_fueter_polya_4term_n1_linear`).",
-  "status": "special-case",
-  "status_note": "Special case: `P203_ExplicitCardClosures` proves explicit structural, mod-$3$, and uniqueness theorems for `im_fueter_polya_4term` ($x^n+3y^n = u^n+3v^n$), while `fermat_4term_uniform_count` (P202g_FueterPolya) treats the related Fermat four-term surface $x^n+y^n+z^n=w^n$ under `n_conjecture_cylinder`.",
+  "status": "stated-only",
+  "status_note": "Stated only: the relation `im_fueter_polya_4term` ($x^n+3y^n=u^n+3v^n$) is defined at P202g_FueterPolya.v:99-101, but no Coq predicate states that it has no nontrivial solutions, and no theorem concludes such a statement for any $n$. `P203_ExplicitCardClosures` (lines 319-405) proves structural facts about its solutions: the diagonal family, swap symmetry, the mod-$3$ congruence, $x=u \\Rightarrow y=v$ and $y=v \\Rightarrow x=u$ for $n\\ge1$, and the $n=1$ linear form, for which nontrivial solutions exist. `fermat_4term_uniform_count` (P202g:106) concerns $x^n+y^n+z^n=w^n$ and assumes `n_conjecture_cylinder`.",
   "gap": "The proved theorems in `P203_ExplicitCardClosures` establish the mod-$3$ obstruction, diagonal/symmetry family, slice uniqueness ($x=u \\implies y=v$), and $n=1$ linearity for $x^n+3y^n=u^n+3v^n$, rather than a full finiteness classification of nontrivial solutions for arbitrary $n \\ge 3$. Meanwhile `fermat_4term_uniform_count` assumes `n_conjecture_cylinder lnB 3`.",
   "expansion": {
     "scope": true,
@@ -169,8 +169,7 @@
       "explain": "For $n \\ge 1$, if `im_fueter_polya_4term` holds and `im_n mx = im_n mu`, strict monotonicity of $t \\mapsto t^n$ forces `im_n my = im_n mv`.",
       "deps": [
         "N1",
-        "N2",
-        "N13"
+        "N2"
       ]
     },
     {
@@ -181,8 +180,7 @@
       "explain": "For $n \\ge 1$, if `im_fueter_polya_4term` holds and `im_n my = im_n mv`, strict monotonicity of $t \\mapsto t^n$ forces `im_n mx = im_n mu`.",
       "deps": [
         "N1",
-        "N2",
-        "N14"
+        "N2"
       ]
     },
     {
@@ -304,7 +302,7 @@
       ],
       "node": "N2",
       "statement": "Show that $\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,k\\,m)=(\\mathrm{im\\_n}\\,m)^k$ for every integer master state $m$ and every natural $k$.",
-      "hint": "Unfold `im_euler_pow`, `im_n` and `dc_euler_pow`. This holds by definition; no lemma of the file states it.",
+      "hint": "Unfold `im_euler_pow`, `im_n` and `dc_euler_pow`. This holds by definition; the lemma `im_euler_pow_val` (P203_ExplicitCardClosures.v:349) states it.",
       "solution": "`im_euler_pow k m` has cylinder `dc_euler_pow k (im_cyl m)`, so its `im_n` is `dc_n` of that cylinder. By the definition of `dc_euler_pow`, this is `Nat.pow (dc_n (im_cyl m)) k`. And `im_n m` is `dc_n (im_cyl m)`. Hence both sides equal $(\\mathrm{im\\_n}\\,m)^k$."
     },
     {
@@ -335,5 +333,5 @@
     }
   ],
   "literature": "Fueter and Polya (1923, Vierteljschr. Naturforsch. Ges. Zurich 68:380-386) reduced polynomial pairing classifications to Diophantine four-term equations; here the engine isolates $x^n+3y^n=u^n+3v^n$ on integer master states.",
-  "main_node": "N14"
+  "main_node": "N1"
 }

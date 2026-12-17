@@ -154,7 +154,7 @@
       "band": 2,
       "label": "Genus trichotomy on int_master",
       "coq": "P202b_PlaneCurveGenus.geometric_curve_trichotomy_on_int_master",
-      "explain": "The conclusion has three blocks on `int_master`. The degree 2 (genus 0) block is a Pythagorean identity and uses no hypothesis. Given `abc_conjecture`, the degree 3 (genus 1) block bounds the `int_master` pairs with a bounded radical product (via `im_abc_implies_shafarevich_g1`). The degree at least 4 block gives the genus at least 2 bound with no hypothesis, and, given `abc_conjecture`, the uniform Fermat ceiling.",
+      "explain": "The theorem takes `abc_conjecture` as its hypothesis (P202b_PlaneCurveGenus.v:49). Its degree 2 clause is a Pythagorean identity, and its degree 4 genus clause is $2 \\le$ genus; neither clause mentions the ABC premise. The degree 3 clause bounds the `int_master` pairs with a bounded radical product (via `im_abc_implies_shafarevich_g1`), and the last clause gives the uniform Fermat ceiling.",
       "deps": [
         "N1",
         "N3",
@@ -171,7 +171,7 @@
       "band": 2,
       "label": "Shafarevich-type bound from ABC (genus 1 block)",
       "coq": "P201c_IntMasterMordell.im_abc_implies_shafarevich_g1",
-      "explain": "Given `abc_conjecture`, for every $R_0 \\ge 1$ there is $M > 0$ such that `int_master` pairs $m_A, m_B$ with coprimality and a radical product at most $R_0$ satisfy $m_A, m_B \\le M$.",
+      "explain": "Given `abc_conjecture`, for every $R_0 \\ge 1$ there is $M > 0$ such that `int_master` pairs $m_A, m_B$ with $\\gcd(4m_A^3, 27m_B^2) = 1$ and $\\mathrm{rad}(m_A)\\,\\mathrm{rad}(m_B)\\,\\mathrm{rad}(\\mathrm{disc}) \\le R_0$ satisfy $m_A, m_B \\le M$.",
       "deps": [
         "N1",
         "N3"
@@ -214,7 +214,7 @@
       "node": "N13",
       "statement": "Show that $\\mathrm{rad}(n) \\le n$ for every $n \\ge 1$.",
       "hint": "Every prime in the radical divides $n$, and the distinct primes multiply to a divisor of $n$.",
-      "solution": "The primes in the radical are distinct and each divides $n$. Distinct primes are pairwise coprime, so their product divides $n$. This product is $\\mathrm{rad}(n)$, and a positive divisor of $n \\ge 1$ is at most $n$. The Coq proof uses `rad_divides` and `Nat.divide_pos_le`."
+      "solution": "The primes in the radical are distinct and each divides $n$. Distinct primes are pairwise coprime, so their product divides $n$. This product is $\\mathrm{rad}(n)$, and a positive divisor of $n \\ge 1$ is at most $n$."
     },
     {
       "id": "1.3",

@@ -18,7 +18,7 @@
 
 \section*{Classical statement}
 Granville (1998) and Langevin: for an integer polynomial $f$ with at least two distinct roots, the abc conjecture implies that there is a real exponent $\theta(f)$, defined in the literature, such that $\mathrm{rad}(f(n))\ge c_\varepsilon\,n^{\theta(f)-\varepsilon}$ for every $\varepsilon>0$ and all $n$ with $f(n)\ne0$. For $f(n)=n(n+1)$ the abc conjecture gives exponent $1$.
-\paragraph{Literature.} Granville (1998, IMRN 1998(19):991-1009) and Langevin (1993) showed $abc$ implies $\mathrm{rad}(f(n)) \gg_\varepsilon n^{\theta(f)-\varepsilon}$ for squarefree $f \in \mathbb{Z}[x]$ with at least two distinct roots.
+\paragraph{Literature.} Granville (1998, IMRN 1998(19):991-1009) and Langevin (1993) showed $abc$ implies $\mathrm{rad}(f(n)) \gg_\varepsilon n^{\theta(f)-\varepsilon}$ for squarefree $f \in \mathbb{Z}[x]$ with at least two distinct roots. Unverified: bibliographic details and the exact form of the statement are not checked.
 \section*{What the Coq engine proves}
 Assuming \texttt{abc\_\allowbreak{}conjecture}, \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn} (P115a\_\allowbreak{}ArithmeticPinpoints) bounds $n+1$, and \texttt{P203\_\allowbreak{}ExplicitCardClosures} upgrades this to direct proofs of \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} for two concrete polynomials: \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn} ($f(n) = n(n+1)$ with \texttt{deg\_\allowbreak{}eff = 1}) and \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}cubic} ($f(n) = n(n^2-1)$ with \texttt{deg\_\allowbreak{}eff = 2}).
 
@@ -110,7 +110,7 @@ Theorem abc_implies_poly_values_pinpoint_n_Sn :
 \end{lstlisting}
 \textbf{N10 Pinpoint for n(n\textasciicircum{}2-1) from ABC (deg\_\allowbreak{}eff = 2).} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}cubic} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:142; stdlib axioms only). Uses: N1, N3, N4, N8.
 
-Assuming \texttt{abc\_\allowbreak{}conjecture}, proves \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint (fun n =\textgreater{} n * (n * n - 1)) 2} via the triple $(1, n^2-1, n^2)$ and $\mathrm{rad}(n^2)=\mathrm{rad}(n)$.
+Assuming \texttt{abc\_\allowbreak{}conjecture}, proves \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint (fun n =\textgreater{} n * (n * n - 1)) 2} via the triple $(1, n^2-1, n^2)$, using that $n^2-1$ is coprime to $n^2$ and $\mathrm{rad}(n^2)=\mathrm{rad}(n)$.
 \begin{lstlisting}
 Theorem abc_implies_poly_values_pinpoint_cubic :
   abc_conjecture ->
@@ -168,7 +168,7 @@ Let $f:\mathbb{N}\to\mathbb{N}$ and $\delta'\le\delta$ be real. Show that if \te
 
 \emph{Solution.} Let $\varepsilon>0$ and take $C_0$ from the hypothesis. For $n\ge2$, $\ln n\ge0$ and $\delta'-\varepsilon\le\delta-\varepsilon$, so $n^{\delta'-\varepsilon}=\exp((\delta'-\varepsilon)\ln n)\le\exp((\delta-\varepsilon)\ln n)=n^{\delta-\varepsilon}$. Since $C_0>0$, $C_0\,n^{\delta'-\varepsilon}\le C_0\,n^{\delta-\varepsilon}\le\mathrm{rad}(f(n))$.
 
-\paragraph{4.7 ABC gives the pinpoint with exponent 1 for n(n+1).} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn}, \texttt{P109\_\allowbreak{}ABC.abc\_\allowbreak{}conjecture})}
+\paragraph{4.7 ABC gives the pinpoint with exponent 1 for n(n+1).} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn}, \texttt{P109\_\allowbreak{}ABC.abc\_\allowbreak{}conjecture}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn})}
 
 Assume \texttt{abc\_\allowbreak{}conjecture}. Show that \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} $f$ $1$ holds for $f(n)=n(n+1)$, i.e. for every $\varepsilon>0$ there is $C_0>0$ with $C_0\,n^{1-\varepsilon}\le\mathrm{rad}(n(n+1))$ for all $n\ge2$.
 
@@ -198,6 +198,6 @@ Why does applying \texttt{abc\_\allowbreak{}conjecture} to the triple $(1, n^2-1
 
 \emph{Hint.} Compare $c = n^2$ with $\mathrm{rad}(1 \cdot (n^2-1) \cdot n^2) = \mathrm{rad}(n(n^2-1))$.
 
-\emph{Solution.} Since $n^2$ and $n$ share the same prime factors (\texttt{rad\_\allowbreak{}sq\_\allowbreak{}eq}), $\mathrm{rad}(1\cdot(n^2-1)\cdot n^2) = \mathrm{rad}(n(n^2-1))$. Thus ABC gives $n^2 \le K\,\mathrm{rad}(f(n))^{1+\delta}$, yielding exponent $2/(1+\delta) = 2 - \varepsilon$.
+\emph{Solution.} A common divisor of $n^2-1$ and $n$ divides $n^2-(n^2-1)=1$, so $n^2-1$ is coprime to $n$ and to $n^2$. Hence $\mathrm{rad}(1\cdot(n^2-1)\cdot n^2)=\mathrm{rad}(n^2)\,\mathrm{rad}(n^2-1)=\mathrm{rad}(n)\,\mathrm{rad}(n^2-1)=\mathrm{rad}(n(n^2-1))$, using $\mathrm{rad}(n^2)=\mathrm{rad}(n)$. Thus ABC gives $n^2 \le K\,\mathrm{rad}(f(n))^{1+\delta}$. For $\delta=\varepsilon/2$, the exponent $2/(1+\delta)$ is at least $2-\varepsilon$, since $(2-\varepsilon)(1+\varepsilon/2)=2-\varepsilon^2/2\le 2$.
 
 \end{document}

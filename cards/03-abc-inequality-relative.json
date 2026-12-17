@@ -7,7 +7,7 @@
   "classical_statement": "For every degree d $\\ge$ 1 and $\\varepsilon > 0$ there is a constant C(d,$\\varepsilon$) such that for every number field K of degree d and every triple a, b, c of coprime elements of the ring of integers of K with a + b = c, the height H(a:b:c) is at most $C(d,\\varepsilon)\\,(R_K D_K)^{1+\\varepsilon}$, where $R_K$ is the norm of the radical of abc and $D_K$ is the absolute discriminant of K. This is the relative form of ABC with a fixed degree. It is open.",
   "coq_summary": "The shtuka closure `usb_absolute_shtuka_unconditional_chained_closure` proves `abc_relative_pinpoint` with predicate True and heights given by the shtuka weighted loss, from arbitrary shtuka families. The general statement is reached only from a DomainAffineWitness family per degree and $\\varepsilon$ (`usb_witness_closes_abc_relative_and_fields`).",
   "status": "special-case",
-  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 1) gives `abc_relative_pinpoint` with predicate True and heights $H_K$ equal to the shtuka loss, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_abc_relative_and_fields` (P120a_UniversalWitness_AbcAndArtin.v:217-253).",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 1; node N15) gives `abc_relative_pinpoint` with predicate True, constant discriminant $D_K=1$ and heights $H_K$ equal to the shtuka loss, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_abc_relative_and_fields` (P120a_UniversalWitness_AbcAndArtin.v:217-253; node N11).",
   "gap": "The data $H_K$, $R_K$, $D_K$, the predicate is_triple and the degree function are arbitrary functions and predicates on natural numbers. The Coq contains no number fields, heights or discriminants. The witness condition $H \\le C_0 (RD)^{1+\\varepsilon}$ is the pinpoint inequality itself, so the closure restates it. The degree-one collapse instantiates is_triple as the constant True and $D$ as the constant 1.",
   "expansion": {
     "scope": true,
@@ -176,10 +176,10 @@
     },
     {
       "id": "N15",
-      "band": 1,
-      "label": "Monotone powers",
-      "coq": "P115c_VariantPinpoints.rpower_le_mono_exp",
-      "explain": "For $b \\ge 1$ and $x \\le y$ one has $b^x \\le b^y$.",
+      "band": 2,
+      "label": "Unconditional relative closure for shtuka families",
+      "coq": "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+      "explain": "For arbitrary shtuka families and $0<\\ln B$, part 1 of the closure gives the relative pinpoint with predicate True, $D_K=1$ and heights $H_K$ equal to the shtuka weighted loss.",
       "deps": []
     },
     {
@@ -279,15 +279,16 @@
     },
     {
       "id": "3.7",
-      "part": 0,
-      "title": "Monotone powers",
+      "part": 2,
+      "title": "Relative pinpoint from the unconditional closure",
       "coq": [
-        "P115c_VariantPinpoints.rpower_le_mono_exp"
+        "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+        "P115c_VariantPinpoints.abc_relative_pinpoint"
       ],
       "node": "N15",
-      "statement": "Let $b \\ge 1$ and $x \\le y$ be real, and write $b^x = \\exp(x\\ln b)$. Show that $b^x \\le b^y$.",
-      "hint": "Use that $\\ln b \\ge 0$.",
-      "solution": "Since $\\ln$ is increasing and $\\ln 1 = 0$, $b \\ge 1$ gives $\\ln b \\ge 0$. Then $(y-x)\\ln b \\ge 0$, so $x\\ln b \\le y\\ln b$. Since exp is increasing, $\\exp(x\\ln b) \\le \\exp(y\\ln b)$."
+      "statement": "Let $0<\\ln B$ and let fam2 be an arbitrary family of AbsoluteShtuka. With $H_K$ and $R_K$ the shtuka expressions of the closure and $D_K=1$, state the relative pinpoint that the closure gives with is_triple the constant True, and list every hypothesis the closure uses.",
+      "hint": "Read the first block of the conclusion, where the let-binding sets D_K to the constant 1.",
+      "solution": "The closure has one premise, $0<\\ln B$. Its first block contains abc_relative_pinpoint deg (fun _ _ => True) H_K R_K D_K with D_K = fun _ => 1. This is the pinpoint abc_relative_pinpoint (N4) with predicate True and constant discriminant 1, for an arbitrary degree function deg. No other premise is used."
     },
     {
       "id": "3.8",
@@ -304,5 +305,5 @@
     }
   ],
   "literature": "Vojta (1987, Lecture Notes in Math. 1239; 1998) relative/uniform $abc$ conjecture over number fields of degree $d$, scaling the radical term by $|D_K|^{1+\\varepsilon}$.",
-  "main_node": "N11"
+  "main_node": "N15"
 }

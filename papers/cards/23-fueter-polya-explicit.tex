@@ -14,7 +14,7 @@
 \begin{document}
 \sloppy
 {\Large\bfseries Explicit Fueter-Polya four-term relation}\\[2pt]
-{\small Card \#23 \textperiodcentered{} Skolem \& Combinatorics \textperiodcentered{} Special case in Coq}
+{\small Card \#23 \textperiodcentered{} Skolem \& Combinatorics \textperiodcentered{} Stated only}
 
 \section*{Classical statement}
 In Fueter and Polya's classification of polynomial pairing functions $\mathbb{N}^2 \to \mathbb{N}$ (1923), excluding higher-degree polynomial bijections reduces to showing Diophantine four-term equations lack nontrivial solutions. On integer master states, the engine defines the weighted four-term relation $x^n + 3y^n = u^n + 3v^n$ (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term}). For $n=1$ this is a linear equation $x+3y = u+3v$; for $n \ge 1$, all solutions satisfy congruence $x^n \equiv u^n \pmod 3$, symmetry $(x,y)\leftrightarrow(u,v)$, and equality $x=u \iff y=v$.
@@ -22,8 +22,8 @@ In Fueter and Polya's classification of polynomial pairing functions $\mathbb{N}
 \section*{What the Coq engine proves}
 \texttt{P202g\_\allowbreak{}FueterPolya} defines \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} on integer master states ($x^n+3y^n = u^n+3v^n$), and \texttt{P203\_\allowbreak{}ExplicitCardClosures} proves six explicit structural theorems about its solutions: diagonal existence (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}diag}), swap symmetry (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}symm}), mod-$3$ congruence (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}mod3}), uniqueness of $y$ given $x=u$ (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y}), uniqueness of $x$ given $y=v$ (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}x}), and the exact $n=1$ linear characterization (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}n1\_\allowbreak{}linear}).
 
-Special case: \texttt{P203\_\allowbreak{}ExplicitCardClosures} proves explicit structural, mod-$3$, and uniqueness theorems for \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} ($x^n+3y^n = u^n+3v^n$), while \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} (P202g\_\allowbreak{}FueterPolya) treats the related Fermat four-term surface $x^n+y^n+z^n=w^n$ under \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder}.
-\paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:355; no axioms).
+Stated only: the relation \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} ($x^n+3y^n=u^n+3v^n$) is defined at P202g\_\allowbreak{}FueterPolya.v:99-101, but no Coq predicate states that it has no nontrivial solutions, and no theorem concludes such a statement for any $n$. \texttt{P203\_\allowbreak{}ExplicitCardClosures} (lines 319-405) proves structural facts about its solutions: the diagonal family, swap symmetry, the mod-$3$ congruence, $x=u \Rightarrow y=v$ and $y=v \Rightarrow x=u$ for $n\ge1$, and the $n=1$ linear form, for which nontrivial solutions exist. \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} (P202g:106) concerns $x^n+y^n+z^n=w^n$ and assumes \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder}.
+\paragraph{Deciding Coq declaration.} \texttt{P202g\_\allowbreak{}FueterPolya.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} (\texttt{engine/P202g\_\allowbreak{}FueterPolya.v}:99; no axioms).
 \paragraph{Difference from the classical statement.} The proved theorems in \texttt{P203\_\allowbreak{}ExplicitCardClosures} establish the mod-$3$ obstruction, diagonal/symmetry family, slice uniqueness ($x=u \implies y=v$), and $n=1$ linearity for $x^n+3y^n=u^n+3v^n$, rather than a full finiteness classification of nontrivial solutions for arbitrary $n \ge 3$. Meanwhile \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} assumes \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder lnB 3}.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
@@ -153,7 +153,7 @@ Theorem im_fueter_polya_4term_mod3 : forall n mx my mu mv,
   im_fueter_polya_4term n mx my mu mv ->
   ((im_n (im_euler_pow n mx)) mod 3 = (im_n (im_euler_pow n mu)) mod 3)%nat.
 \end{lstlisting}
-\textbf{N14 Slice uniqueness for y when x = u.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:355; no axioms). Uses: N1, N2, N13.
+\textbf{N14 Slice uniqueness for y when x = u.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:355; no axioms). Uses: N1, N2.
 
 For $n \ge 1$, if \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} holds and \texttt{im\_\allowbreak{}n mx = im\_\allowbreak{}n mu}, strict monotonicity of $t \mapsto t^n$ forces \texttt{im\_\allowbreak{}n my = im\_\allowbreak{}n mv}.
 \begin{lstlisting}
@@ -163,7 +163,7 @@ Theorem im_fueter_polya_4term_unique_y : forall n mx my mu mv,
   P02d_IntegerMaster.im_n mx = P02d_IntegerMaster.im_n mu ->
   P02d_IntegerMaster.im_n my = P02d_IntegerMaster.im_n mv.
 \end{lstlisting}
-\textbf{N15 Slice uniqueness for x when y = v.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}x} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:372; no axioms). Uses: N1, N2, N14.
+\textbf{N15 Slice uniqueness for x when y = v.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}x} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:372; no axioms). Uses: N1, N2.
 
 For $n \ge 1$, if \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} holds and \texttt{im\_\allowbreak{}n my = im\_\allowbreak{}n mv}, strict monotonicity of $t \mapsto t^n$ forces \texttt{im\_\allowbreak{}n mx = im\_\allowbreak{}n mu}.
 \begin{lstlisting}
@@ -246,7 +246,7 @@ Compare the coefficients in \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\
 
 Show that $\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,k\,m)=(\mathrm{im\_n}\,m)^k$ for every integer master state $m$ and every natural $k$.
 
-\emph{Hint.} Unfold \texttt{im\_\allowbreak{}euler\_\allowbreak{}pow}, \texttt{im\_\allowbreak{}n} and \texttt{dc\_\allowbreak{}euler\_\allowbreak{}pow}. This holds by definition; no lemma of the file states it.
+\emph{Hint.} Unfold \texttt{im\_\allowbreak{}euler\_\allowbreak{}pow}, \texttt{im\_\allowbreak{}n} and \texttt{dc\_\allowbreak{}euler\_\allowbreak{}pow}. This holds by definition; the lemma \texttt{im\_\allowbreak{}euler\_\allowbreak{}pow\_\allowbreak{}val} (P203\_\allowbreak{}ExplicitCardClosures.v:349) states it.
 
 \emph{Solution.} \texttt{im\_\allowbreak{}euler\_\allowbreak{}pow k m} has cylinder \texttt{dc\_\allowbreak{}euler\_\allowbreak{}pow k (im\_\allowbreak{}cyl m)}, so its \texttt{im\_\allowbreak{}n} is \texttt{dc\_\allowbreak{}n} of that cylinder. By the definition of \texttt{dc\_\allowbreak{}euler\_\allowbreak{}pow}, this is \texttt{Nat.pow (dc\_\allowbreak{}n (im\_\allowbreak{}cyl m)) k}. And \texttt{im\_\allowbreak{}n m} is \texttt{dc\_\allowbreak{}n (im\_\allowbreak{}cyl m)}. Hence both sides equal $(\mathrm{im\_n}\,m)^k$.
 

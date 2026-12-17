@@ -7,7 +7,7 @@
   "classical_statement": "Let K be a number field with ring of integers O_K. For every $\\varepsilon > 0$ there is a constant $C(K,\\varepsilon)$ such that every triple of coprime nonzero elements a, b, c of O_K with a + b = c satisfies $H(a:b:c) \\le C(K,\\varepsilon)\\, N(\\mathrm{rad}(abc))^{1+\\varepsilon}$, where H is the height of the point (a:b:c) and N(rad(abc)) is the norm of the product of the prime ideals dividing abc. This is the ABC conjecture over number fields. It is open for every K.",
   "coq_summary": "The shtuka closure `usb_absolute_shtuka_unconditional_chained_closure` proves `abc_fields_pinpoint` with predicate True and heights given by the shtuka weighted loss, from arbitrary `AbsoluteShtuka` families and $0<\\ln B$. The general field pinpoint is reached only from a DomainAffineWitness family over all $K$ and $\\varepsilon$ (`usb_witness_closes_abc_fields`). No number field is formalized.",
   "status": "special-case",
-  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 1) gives `abc_fields_pinpoint` with predicate True and heights $H_K$ equal to the shtuka loss, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_abc_fields` (P120a_UniversalWitness_AbcAndArtin.v:37-47).",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 1; node N15) gives `abc_fields_pinpoint` with predicate True and heights $H_K$ equal to the shtuka loss, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_abc_fields` (P120a_UniversalWitness_AbcAndArtin.v:37-47; node N12).",
   "gap": "The Coq data are arbitrary functions of a natural number K and an index t, and `is_triple` is an arbitrary predicate. There is no ring of integers, no height and no norm of a radical, so no number field is formalized. The witness condition $H \\le C_0 R^{1+\\varepsilon}$ is the pinpoint inequality itself, so the closure restates it. Instantiation: $H_K$ is the shtuka weighted loss and `is_triple` is True.",
   "expansion": {
     "scope": true,
@@ -146,8 +146,7 @@
         "N7",
         "N8",
         "N10",
-        "N11",
-        "N16"
+        "N11"
       ]
     },
     {
@@ -168,29 +167,19 @@
         "N3",
         "N5",
         "N13",
-        "N17"
+        "N16"
       ]
     },
     {
       "id": "N15",
-      "band": 1,
-      "label": "Monotone powers",
-      "coq": "P115c_VariantPinpoints.rpower_le_mono_exp",
-      "explain": "For $b \\ge 1$ and $x \\le y$ one has $b^x \\le b^y$.",
+      "band": 2,
+      "label": "Unconditional closure for shtuka families",
+      "coq": "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+      "explain": "For arbitrary families of absolute shtuka data and $0<\\ln B$, part 1 of the closure gives the field pinpoint with predicate True and heights $H_K$ equal to the shtuka weighted loss.",
       "deps": []
     },
     {
       "id": "N16",
-      "band": 1,
-      "label": "Witness gives the power bound and a polyhedron point",
-      "coq": "P120_UniversalSolverWitness.usb_affine_witness_log_slope",
-      "explain": "For $m \\ge 0$ and $C_0 > 0$, if the numerator is $X$ and the denominator is $C_0 Y^m$ with $X, Y > 0$ on the admissible set, a DomainAffineWitness gives $X \\le C_0 Y^m$ and a point of the slope polyhedron with lhs $\\ln X$, rhs $\\ln Y$, slope $m$ and offset $\\ln C_0$.",
-      "deps": [
-        "N8"
-      ]
-    },
-    {
-      "id": "N17",
       "band": 1,
       "label": "Relative pinpoint as a power inequality",
       "coq": "P115c_VariantPinpoints.abc_relative_pinpoint_iff",
@@ -300,16 +289,17 @@
     {
       "id": "1.8",
       "part": 2,
-      "title": "Monotonicity of powers with base at least one",
+      "title": "Field pinpoint from the unconditional closure",
       "coq": [
-        "P115c_VariantPinpoints.rpower_le_mono_exp"
+        "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+        "P115c_VariantPinpoints.abc_fields_pinpoint"
       ],
       "node": "N15",
-      "statement": "Let $b \\ge 1$ and $x \\le y$ be real, and write $b^x = \\exp(x\\ln b)$. Show that $b^x \\le b^y$.",
-      "hint": "Show $\\ln b \\ge 0$ and then use that exp is increasing.",
-      "solution": "Since $\\ln$ is increasing and $\\ln 1 = 0$, the hypothesis $b \\ge 1$ gives $\\ln b \\ge 0$. Then $(y-x)\\ln b \\ge 0$, so $x\\ln b \\le y\\ln b$. Since exp is increasing, $\\exp(x\\ln b) \\le \\exp(y\\ln b)$, which is $b^x \\le b^y$."
+      "statement": "Let $0<\\ln B$ and let fam1, fam2 be arbitrary families of AbsoluteShtuka. With $H_K(K,t)$ and $R_K(K,t)$ the shtuka expressions of the closure, state the field pinpoint that the closure gives with is_triple the constant True, and list every hypothesis the closure uses.",
+      "hint": "Read the first block of the conclusion and the premise of the closure.",
+      "solution": "The closure has one premise, $0<\\ln B$. Its first block contains abc_fields_pinpoint (fun _ _ => True) H_K R_K, where the let-bindings give $H_K(K,t)=\\exp(\\text{shtuka\\_weighted\\_loss\\_sum})$ and $R_K(K,t)=\\mathrm{Rmax}(1,\\exp(\\cdots))$. This is the pinpoint abc_fields_pinpoint (N6) with is_triple fixed to True and the heights fixed to the shtuka formulas. No other premise is used, so the closure gives a special case and not the general field pinpoint."
     }
   ],
   "literature": "Masser (1985) and Oesterle (1988) formulated the rational $abc$ conjecture; Vojta (1987, Lecture Notes in Math. 1239) extended it to number fields $K$ using logarithmic heights and $\\mathrm{rad}_K(abc)$.",
-  "main_node": "N12"
+  "main_node": "N15"
 }

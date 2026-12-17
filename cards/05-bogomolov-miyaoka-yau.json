@@ -208,7 +208,7 @@
       "node": "N2",
       "statement": "Let $c_1,c_2$ be real numbers. Show that there exist real numbers $u_1,u_2$ with $u_1-3u_2\\le 0$, $-u_1\\le -c_1$ and $u_2\\le c_2$ if and only if $c_1\\le 3c_2$.",
       "hint": "For one direction chain $c_1\\le u_1\\le 3u_2\\le 3c_2$. For the other, take $u_1=c_1$ and $u_2=c_2$.",
-      "solution": "(Only if.) From $-u_1\\le -c_1$ we get $c_1\\le u_1$. From $u_1-3u_2\\le 0$ we get $u_1\\le 3u_2$. From $u_2\\le c_2$ we get $3u_2\\le 3c_2$. Chaining gives $c_1\\le 3c_2$. (If.) Assume $c_1\\le 3c_2$ and take $u_1=c_1$, $u_2=c_2$. Then $u_1-3u_2=c_1-3c_2\\le 0$, $-u_1=-c_1$ so $-u_1\\le -c_1$, and $u_2=c_2\\le c_2$. This is the witness pair used in the Coq proof."
+      "solution": "(Only if.) From $-u_1\\le -c_1$ we get $c_1\\le u_1$. From $u_1-3u_2\\le 0$ we get $u_1\\le 3u_2$. From $u_2\\le c_2$ we get $3u_2\\le 3c_2$. Chaining gives $c_1\\le 3c_2$. (If.) Assume $c_1\\le 3c_2$ and take $u_1=c_1$, $u_2=c_2$. Then $u_1-3u_2=c_1-3c_2\\le 0$, $-u_1=-c_1$ so $-u_1\\le -c_1$, and $u_2=c_2\\le c_2$."
     },
     {
       "id": "1.2",
@@ -222,7 +222,7 @@
       "node": "N4",
       "statement": "Let `is_gt` be a predicate on $\\mathbb{N}$ and let $c_1,c_2:\\mathbb{N}\\to\\mathbb{R}$. Show that `bmy_pinpoint is_gt c1 c2` holds if and only if $c_1(S)\\le 3c_2(S)$ for every $S$ with `is_gt S`.",
       "hint": "Apply the feasibility equivalence for each $S$ separately.",
-      "solution": "By definition, `bmy_pinpoint` asks that for each $S$ with `is_gt S` there exist $u_1,u_2$ with the three half-space conditions for $(c_1(S),c_2(S))$. For a fixed $S$, exercise 1.1 says such $u_1,u_2$ exist if and only if $c_1(S)\\le 3c_2(S)$. Both sides of the claimed equivalence quantify over $S$ in the same way and the per-$S$ equivalence does not depend on other values of $S$, so the universal quantifier transfers in both directions. This is the Coq proof of `bmy_pinpoint_iff_inequality`."
+      "solution": "By definition, `bmy_pinpoint` asks that for each $S$ with `is_gt S` there exist $u_1,u_2$ with the three half-space conditions for $(c_1(S),c_2(S))$. For a fixed $S$, exercise 1.1 says such $u_1,u_2$ exist if and only if $c_1(S)\\le 3c_2(S)$. Both sides of the claimed equivalence quantify over $S$ in the same way and the per-$S$ equivalence does not depend on other values of $S$, so the universal quantifier transfers in both directions. The lemma is `bmy_pinpoint_iff_inequality` (P115b_HigherAGPinpoints.v:62)."
     },
     {
       "id": "2.1",
@@ -286,7 +286,7 @@
       "node": "N9",
       "statement": "Let `is_gt` be a predicate on $\\mathbb{N}$ and let $c_1,c_2:\\mathbb{N}\\to\\mathbb{R}$ with $c_2(S)>0$ whenever `is_gt S`. Suppose `DomainAffineWitness (bmy_usb c1 c2) is_gt` holds. Show that $c_1(S)\\le 3c_2(S)$ for every $S$ with `is_gt S`.",
       "hint": "Use the bound from the witness and then remove `pos_guard` using positivity of $3c_2(S)$.",
-      "solution": "The witness gives $P\\le Q$ on admissible points, where $P=c_1(S)$ and $Q=$ `pos_guard` $(3c_2(S))$. Since $3c_2(S)>0$, `pos_guard_eq` gives $Q=3c_2(S)$. Hence $c_1(S)\\le 3c_2(S)$. The Coq proof uses the same chain of `usb_affine_witness_le` and `pos_guard_eq`, and then `bmy_pinpoint_iff_inequality` for the pinpoint."
+      "solution": "The witness gives $P\\le Q$ on admissible points, where $P=c_1(S)$ and $Q=$ `pos_guard` $(3c_2(S))$. Since $3c_2(S)>0$, `pos_guard_eq` gives $Q=3c_2(S)$. Hence $c_1(S)\\le 3c_2(S)$. The pinpoint conclusion of `usb_witness_closes_bmy` is `bmy_pinpoint`, which is equivalent to this inequality by `bmy_pinpoint_iff_inequality` (P115b_HigherAGPinpoints.v:62)."
     },
     {
       "id": "3.3",
@@ -302,6 +302,6 @@
       "solution": "(i) $c_1=d(d-4)^2\\ge 0$ because $d\\ge 0$ and squares are nonnegative. (ii) $c_2=d((d-2)^2+2)>0$ because $d>0$. So $Q=$ `pos_guard` $(3c_2)=3c_2>0$ by `pos_guard_eq`. (iii) $c_1\\le 3c_2$ by exercise 2.2. These are the three hypotheses of `daw_of_le`, which then gives `DomainAffineWitness`."
     }
   ],
-  "literature": "Bogomolov (1978), Miyaoka (1977, Invent. Math. 42:225-237), and Yau (1977, PNAS 74; 1978, Comm. Pure Appl. Math. 31) proved $c_1^2 \\le 3c_2$ for minimal compact complex surfaces of general type.",
+  "literature": "Miyaoka (1977, Invent. Math. 42:225-237) and Yau (1977, PNAS 74) proved $c_1^2 \\le 3c_2$ for minimal compact complex surfaces of general type.",
   "main_node": "N7"
 }

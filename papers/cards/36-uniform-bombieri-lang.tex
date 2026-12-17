@@ -28,7 +28,7 @@ Conditional: \texttt{uniform\_\allowbreak{}height\_\allowbreak{}and\_\allowbreak
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
 \item (a) Parameterize \texttt{uniform\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} and \texttt{uniform\_\allowbreak{}height\_\allowbreak{}and\_\allowbreak{}northcott\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}bl} by dimension, degree, and number field invariants of varieties of general type.
-\item (b) Discharge the uniform height ceiling $B_0$ and uniform Northcott ball hypothesis of \texttt{uniform\_\allowbreak{}height\_\allowbreak{}and\_\allowbreak{}northcott\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}bl} (P203\_\allowbreak{}ExplicitCardClosures).
+\item (b) Discharge the uniform height ceiling $B_0$ and uniform Northcott ball hypothesis of \texttt{uniform\_\allowbreak{}height\_\allowbreak{}and\_\allowbreak{}northcott\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}bl} (P203\_\allowbreak{}ExplicitCardClosures.v:625-632).
 \end{itemize}
 \paragraph{Coq modules.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
@@ -117,9 +117,9 @@ Theorem bombieri_lang_heights_implies_conjecture :
   bombieri_lang_heights_pinpoint is_gt on_X is_proper h_pt ->
   bombieri_lang_pinpoint is_gt on_X is_proper.
 \end{lstlisting}
-\textbf{N9 Uniform height and Northcott close uniform BL.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.uniform\_\allowbreak{}height\_\allowbreak{}and\_\allowbreak{}northcott\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}bl} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:621; stdlib axioms only). Uses: N1, N4, N5.
+\textbf{N9 Uniform height and Northcott close uniform BL.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.uniform\_\allowbreak{}height\_\allowbreak{}and\_\allowbreak{}northcott\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}bl} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:621; stdlib axioms only). Uses: N1, N2, N3.
 
-Given a uniform height ceiling $B_0$ off \texttt{in\_\allowbreak{}Z} and a finite Northcott ball of length $\le N_0$ covering $h(P) \le B_0$, concludes \texttt{uniform\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint}.
+Given a uniform height ceiling $B_0$ off \texttt{in\_\allowbreak{}Z} and a finite Northcott ball of length $\le N_0$ covering $h(P) \le B_0$, concludes \texttt{uniform\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} and \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint}.
 \begin{lstlisting}
 Theorem uniform_height_and_northcott_implies_uniform_bl :
   forall {Pt : Type}
@@ -206,7 +206,7 @@ Assume the uniform pinpoint holds for \texttt{is\_\allowbreak{}gt}, \texttt{on\_
 
 \paragraph{3.2 Deriving uniform Bombieri-Lang from uniform height + Northcott.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.uniform\_\allowbreak{}height\_\allowbreak{}and\_\allowbreak{}northcott\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}bl}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.uniform\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint})}
 
-Explain why a single height bound $B_0$ across the family plus a finite list \texttt{ball} of length at most $N_0$ for $\{P : h(P) \le B_0\}$ yields \texttt{uniform\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint}.
+Assume that for each $X$ with \texttt{is\_\allowbreak{}gt} $X$ there are a proper \texttt{in\_\allowbreak{}Z} with \texttt{is\_\allowbreak{}proper} $X$ \texttt{in\_\allowbreak{}Z} and $h(P) \le B_0$ for every $P$ of $X$ outside \texttt{in\_\allowbreak{}Z}, where $B_0$ does not depend on $X$. Assume also a finite list \texttt{ball} of length at most $N_0$ containing every $P$ with $h(P) \le B_0$. Explain why \texttt{uniform\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} holds.
 
 \emph{Hint.} Reuse the same finite list \texttt{ball} for every $X$ as \texttt{exc}.
 

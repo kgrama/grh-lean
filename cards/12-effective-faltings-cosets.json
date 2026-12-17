@@ -5,10 +5,10 @@
   "title": "Effective Faltings cosets for Mordell-Lang",
   "cluster": "Mordell & Faltings",
   "classical_statement": "Let $A$ be a semiabelian variety over a number field, $\\Gamma \\subseteq A$ a subgroup of finite rank and $X \\subseteq A$ a closed subvariety. The Mordell-Lang theorem (proved for abelian varieties by Faltings, 1991) says that $X \\cap \\Gamma$ is a finite union of cosets $a + H$ with $a + H \\subseteq X$ and $H$ an algebraic subgroup. The effective version asks for a bound on the number of cosets that is computable from $X$ and $\\Gamma$. This bound is not known in general.",
-  "coq_summary": "Beyond `effective_faltings_cosets_pinpoint` (P115b_HigherAGPinpoints), `P203_ExplicitCardClosures` defines concrete integer cosets `in_z_coset`, coset containment `z_coset_contained`, the containment-enforcing pinpoint `contained_cosets_pinpoint`, and proves both `effective_faltings_cosets_z_union` (for explicit finite unions of cosets $a+m\\mathbb{Z}$) and `concrete_singleton_z_cosets_example` ($\\{0,1,3\\} \\subset \\mathbb{Z}$), plus `finite_cover_implies_effective_faltings_cosets` for finite intersections.",
-  "status": "special-case",
-  "status_note": "Special case: `effective_faltings_cosets_z_union` and `concrete_singleton_z_cosets_example` (P203_ExplicitCardClosures) prove `effective_faltings_cosets_pinpoint` and `contained_cosets_pinpoint` unconditionally for finite unions of integer cosets $a+m\\mathbb{Z}$, and `finite_cover_implies_effective_faltings_cosets` proves the singleton-coset pinpoint for any countable domain with a finite cover.",
-  "gap": "The unconditional Coq theorems cover integer coset unions $a+m\\mathbb{Z}$ (modelling a rank-$1$ group $\\Gamma = \\mathbb{Z}$) and abstract finite-cover intersections. Arbitrary semiabelian varieties $A$ and higher-rank subgroups $\\Gamma$ are not yet formalized.",
+  "coq_summary": "Beyond `effective_faltings_cosets_pinpoint` (P115b_HigherAGPinpoints), `P203_ExplicitCardClosures` defines integer cosets `in_z_coset`, containment `z_coset_contained`, and the containment-enforcing pinpoint `contained_cosets_pinpoint`. It proves `effective_faltings_cosets_z_union` for a given finite list of Z-cosets under containment and cover hypotheses, `concrete_singleton_z_cosets_example` for the set $\\{0,1,3\\}$, and `finite_cover_implies_effective_faltings_cosets`, which gives the pinpoint from a finite-cover hypothesis.",
+  "status": "conditional",
+  "status_note": "Conditional: `finite_cover_implies_effective_faltings_cosets` (P203_ExplicitCardClosures.v:282-296) proves `effective_faltings_cosets_pinpoint` from the finite-cover hypothesis (P203:286-288) and an inverse pair (P203:285). No theorem concludes the pinpoint without a hypothesis. `concrete_singleton_z_cosets_example` (P203:298-313) treats one fixed set, and `effective_faltings_cosets_z_union` (P203:269-280) takes its containment and cover hypotheses.",
+  "gap": "The engine has no hypothesis-free coset theorem. The Z-union theorem and the $\\{0,1,3\\}$ example are for $\\Gamma = \\mathbb{Z}$ and fixed finite data. The finite-cover theorem takes the cover itself as hypothesis. Arbitrary semiabelian varieties $A$ and higher-rank subgroups $\\Gamma$ are not formalized.",
   "modules": [
     "P115b_HigherAGPinpoints",
     "P203_ExplicitCardClosures"
@@ -106,7 +106,7 @@
       "band": 1,
       "label": "Effective cosets for Z-coset unions",
       "coq": "P203_ExplicitCardClosures.effective_faltings_cosets_z_union",
-      "explain": "Unconditional theorem: if $X(s)$ is defined by a finite list of pairs $(a,m)$ with $a+m\\mathbb{Z}$ inside $\\Gamma = \\mathbb{Z}$, both `contained_cosets_pinpoint` and `effective_faltings_cosets_pinpoint` hold with exact bound $|L_s|$.",
+      "explain": "Conditional on the containment and cover hypotheses (P203:269-272). For a given list $cs$ of pairs $(a,m)$ with each $a+m\\mathbb{Z}$ inside $X$ and covering $X\\cap\\Gamma$ for $\\Gamma=\\mathbb{Z}$, it returns cosets of length at most $|cs|$. It does not give the pinpoint for all $X$.",
       "deps": [
         "N1",
         "N9",
@@ -118,7 +118,7 @@
       "band": 1,
       "label": "Finite cover closes coset pinpoint",
       "coq": "P203_ExplicitCardClosures.finite_cover_implies_effective_faltings_cosets",
-      "explain": "Whenever $X \\cap \\Gamma$ is covered by a computable finite list of length at most $M(X)$, singleton cosets witness `effective_faltings_cosets_pinpoint`.",
+      "explain": "Given, for every $X$, a list of at most $M(X)$ points covering $X\\cap\\Gamma$ (hypothesis P203:286-288), the singleton cosets $\\{P = \\mathrm{unidx}\\ c\\}$ witness `effective_faltings_cosets_pinpoint`.",
       "deps": [
         "N1"
       ]
@@ -130,8 +130,7 @@
       "coq": "P203_ExplicitCardClosures.concrete_singleton_z_cosets_example",
       "explain": "Explicit witness over $\\mathbb{Z}$: $X = \\{0,1,3\\}$ is covered by three singleton cosets $(0,0),(1,0),(3,0)$, each contained in $X$.",
       "deps": [
-        "N9",
-        "N11"
+        "N9"
       ]
     }
   ],
@@ -258,9 +257,9 @@
         "P203_ExplicitCardClosures.effective_faltings_cosets_z_union"
       ],
       "node": "N11",
-      "statement": "In `effective_faltings_cosets_z_union`, what witness list is returned for the union $X_s = \\bigcup_{(a,m)\\in L_s} (a+m\\mathbb{Z})$, and why is containment automatic?",
+      "statement": "In `effective_faltings_cosets_z_union`, given $cs$ with the containment hypothesis and the covering hypothesis, what list is returned, and which hypotheses does its proof use?",
       "hint": "The union is already indexed by $L_s$.",
-      "solution": "The list `cosets` is $L_s$ itself, which trivially has length $\\le |L_s|$, covers every $x \\in X_s$, and satisfies `z_coset_contained (X s) a m` by definition of union membership."
+      "solution": "The list returned is $cs$ itself. Its length is at most $|cs|$ trivially. Containment is the hypothesis `Forall` on $cs$ (P203:271), and covering is the hypothesis at P203:272. Both are used, not derived."
     }
   ],
   "expansion": {
@@ -271,7 +270,8 @@
     ],
     "items": [
       "(a) Formalize general semiabelian varieties $A$ and finite-rank subgroups $\\Gamma$ beyond the integer-coset model $a+m\\mathbb{Z}$ (`in_z_coset`, P203_ExplicitCardClosures).",
-      "(b) Prove an effective uniform coset bound $M(X)$ for arbitrary curves/subvarieties in semiabelian varieties."
+      "(b) Prove an effective uniform coset bound $M(X)$ for arbitrary curves/subvarieties in semiabelian varieties.",
+      "(b) Discharge the finite-cover hypothesis of finite_cover_implies_effective_faltings_cosets (P203_ExplicitCardClosures.v:286-288)."
     ]
   },
   "literature": "Faltings (1991, Ann. of Math. 133; 1994) proved Mordell-Lang for abelian varieties and Vojta (1996, J. AMS 9) extended it to semiabelian varieties; an effective coset count remains open.",

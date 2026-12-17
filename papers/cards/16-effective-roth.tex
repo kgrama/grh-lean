@@ -28,9 +28,9 @@ Special case: \texttt{effective\_\allowbreak{}roth\_\allowbreak{}all\_\allowbrea
 \paragraph{Difference from the classical statement.} \texttt{roth\_\allowbreak{}statement} only asserts that some $C$ exists for each $\varepsilon$. The quadratic case uses the Liouville exponent 2, which gives a stronger bound than $2+\varepsilon$, with an explicit constant $\min(1,1/M)$. No degree of at least 3 is covered except through the ABC premise. \texttt{roth\_\allowbreak{}statement alpha} (P110\_\allowbreak{}Roth.v:50-55) takes any real $\alpha$ as a parameter and has no hypothesis that $\alpha$ is algebraic. Classical Roth is stated for algebraic irrational $\alpha$. For a Liouville number the predicate is false (standard fact: $|\alpha-p/q|<q^{-N}$ for infinitely many $p/q$ and every $N$), so it cannot be proved for every real $\alpha$.
 \paragraph{Scope for specialist expansion.} Areas: Diophantine approximation, Coq formalization.
 \begin{itemize}
-\item Discharge the DomainAffineWitness premise of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}roth} (P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v:218-224).
+\item Discharge the DomainAffineWitness premise of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}roth} (P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v:217).
 \item Prove \texttt{roth\_\allowbreak{}statement} for algebraic irrationals of degree at least 3 without \texttt{abc\_\allowbreak{}conjecture}; P110\_\allowbreak{}Roth.v:29-32 records that this is not claimed.
-\item Discharge the premise \texttt{abc\_\allowbreak{}conjecture} of \texttt{abc\_\allowbreak{}implies\_\allowbreak{}roth\_\allowbreak{}nth\_\allowbreak{}root} (P110\_\allowbreak{}Roth.v:158-163).
+\item Discharge the premise \texttt{abc\_\allowbreak{}conjecture} of \texttt{abc\_\allowbreak{}implies\_\allowbreak{}roth\_\allowbreak{}nth\_\allowbreak{}root} (P110\_\allowbreak{}Roth.v:158).
 \end{itemize}
 \paragraph{Coq modules.} \texttt{N18\_\allowbreak{}LiouvilleLine.v}, \texttt{P110\_\allowbreak{}Roth.v}, \texttt{P110a\_\allowbreak{}ABCRothBridge.v}, \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P204\_\allowbreak{}ClassicalHandSolved.v}
 \section*{Dependency chain}
@@ -79,7 +79,7 @@ Theorem sqrt2_irrational_Z : forall (p : Z) (q : nat),
   (1 <= q)%nat ->
   (1 * p * p + 0 * p * Z.of_nat q + (-2) * Z.of_nat q * Z.of_nat q <> 0)%Z.
 \end{lstlisting}
-\textbf{N9 General degree-d effective Liouville bound.} \texttt{P204\_\allowbreak{}ClassicalHandSolved.liouville\_\allowbreak{}effective\_\allowbreak{}bound} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:225; stdlib axioms only). Uses: N2.
+\textbf{N9 General degree-d effective Liouville bound.} \texttt{P204\_\allowbreak{}ClassicalHandSolved.liouville\_\allowbreak{}effective\_\allowbreak{}bound} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:225; stdlib axioms only). Uses: none.
 
 From integer clearing $1 \le q^d M |\alpha - p/q|$, deduces the explicit lower bound $(1/M)/q^d \le |\alpha - p/q|$ (Thm. 2.1 of \texttt{papers/effective-roth.pdf}).
 \begin{lstlisting}
@@ -213,7 +213,7 @@ Explain how \texttt{nonsquare\_\allowbreak{}nat\_\allowbreak{}irrational\_\allow
 
 \emph{Hint.} Write $m = g m'$ and $q = g q'$ with $\gcd(m', q') = 1$; then $q' \mid m'^2$ forces $q' = 1$, making $D = m'^2$.
 
-\emph{Solution.} Dividing $|p| = g m'$ and $q = g q'$ by $g = \gcd(|p|, q)$ yields $m'^2 = D q'^2$ with $\gcd(m', q') = 1$, hence \texttt{Nat.gauss} forces $q' \mid m'$ and $q' = 1$, so $D = m'^2$, contradicting non-square $D$.
+\emph{Solution.} Dividing $|p| = g m'$ and $q = g q'$ by $g = \gcd(|p|, q)$ yields $m'^2 = D q'^2$ with $\gcd(m', q') = 1$, \texttt{Nat.gauss} applied to $q' \mid m' \cdot m'$ gives $q' \mid m'$, and coprimality then gives $q' = 1$, so $D = m'^2$, contradicting non-square $D$.
 
 \paragraph{3.2 Uniform closure across all non-square sqrt(D).} {\small (Coq: \texttt{P204\_\allowbreak{}ClassicalHandSolved.effective\_\allowbreak{}roth\_\allowbreak{}all\_\allowbreak{}nonsquare\_\allowbreak{}sqrt}, \texttt{P204\_\allowbreak{}ClassicalHandSolved.liouville\_\allowbreak{}effective\_\allowbreak{}bound})}
 

@@ -23,7 +23,7 @@ Given a linear recurrence $u_{n+d}=a_1u_{n+d-1}+\dots+a_du_n$ with integer coeff
 The engine defines the residue-level step \texttt{kuttaka\_\allowbreak{}rec\_\allowbreak{}step\_\allowbreak{}mod} and its inverse \texttt{kuttaka\_\allowbreak{}rec\_\allowbreak{}step\_\allowbreak{}inv\_\allowbreak{}mod} (both Definitions). It proves that the inverse undoes the step on residues (\texttt{kuttaka\_\allowbreak{}rec\_\allowbreak{}mod\_\allowbreak{}roundtrip}), that iterates of the residue step equal reductions of the integer iterates (\texttt{kuttaka\_\allowbreak{}rec\_\allowbreak{}iter\_\allowbreak{}mod\_\allowbreak{}compat}), and that a repeated residue pair forces a period (\texttt{kuttaka\_\allowbreak{}rec\_\allowbreak{}mod\_\allowbreak{}cancel\_\allowbreak{}iter}). Pigeonhole on residue pairs (\texttt{pair\_\allowbreak{}code\_\allowbreak{}bound}) gives \texttt{kuttaka\_\allowbreak{}skolem\_\allowbreak{}mod\_\allowbreak{}p\_\allowbreak{}periodic}: for all integers $q,u_0,u_1$ and every $p\ge 1$, there is $T$ with $1\le T\le p^2$ such that the residues and the zero set modulo $p$ are $T$-periodic. \texttt{im\_\allowbreak{}kuttaka\_\allowbreak{}skolem\_\allowbreak{}periodic} gives the same for integer master states. Zero-freeness for positive data comes from \texttt{kuttaka\_\allowbreak{}skolem\_\allowbreak{}positivity}.
 
 Special case: \texttt{kuttaka\_\allowbreak{}skolem\_\allowbreak{}positivity} (P202f\_\allowbreak{}KuttakaSkolem.v:61-64) gives $u_n\ne 0$ for the rank-2 family $u_{n+2}=q\,u_{n+1}+u_n$ with $0\le q$ and positive initial data, with no further hypothesis. No decision procedure for the zero problem is in the engine.
-\paragraph{Deciding Coq declaration.} \texttt{P202f\_\allowbreak{}KuttakaSkolem.kuttaka\_\allowbreak{}skolem\_\allowbreak{}mod\_\allowbreak{}p\_\allowbreak{}periodic} (\texttt{engine/P202f\_\allowbreak{}KuttakaSkolem.v}:203; no axioms).
+\paragraph{Deciding Coq declaration.} \texttt{P202f\_\allowbreak{}KuttakaSkolem.kuttaka\_\allowbreak{}skolem\_\allowbreak{}positivity} (\texttt{engine/P202f\_\allowbreak{}KuttakaSkolem.v}:61; no axioms).
 \paragraph{Difference from the classical statement.} The engine has no algorithm deciding whether a general linear recurrence has a zero term. The modular periodicity result gives a finite test modulo $p$ for each $p$ but does not determine the existence of a zero in $\mathbb{Z}$. The zero-freeness result covers only $q\ge 0$ with positive initial data.
 \paragraph{Scope for specialist expansion.} Areas: Skolem problem, Coq formalization.
 \begin{itemize}
@@ -66,7 +66,7 @@ Lemma kuttaka_rec_iter_mod_compat : forall p q n u0 u1,
   (fst (Nat.iter n (kuttaka_rec_step q) (u0, u1)) mod p,
    snd (Nat.iter n (kuttaka_rec_step q) (u0, u1)) mod p).
 \end{lstlisting}
-\textbf{N5 Cancellation of iterates modulo p.} \texttt{P202f\_\allowbreak{}KuttakaSkolem.kuttaka\_\allowbreak{}rec\_\allowbreak{}mod\_\allowbreak{}cancel\_\allowbreak{}iter} (\texttt{engine/P202f\_\allowbreak{}KuttakaSkolem.v}:152; no axioms). Uses: N1, N3.
+\textbf{N5 Cancellation of iterates modulo p.} \texttt{P202f\_\allowbreak{}KuttakaSkolem.kuttaka\_\allowbreak{}rec\_\allowbreak{}mod\_\allowbreak{}cancel\_\allowbreak{}iter} (\texttt{engine/P202f\_\allowbreak{}KuttakaSkolem.v}:152; no axioms). Uses: N1.
 
 For $0<p$: if the $i$-fold and the $(i+j)$-fold iterates of N1 from the state $s_0=(u_0\bmod p,\,u_1\bmod p)$ agree, then $s_0$ equals the $j$-fold iterate from $s_0$.
 \begin{lstlisting}

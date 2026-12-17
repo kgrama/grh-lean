@@ -18,7 +18,7 @@
 
 \section*{Classical statement}
 For a minimal complex surface $S$ of general type, the Bogomolov-Miyaoka-Yau inequality says $c_1(S)^2 \le 3\,c_2(S)$. Here $c_1(S)^2 = K_S^2$ is the self-intersection of the canonical class and $c_2(S)$ is the topological Euler number. Miyaoka (1977) and Yau (1977) proved it, so it is a theorem and not a conjecture.
-\paragraph{Literature.} Bogomolov (1978), Miyaoka (1977, Invent. Math. 42:225-237), and Yau (1977, PNAS 74; 1978, Comm. Pure Appl. Math. 31) proved $c_1^2 \le 3c_2$ for minimal compact complex surfaces of general type.
+\paragraph{Literature.} Miyaoka (1977, Invent. Math. 42:225-237) and Yau (1977, PNAS 74) proved $c_1^2 \le 3c_2$ for minimal compact complex surfaces of general type.
 \section*{What the Coq engine proves}
 The engine states the inequality as a feasibility condition for a three-half-space polyhedron (\texttt{bmy\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff}) and as the pinpoint \texttt{bmy\_\allowbreak{}pinpoint}. \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}bmy} derives \texttt{bmy\_\allowbreak{}pinpoint} and the inequality for an abstract family, from $c_2>0$ on \texttt{is\_\allowbreak{}gt} and a \texttt{DomainAffineWitness} hypothesis. The two hypothesis-free results, \texttt{smooth\_\allowbreak{}surface\_\allowbreak{}d\_\allowbreak{}ge\_\allowbreak{}5\_\allowbreak{}bmy\_\allowbreak{}unconditional} and \texttt{usb\_\allowbreak{}bmy\_\allowbreak{}smooth\_\allowbreak{}hypersurface\_\allowbreak{}d\_\allowbreak{}ge\_\allowbreak{}5}, check the inequality for the formulas $c_1^2=d(d-4)^2$ and $c_2=d(d^2-4d+6)$ with $d\ge 5$.
 
@@ -179,7 +179,7 @@ Let $c_1,c_2$ be real numbers. Show that there exist real numbers $u_1,u_2$ with
 
 \emph{Hint.} For one direction chain $c_1\le u_1\le 3u_2\le 3c_2$. For the other, take $u_1=c_1$ and $u_2=c_2$.
 
-\emph{Solution.} (Only if.) From $-u_1\le -c_1$ we get $c_1\le u_1$. From $u_1-3u_2\le 0$ we get $u_1\le 3u_2$. From $u_2\le c_2$ we get $3u_2\le 3c_2$. Chaining gives $c_1\le 3c_2$. (If.) Assume $c_1\le 3c_2$ and take $u_1=c_1$, $u_2=c_2$. Then $u_1-3u_2=c_1-3c_2\le 0$, $-u_1=-c_1$ so $-u_1\le -c_1$, and $u_2=c_2\le c_2$. This is the witness pair used in the Coq proof.
+\emph{Solution.} (Only if.) From $-u_1\le -c_1$ we get $c_1\le u_1$. From $u_1-3u_2\le 0$ we get $u_1\le 3u_2$. From $u_2\le c_2$ we get $3u_2\le 3c_2$. Chaining gives $c_1\le 3c_2$. (If.) Assume $c_1\le 3c_2$ and take $u_1=c_1$, $u_2=c_2$. Then $u_1-3u_2=c_1-3c_2\le 0$, $-u_1=-c_1$ so $-u_1\le -c_1$, and $u_2=c_2\le c_2$.
 
 \paragraph{1.2 Pinpoint as an inequality.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.bmy\_\allowbreak{}pinpoint}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.bmy\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}inequality}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.bmy\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
 
@@ -187,7 +187,7 @@ Let \texttt{is\_\allowbreak{}gt} be a predicate on $\mathbb{N}$ and let $c_1,c_2
 
 \emph{Hint.} Apply the feasibility equivalence for each $S$ separately.
 
-\emph{Solution.} By definition, \texttt{bmy\_\allowbreak{}pinpoint} asks that for each $S$ with \texttt{is\_\allowbreak{}gt S} there exist $u_1,u_2$ with the three half-space conditions for $(c_1(S),c_2(S))$. For a fixed $S$, exercise 1.1 says such $u_1,u_2$ exist if and only if $c_1(S)\le 3c_2(S)$. Both sides of the claimed equivalence quantify over $S$ in the same way and the per-$S$ equivalence does not depend on other values of $S$, so the universal quantifier transfers in both directions. This is the Coq proof of \texttt{bmy\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}inequality}.
+\emph{Solution.} By definition, \texttt{bmy\_\allowbreak{}pinpoint} asks that for each $S$ with \texttt{is\_\allowbreak{}gt S} there exist $u_1,u_2$ with the three half-space conditions for $(c_1(S),c_2(S))$. For a fixed $S$, exercise 1.1 says such $u_1,u_2$ exist if and only if $c_1(S)\le 3c_2(S)$. Both sides of the claimed equivalence quantify over $S$ in the same way and the per-$S$ equivalence does not depend on other values of $S$, so the universal quantifier transfers in both directions. The lemma is \texttt{bmy\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}inequality} (P115b\_\allowbreak{}HigherAGPinpoints.v:62).
 
 \subsection*{Part 2. Surfaces of degree d in $\mathbb{P}^3$}
 \paragraph{2.1 Canonical degree of a surface in $\mathbb{P}^3$.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.hypersurface\_\allowbreak{}canonical\_\allowbreak{}deg}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.hypersurface\_\allowbreak{}general\_\allowbreak{}type\_\allowbreak{}iff})}
@@ -229,7 +229,7 @@ Let \texttt{is\_\allowbreak{}gt} be a predicate on $\mathbb{N}$ and let $c_1,c_2
 
 \emph{Hint.} Use the bound from the witness and then remove \texttt{pos\_\allowbreak{}guard} using positivity of $3c_2(S)$.
 
-\emph{Solution.} The witness gives $P\le Q$ on admissible points, where $P=c_1(S)$ and $Q=$ \texttt{pos\_\allowbreak{}guard} $(3c_2(S))$. Since $3c_2(S)>0$, \texttt{pos\_\allowbreak{}guard\_\allowbreak{}eq} gives $Q=3c_2(S)$. Hence $c_1(S)\le 3c_2(S)$. The Coq proof uses the same chain of \texttt{usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}le} and \texttt{pos\_\allowbreak{}guard\_\allowbreak{}eq}, and then \texttt{bmy\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}inequality} for the pinpoint.
+\emph{Solution.} The witness gives $P\le Q$ on admissible points, where $P=c_1(S)$ and $Q=$ \texttt{pos\_\allowbreak{}guard} $(3c_2(S))$. Since $3c_2(S)>0$, \texttt{pos\_\allowbreak{}guard\_\allowbreak{}eq} gives $Q=3c_2(S)$. Hence $c_1(S)\le 3c_2(S)$. The pinpoint conclusion of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}bmy} is \texttt{bmy\_\allowbreak{}pinpoint}, which is equivalent to this inequality by \texttt{bmy\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}inequality} (P115b\_\allowbreak{}HigherAGPinpoints.v:62).
 
 \paragraph{3.3 Witness for degree d at least 5.} {\small (Coq: \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.usb\_\allowbreak{}bmy\_\allowbreak{}smooth\_\allowbreak{}hypersurface\_\allowbreak{}d\_\allowbreak{}ge\_\allowbreak{}5}, \texttt{P120\_\allowbreak{}UniversalSolverWitness.daw\_\allowbreak{}of\_\allowbreak{}le})}
 

@@ -63,8 +63,7 @@
       "coq": "P202f_KuttakaSkolem.kuttaka_rec_mod_cancel_iter",
       "explain": "For $0<p$: if the $i$-fold and the $(i+j)$-fold iterates of N1 from the state $s_0=(u_0\\bmod p,\\,u_1\\bmod p)$ agree, then $s_0$ equals the $j$-fold iterate from $s_0$.",
       "deps": [
-        "N1",
-        "N3"
+        "N1"
       ]
     },
     {
@@ -226,5 +225,5 @@
     ]
   },
   "literature": "Skolem (1934), Mahler (1935), and Lech (1953) characterized zero sets of linear recurrences; Vereshchagin (1985, Math. Notes 38) and Mignotte-Shorey-Tijdeman (1984) proved decidability for order $\\le 4$.",
-  "main_node": "N7"
+  "main_node": "N9"
 }

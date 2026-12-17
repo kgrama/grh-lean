@@ -5,7 +5,7 @@
   "title": "Artin L-function holomorphy",
   "cluster": "Zeta & L-Functions",
   "classical_statement": "Let $K/\\mathbb{Q}$ be a finite Galois extension with Galois group $G$, and let $\\rho$ be a nontrivial irreducible representation of $G$. The Artin L-function $L(s,\\rho)$ extends to an entire function of $s$. This is Artin's conjecture, open in general.",
-  "coq_summary": "`cyl_dirichlet_artin_concrete_l_witness` proves `artin_holomorphy_pinpoint` with no hypothesis, but only for the pole-order map that is constantly 0 (`dirichlet_partial_pole_ord`). The general pinpoint is reached only from a DomainAffineWitness family for `artin_usb` (`usb_witness_closes_artin_and_dedekind`). In addition, `brauer_monomial_holomorphy` (P204_ClassicalHandSolved, formalizing the conic step in `papers/dedekind-artin.pdf`) proves that any nonnegative integer linear combination of holomorphic factors satisfies `artin_holomorphy_pinpoint`.",
+  "coq_summary": "`cyl_dirichlet_artin_concrete_l_witness` proves `artin_holomorphy_pinpoint` with no hypothesis, but only for the pole-order map that is constantly 0 (`dirichlet_partial_pole_ord`). The general pinpoint is reached only from a DomainAffineWitness family for `artin_usb` (`usb_witness_closes_artin_and_dedekind`). In addition, `brauer_monomial_holomorphy` (P204_ClassicalHandSolved, formalizing the conic step in `papers/dedekind-artin.pdf`) proves `artin_holomorphy_pinpoint` for any nonnegative integer weighted sum of factors, given that each factor already satisfies `artin_holomorphy_pinpoint`.",
   "status": "special-case",
   "status_note": "Special case: `cyl_dirichlet_artin_concrete_l_witness` (P120f_ConcreteCylinderCarriers.v:545-552, part (a)) gives `artin_holomorphy_pinpoint` with no hypothesis, but only for the pole-order map `dirichlet_partial_pole_ord` that is constantly 0 (P120f:542-543). The general pinpoint is conditional on the DomainAffineWitness for `artin_usb` in `usb_witness_closes_artin_and_dedekind` (P120a_UniversalWitness_AbcAndArtin.v:267-285).",
   "gap": "No Artin representation, Galois group, Frobenius element or L-function appears in the Coq. The pinpoint concerns an arbitrary map from $\\mathbb{R}\\times\\mathbb{R}$ to $\\mathbb{N}$. The only concrete instance, `dirichlet_partial_pole_ord`, is identically $0$, so the pinpoint it satisfies says nothing about any L-function. Instantiation: pole order constantly 0 for every $s$.",
@@ -136,7 +136,7 @@
       "band": 2,
       "label": "Brauer conic holomorphy (hand-solved paper)",
       "coq": "P204_ClassicalHandSolved.brauer_monomial_holomorphy",
-      "explain": "Formalizes the conic combination step from `papers/dedekind-artin.pdf`: any nonnegative weighted sum of holomorphic 1D/induced factors satisfies `artin_holomorphy_pinpoint`.",
+      "explain": "Formalizes the conic combination step from `papers/dedekind-artin.pdf`: a nonnegative weighted sum (natural-number weights) of factors each satisfying `artin_holomorphy_pinpoint` satisfies it.",
       "deps": [
         "N4"
       ]
@@ -262,8 +262,8 @@
       ],
       "node": "N11",
       "statement": "Explain why `brauer_monomial_holomorphy` requires nonnegative weights in `sum_weighted_nat` whereas Brauer's general induction theorem uses integer (signed) virtual combinations.",
-      "hint": "A negative coefficient could cancel a pole order map at some $s \\ne (1,0)$ or reverse sign.",
-      "solution": "On positive-cone combinations (`nat` weights), each term $\\ge 0$ forces the sum $0$ iff every summand is $0$. Extending this closure from monomial/conic combinations to signed Brauer virtual characters is the open core of Artin's conjecture."
+      "hint": "Compare the type of the weights in sum_weighted_nat with the integer coefficients of a virtual character.",
+      "solution": "`sum_weighted_nat` takes weights in $\\mathbb{N}$, so the lemma says nothing about negative weights. Its proof uses only that each factor vanishes at $s\\ne(1,0)$ by hypothesis; then every weighted term and the sum vanish. Brauer's induction theorem uses signed integer virtual combinations, whose factors are not individually holomorphic, so this lemma does not cover that case."
     }
   ],
   "classical_paper": {

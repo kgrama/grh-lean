@@ -5,10 +5,10 @@
   "title": "Class groups and fields (Brauer-Siegel bound)",
   "cluster": "Zeta & L-Functions",
   "classical_statement": "For a number field $K$ with discriminant $D_K$, class number $h_K$ and regulator $R_K$, the Brauer-Siegel theorem states that $\\log(h_K R_K)/\\log\\sqrt{|D_K|}\\to 1$ along families with $[K:\\mathbb{Q}]=o(\\log|D_K|)$ (in particular, bounded degree) as $|D_K|\\to\\infty$. For fixed $\\varepsilon>0$ this gives $h_K R_K\\le C_\\varepsilon |D_K|^{1/2+\\varepsilon}$ for all fields in such a family with $|D_K|$ large. The uniform statement over all fields is not proved here.",
-  "coq_summary": "Part (c) of `cyl_quad_number_field_pell_and_abc_witness` proves $hR_X \\le D_X^{1/2+\\varepsilon}$ with $D_X=\\max(1,X^2)$ and $hR_X$ the length of a duplicate-free list of integers in $[1,X]$. This holds because such a list has at most $X$ entries. The general `class_groups_pinpoint` is reached only from a DomainAffineWitness family per $\\varepsilon$ (`usb_witness_closes_class_groups`).",
-  "status": "special-case",
-  "status_note": "Special case: part (c) of `cyl_quad_number_field_pell_and_abc_witness` (P120f_ConcreteCylinderCarriers.v:84-116) proves, with hypotheses only on the lists, $hR_X \\le D_X^{1/2+\\varepsilon}$ for $D_X=\\max(1,X^2)$ and $hR_X$ the length of a duplicate-free list of integers in $[1,X]$. It does not state `class_groups_pinpoint`; the pinpoint for this instance follows by `class_groups_pinpoint_iff_bound`. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_class_groups` (P120c_UniversalWitness_BombieriLangToMordell.v:102-132).",
-  "gap": "The sequences $h$ and $D$ are arbitrary. The Coq defines no number field, class number, regulator or discriminant. No limit as in Brauer-Siegel is stated; the pinpoint is a fixed-$\\varepsilon$ power bound with a constant $C_0$. Part (c) concerns duplicate-free lists $\\mathrm{Ds}(X)$ of integers in $\\{1,\\dots,X\\}$, with $h_X$ the list length and $D_X=\\max(1,X^2)$. These are not fields. Instantiation: $D_X=\\max(1,X^2)$ and $hR_X$ equal to the length of a duplicate-free list of integers in $[1,X]$.",
+  "coq_summary": "Part (c) of `cyl_quad_number_field_pell_and_abc_witness` proves $hR_X \\le D_X^{1/2+\\varepsilon}$ with $D_X=\\max(1,X^2)$, where $hR_X$ is the length of a duplicate-free list of integers in $[1,X]$ (P120f_ConcreteCylinderCarriers.v:105-116). It does not conclude `class_groups_pinpoint`. That predicate is concluded by `usb_witness_closes_class_groups` (P120c_UniversalWitness_BombieriLangToMordell.v:102-112) from a DomainAffineWitness family hypothesis.",
+  "status": "conditional",
+  "status_note": "Conditional: `class_groups_pinpoint` is concluded by `usb_witness_closes_class_groups` (P120c_UniversalWitness_BombieriLangToMordell.v:102-112) only from the hypothesis that a DomainAffineWitness family exists for `class_groups_usb` on the indices with $0<h$ and $1\\le D$; part (c) of `cyl_quad_number_field_pell_and_abc_witness` (P120f_ConcreteCylinderCarriers.v:105-116) gives a power bound for lengths of duplicate-free lists and does not state the predicate.",
+  "gap": "The sequences $h$ and $D$ are arbitrary in the pinpoint. The Coq defines no number field, class number, regulator or discriminant. No limit as in Brauer-Siegel is stated; the pinpoint is a fixed-$\\varepsilon$ power bound with a constant $C_0$. Part (c) concerns duplicate-free lists $\\mathrm{Ds}(X)$ of integers in $\\{1,\\dots,X\\}$, with $hR_X$ the list length and $D_X=\\max(1,X^2)$. These are not fields. The witness of part (c) is stated on $1\\le X$, while the family hypothesis of `usb_witness_closes_class_groups` is stated on the indices with $0<h$ and $1\\le D$; the instance-level restriction is not a Coq theorem here.",
   "expansion": {
     "scope": true,
     "areas": [
@@ -16,8 +16,9 @@
       "Coq formalization"
     ],
     "items": [
-      "(a) Add number fields with class number, regulator and discriminant; class_groups_pinpoint (P115a_ArithmeticPinpoints.v:94) takes abstract hR_of and D_of.",
-      "(b) Discharge the DomainAffineWitness family hypothesis of usb_witness_closes_class_groups (P120c_UniversalWitness_BombieriLangToMordell.v:104-107)."
+      "(a) Add number fields with class number, regulator and discriminant; `class_groups_pinpoint` (P115a_ArithmeticPinpoints.v:94) takes abstract `hR_of` and `D_of`.",
+      "(b) Discharge the DomainAffineWitness family hypothesis of `usb_witness_closes_class_groups` (P120c_UniversalWitness_BombieriLangToMordell.v:102-107).",
+      "(c) Prove in Coq that the witness of part (c) (P120f_ConcreteCylinderCarriers.v:112) restricts to the admissible set $0<hR$, $1\\le D$ of `usb_witness_closes_class_groups`; the restriction is pointwise in `DomainAffineWitness` (P120_UniversalSolverWitness.v:87-91) but no Coq lemma states it for this instance."
     ]
   },
   "modules": [
@@ -92,7 +93,7 @@
       "band": 2,
       "label": "Discriminant-count witness",
       "coq": "P120f_ConcreteCylinderCarriers.cyl_quad_number_field_pell_and_abc_witness",
-      "explain": "Part (c): for every family $\\mathrm{Ds}$ of lists with no duplicates and entries in $[1,X]$, with $h_X$ the length and $D_X=\\max(1,X^2)$, a DomainAffineWitness holds for `class_groups_usb` with constant $C_0=1$ on $X\\ge1$, and $h_X\\le D_X^{1/2+\\varepsilon}$ for $X\\ge1$.",
+      "explain": "Part (c): for every family $\\mathrm{Ds}$ of lists with no duplicates and entries in $[1,X]$, with $hR_X$ the length and $D_X=\\max(1,X^2)$, a DomainAffineWitness holds for `class_groups_usb` with constant $C_0=1$ on $X\\ge1$, and $hR_X\\le D_X^{1/2+\\varepsilon}$ for $X\\ge1$. It does not conclude `class_groups_pinpoint`.",
       "deps": [
         "N5",
         "N6",
@@ -114,7 +115,7 @@
       "band": 2,
       "label": "Witness family closes the pinpoint",
       "coq": "P120c_UniversalWitness_BombieriLangToMordell.usb_witness_closes_class_groups",
-      "explain": "If for each $\\varepsilon>0$ some $C_0>0$ gives a DomainAffineWitness for `class_groups_usb` on the indices with $h>0$ and $D\\ge1$, then `class_groups_pinpoint` holds, together with the power bound.",
+      "explain": "If for each $\\varepsilon>0$ some $C_0>0$ gives a DomainAffineWitness for `class_groups_usb` on the indices with $hR>0$ and $D\\ge1$, then `class_groups_pinpoint` holds, together with the power bound. This is a conditional theorem; it takes the family as hypothesis.",
       "deps": [
         "N3",
         "N4",
@@ -163,7 +164,7 @@
       "node": "N4",
       "statement": "Suppose that for every $\\varepsilon>0$ there is $C_0>0$ with $h_k\\le C_0 D_k^{1/2+\\varepsilon}$ for all $k$ with $h_k>0$ and $D_k\\ge1$. Show that `class_groups_pinpoint h D` holds.",
       "hint": "Take logarithms and apply exercise 1.1 with $u_1=\\ln h_k$ and $u_2=\\ln D_k$.",
-      "solution": "Fix $\\varepsilon>0$ and the constant $C_0>0$ from the hypothesis. Take $k$ with $h_k>0$ and $D_k\\ge1$. Put $c=1/2+\\varepsilon>0$; then $D_k^{c}=\\exp(c\\ln D_k)$, so $h_k\\le C_0\\exp(c\\ln D_k)$. Taking logarithms gives $\\ln h_k\\le\\ln C_0+c\\ln D_k$. Since $c\\ge-1/2$, exercise 1.1 gives a point of the Brauer-Siegel polyhedron for each such $k$. That is the definition of `class_groups_pinpoint`."
+      "solution": "Fix $\\varepsilon>0$ and the constant $C_0>0$ from the hypothesis. Take $k$ with $h_k>0$ and $D_k\\ge1$. Put $c=1/2+\\varepsilon>0$; then $D_k^{c}=\\exp(c\\ln D_k)$, so $h_k\\le C_0\\exp(c\\ln D_k)$. Taking logarithms gives $\\ln h_k\\le\\ln C_0+c\\ln D_k$. Since $\\varepsilon>0$, the hypothesis $\\varepsilon\\ge-1/2$ of exercise 1.1 holds, so exercise 1.1 gives a point of the Brauer-Siegel polyhedron for each such $k$. That is the definition of `class_groups_pinpoint`."
     },
     {
       "id": "2.2",
@@ -227,6 +228,6 @@
       "solution": "At $X=1$, $h_1=\\mathrm{length}[1,1,1]=3$ and $D_1=\\max(1,1)=1$. Then $D_1^{1/2+\\varepsilon}=1$, and $3\\le1$ is false. The list $[1,1,1]$ has duplicates and is excluded by the hypothesis of part (c), so the bound in part (c) needs that hypothesis."
     }
   ],
-  "literature": "Siegel (1935, Acta Arith. 1:83-86) for quadratic fields and Brauer (1947, Amer. J. Math. 69:243-250) proved $\\log(h_K R_K)/\\log\\sqrt{|D_K|} \\to 1$ as $[K:\\mathbb{Q}]/\\log|D_K| \\to 0$ (ineffective).",
-  "main_node": "N7"
+  "literature": "Siegel (1935, Acta Arith. 1:83-86) and Brauer (1947, Amer. J. Math. 69:243-250) for the Brauer-Siegel theorem $\\log(h_K R_K)/\\log\\sqrt{|D_K|}\\to 1$ along families with $[K:\\mathbb{Q}]=o(\\log|D_K|)$ (ineffective). Not checked against the sources.",
+  "main_node": "N9"
 }

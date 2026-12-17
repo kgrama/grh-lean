@@ -181,7 +181,7 @@
       "band": 3,
       "label": "Chained closures for Zilber-Pink",
       "coq": "P120e_UniversalWitness_ChainedClosures.usb_mordell_uniform_and_zp_chains",
-      "explain": "The third conjunct repeats the witness closure: heights pinpoint, and Zilber-Pink pinpoint under the two extra hypotheses.",
+      "explain": "The third conjunct takes a DomainAffineWitness for each $X$ and gives the heights pinpoint. Under the singleton-special and Northcott hypotheses it also gives the Zilber-Pink pinpoint.",
       "deps": [
         "N1",
         "N6",

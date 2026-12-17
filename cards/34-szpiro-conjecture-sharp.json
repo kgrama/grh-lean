@@ -5,17 +5,18 @@
   "title": "Szpiro conjecture (second entry, same predicate)",
   "cluster": "ABC & Szpiro",
   "classical_statement": "Szpiro's conjecture in the exponent $6+\\varepsilon$ form: for every $\\varepsilon > 0$ there is a constant $C(\\varepsilon)$ such that every elliptic curve E over Q with minimal discriminant $\\Delta(E)$ and conductor N(E) satisfies $|\\Delta(E)| \\le C(\\varepsilon)\\,N(E)^{6+\\varepsilon}$. This is the same statement as card 33. It is open.",
-  "coq_summary": "Part 2 of the shtuka closure `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544) proves `szpiro_sharp_pinpoint` for an arbitrary predicate `is_ec` and for $\\Delta$ and $N_{cond}$ defined from arbitrary shtuka families, with no hypothesis beyond $0<\\ln B$. The pinpoint for the Weierstrass data is reached only from a DomainAffineWitness family or from `abc_conjecture`.",
+  "coq_summary": "Part 2 of the shtuka closure `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, Szpiro conjunct at line 522) proves `szpiro_sharp_pinpoint` for an arbitrary predicate `is_ec` and for $\\Delta$ and $N_{cond}$ defined from arbitrary shtuka families, with no hypothesis beyond $0<\\ln B$. The Weierstrass-data pinpoint is reached from `abc_conjecture` (`abc_implies_weierstrass_szpiro_sharp`, P202n_FrontierCrossClosures.v:77-92) or from a DomainAffineWitness family (P120d_UniversalWitness_AlpogeRemaining.v:214-236).",
   "status": "special-case",
-  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 2) gives `szpiro_sharp_pinpoint` for shtuka-loss $\\Delta$ and $N_{cond}$, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_szpiro_sharp` (P120d_UniversalWitness_AlpogeRemaining.v:214-236) or on `abc_conjecture`.",
-  "gap": "There is no separate sharp predicate: this card uses the same declaration as card 33 (`szpiro_sharp_pinpoint`, P115c_VariantPinpoints.v:177-179), and the engine encodes only the exponent $6+\\varepsilon$. The pinpoint is over an abstract predicate is_ec, not elliptic curves over Q with their conductor. In part 2 of the shtuka closure, $\\Delta$ and $N_{cond}$ are the shtuka-loss functions of arbitrary families (P120e:500-503), an instantiation of the abstract pinpoint. For Weierstrass data the engine uses $\\Delta = 4A^3 + 27B^2$ (not the minimal discriminant) and $N = 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$ (a radical proxy, not the conductor). On the DomainAffineWitness route the affine condition on each admissible E is the pinpoint inequality (usb_affine_witness_log_slope, P120_USW:262-279), so `usb_witness_closes_szpiro_sharp` only reformulates its hypothesis.",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, Szpiro conjunct at line 522) gives `szpiro_sharp_pinpoint` for shtuka-loss $\\Delta$ and $N_{cond}$, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_szpiro_sharp` (P120d_UniversalWitness_AlpogeRemaining.v:214-236) or on `abc_conjecture`.",
+  "gap": "There is no separate sharp predicate: this card uses the same declaration as card 33 (`szpiro_sharp_pinpoint`, P115c_VariantPinpoints.v:177-179), and the engine encodes only the exponent $6+\\varepsilon$. The pinpoint is over an abstract predicate is_ec, not elliptic curves over Q with their conductor. In part 2 of the shtuka closure, $\\Delta$ and $N_{cond}$ are the shtuka-loss functions of arbitrary families (P120e_UniversalWitness_ChainedClosures.v:500-503), an instantiation of the abstract pinpoint. For Weierstrass data the engine uses $\\Delta = 4A^3 + 27B^2$ (not the minimal discriminant) and $N = 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$ (a radical proxy, not the conductor). On the DomainAffineWitness route the affine condition on each admissible E is the pinpoint inequality (usb_affine_witness_log_slope, P120_UniversalSolverWitness.v:262-279), so `usb_witness_closes_szpiro_sharp` only reformulates its hypothesis.",
   "modules": [
     "P115c_VariantPinpoints",
     "P120_UniversalSolverWitness",
     "P120d_UniversalWitness_AlpogeRemaining",
     "P109_ABC",
     "P111_MordellShafarevich",
-    "P202n_FrontierCrossClosures"
+    "P202n_FrontierCrossClosures",
+    "P120e_UniversalWitness_ChainedClosures"
   ],
   "bands": [
     "Definitions",
@@ -59,7 +60,7 @@
       "band": 2,
       "label": "Sharp implies weak exponent",
       "coq": "P115c_VariantPinpoints.szpiro_sharp_implies_szpiro_weak",
-      "explain": "If the Szpiro polyhedron has a point for admissible E at exponent $\\varepsilon$ with a constant $C_0$, then the same $C_0$ gives $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon'}$ and a polyhedron point at exponent $\\varepsilon'$, for every $\\varepsilon' \\ge \\varepsilon$.",
+      "explain": "If the Szpiro polyhedron has a point for admissible E at exponent $\\varepsilon$ with a constant $C_0$, then some $C_0 > 0$ gives $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon'}$ and a polyhedron point at exponent $\\varepsilon'$, for every $\\varepsilon' \\ge \\varepsilon$.",
       "deps": [
         "N1",
         "N5",
@@ -162,15 +163,14 @@
     {
       "id": "N15",
       "band": 2,
-      "label": "ABC implies the Weierstrass Szpiro bound",
-      "coq": "P202n_FrontierCrossClosures.abc_implies_weierstrass_szpiro_sharp",
-      "explain": "Under abc_conjecture, and for every E with is_ec E and the gcd condition on $(A(E),B(E))$, the Szpiro pinpoint holds for the Weierstrass data $\\Delta = D(A,B)$ and $N = 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$.",
+      "label": "Shtuka chain gives the Szpiro pinpoint",
+      "coq": "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+      "explain": "The chained closure of P120e, conjunct 2. Its Szpiro conjunct is `szpiro_sharp_pinpoint is_ec Delta N_cond` with `is_ec` arbitrary and the shtuka-loss functions Delta and N_cond for a shtuka family, under the only hypothesis 0 < ln B.",
       "deps": [
+        "N1",
         "N2",
-        "N3",
-        "N5",
-        "N12",
-        "N13"
+        "N8",
+        "N10"
       ]
     },
     {
@@ -306,5 +306,5 @@
     ]
   },
   "literature": "Szpiro (1990, Asterisque 183), Frey (1989), and Masser-Oesterle (1985/1988): modified Szpiro conjecture with exponent $6+\\varepsilon$ on conductor $N_E$.",
-  "main_node": "N11"
+  "main_node": "N15"
 }

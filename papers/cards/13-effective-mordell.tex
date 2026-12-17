@@ -161,7 +161,7 @@ Theorem im_abc_implies_fermat_effective_mordell :
 \end{lstlisting}
 \textbf{N14 Genus trichotomy on int\_\allowbreak{}master.} \texttt{P202b\_\allowbreak{}PlaneCurveGenus.geometric\_\allowbreak{}curve\_\allowbreak{}trichotomy\_\allowbreak{}on\_\allowbreak{}int\_\allowbreak{}master} (\texttt{engine/P202b\_\allowbreak{}PlaneCurveGenus.v}:49; stdlib axioms only). Uses: N1, N3, N8, N10, N11, N12, N15, N16.
 
-The conclusion has three blocks on \texttt{int\_\allowbreak{}master}. The degree 2 (genus 0) block is a Pythagorean identity and uses no hypothesis. Given \texttt{abc\_\allowbreak{}conjecture}, the degree 3 (genus 1) block bounds the \texttt{int\_\allowbreak{}master} pairs with a bounded radical product (via \texttt{im\_\allowbreak{}abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1}). The degree at least 4 block gives the genus at least 2 bound with no hypothesis, and, given \texttt{abc\_\allowbreak{}conjecture}, the uniform Fermat ceiling.
+The theorem takes \texttt{abc\_\allowbreak{}conjecture} as its hypothesis (P202b\_\allowbreak{}PlaneCurveGenus.v:49). Its degree 2 clause is a Pythagorean identity, and its degree 4 genus clause is $2 \le$ genus; neither clause mentions the ABC premise. The degree 3 clause bounds the \texttt{int\_\allowbreak{}master} pairs with a bounded radical product (via \texttt{im\_\allowbreak{}abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1}), and the last clause gives the uniform Fermat ceiling.
 \begin{lstlisting}
 Theorem geometric_curve_trichotomy_on_int_master :
   abc_conjecture ->
@@ -188,7 +188,7 @@ Theorem geometric_curve_trichotomy_on_int_master :
 \end{lstlisting}
 \textbf{N15 Shafarevich-type bound from ABC (genus 1 block).} \texttt{P201c\_\allowbreak{}IntMasterMordell.im\_\allowbreak{}abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1} (\texttt{engine/P201c\_\allowbreak{}IntMasterMordell.v}:29; stdlib axioms only). Uses: N1, N3.
 
-Given \texttt{abc\_\allowbreak{}conjecture}, for every $R_0 \ge 1$ there is $M > 0$ such that \texttt{int\_\allowbreak{}master} pairs $m_A, m_B$ with coprimality and a radical product at most $R_0$ satisfy $m_A, m_B \le M$.
+Given \texttt{abc\_\allowbreak{}conjecture}, for every $R_0 \ge 1$ there is $M > 0$ such that \texttt{int\_\allowbreak{}master} pairs $m_A, m_B$ with $\gcd(4m_A^3, 27m_B^2) = 1$ and $\mathrm{rad}(m_A)\,\mathrm{rad}(m_B)\,\mathrm{rad}(\mathrm{disc}) \le R_0$ satisfy $m_A, m_B \le M$.
 \begin{lstlisting}
 Theorem im_abc_implies_shafarevich_g1 :
   abc_conjecture ->
@@ -216,7 +216,7 @@ Show that $\mathrm{rad}(n) \le n$ for every $n \ge 1$.
 
 \emph{Hint.} Every prime in the radical divides $n$, and the distinct primes multiply to a divisor of $n$.
 
-\emph{Solution.} The primes in the radical are distinct and each divides $n$. Distinct primes are pairwise coprime, so their product divides $n$. This product is $\mathrm{rad}(n)$, and a positive divisor of $n \ge 1$ is at most $n$. The Coq proof uses \texttt{rad\_\allowbreak{}divides} and \texttt{Nat.divide\_\allowbreak{}pos\_\allowbreak{}le}.
+\emph{Solution.} The primes in the radical are distinct and each divides $n$. Distinct primes are pairwise coprime, so their product divides $n$. This product is $\mathrm{rad}(n)$, and a positive divisor of $n \ge 1$ is at most $n$.
 
 \paragraph{1.3 Exponent ceiling from ABC.} {\small (Coq: \texttt{P111\_\allowbreak{}MordellShafarevich.abc\_\allowbreak{}fermat\_\allowbreak{}power\_\allowbreak{}ceiling})}
 

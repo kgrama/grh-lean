@@ -18,17 +18,17 @@
 
 \section*{Classical statement}
 A smooth hypersurface of degree $d$ in $\mathbb{P}^{n+1}$ has canonical bundle $\mathcal{O}(d-n-2)$ by adjunction. Hence it is of general type exactly when $d \ge n+3$. The Bombieri-Lang conjecture then applies to these hypersurfaces.
-\paragraph{Literature.} Hartshorne (1977, Algebraic Geometry, Ch. II.8) adjunction gives $K_X \cong \mathcal{O}_X(d-n-2)$ for a smooth degree-$d$ hypersurface $X \subset \mathbb{P}^{n+1}$ ($n \ge 1$), which is of general type iff $d \ge n+3$.
+\paragraph{Literature.} Adjunction for a smooth hypersurface $X \subset \mathbb{P}^{n+1}$ of degree $d$ gives $K_X \cong \mathcal{O}_X(d-n-2)$, a standard textbook fact (e.g. Hartshorne, Algebraic Geometry, 1977, Ch. II). The chapter reference and the general-type criterion $d \ge n+3$ are not checked against the book.
 \section*{What the Coq engine proves}
-The engine defines \texttt{SmoothHypersurface} carrying dimension $n \ge 1$, degree $d$, and the smooth condition (P203\_\allowbreak{}ExplicitCardClosures). It proves \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type H \textless{}-\textgreater{} n + 3 \textless{}= d}, concludes \texttt{smooth\_\allowbreak{}fermat\_\allowbreak{}surface\_\allowbreak{}general\_\allowbreak{}type} for $d \ge 5$, defines \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint}, and derives \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} from \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint}.
+The engine defines \texttt{SmoothHypersurface} as a record with dimension $n \ge 1$ and degree $d$, with no smoothness field (P203\_\allowbreak{}ExplicitCardClosures:197-201). It proves \texttt{hypersurface\_\allowbreak{}degree\_\allowbreak{}threshold}: \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type H} holds iff $n+3 \le d$ (P203:206-210), and \texttt{smooth\_\allowbreak{}fermat\_\allowbreak{}surface\_\allowbreak{}general\_\allowbreak{}type} gives general type for $d \ge 5$ at dimension 2 (P203:212-217). \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (P203:229-246) concludes \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} from the ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} and encoding hypotheses.
 
-Conditional: \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (P203\_\allowbreak{}ExplicitCardClosures) defines \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} on \texttt{SmoothHypersurface} ($n \ge 1$) and proves it assuming the ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint}, while \texttt{smooth\_\allowbreak{}fermat\_\allowbreak{}surface\_\allowbreak{}general\_\allowbreak{}type} unconditionally proves general type for $d \ge 5$ Fermat surfaces.
+Conditional: \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (P203:229-246) concludes \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} only from the ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} hypothesis and the encoding hypotheses (Hgt, Hon, Hprop).
 \paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:229; no axioms).
-\paragraph{Difference from the classical statement.} The implication \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} still takes the ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} as an unproved hypothesis, and \texttt{SmoothHypersurface} stores $n \ge 1$, $d$, and \texttt{hs\_\allowbreak{}smooth : Prop} as record fields rather than constructing the projective scheme and adjunction sheaf.
+\paragraph{Difference from the classical statement.} \texttt{SmoothHypersurface} has no smoothness condition, and no projective scheme or adjunction sheaf is built; the general-type test is the integer $0 < d-n-2$ (P115b:139-140, P203:203-204). The implication takes the ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} as a hypothesis, and the map from hypersurface records to ambient indices as a further hypothesis.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
-\item (a) Add smoothness, the canonical bundle and adjunction for hypersurfaces; hypersurface\_\allowbreak{}canonical\_\allowbreak{}deg (P115b\_\allowbreak{}HigherAGPinpoints.v:139-140) is only the integer d-n-2.
-\item (b) Discharge the ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} hypothesis of \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (P203\_\allowbreak{}ExplicitCardClosures) unconditionally.
+\item (a) Add smoothness, the canonical bundle and adjunction for hypersurfaces; \texttt{hypersurface\_\allowbreak{}canonical\_\allowbreak{}deg} (P115b\_\allowbreak{}HigherAGPinpoints.v:139-140) is only the integer $d-n-2$, and \texttt{SmoothHypersurface} (P203\_\allowbreak{}ExplicitCardClosures.v:197-201) has no smoothness field.
+\item (b) Discharge the ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} hypothesis of \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (P203\_\allowbreak{}ExplicitCardClosures.v:229-246).
 \end{itemize}
 \paragraph{Coq modules.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}, \texttt{P120\_\allowbreak{}UniversalSolverWitness.v}, \texttt{P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v}, \texttt{P00S\_\allowbreak{}ProjCylinder.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
@@ -40,9 +40,9 @@ The integer $d-n-2$, the degree of the canonical bundle of a degree $d$ hypersur
 Definition hypersurface_canonical_deg (d n : nat) : Z :=
   (Z.of_nat d - Z.of_nat n - 2)%Z.
 \end{lstlisting}
-\textbf{N3 Hypersurface height-ceiling solver base.} \texttt{P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.hypersurface\_\allowbreak{}usb} (\texttt{engine/P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v}:68; stdlib axioms only). Uses: none.
+\textbf{N3 Hypersurface solver base.} \texttt{P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.hypersurface\_\allowbreak{}usb} (\texttt{engine/P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v}:68; stdlib axioms only). Uses: none.
 
-A solver base with numerator the constant $n+3$ and denominator the guarded value of $d$.
+The solver base \texttt{hypersurface\_\allowbreak{}usb n} (P120c\_\allowbreak{}UniversalWitness\_\allowbreak{}BombieriLangToMordell.v:68-74) with numerator the constant $\mathrm{INR}(n+3)$ and denominator \texttt{pos\_\allowbreak{}guard} of $\mathrm{INR}(d)$.
 \begin{lstlisting}
 Definition hypersurface_usb (n : nat) : UniversalSolverBase :=
   mk_std_usb
@@ -76,9 +76,9 @@ The predicate that the canonical slope $d-k-1$ is positive. It is the engine's o
 Definition is_general_type_hypersurface (d k : nat) : Prop :=
   (0 < canonical_slope d k)%Z.
 \end{lstlisting}
-\textbf{N11 Smooth hypersurface record (n \textgreater{}= 1).} \texttt{P203\_\allowbreak{}ExplicitCardClosures.SmoothHypersurface} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:197; no axioms). Uses: none.
+\textbf{N11 Hypersurface record (n \textgreater{}= 1).} \texttt{P203\_\allowbreak{}ExplicitCardClosures.SmoothHypersurface} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:197; no axioms). Uses: none.
 
-Record packaging dimension \texttt{hs\_\allowbreak{}dim} ($\ge 1$), degree \texttt{hs\_\allowbreak{}deg}, and smoothness \texttt{hs\_\allowbreak{}smooth}, excluding the degenerate $n=0$ case.
+Record with fields \texttt{hs\_\allowbreak{}dim} $n$ (with \texttt{hs\_\allowbreak{}dim\_\allowbreak{}pos}: $1 \le n$) and \texttt{hs\_\allowbreak{}deg} $d$. It has no smoothness field.
 \begin{lstlisting}
 Record SmoothHypersurface := mk_smooth_hypersurface {
   hs_dim : nat;
@@ -86,16 +86,16 @@ Record SmoothHypersurface := mk_smooth_hypersurface {
   hs_dim_pos : (1 <= hs_dim)%nat
 }.
 \end{lstlisting}
-\textbf{N12 General-type predicate on SmoothHypersurface.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:203; no axioms). Uses: N1, N11.
+\textbf{N12 General-type predicate on hypersurface records.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:203; no axioms). Uses: N1, N11.
 
-A smooth hypersurface $H$ is of general type when \texttt{0 \textless{} hypersurface\_\allowbreak{}canonical\_\allowbreak{}deg (hs\_\allowbreak{}deg H) (hs\_\allowbreak{}dim H)} and \texttt{hs\_\allowbreak{}smooth H}.
+A record $H$ is of general type when $0 < d-n-2$ as an integer, where $n$ is \texttt{hs\_\allowbreak{}dim H} and $d$ is \texttt{hs\_\allowbreak{}deg H}.
 \begin{lstlisting}
 Definition hypersurface_is_general_type (H : SmoothHypersurface) : Prop :=
   (0 < hypersurface_canonical_deg (hs_deg H) (hs_dim H))%Z.
 \end{lstlisting}
-\textbf{N15 Bombieri-Lang pinpoint on SmoothHypersurface.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:219; no axioms). Uses: N12.
+\textbf{N15 Bombieri-Lang pinpoint on hypersurface records.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:219; no axioms). Uses: N12.
 
-Every \texttt{SmoothHypersurface} of general type admits a proper exceptional locus leaving only finitely many listed points outside it.
+Every hypersurface record of general type admits a proper exceptional locus \texttt{in\_\allowbreak{}Z} and a finite list \texttt{exc} containing every point of $H$ outside \texttt{in\_\allowbreak{}Z}.
 \begin{lstlisting}
 Definition bombieri_lang_hypersurface_pinpoint {Pt : Type}
   (on_H : SmoothHypersurface -> Pt -> Prop)
@@ -138,7 +138,7 @@ Theorem general_type_iff_deg_ge : forall d k,
 \end{lstlisting}
 \textbf{N13 General-type threshold n+3 \textless{}= d.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.hypersurface\_\allowbreak{}degree\_\allowbreak{}threshold} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:206; no axioms). Uses: N2, N12.
 
-If \texttt{hs\_\allowbreak{}smooth H}, then \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type H} iff \texttt{hs\_\allowbreak{}dim H + 3 \textless{}= hs\_\allowbreak{}deg H}.
+\texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type H} holds if and only if \texttt{hs\_\allowbreak{}dim H + 3 \textless{}= hs\_\allowbreak{}deg H}.
 \begin{lstlisting}
 Theorem hypersurface_degree_threshold : forall H : SmoothHypersurface,
   hypersurface_is_general_type H <-> (hs_dim H + 3 <= hs_deg H)%nat.
@@ -153,17 +153,17 @@ Theorem usb_bombieri_lang_hypersurface_witness :
   DomainAffineWitness (hypersurface_usb n) (fun d => (n + 3 <= d)%nat) /\
   (forall d : nat, (n + 3 <= d)%nat <-> (0 < hypersurface_canonical_deg d n)%Z).
 \end{lstlisting}
-\textbf{N14 Smooth Fermat surface is general type (d \textgreater{}= 5).} \texttt{P203\_\allowbreak{}ExplicitCardClosures.smooth\_\allowbreak{}fermat\_\allowbreak{}surface\_\allowbreak{}general\_\allowbreak{}type} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:212; no axioms). Uses: N11, N13.
+\textbf{N14 Degree-d surface record is general type (d \textgreater{}= 5).} \texttt{P203\_\allowbreak{}ExplicitCardClosures.smooth\_\allowbreak{}fermat\_\allowbreak{}surface\_\allowbreak{}general\_\allowbreak{}type} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:212; no axioms). Uses: N11, N13.
 
-For every degree $d \ge 5$, the smooth degree-$d$ surface ($n=2$) in $\mathbb{P}^3$ satisfies \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type}.
+For every $d \ge 5$, the record with \texttt{hs\_\allowbreak{}dim} $= 2$ and \texttt{hs\_\allowbreak{}deg} $= d$ satisfies \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type}. The statement has no smoothness or Fermat content.
 \begin{lstlisting}
 Theorem smooth_fermat_surface_general_type : forall d : nat,
   (5 <= d)%nat ->
   hypersurface_is_general_type (mk_smooth_hypersurface 2%nat d ltac:(lia)).
 \end{lstlisting}
-\textbf{N16 Bombieri-Lang implies hypersurface pinpoint.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:229; no axioms). Uses: N13, N15.
+\textbf{N16 Bombieri-Lang implies hypersurface pinpoint.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:229; no axioms). Uses: N15.
 
-Specialization theorem: assuming \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint}, \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} holds for all smooth general-type hypersurfaces.
+Specialization theorem: assuming \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} for the ambient family and the encoding hypotheses, \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} holds for all general-type hypersurface records.
 \begin{lstlisting}
 Theorem bombieri_lang_implies_hypersurface :
   forall {Pt : Type}
@@ -250,16 +250,16 @@ Let $n$ be a natural number and \texttt{hypersurface\_\allowbreak{}usb} $n$ the 
 
 Verify that for dimension $n=2$ (\texttt{hs\_\allowbreak{}dim = 2}), the threshold $n+3 \le d$ specializes to $d \ge 5$. Why does \texttt{SmoothHypersurface} require $n \ge 1$?
 
-\emph{Hint.} Substitute $n=2$ into \texttt{hypersurface\_\allowbreak{}degree\_\allowbreak{}threshold} and check $n=0$ in $d-n-2$.
+\emph{Hint.} Substitute $n=2$ into the threshold, and read the field \texttt{hs\_\allowbreak{}dim\_\allowbreak{}pos} of \texttt{SmoothHypersurface}.
 
-\emph{Solution.} Setting \texttt{hs\_\allowbreak{}dim = 2} turns \texttt{hs\_\allowbreak{}dim H + 3 \textless{}= hs\_\allowbreak{}deg H} into $5 \le d$. Requiring $n \ge 1$ prevents $0$-dimensional degree-$d$ zero-loci in $\mathbb{P}^1$ ($d \ge 3$) from being misclassified.
+\emph{Solution.} Setting \texttt{hs\_\allowbreak{}dim H = 2} turns \texttt{hs\_\allowbreak{}dim H + 3 \textless{}= hs\_\allowbreak{}deg H} into $5 \le d$. The record field \texttt{hs\_\allowbreak{}dim\_\allowbreak{}pos} forces $1 \le n$. The Coq source gives no reason for this bound, so the reason is not checked here.
 
 \paragraph{3.4 Deriving the hypersurface pinpoint from Bombieri-Lang.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint})}
 
 Explain how \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}implies\_\allowbreak{}hypersurface} discharges \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint} from \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint}.
 
-\emph{Hint.} Instantiate the general-type predicate of \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} with \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type}.
+\emph{Hint.} Instantiate the ambient family at \texttt{encode H}, not with \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type}.
 
-\emph{Solution.} Instantiating \texttt{is\_\allowbreak{}gt} in \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} with \texttt{hypersurface\_\allowbreak{}is\_\allowbreak{}general\_\allowbreak{}type} yields the required proper subset \texttt{in\_\allowbreak{}Z} and finite exception list \texttt{exc} for each smooth general-type hypersurface $H$.
+\emph{Solution.} For a general-type record $H$, the hypothesis Hgt gives \texttt{is\_\allowbreak{}gt (encode H)}. The ambient \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} at index \texttt{encode H} yields a proper \texttt{in\_\allowbreak{}Z} and a finite list \texttt{exc} covering the points of \texttt{encode H} outside \texttt{in\_\allowbreak{}Z}. Hprop transfers properness to \texttt{is\_\allowbreak{}proper\_\allowbreak{}H H}, and Hon transfers membership, so every point of $H$ outside \texttt{in\_\allowbreak{}Z} lies in \texttt{exc}. This is the conclusion of \texttt{bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}pinpoint}.
 
 \end{document}

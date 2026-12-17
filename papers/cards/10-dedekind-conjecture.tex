@@ -18,19 +18,19 @@
 
 \section*{Classical statement}
 For every number field $K$, the Dedekind zeta function $\zeta_K(s)$ continues to an entire function except for a simple pole at $s=1$; equivalently $\zeta_K/\zeta$ is entire. This is open in general, and it is known for $K=\mathbb{Q}$. It follows from Artin holomorphy for nontrivial irreducible representations, since $\zeta_K$ is a product of Artin L-functions.
-\paragraph{Literature.} Dedekind (1873) conjectured $\zeta_K(s)/\zeta_{\mathbb{Q}}(s)$ (and more generally $\zeta_L/\zeta_K$) is entire; Aramata (1931, 1933) and Brauer (1947) proved it when $L/K$ is Galois.
+\paragraph{Literature.} Dedekind (1873) conjectured that $\zeta_L(s)/\zeta_K(s)$ is entire for number fields $K\subset L$. Aramata (1931, 1933) and Brauer (1947) proved holomorphy when $L/K$ is Galois. Not checked against the sources.
 \section*{What the Coq engine proves}
-\texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} proves \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} for every list of primes \texttt{q}, with factors \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord (qleg\_\allowbreak{}cyl q)} that are constantly 0, with no hypothesis. The general statement is reached only from the Artin witnesses (\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind}). Moreover, \texttt{aramata\_\allowbreak{}brauer\_\allowbreak{}galois\_\allowbreak{}quotient} (P204\_\allowbreak{}ClassicalHandSolved, formalizing Thm. 4.3 of \texttt{papers/dedekind-artin.pdf}) closes holomorphy via the Heilbronn cyclic-subgroup identity.
+\texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (P120f\_\allowbreak{}ConcreteCylinderCarriers.v:550-551) has a Dedekind clause, hypothesis-free, for every list of integers; each factor is the constant-zero map \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord} (P120f:542-543), so the instance has no poles. The general statement is concluded by \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:267-273) from a DomainAffineWitness for \texttt{artin\_\allowbreak{}usb} on each factor. \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}factors\_\allowbreak{}re\_\allowbreak{}gt\_\allowbreak{}1} (P108v1\_\allowbreak{}QuadraticDedekindCore.v:359) and \texttt{aramata\_\allowbreak{}brauer\_\allowbreak{}galois\_\allowbreak{}quotient} (P204\_\allowbreak{}ClassicalHandSolved.v:323-329) are separate results; the first covers $\mathrm{Re}\,s>1$ only, and the second is a Galois-quotient implication.
 
-Special case: the Dedekind clause of \texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (P120f\_\allowbreak{}ConcreteCylinderCarriers.v:550-551) proves \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} for every list of primes with no hypothesis, because each factor is the constant-zero pole-order map \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord} (P120f:542-543). The general pinpoint is conditional on the Artin witnesses of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:267-285).
-\paragraph{Deciding Coq declaration.} \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.quad\_\allowbreak{}dedekind\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}factors\_\allowbreak{}re\_\allowbreak{}gt\_\allowbreak{}1} (\texttt{engine/P108v1\_\allowbreak{}QuadraticDedekindCore.v}:359; stdlib axioms only).
+Special case: \texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (P120f\_\allowbreak{}ConcreteCylinderCarriers.v:545-551) concludes \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} with no hypothesis, for lists of the map \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord}, which is the constant $0$ (P120f:542-543). The general pinpoint is conditional: \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:267-273) concludes it from a DomainAffineWitness for \texttt{artin\_\allowbreak{}usb} on each factor.
+\paragraph{Deciding Coq declaration.} \texttt{P120f\_\allowbreak{}ConcreteCylinderCarriers.cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (\texttt{engine/P120f\_\allowbreak{}ConcreteCylinderCarriers.v}:545; stdlib axioms only).
 \paragraph{Hand-solved classical companion.} Dedekind-Artin Zeta and L-Function Holomorphy (Aramata-Brauer) (\texttt{papers/dedekind-artin.pdf}).
-\paragraph{Difference from the classical statement.} No number field, Dedekind zeta function or pole structure is defined in the Coq. The pinpoint concerns an arbitrary list of pole-order maps, and entireness is not proved for any field. The series \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}partial} is a divisor sum of the Legendre symbol, and the Coq does not identify it with the Dedekind zeta function of $\mathbb{Q}(\sqrt p)$. That identification is a standard fact outside the Coq, and it needs the discriminant of $\mathbb{Q}(\sqrt p)$ to be $p$, which holds for $p\equiv1 \pmod 4$. Instantiation: pole orders constantly 0.
+\paragraph{Difference from the classical statement.} No number field, Dedekind zeta function or pole structure is defined in the Coq. The pinpoint concerns an arbitrary list of pole-order maps, and entireness is not proved for any field. The series \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}partial} is a divisor sum of the Legendre symbol, and the Coq does not identify it with the Dedekind zeta function of $\mathbb{Q}(\sqrt p)$. That identification is a standard fact outside the Coq, and it needs the discriminant of $\mathbb{Q}(\sqrt p)$ to be $p$, which holds for $p\equiv1 \pmod 4$. The only hypothesis-free instance is the list of constantly-zero pole orders.
 \paragraph{Scope for specialist expansion.} Areas: analytic number theory, Coq formalization.
 \begin{itemize}
-\item (a) Add Dedekind zeta functions of number fields; dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint (P115a\_\allowbreak{}ArithmeticPinpoints.v:43) takes an arbitrary list of maps.
-\item (a) Prove that quad\_\allowbreak{}dedekind\_\allowbreak{}partial (P108v1\_\allowbreak{}QuadraticDedekindCore.v:259-260) is the Dedekind zeta factor of $\mathbb{Q}(\sqrt p)$ for $p\equiv 1 \pmod 4$, where the discriminant is $p$.
-\item (b) Discharge the Forall DomainAffineWitness hypothesis of usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:271-273).
+\item (a) Add Dedekind zeta functions of number fields; \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} (P115a\_\allowbreak{}ArithmeticPinpoints.v:43) takes an arbitrary list of maps.
+\item (a) Prove that \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}partial} (P108v1\_\allowbreak{}QuadraticDedekindCore.v:259-260) is the Dedekind zeta factor of $\mathbb{Q}(\sqrt p)$ for $p\equiv 1 \pmod 4$, where the discriminant is $p$.
+\item (b) Discharge the Forall DomainAffineWitness hypothesis of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:271-273) for nonconstant pole orders.
 \end{itemize}
 \paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}, \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}, \texttt{P108u\_\allowbreak{}EisensteinDedekindZetaErh.v}, \texttt{P108u1\_\allowbreak{}EisensteinChi3Core.v}, \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.v}, \texttt{N14\_\allowbreak{}DivisorConvLine.v}, \texttt{P204\_\allowbreak{}ClassicalHandSolved.v}
 \section*{Dependency chain}
@@ -59,7 +59,7 @@ Lemma div_conv_qleg_1 : forall p,
 \end{lstlisting}
 \textbf{N10 Artin solver base.} \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.artin\_\allowbreak{}usb} (\texttt{engine/P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}:259; stdlib axioms only). Uses: none.
 
-Domain $\mathbb{R}\times\mathbb{R}$ with numerator $P(s)=\mathrm{INR}(\mathrm{pole\_ord}(s))$ and constant denominator $Q=1/2$.
+Domain $\mathbb{R}\times\mathbb{R}$ with numerator $P(s)=\mathrm{INR}(\mathrm{pole\_ord}(s))$ and denominator $Q=\mathrm{pos\_guard}(1/2)$, a constant.
 \begin{lstlisting}
 Definition artin_usb (pole_ord : (R * R) -> nat) : UniversalSolverBase :=
   mk_std_usb
@@ -129,7 +129,7 @@ Definition eis_dedekind_coeff (n : nat) : Z := div_conv_qleg 3%Z n.
 \end{lstlisting}
 \textbf{N11 Aramata-Brauer Galois quotient (Heilbronn identity).} \texttt{P204\_\allowbreak{}ClassicalHandSolved.aramata\_\allowbreak{}brauer\_\allowbreak{}galois\_\allowbreak{}quotient} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:323; stdlib axioms only). Uses: N2.
 
-Formalizes Thm. 4.3 of \texttt{papers/dedekind-artin.pdf}: if $|G|\,q_{\mathrm{ord}}(s) = \sum n_C\,\mathrm{cyc\_ord}_C(s)$ ($|G| \ge 1$, $n_C \ge 0$) and cyclic quotients are entire, then $q_{\mathrm{ord}}$ satisfies \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint}.
+Formalizes the Heilbronn identity of Thm. 4.3 of \texttt{papers/dedekind-artin.pdf}, as cited in the Coq comment (P204\_\allowbreak{}ClassicalHandSolved.v:320-322; the PDF is not read). If $1\le|G|$ and $|G|\,q_{\mathrm{ord}}(s)=\sum n_C\,\mathrm{cyc\_ord}_C(s)$ for all $s\ne(1,0)$, with $n_C\in\mathbb{N}$, and each cyclic factor satisfies \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint}, then $q_{\mathrm{ord}}$ satisfies \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint}.
 \begin{lstlisting}
 Theorem aramata_brauer_galois_quotient :
   forall (G_order : nat) (q_ord : (R * R) -> nat)
@@ -138,6 +138,42 @@ Theorem aramata_brauer_galois_quotient :
   (forall s : R * R, s <> (1, 0)%R -> G_order * q_ord s = sum_weighted_nat cyc_factors s) ->
   Forall (fun wf => artin_holomorphy_pinpoint (snd wf)) cyc_factors ->
   artin_holomorphy_pinpoint q_ord.
+\end{lstlisting}
+\textbf{N12 Constant-zero Dedekind instance.} \texttt{P120f\_\allowbreak{}ConcreteCylinderCarriers.cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (\texttt{engine/P120f\_\allowbreak{}ConcreteCylinderCarriers.v}:545; stdlib axioms only). Uses: N1.
+
+Second conjunct, with no hypothesis: for every list of integers \texttt{ps} and every $N$, \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} holds for the list of maps \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord (qleg\_\allowbreak{}cyl q) N}. Each such map is the constant $0$ (P120f\_\allowbreak{}ConcreteCylinderCarriers.v:542-543), so every factor has pole order $0$ everywhere.
+\begin{lstlisting}
+Theorem cyl_dirichlet_artin_concrete_l_witness :
+  (* (a) Entire Dirichlet polynomial cylinder characters give unconditional artin_usb & dedekind witnesses *)
+  (forall (chi : nat -> cyl_val) (N : nat),
+     DomainAffineWitness (artin_usb (dirichlet_partial_pole_ord chi N)) (fun s => s <> (1, 0)) /\
+     artin_holomorphy_pinpoint (dirichlet_partial_pole_ord chi N)) /\
+  (forall (ps : list Z) (N : nat),
+     dedekind_conjecture_pinpoint (map (fun q => dirichlet_partial_pole_ord (qleg_cyl q) N) ps)) /\
+  (* (b) Concrete unconditional Re(s) > 1 Abel ray & chi_5 Euler sieve witnesses *)
+  ((forall sg : R, 1 < sg ->
+      exists L S_p : R,
+        Un_cv (Rsum_nat (fun k => von_mangoldt (S k) * radial_decay sg k)) L /\
+        Un_cv (Rsum_nat (radial_decay sg)) S_p /\
+        0 < S_p /\
+        DomainAffineWitness (abel_ray_usb L S_p) (fun u => u = sg)) /\
+   (exists sg_star : R,
+      1 / 2 < sg_star < 1 /\
+      c_is_zero (dirichlet_L_partial (qleg_cyl 5%Z) (sg_star, 0) 3%nat) /\
+      ~ c_is_zero (euler_sieve_denom [3%nat; 2%nat] (qleg_cyl 5%Z) (sg_star, 0)))) /\
+  (* (c) Concrete all-primitive erh_prime_usb witnesses close eta, RH, principal_cyl M, Eisenstein/Quad/Abelian Dedekind L-zeros *)
+  ((forall (W_op : Z) (gs : list Z) (alpha : R),
+      (1 <= W_op)%Z -> gs <> [] ->
+      (forall q : Z, (1 < q)%Z -> exists c_q : R, forall eps : R, 0 < eps ->
+         exists nu lam1 C_S : R, 0 < nu /\ 0 < lam1 /\ 0 < C_S /\
+           DomainAffineWitness (erh_prime_usb q c_q eps nu lam1 C_S) (fun X => (1 <= X)%nat)) ->
+      critical_line_eta /\
+      riemann_hypothesis /\
+      (forall M : nat, (1 <= M)%nat ->
+         (exists phi : nat -> cyl_val, is_primitive_mod 1%nat phi /\
+            forall s L, 0 < fst s -> c_lim (dirichlet_L_partial (principal_cyl M) s) L -> ~ c_is_zero L) \/
+         (forall s L, in_critical_strip s ->
+  (* ... truncated ... *)
 \end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Pinpoint statements}
@@ -184,11 +220,11 @@ Let $f$ be a map from $\mathbb{R}\times\mathbb{R}$ to $\mathbb{N}$ with a Domain
 
 \paragraph{2.4 Heilbronn divisibility and Aramata-Brauer.} {\small (Coq: \texttt{P204\_\allowbreak{}ClassicalHandSolved.aramata\_\allowbreak{}brauer\_\allowbreak{}galois\_\allowbreak{}quotient}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint})}
 
-Explain how \texttt{aramata\_\allowbreak{}brauer\_\allowbreak{}galois\_\allowbreak{}quotient} uses the cyclic-subgroup weighted identity $|G|\,q(s) = \sum n_C\,\mathrm{cyc}_C(s)$ from \texttt{papers/dedekind-artin.pdf} to force $q(s) = 0$ for all $s \ne (1,0)$.
+Explain how \texttt{aramata\_\allowbreak{}brauer\_\allowbreak{}galois\_\allowbreak{}quotient} uses the cyclic-subgroup weighted identity $|G|\,q(s) = \sum n_C\,\mathrm{cyc}_C(s)$ for $s\ne(1,0)$ to force $q(s) = 0$ for all $s \ne (1,0)$.
 
 \emph{Hint.} Use $|G| \ge 1$ and nonnegativity of the right-hand sum.
 
-\emph{Solution.} Each cyclic quotient pole order vanishes off $s=(1,0)$, so \texttt{brauer\_\allowbreak{}monomial\_\allowbreak{}holomorphy} forces the right-hand side to be $0$. Since $|G| \ge 1$, $|G|\,q_{\mathrm{ord}}(s) = 0$ forces $q_{\mathrm{ord}}(s) = 0$.
+\emph{Solution.} Each cyclic factor has zero pole order off $s=(1,0)$ by the Forall hypothesis, so \texttt{brauer\_\allowbreak{}monomial\_\allowbreak{}holomorphy} (P204\_\allowbreak{}ClassicalHandSolved.v:309) gives \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint} for the weighted sum. The identity then gives $|G|\,q_{\mathrm{ord}}(s)=0$ for $s\ne(1,0)$. Since $|G|\ge 1$, $q_{\mathrm{ord}}(s)=0$. The Coq proof body of \texttt{aramata\_\allowbreak{}brauer\_\allowbreak{}galois\_\allowbreak{}quotient} (P204:323-329) was not read; this is the argument as the statement's hypotheses give it.
 
 \subsection*{Part 3. Dirichlet series on Re s \textgreater{} 1}
 \paragraph{3.1 Coefficient at n equal to 1.} {\small (Coq: \texttt{N14\_\allowbreak{}DivisorConvLine.div\_\allowbreak{}conv\_\allowbreak{}qleg\_\allowbreak{}1}, \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.quad\_\allowbreak{}dedekind\_\allowbreak{}partial})}
@@ -213,6 +249,6 @@ Using \texttt{eis\_\allowbreak{}dedekind\_\allowbreak{}coeff n := div\_\allowbre
 
 \emph{Hint.} The divisors of $3$ are $1$ and $3$. Use the value of \texttt{qleg} at $1$ and at a multiple of $3$.
 
-\emph{Solution.} The divisors of $3$ are $1$ and $3$. By \texttt{qleg\_\allowbreak{}1} with $2<3$, $\mathrm{qleg}(3,1)=1$. By the definition of \texttt{qleg} (N12\_\allowbreak{}QuadraticLine.v:354-359), $\mathrm{qleg}(3,3)=0$ because $3 \bmod 3=0$. So $\mathrm{eis\_dedekind\_coeff}(3)=1+0=1$.
+\emph{Solution.} The divisors of $3$ are $1$ and $3$ (\texttt{divisors} at N14\_\allowbreak{}DivisorConvLine.v:77-78). By \texttt{qleg\_\allowbreak{}1} with $2<3$, $\mathrm{qleg}(3,1)=1$. By the definition of \texttt{qleg} (N12\_\allowbreak{}QuadraticLine.v:354-359), $\mathrm{qleg}(3,3)=0$ because $3 \bmod 3=0$. So $\mathrm{eis\_dedekind\_coeff}(3)=1+0=1$.
 
 \end{document}

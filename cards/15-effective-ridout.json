@@ -226,9 +226,9 @@
         "P115c_VariantPinpoints.ridout_pinpoint_iff"
       ],
       "node": "N9",
-      "statement": "Let $C>0$, let $q\\ge1$ be an integer, and let $0\\le\\varepsilon\\le\\varepsilon'$. Show $C/q^{1+\\varepsilon'}\\le C/q^{1+\\varepsilon}$. Deduce that if $C/q^{1+\\varepsilon}\\le d$ then $C/q^{1+\\varepsilon'}\\le d$.",
-      "hint": "Compare $(1+\\varepsilon')\\ln q$ with $(1+\\varepsilon)\\ln q$.",
-      "solution": "Since $\\ln q\\ge0$ and $1+\\varepsilon'\\ge1+\\varepsilon\\ge0$, we have $(1+\\varepsilon')\\ln q\\ge(1+\\varepsilon)\\ln q\\ge0$. Exponentiating, $q^{1+\\varepsilon'}\\ge q^{1+\\varepsilon}>0$. Taking reciprocals and multiplying by $C>0$ reverses the inequality: $C/q^{1+\\varepsilon'}\\le C/q^{1+\\varepsilon}\\le d$."
+      "statement": "Assume `ridout_pinpoint` $\\alpha$ $S$ $C_0$. Let $0 < \\varepsilon \\le \\varepsilon'$, let $q\\ge1$ with $S(q)$, and let $p\\in\\mathbb{Z}$ with $\\alpha\\ne p/q$. Show $C_0(\\varepsilon)/q^{1+\\varepsilon'}\\le|\\alpha-p/q|$.",
+      "hint": "Use the iff at $\\varepsilon$, then compare the two powers of $q$.",
+      "solution": "By `ridout_pinpoint_iff` at $\\varepsilon$, $C_0(\\varepsilon)/q^{1+\\varepsilon}\\le|\\alpha-p/q|$. Since $q\\ge1$ and $\\varepsilon'\\ge\\varepsilon$, $q^{1+\\varepsilon'}\\ge q^{1+\\varepsilon}>0$. Dividing the positive number $C_0(\\varepsilon)$ by the larger power gives a smaller value, so $C_0(\\varepsilon)/q^{1+\\varepsilon'}\\le C_0(\\varepsilon)/q^{1+\\varepsilon}\\le|\\alpha-p/q|$."
     },
     {
       "id": "1.6",

@@ -14,7 +14,7 @@
 \begin{document}
 \sloppy
 {\Large\bfseries Fueter-Polya conjecture on polynomial pairing functions}\\[2pt]
-{\small Card \#22 \textperiodcentered{} Skolem \& Combinatorics \textperiodcentered{} Special case in Coq}
+{\small Card \#22 \textperiodcentered{} Skolem \& Combinatorics \textperiodcentered{} Stated only}
 
 \section*{Classical statement}
 Fueter and Polya (1923) proved that the only quadratic polynomial pairing functions $\mathbb{N}\times\mathbb{N}\to\mathbb{N}$ are the two Cantor polynomials $\frac{(x+y)(x+y+1)}{2}+y$ and $\frac{(x+y)(x+y+1)}{2}+x$. For polynomials of degree at least $3$ (Lew and Rosenberg 1978 ruled out degrees $3$ and $4$), the existence question remains open in general.
@@ -22,8 +22,8 @@ Fueter and Polya (1923) proved that the only quadratic polynomial pairing functi
 \section*{What the Coq engine proves}
 The engine proves that \texttt{cantor\_\allowbreak{}pair} is injective and surjective, hence a bijection $\mathbb{N}\times\mathbb{N}\to\mathbb{N}$ (\texttt{cantor\_\allowbreak{}pair\_\allowbreak{}injective}, \texttt{cantor\_\allowbreak{}pair\_\allowbreak{}surjective}), that the swapped map is a bijection (\texttt{cantor\_\allowbreak{}swap\_\allowbreak{}bijective}), and the identity $2\,\mathrm{cantor\_pair}(x,y)=(x+y)(x+y+1)+2y$ (\texttt{cantor\_\allowbreak{}pair\_\allowbreak{}double}). No declaration states that another polynomial is not a pairing function, so the uniqueness half of the classical statement is absent.
 
-Special case: \texttt{cantor\_\allowbreak{}pair\_\allowbreak{}surjective} (P202g\_\allowbreak{}FueterPolya.v:67) and the injectivity lemma of the same file give the pairing property for the two Cantor polynomials with no hypotheses; \texttt{usb\_\allowbreak{}unconditional\_\allowbreak{}skolem\_\allowbreak{}and\_\allowbreak{}fueter\_\allowbreak{}polya} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:144-163) packs the bijection. The uniqueness claim is not in the engine.
-\paragraph{Deciding Coq declaration.} \texttt{P202j\_\allowbreak{}Alpoge41StructuralCollapse.alpoge41\_\allowbreak{}unconditional\_\allowbreak{}sbp\_\allowbreak{}closures} (\texttt{engine/P202j\_\allowbreak{}Alpoge41StructuralCollapse.v}:170; no axioms).
+Stated only: no declaration proves the classification. \texttt{cantor\_\allowbreak{}pair\_\allowbreak{}surjective} (P202g\_\allowbreak{}FueterPolya.v:67) and \texttt{cantor\_\allowbreak{}pair\_\allowbreak{}injective} give the pairing property for the Cantor polynomial, and \texttt{cantor\_\allowbreak{}swap\_\allowbreak{}bijective} (P202g\_\allowbreak{}FueterPolya.v:83) for its swap, but these are two specific pairings, not the uniqueness claim. \texttt{usb\_\allowbreak{}unconditional\_\allowbreak{}skolem\_\allowbreak{}and\_\allowbreak{}fueter\_\allowbreak{}polya} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:144) packs them with no hypotheses.
+\paragraph{Deciding Coq declaration.} \texttt{P202g\_\allowbreak{}FueterPolya.cantor\_\allowbreak{}swap\_\allowbreak{}bijective} (\texttt{engine/P202g\_\allowbreak{}FueterPolya.v}:83; no axioms).
 \paragraph{Difference from the classical statement.} The engine shows that two specific polynomials are pairing functions. It does not show that no other quadratic polynomial, and no polynomial of degree at least 3, is a pairing function, so the uniqueness statement is not formalized. Instantiation: the two Cantor polynomials only.
 \paragraph{Scope for specialist expansion.} Areas: combinatorics, Coq formalization.
 \begin{itemize}
@@ -81,7 +81,7 @@ Corollary cantor_swap_bijective :
 \subsection*{3. Bundled closures}
 \textbf{N7 Bundled Cantor and sum-product closures.} \texttt{P202j\_\allowbreak{}Alpoge41StructuralCollapse.alpoge41\_\allowbreak{}unconditional\_\allowbreak{}sbp\_\allowbreak{}closures} (\texttt{engine/P202j\_\allowbreak{}Alpoge41StructuralCollapse.v}:170; no axioms). Uses: N4, N5.
 
-A conjunction of closed statements in the Alpoge file. Clause (2) is the injectivity and surjectivity of \texttt{cantor\_\allowbreak{}pair}, next to the Skolem positivity clause, the sum-product clauses for progressions, a hypersurface degree clause (P202j\_\allowbreak{}Alpoge41StructuralCollapse.v:182-183) and a Selmer-cylinder torsion bound (P202j\_\allowbreak{}Alpoge41StructuralCollapse.v:184-189).
+A conjunction of closed statements in the Alpoge file. Clause (2) is the injectivity and surjectivity of \texttt{cantor\_\allowbreak{}pair}, next to the Skolem positivity clause, the sum-product clauses for progressions, a hypersurface degree clause (P202j\_\allowbreak{}Alpoge41StructuralCollapse.v:183) and a Selmer-cylinder torsion bound (P202j\_\allowbreak{}Alpoge41StructuralCollapse.v:185-189).
 \begin{lstlisting}
 Theorem alpoge41_unconditional_sbp_closures :
   (* (1) Rank-2 Skolem positivity over Z *)
@@ -106,7 +106,7 @@ Theorem alpoge41_unconditional_sbp_closures :
 \end{lstlisting}
 \textbf{N8 Four-term relation (different equation).} \texttt{P202g\_\allowbreak{}FueterPolya.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} (\texttt{engine/P202g\_\allowbreak{}FueterPolya.v}:99; no axioms). Uses: none.
 
-A definition, not a theorem: for a natural $n$ (a parameter), the relation $\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,x)+3\,\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,y)=\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,u)+3\,\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,v)$ on integer master states. It is not a pairing function, and no declaration in the engine uses it. It is listed to mark the gap with card 23.
+A definition, not a theorem: for a natural $n$ (a parameter), the relation $\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,x)+3\,\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,y)=\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,u)+3\,\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,v)$ on integer master states. It is not a pairing function. It is used only by the card 23 declarations in \texttt{P203\_\allowbreak{}ExplicitCardClosures}, not by any pairing result.
 \begin{lstlisting}
 Definition im_fueter_polya_4term (n : nat) (mx my mu mv : int_master) : Prop :=
   im_n (im_euler_pow n mx) + 3 * im_n (im_euler_pow n my) =

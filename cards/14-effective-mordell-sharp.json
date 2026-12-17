@@ -150,7 +150,7 @@
       "band": 2,
       "label": "Chained closures for Mordell",
       "coq": "P120e_UniversalWitness_ChainedClosures.usb_mordell_uniform_and_zp_chains",
-      "explain": "Under the same hypotheses as N11, the first conjunct is the sharp pinpoint, the second the Faltings pinpoint and the third `sharp_mordell_pinpoint`, which allows an exceptional list of length at most $N_0$. The Coq conjunction has two further parts on uniform counts and Zilber-Pink that this card does not use.",
+      "explain": "Its hypotheses are those of N11: $c_1(g) > 0$ and one witness per curve. The first conjunct is the sharp pinpoint, the second the Faltings pinpoint, and the third `sharp_mordell_pinpoint` (P120e_UniversalWitness_ChainedClosures.v:376-378). The second and third parts of the conjunction (uniform counts, Zilber-Pink) have their own hypotheses (P120e:379-392) and this card does not use them.",
       "deps": [
         "N5",
         "N6",
@@ -254,7 +254,7 @@
       "node": "N12",
       "statement": "Assume the sharp pinpoint. Put $B(C) = c_1(\\mathrm{genus}\\,C)\\,h_F(C) + c_2(\\mathrm{genus}\\,C)$. Show that $h(P) \\le B(C)$ for every $C$ of genus at least 2 and every $P$ on $C$.",
       "hint": "This is exercise 2.1 with $B$ read off the bound.",
-      "solution": "By exercise 2.1 each $P$ on $C$ of genus $g \\ge 2$ satisfies $h(P) \\le c_1(g)\\,h_F(C) + c_2(g) = B(C)$. The Coq proof does the same with `effective_mordell_sharp_pinpoint_iff` and `effective_faltings_pinpoint_iff_bound`."
+      "solution": "By exercise 2.1 each $P$ on $C$ of genus $g \\ge 2$ satisfies $h(P) \\le c_1(g)\\,h_F(C) + c_2(g) = B(C)$."
     },
     {
       "id": "2.3",
@@ -306,5 +306,5 @@
     ]
   },
   "literature": "Vojta (1991, Ann. of Math. 133), Faltings (1991), and Elkies (1991): effective Mordell height bounds are expected to be linear in the Faltings height $h_F(C)$ with constants $c_1(g), c_2(g)$.",
-  "main_node": "N11"
+  "main_node": "N14"
 }

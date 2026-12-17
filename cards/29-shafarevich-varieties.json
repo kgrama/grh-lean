@@ -5,10 +5,10 @@
   "title": "Shafarevich varieties",
   "cluster": "Bombieri-Lang & Vojta",
   "classical_statement": "Fix a number field $K$ and a finite set $S$ of places of $K$. The Shafarevich conjecture for abelian varieties says that there are only finitely many isomorphism classes of abelian varieties over $K$ of given dimension and polarization degree with good reduction outside $S$. Faltings proved this in 1983. The analogous statement for the higher-dimensional classes of varieties in this cluster is open.",
-  "coq_summary": "`P111_MordellShafarevich` proves `abc_implies_shafarevich_g1_bounded` for short Weierstrass pairs under `abc_conjecture`, and `P203_ExplicitCardClosures` closes `shafarevich_varieties_pinpoint` directly in two settings: `bounded_index_implies_shafarevich_varieties` (from any computable index ceiling $B(S,d)$) and `abc_implies_shafarevich_varieties_g1` (explicit finite-list Shafarevich finiteness for `weierstrass_good_outside` under ABC).",
+  "coq_summary": "`P111_MordellShafarevich` proves `abc_implies_shafarevich_g1_bounded` for short Weierstrass pairs under `abc_conjecture`, and `P203_ExplicitCardClosures` closes `shafarevich_varieties_pinpoint` directly in two settings: `bounded_index_implies_shafarevich_varieties` (from an index ceiling $B(S,d)$ on the codes, taken as a hypothesis) and `abc_implies_shafarevich_varieties_g1` (explicit finite-list Shafarevich finiteness for `weierstrass_good_outside` under ABC).",
   "status": "conditional",
-  "status_note": "Conditional: `bounded_index_implies_shafarevich_varieties` proves `shafarevich_varieties_pinpoint` unconditionally from an index ceiling $B(S,d)$, and `abc_implies_shafarevich_varieties_g1` (P203_ExplicitCardClosures) closes `shafarevich_varieties_pinpoint weierstrass_good_outside` under `abc_conjecture`.",
-  "gap": "The explicit finite-list closure `abc_implies_shafarevich_varieties_g1` assumes `abc_conjecture` and encodes genus-$1$ short Weierstrass pairs $(A,B)$ via `weierstrass_good_outside` rather than isomorphism classes of higher-dimensional abelian varieties over arbitrary number fields.",
+  "status_note": "Conditional: `bounded_index_implies_shafarevich_varieties` proves `shafarevich_varieties_pinpoint` from an index ceiling $B(S,d)$, which is a hypothesis of that theorem, and `abc_implies_shafarevich_varieties_g1` (P203_ExplicitCardClosures) closes `shafarevich_varieties_pinpoint weierstrass_good_outside` under `abc_conjecture`.",
+  "gap": "The explicit finite-list closure `abc_implies_shafarevich_varieties_g1` assumes `abc_conjecture` and encodes genus-$1$ short Weierstrass pairs $(A,B)$ via `weierstrass_good_outside` rather than isomorphism classes of higher-dimensional abelian varieties over arbitrary number fields. Only $d=1$ is covered, and the code is `cantor_pair A B`, not an isomorphism class. The predicate is a radical bound $\\mathrm{rad}A\\,\\mathrm{rad}B\\,\\mathrm{rad}D \\le \\prod S$ with no curve or reduction data.",
   "modules": [
     "P115b_HigherAGPinpoints",
     "P111_MordellShafarevich",
@@ -157,7 +157,7 @@
       "band": 1,
       "label": "Short Weierstrass good reduction outside S",
       "coq": "P203_ExplicitCardClosures.weierstrass_good_outside",
-      "explain": "Concrete genus-1 reduction predicate requiring $A,B \\ge 1$, $\\gcd(4A^3,27B^2)=1$, and $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(4A^3+27B^2)$ bounded by $S$.",
+      "explain": "Concrete genus-1 predicate: $d=1$ and $\\mathrm{code}=\\mathrm{cantor\\_pair}\\,A\\,B$ for some $A,B \\ge 1$ with $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(4A^3+27B^2) \\le \\prod S$, where $\\prod S$ is `fold_right Nat.mul 1 S`.",
       "deps": [
         "N2"
       ]
@@ -167,7 +167,7 @@
       "band": 2,
       "label": "Bounded index implies Shafarevich pinpoint",
       "coq": "P203_ExplicitCardClosures.bounded_index_implies_shafarevich_varieties",
-      "explain": "General closure: any height/index bound `V <= B S d` on `good_outside S d V` directly proves `shafarevich_varieties_pinpoint good_outside`.",
+      "explain": "General closure: a bound `V <= B S d` on every code with `good_outside S d V`, taken as a hypothesis, proves `shafarevich_varieties_pinpoint good_outside`.",
       "deps": [
         "N1"
       ]
@@ -317,7 +317,7 @@
       "node": "N16",
       "statement": "Why does `abc_implies_shafarevich_varieties_g1` satisfy `shafarevich_varieties_pinpoint weierstrass_good_outside` under `abc_conjecture`?",
       "hint": "Apply `abc_implies_shafarevich_g1_bounded` at a radical ceiling determined by $S$, then apply `bounded_index_implies_shafarevich_varieties`.",
-      "solution": "For any $S$, ABC gives $M$ with $A,B \\le M$, so the Cantor pairing code of $(A,B)$ is bounded by $(2M+2)^2$, enabling `bounded_index_implies_shafarevich_varieties`."
+      "solution": "For a given $S$, `abc_implies_shafarevich_g1_bounded` is applied at $R_0=\\max(1,\\prod S)$, with $\\prod S$ the value of `fold_right Nat.mul 1 S`. It gives $M$ with $A,B\\le M$. Put $K=\\mathrm{Z.to\\_nat}(\\mathrm{up}\\,M)$, so $K\\ge M$, $A,B\\le K$, and the code `cantor_pair A B` is at most `cantor_pair K K`. The list `seq 0 (S (cantor_pair K K))` then witnesses the pinpoint, as in `bounded_index_implies_shafarevich_varieties`. The code is a Cantor pairing, not an isomorphism class."
     }
   ],
   "expansion": {
@@ -330,6 +330,6 @@
       "Replace the abstract `good_outside` of `shafarevich_varieties_pinpoint` (P115b_HigherAGPinpoints.v:221-225) by abelian varieties over a number field with good reduction outside a finite set of places."
     ]
   },
-  "literature": "Shafarevich (1962) and Faltings (1983, Invent. Math. 73) proved finiteness of abelian varieties of fixed dimension over $K$ with good reduction outside $S$; higher-dimensional generalizations remain open in general.",
+  "literature": "Faltings (1983, Invent. Math. 73) proved the Shafarevich conjecture for abelian varieties: finiteness of isomorphism classes of abelian varieties of fixed dimension and polarization degree over $K$ with good reduction outside $S$. The conjecture is due to Shafarevich; the 1962 date is Unverified. Higher-dimensional generalizations remain open in general.",
   "main_node": "N16"
 }

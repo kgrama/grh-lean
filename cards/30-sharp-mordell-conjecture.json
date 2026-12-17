@@ -7,8 +7,8 @@
   "classical_statement": "Let $K$ be a number field and $C$ a smooth projective curve of genus $g \\ge 2$ over $K$, with Faltings height $h_F(C)$. The sharp form predicted by Vojta's conjecture says that there are constants $c_1(g) > 0$ and $c_2(g)$, depending only on $g$, and a finite set of exceptional points, of size bounded in terms of $g$, such that $h(P) \\le c_1(g)\\, h_F(C) + c_2(g)$ for every other point $P \\in C(K)$.",
   "coq_summary": "The engine defines `sharp_mordell_pinpoint` over abstract types `Pt`, `genus`, `on_C`, `h_pt` and `h_F`. The predicate allows an exceptional list of length at most $N_0(g)$. `usb_mordell_uniform_and_zp_chains` proves it from a per-curve witness hypothesis. `usb_absolute_shtuka_unconditional_chained_closure` proves it for an abstract shtuka model, with only the positivity assumption $0 < \\ln B$.",
   "status": "special-case",
-  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 4) gives `sharp_mordell_pinpoint` for shtuka-loss heights and $h_F$, assuming only $0<\\ln B$. For general curves the sharp pinpoint is conditional on the per-curve witnesses of `usb_mordell_uniform_and_zp_chains` (P120e:368-383).",
-  "gap": "The engine has no curve, field or point set. In the shtuka instance the curve index is a natural number, the points are pairs $P = (C, M)$ with $\\mathrm{fst}\\,P = C$, and the genus function is arbitrary. The height is the shtuka total loss `sc_total_loss_rho` evaluated at the primes up to $M$, not a Weil height. The bound uses $h_F(C) = \\max(0, \\cdot)$ of the matrix entropy cost of the same system, with $c_1 = 1$ and $c_2 = 0$ in the effective conjunct. For curves, the witness hypothesis is equivalent to $h(P) \\le B$ on the points of $C$, by `usb_affine_witness_height_ceiling` (P120_UniversalSolverWitness.v:304-322) and `daw_of_le` (P120_UniversalSolverWitness.v:93-106).",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 4) concludes `sharp_mordell_pinpoint genus on_C h_pt h_F` with only the numeric side condition $0<\\ln B$, for fixed data: points are pairs $(C,P)$ with `on_C C P := fst P = C`, heights are the shtuka loss `h_loss`, and $h_F = \\max(0, \\text{cost\\_rho})$; `genus` and the shtuka family are arbitrary. The model points are not points of curves. For general data, `usb_mordell_uniform_and_zp_chains` (P120e:368-383) gives the sharp pinpoint only under a per-curve `DomainAffineWitness` hypothesis.",
+  "gap": "The engine has no curve, field or point set. In the shtuka instance the curve index is a natural number, the points are pairs $P = (C, M)$ with $\\mathrm{fst}\\,P = C$, and the genus function is arbitrary. The height is the shtuka total loss `sc_total_loss_rho` evaluated at the primes up to $M$, not a Weil height. The bound uses $h_F(C) = \\max(0, \\cdot)$ of the matrix entropy cost of the same system, with $c_1 = 1$ and $c_2 = 0$ in the effective conjunct. For curves, a witness for the height ceiling implies $h(P) \\le B$ on the points of $C$, by `usb_affine_witness_height_ceiling` (P120_UniversalSolverWitness.v:304-322) and `daw_of_le` (P120_UniversalSolverWitness.v:93-106).",
   "modules": [
     "P115c_VariantPinpoints",
     "P120_UniversalSolverWitness",
@@ -281,6 +281,6 @@
       "Discharge the per-curve witness hypothesis of `usb_mordell_uniform_and_zp_chains` (P120e_UniversalWitness_ChainedClosures.v:368-375) for actual curves."
     ]
   },
-  "literature": "Vojta (1991, Ann. of Math. 133) and Faltings (1991): effective Mordell height bounds linear in $h_F(C)$ with constants $c_1(g), c_2(g)$.",
-  "main_node": "N12"
+  "literature": "Vojta (1991, Ann. of Math. 133) and Faltings (1991): effective Mordell height bounds linear in $h_F(C)$ with constants $c_1(g), c_2(g)$. Unverified: bibliographic details not checked.",
+  "main_node": "N14"
 }

@@ -7,7 +7,7 @@
   "classical_statement": "Let $d \\ge 4$ and let $C$ run over smooth plane curves of degree $d$ over a number field $K$. Such a curve has genus $(d-1)(d-2)/2$, which is at least 3 (standard fact). Mordell's conjecture, proved by Faltings, says that each $C(K)$ is finite. The uniform form asks for one bound $B(d,R)$ on $\\#C(K)$ for all such curves whose Mordell-Weil rank is at most $R$, with no dependence on $K$. This card uses that field-free form. The proved uniform bound for curves of genus $g$ (Dimitrov-Gao-Habegger 2021; Kühne 2021) is $c(g,[K:\\mathbb{Q}])^{1+\\mathrm{rk}\\,J(K)}$, where $J$ is the Jacobian; its constant also depends on $[K:\\mathbb{Q}]$.",
   "coq_summary": "The engine defines `mordell_plane_curves_pinpoint` over abstract functions `deg`, `rk` and `pt_count` on the curve index. `uniform_mordell_implies_plane_curves` proves it from the uniform count pinpoint, given the genus identity $\\mathrm{genus}(C) = \\mathrm{plane\\_curve\\_genus}(\\deg C)$ for $\\deg C \\ge 4$. The second conjunct of `usb_mordell_uniform_and_zp_chains` gives it from the sharp uniform count pinpoint. `abc_implies_fermat_effective_mordell` gives a uniform bound for Fermat solutions only, from the abc conjecture.",
   "status": "conditional",
-  "status_note": "Conditional: `uniform_mordell_implies_plane_curves` (P115c_VariantPinpoints.v:284-291) takes the genus formula and the uniform count pinpoint as hypotheses, and `usb_mordell_uniform_and_zp_chains` (second conjunct, P120e:378-382) takes the genus identity and the sharp uniform pinpoint.",
+  "status_note": "Conditional: `uniform_mordell_implies_plane_curves` (P115c_VariantPinpoints.v:284-291) takes the genus formula and the uniform count pinpoint as hypotheses, and `usb_mordell_uniform_and_zp_chains` (second conjunct, P120e:379-383) takes the genus identity and the sharp uniform pinpoint.",
   "gap": "The predicate is about abstract index types with functions `deg`, `rk` and `pt_count`; there is no curve, field or point set in the engine. The genus of a plane curve enters only through `plane_curve_genus`, and the theorem takes the genus identity for $\\deg C \\ge 4$ as a hypothesis. The Fermat result covers only the curves $x^n + y^n = z^n$, and only for coprime solutions with $n \\ge 4$.",
   "modules": [
     "P115c_VariantPinpoints",
@@ -225,7 +225,7 @@
       "node": "N5",
       "statement": "Let $a$ and $b$ be natural numbers. Show that there is a real number $u$ with $u \\le b$ and $a \\le u$ if and only if $a \\le b$.",
       "hint": "Take $u = a$ for one direction. For the other direction, $a \\le u \\le b$.",
-      "solution": "($\\Leftarrow$) If $a \\le b$, take $u = a$. Then $u \\le b$ and $a \\le u$ both hold. ($\\Rightarrow$) If $a \\le u \\le b$ for some real $u$, then $a \\le b$. The Coq statement `height_ceiling_polyhedron_feasible_iff` encodes the constraints as $u \\le B$ and $-u \\le -h$, which is the same system with $h = a$ and $B = b$. The count version `count_ceiling_feasible_iff` adds `INR_le` and `le_INR` to move between naturals and reals."
+      "solution": "($\\Leftarrow$) If $a \\le b$, take $u = a$. Then $u \\le b$ and $a \\le u$ both hold. ($\\Rightarrow$) If $a \\le u \\le b$ for some real $u$, then $a \\le b$. The Coq statement `height_ceiling_polyhedron_feasible_iff` encodes the constraints as $u \\le B$ and $-u \\le -h$, which is the same system with $h = a$ and $B = b$. The count version `count_ceiling_feasible_iff` (P115c_VariantPinpoints.v:71) is stated for natural numbers cast to reals."
     },
     {
       "id": "2.2",
@@ -289,6 +289,6 @@
       "Prove the genus identity hypothesis for smooth plane curves (P115c_VariantPinpoints.v:284-286); `plane_curve_genus` (P115c_VariantPinpoints.v:258) is only a formula."
     ]
   },
-  "literature": "Caporaso-Harris-Mazur (1997, J. AMS 10), Dimitrov-Gao-Habegger (2021, Ann. of Math. 194), and Kuhne (2021, arXiv:2101.00486): uniform bound $\\#C(K) \\le c(g,[K:\\mathbb{Q}])^{1+\\mathrm{rk}\\,J(K)}$ for smooth curves of genus $g \\ge 2$.",
+  "literature": "Caporaso-Harris-Mazur (1997, J. AMS 10), Dimitrov-Gao-Habegger (2021, Ann. of Math. 194), and Kuhne (2021, arXiv:2101.00486): uniform bound $\\#C(K) \\le c(g,[K:\\mathbb{Q}])^{1+\\mathrm{rk}\\,J(K)}$ for smooth curves of genus $g \\ge 2$. Unverified: bibliographic details and the exact form of the bound are not checked.",
   "main_node": "N11"
 }
