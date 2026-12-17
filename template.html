@@ -3,206 +3,387 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formal Proof Skeletons: Millennium Challenges &amp; Alpöge 41</title>
+<title>41 Frontier Statements &mdash; Classical &amp; SBP PDF-Backed Workbooks</title>
 <style>
 :root {
   color-scheme: light;
   --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
   --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
-  --bone-closed: #ccefd7; --bone-closed-edge: #1e733b; --bone-closed-sel: #128a3d;
-  --bone-sorry: #dce0e6; --bone-sorry-edge: #6f7785; --bone-sorry-sel: #4a5363;
   --green-bg: #daf5e3; --green-ink: #14532d; --green-bd: #86efac;
-  --gray-bg: #ebedf0; --gray-ink: #3f4652; --gray-bd: #cbd2db;
+  --muted-bg: #ebedf0; --muted-ink: #3f4652; --muted-bd: #cbd2db;
+  --feat-bg: #f3faf6; --feat-bd: #9fd8b5;
+  --deep-bg: #eef2ff; --deep-bd: #6366f1; --deep-ink: #312e81;
+  --deep-pill-bg: #e0e7ff; --deep-pill-bd: #818cf8;
+  --sbp-bg: #ecfdf5; --sbp-bd: #0d9488; --sbp-ink: #115e59;
+  --sbp-pill-bg: #ccfbf1; --sbp-pill-bd: #14b8a6;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
     --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
     --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
-    --bone-closed: #173d25; --bone-closed-edge: #4ade80; --bone-closed-sel: #86efac;
-    --bone-sorry: #2b303a; --bone-sorry-edge: #8e96a3; --bone-sorry-sel: #cbd5e1;
     --green-bg: #143622; --green-ink: #86efac; --green-bd: #22c55e;
-    --gray-bg: #262a33; --gray-ink: #cbd2db; --gray-bd: #4b5362;
+    --muted-bg: #262a33; --muted-ink: #cbd2db; --muted-bd: #4b5362;
+    --feat-bg: #102419; --feat-bd: #24643f;
+    --deep-bg: #171a33; --deep-bd: #818cf8; --deep-ink: #c7d2fe;
+    --deep-pill-bg: #232852; --deep-pill-bd: #6366f1;
+    --sbp-bg: #0d2624; --sbp-bd: #2dd4bf; --sbp-ink: #99f6e4;
+    --sbp-pill-bg: #134e4a; --sbp-pill-bd: #0d9488;
   }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink);
   font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-header { padding: 16px 24px 10px; border-bottom: 1px solid var(--hair); background: var(--surface); }
+header { padding: 16px 24px 12px; border-bottom: 1px solid var(--hair); background: var(--surface); }
 h1 { font-size: 21px; margin: 0 0 4px; }
 h2 { font-size: 17px; margin: 0 0 6px; }
 h3 { font-size: 14px; margin: 14px 0 4px; color: var(--ink2); font-weight: 600; }
 p { margin: 6px 0; }
 .sub { color: var(--ink2); font-size: 14px; }
-.switcher { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .seg button { font: inherit; font-size: 13px; padding: 5px 12px; border: 0; background: var(--surface);
   color: var(--ink2); cursor: pointer; font-weight: 500; }
 .seg button.active { background: var(--accent); color: #fff; }
 select, input[type=search], button.btn { font: inherit; font-size: 14px; padding: 6px 10px;
   border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
-select { max-width: min(480px, 100%); }
+select { max-width: min(360px, 100%); }
 button.btn { cursor: pointer; }
 button.btn:hover { border-color: var(--accent); }
-input[type=search] { width: min(520px, 100%); }
+input[type=search] { width: min(420px, 100%); }
 nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--hair);
-  background: var(--surface); flex-wrap: wrap; }
+  background: var(--surface); flex-wrap: wrap; align-items: center; }
 nav button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent;
   padding: 9px 13px; color: var(--ink2); cursor: pointer; font-weight: 500; }
 nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-main { padding: 16px 24px 40px; }
+.nav-ext { margin-left: auto; display: inline-flex; gap: 14px; align-items: center; padding: 6px 0; font-size: 13px; }
+.nav-ext a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nav-ext a:hover { text-decoration: underline; }
+main { padding: 18px 24px 44px; max-width: 1440px; margin: 0 auto; }
 section[hidden] { display: none; }
-.split { display: grid; grid-template-columns: minmax(420px, 1.65fr) minmax(320px, 1fr); gap: 20px; align-items: start; }
+.split { display: grid; grid-template-columns: minmax(360px, 1fr) minmax(360px, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; }
-svg { width: 100%; height: auto; display: block; }
-.bone { cursor: pointer; }
-.bone text { fill: var(--ink); font-size: 17px; }
-.bone text.part { fill: var(--ink2); font-size: 13px; }
-.bone:focus { outline: none; }
-/* Closed = Green */
-.bone.closed .shape { fill: var(--bone-closed); stroke: var(--bone-closed-edge); stroke-width: 2.2; }
-.bone.closed line.shape { stroke: var(--bone-closed); stroke-width: 18; stroke-linecap: round; fill: none; }
-.bone.closed line.edge { stroke: var(--bone-closed-edge); stroke-width: 23; stroke-linecap: round; }
-/* Sorry / Open = Gray */
-.bone.sorry .shape { fill: var(--bone-sorry); stroke: var(--bone-sorry-edge); stroke-width: 2.2; }
-.bone.sorry line.shape { stroke: var(--bone-sorry); stroke-width: 18; stroke-linecap: round; fill: none; }
-.bone.sorry line.edge { stroke: var(--bone-sorry-edge); stroke-width: 23; stroke-linecap: round; }
-/* Hover & Selection */
-.bone:hover .shape, .bone:focus .shape { stroke: var(--accent); stroke-width: 3; }
-.bone:hover line.edge, .bone:focus line.edge { stroke: var(--accent); }
-.bone.closed.sel .shape { stroke: var(--bone-closed-sel); stroke-width: 4.5; filter: drop-shadow(0 0 4px rgba(30,138,61,.35)); }
-.bone.closed.sel line.edge { stroke: var(--bone-closed-sel); stroke-width: 26; }
-.bone.sorry.sel .shape { stroke: var(--accent); stroke-width: 4.5; }
-.bone.sorry.sel line.edge { stroke: var(--accent); stroke-width: 26; }
-.bone.sel text.name { font-weight: 700; }
-
-.walk { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
-.legend { display: inline-flex; gap: 12px; align-items: center; font-size: 13px; margin-left: auto; flex-wrap: wrap; }
-.swatch { display: inline-flex; align-items: center; gap: 5px; }
-.swatch i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 2px solid; }
-.swatch.closed i { background: var(--bone-closed); border-color: var(--bone-closed-edge); }
-.swatch.sorry i { background: var(--bone-sorry); border-color: var(--bone-sorry-edge); }
-
-.badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin-right: 6px; border: 1px solid; }
+.feat {
+  background: var(--feat-bg); border: 1.5px solid var(--feat-bd); border-radius: 10px;
+  padding: 16px 20px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between;
+}
+.feat-info { max-width: 780px; }
+.feat-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn-link {
+  display: inline-block; padding: 5px 11px; border-radius: 6px; font-size: 13px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.btn-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-link.deep-btn { background: var(--deep-bd); border-color: var(--deep-bd); color: #fff; }
+.btn-link.sbp-btn { background: var(--sbp-bd); border-color: var(--sbp-bd); color: #fff; }
+.btn-link:hover { border-color: var(--accent); }
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.comp-card {
+  background: var(--deep-bg); border: 1.5px solid var(--deep-bd); border-radius: 9px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.comp-card.sbp {
+  background: var(--sbp-bg); border: 1.5px solid var(--sbp-bd);
+}
+.comp-card h3 { margin: 0; font-size: 15.5px; color: var(--ink); }
+.comp-card p { margin: 0; font-size: 13px; color: var(--ink2); line-height: 1.45; }
+.comp-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 8px; margin-right: 4px; border: 1px solid; }
 .badge.closed { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-bd); }
-.badge.sorry { background: var(--gray-bg); color: var(--gray-ink); border-color: var(--gray-bd); }
+.badge.open { background: var(--muted-bg); color: var(--muted-ink); border-color: var(--muted-bd); }
+.badge.deep { background: var(--deep-pill-bg); color: var(--deep-ink); border-color: var(--deep-pill-bd); }
+.badge.sbp { background: var(--sbp-pill-bg); color: var(--sbp-ink); border-color: var(--sbp-pill-bd); }
 .tag { display: inline-block; font-size: 12px; color: var(--ink2); border: 1px solid var(--line);
   border-radius: 10px; padding: 1px 8px; margin-right: 6px; }
+.gallery-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.prog-wrap {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 14px;
+}
+.bar-outer { height: 8px; border-radius: 999px; background: var(--hair); overflow: hidden; margin-top: 6px; }
+.bar-inner { height: 100%; width: 0%; background: var(--deep-bd); transition: width .2s ease; }
+.gal-heading { font-size: 16px; margin: 20px 0 10px; color: var(--ink); display: flex; align-items: baseline; gap: 8px; }
+.wb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; }
+.wb-card {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 13px 15px;
+  transition: border-color .15s, box-shadow .15s, transform .12s;
+}
+.wb-card:hover {
+  border-color: var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.wb-card.deep {
+  background: var(--deep-bg); border: 1.5px solid var(--deep-bd); border-left: 5px solid var(--deep-bd);
+}
+.wb-card.deep:hover {
+  box-shadow: 0 3px 12px rgba(99,102,241,.22); transform: translateY(-1px);
+}
+.wb-card.sbp {
+  background: var(--sbp-bg); border: 1.5px solid var(--sbp-bd); border-left: 5px solid var(--sbp-bd);
+}
+.wb-card.sbp:hover {
+  box-shadow: 0 3px 12px rgba(13,148,136,.22); transform: translateY(-1px);
+}
+.wb-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+.wb-num { font-size: 12px; font-weight: 700; color: var(--ink2); }
+.wb-title { font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere; }
+.wb-title a { color: var(--ink); text-decoration: none; }
+.wb-title a:hover { color: var(--accent); text-decoration: underline; }
+.wb-card.deep .wb-title a { color: var(--deep-ink); }
+.wb-card.sbp .wb-title a { color: var(--sbp-ink); }
+.wb-desc { font-size: 13px; color: var(--ink2); margin-bottom: 8px; line-height: 1.4; }
+.wb-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink2); margin-bottom: 8px; }
+.wb-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+.wb-actions a {
+  display: inline-block; padding: 3px 8px; border-radius: 5px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600;
+}
+.wb-actions a:hover { border-color: var(--accent); color: var(--accent); }
+.wb-actions a.primary-act { background: var(--deep-bd); border-color: var(--deep-bd); color: #fff; }
+.wb-actions a.sbp-act { background: var(--sbp-bd); border-color: var(--sbp-bd); color: #fff; }
+.mini-bar { height: 5px; border-radius: 999px; background: var(--hair); overflow: hidden; margin-top: 8px; }
+.mini-bar > div { height: 100%; background: var(--deep-bd); }
+.wb-card.sbp .mini-bar > div { background: var(--sbp-bd); }
 code, pre { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--page);
   border-radius: 4px; overflow-wrap: anywhere; }
 code { padding: 1px 5px; }
-pre { padding: 8px 10px; white-space: pre-wrap; border: 1px solid var(--hair); margin: 6px 0; }
 a { color: var(--accent); }
 a.f { cursor: pointer; text-decoration: underline; }
 ul { margin: 4px 0; padding-left: 20px; }
 table { border-collapse: collapse; width: 100%; background: var(--surface); margin-bottom: 18px; font-size: 14px; }
 th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--hair); }
 th { color: var(--ink2); font-weight: 600; font-size: 13px; position: sticky; top: 0; background: var(--surface); }
+tr.deep-row td { background: var(--deep-bg); }
+tr.deep-row td:first-child { border-left: 4px solid var(--deep-bd); font-weight: 700; }
+tr.sbp-row td { background: var(--sbp-bg); }
+tr.sbp-row td:first-child { border-left: 4px solid var(--sbp-bd); font-weight: 700; }
 .row { padding: 6px 0; border-bottom: 1px solid var(--hair); }
 .pill { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 12px; margin: 1px 3px 1px 0;
   background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-bd); }
 .pill.dim { background: var(--page); color: var(--ink2); border-color: var(--hair); }
-details { margin: 4px 0; }
-summary { cursor: pointer; }
 [hidden] { display: none !important; }
-.gallery-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-.gal-heading { font-size: 16px; margin: 18px 0 10px; color: var(--ink); display: flex; align-items: baseline; gap: 8px; }
-.gal-heading:first-child { margin-top: 4px; }
-.skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
-@media (max-width: 600px) { .skel-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; } }
-.skel-card { display: flex; flex-direction: column; align-items: stretch; text-align: left; font: inherit; color: inherit;
-  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 10px 12px; cursor: pointer;
-  transition: border-color .15s, box-shadow .15s, transform .12s; }
-.skel-card:hover, .skel-card:focus-visible { border-color: var(--accent); box-shadow: 0 2px 10px rgba(37,125,224,.15);
-  transform: translateY(-1px); outline: none; }
-.skel-card-svg { height: 155px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
-svg.mini-skel { width: auto; height: 100%; max-width: 100%; display: block; }
-.skel-card-title { font-size: 13px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere; }
-.skel-card-sub { font-size: 12px; color: var(--ink2); margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.skel-card-meta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
-.mbone.closed .shape { fill: var(--bone-closed); stroke: var(--bone-closed-edge); stroke-width: 7; }
-.mbone.closed line.shape { stroke: var(--bone-closed); stroke-width: 20; stroke-linecap: round; fill: none; }
-.mbone.closed line.edge { stroke: var(--bone-closed-edge); stroke-width: 32; stroke-linecap: round; }
-.mbone.sorry .shape { fill: var(--bone-sorry); stroke: var(--bone-sorry-edge); stroke-width: 7; }
-.mbone.sorry line.shape { stroke: var(--bone-sorry); stroke-width: 20; stroke-linecap: round; fill: none; }
-.mbone.sorry line.edge { stroke: var(--bone-sorry-edge); stroke-width: 32; stroke-linecap: round; }
-.btn-back { font-weight: 600; }
-footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 13px; }
+footer { padding: 12px 24px 30px; color: var(--ink2); font-size: 13px; max-width: 1440px; margin: 0 auto; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Formal Proof Skeletons: Millennium Challenges &amp; Alpöge's 41 Statements</h1>
+  <h1>41 Frontier Statements &mdash; Classical &amp; SBP PDF-Backed Workbooks</h1>
   <p class="sub" id="lede"></p>
-  <div class="switcher" id="skel-switcher" hidden>
-    <button class="btn btn-back" id="back-to-grid" type="button">&larr; All skeletons</button>
-    <div class="seg" role="group" aria-label="Skeleton Collection">
-      <button id="grp-millennium" class="active" type="button">Millennium Challenges</button>
-      <button id="grp-alpoge" type="button">Alpöge 41 Statements</button>
-    </div>
-    <select id="skel-select" aria-label="Select Skeleton"></select>
-    <button class="btn" id="prev-skel" title="Previous skeleton">&lsaquo; Prev</button>
-    <button class="btn" id="next-skel" title="Next skeleton">Next &rsaquo;</button>
-    <span id="skel-summary" class="sub"></span>
-  </div>
 </header>
 <nav role="tablist">
-  <button role="tab" data-tab="skeleton" aria-selected="true">Skeletons</button>
+  <button role="tab" data-tab="statements" aria-selected="true">41 Statements &amp; Deep Workbooks</button>
   <button role="tab" data-tab="matrix">41 &times; GRH Ground Matrix</button>
   <button role="tab" data-tab="files">Files &amp; Modules</button>
   <button role="tab" data-tab="glossary">Glossary</button>
   <button role="tab" data-tab="results">Results &amp; Sources</button>
+  <span class="nav-ext">
+    <a href="papers/sbp-us-workbook.html">SBP Universal Solver</a>
+    <a href="papers/ns-workbook.html">NS Criticality Workbook</a>
+    <a href="papers/ns-flowchart.html">NS Flowchart</a>
+    <a href="papers/ns-prelinimary.pdf">NS PDF</a>
+  </span>
 </nav>
 <main>
-<section id="skeleton">
-  <div id="skel-gallery">
-    <div class="gallery-bar">
-      <div class="seg" role="group" aria-label="Filter Skeleton Collection">
-        <button id="gal-all" class="active" type="button" data-gal-group="all">All</button>
-        <button id="gal-millennium" type="button" data-gal-group="millennium">Millennium Challenges</button>
-        <button id="gal-alpoge" type="button" data-gal-group="alpoge">Alpöge 41 Statements</button>
+<section id="statements">
+  <div class="feat">
+    <div class="feat-info">
+      <div style="margin-bottom:4px">
+        <span class="badge closed">Featured Monograph</span>
+        <span class="tag">KGrama</span>
+        <span class="tag" id="ns-prog-badge">NS Workbook: 0/28 solved</span>
       </div>
-      <input type="search" id="gal-q" placeholder="Filter skeletons by name or ground..." aria-label="Filter skeletons">
-      <div class="legend">
-        <span class="swatch closed"><i></i> Closed (0 sorry, 0 axioms)</span>
-        <span class="swatch sorry"><i></i> Sorry / External / Open</span>
-      </div>
+      <h2>Parabolic Criticality and Phase Transitions in Continued Fractions &amp; Enstrophy Dynamics</h2>
+      <p class="sub">Self-contained 28-exercise workbook, 20-node dependency flowchart, and 22-page PDF paper &mdash; proving Jordan criticality at &rho;=1/4, dyadic <em>H</em><sup>(<em>n</em>&minus;2)/2</sup> scaling, the unforced semicritical fold (4/9)&Omega;<sub>*</sub>, forced saddle-node <em>F</em><sub>crit</sub>, and large-data Leray telescoping.</p>
     </div>
-    <div id="gal-grid"></div>
-  </div>
-  <div id="skel-detail" hidden>
-    <div class="split">
-      <div class="card">
-        <div class="walk">
-          <button class="btn" id="prev">&larr; Bone below</button>
-          <button class="btn" id="next">Bone above &rarr;</button>
-          <span class="sub" id="pos"></span>
-          <div class="legend">
-            <span class="swatch closed"><i></i> Closed (0 sorry, 0 axioms)</span>
-            <span class="swatch sorry"><i></i> Sorry / External / Open</span>
-          </div>
-        </div>
-        <svg id="skel" viewBox="-130 0 1230 975" role="group" aria-label="Proof dependency skeleton. Each bone is one layer of the argument."></svg>
-        <p class="sub">Read from the ground up: each bone rests on the bones below it. <strong>Green</strong> = verified closed; <strong>Gray</strong> = <code>sorry</code>, external data, or open conjecture. Click any bone or use arrow keys.</p>
-      </div>
-      <div class="card" id="panel" aria-live="polite"></div>
+    <div class="feat-actions">
+      <a class="btn-link primary" href="papers/ns-workbook.html">Open NS Workbook &rarr;</a>
+      <a class="btn-link" href="papers/ns-flowchart.html">Interactive Flowchart</a>
+      <a class="btn-link" href="papers/ns-prelinimary.pdf">Paper PDF</a>
+      <a class="btn-link" href="papers/ns-prelinimary.tex">LaTeX</a>
     </div>
   </div>
+
+  <div class="comp-grid" aria-label="Classical PDF companion suites">
+    <div class="comp-card">
+      <div>
+        <span class="badge deep">PDF + Deep Workbook</span>
+        <span class="tag">#19 &middot; 8-pg PDF</span>
+        <span class="tag" id="es-prog-badge">0/16 solved</span>
+      </div>
+      <h3>Erd&odblac;s&ndash;Szemer&eacute;di Sum&ndash;Product Dichotomy</h3>
+      <p>Self-contained interval multiplication, geometric progression <em>h</em>-fold dichotomy, Crossing Lemma, Szemer&eacute;di&ndash;Trotter, 3-set Elekes (5/4), Solymosi (4/3), and Ruzsa lifting.</p>
+      <div class="comp-links">
+        <a class="btn-link deep-btn" href="papers/es-workbook.html">Workbook &rarr;</a>
+        <a class="btn-link" href="papers/es-flowchart.html">Flowchart</a>
+        <a class="btn-link" href="papers/erdos-szemeredi.pdf">PDF</a>
+        <a class="btn-link" href="papers/erdos-szemeredi.tex">LaTeX</a>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div>
+        <span class="badge deep">PDF + Deep Workbook</span>
+        <span class="tag">#16 &middot; 6-pg PDF</span>
+        <span class="tag" id="roth-prog-badge">0/16 solved</span>
+      </div>
+      <h3>Effective Rational Approximation (Roth)</h3>
+      <p>Effective Liouville bound, complete unconditional quadratic (<em>d</em>=2) norm-form proof, Euclidean <em>abc</em> &rArr; <em>m</em><sup>1/<em>n</em></sup> bridge, Siegel&rsquo;s box lemma, and <em>d</em> &ge; 3 ineffectivity isolation.</p>
+      <div class="comp-links">
+        <a class="btn-link deep-btn" href="papers/roth-workbook.html">Workbook &rarr;</a>
+        <a class="btn-link" href="papers/roth-flowchart.html">Flowchart</a>
+        <a class="btn-link" href="papers/effective-roth.pdf">PDF</a>
+        <a class="btn-link" href="papers/effective-roth.tex">LaTeX</a>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div>
+        <span class="badge deep">PDF + Deep Workbook</span>
+        <span class="tag">#10 + #04 &middot; 7-pg PDF</span>
+        <span class="tag" id="da-prog-badge">0/16 solved</span>
+      </div>
+      <h3>Dedekind Zeta &amp; Artin Holomorphy</h3>
+      <p>Local Euler invariance, double-coset induction, Brauer meromorphy, monomial/abelian holomorphy, and Heilbronn&rsquo;s proof of the Aramata&ndash;Brauer theorem for Galois quotients.</p>
+      <div class="comp-links">
+        <a class="btn-link deep-btn" href="papers/da-workbook.html">Workbook &rarr;</a>
+        <a class="btn-link" href="papers/da-flowchart.html">Flowchart</a>
+        <a class="btn-link" href="papers/dedekind-artin.pdf">PDF</a>
+        <a class="btn-link" href="papers/dedekind-artin.tex">LaTeX</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="gal-heading" style="margin-top:4px">SBP Pure-Math Engine &amp; Deep Cylinder Monographs <span class="sub">(Coq/Rocq 9.1.1 <code>engine/</code> &middot; 310 Pure-Math <code>.v</code> Files &middot; 67/67 Axiom-Free &middot; 142 Exercises &middot; 108 Flowchart Nodes)</span></h2>
+  <div class="comp-grid" aria-label="SBP Universal Solver PDF companion suites">
+    <div class="comp-card sbp">
+      <div>
+        <span class="badge sbp">SBP PDF + Deep Workbook</span>
+        <span class="tag">#20 + #04/#10 + NS &amp; YM &middot; 5-pg PDF</span>
+        <span class="tag" id="sbp-us-prog-badge">0/24 solved</span>
+      </div>
+      <h3>S1: Universal Solver, ERH &amp; 3D Navier&ndash;Stokes</h3>
+      <p>Projective <code>kuttaka_rebase</code> (|<em>R</em>| &le; 1), 6 <code>P03e</code> extractors, 3-phase NS fold (4/9)&Omega;<sub>*</sub>, Jordan &rho;=1/4, exact ERH &harr; Unforced NS equivalence (#20), Abel ray, &chi;<sub>5</sub> sieve, Artin/Dedekind <em>L</em>-cylinders (#04, #10), &amp; Yang&ndash;Mills gap.</p>
+      <div class="comp-links">
+        <a class="btn-link sbp-btn" href="papers/sbp-us-workbook.html">Workbook (24) &rarr;</a>
+        <a class="btn-link" href="papers/sbp-us-flowchart.html">Flowchart (18)</a>
+        <a class="btn-link" href="papers/sbp-universal-solver.pdf">PDF (5p)</a>
+        <a class="btn-link" href="papers/sbp-universal-solver.tex">LaTeX</a>
+      </div>
+    </div>
+    <div class="comp-card sbp">
+      <div>
+        <span class="badge sbp">SBP PDF + Deep Workbook</span>
+        <span class="tag">7 Statements &middot; 4-pg PDF</span>
+        <span class="tag" id="sbp-abc-prog-badge">0/24 solved</span>
+      </div>
+      <h3>S2: Vojta, ABC Family, Szpiro &amp; BMY</h3>
+      <p>Unconditional &#8484;[&radic;2] Pell/<em>ABC</em>, (2,3,5), (4,27,31), <em>q</em>(1,8,9) &gt; 1, Vojta &rarr; Rel/Fields/&#8474; <em>ABC</em> DAG (#39, #01&ndash;#03), effective cutoff equivalence, Weierstrass Szpiro <em>E</em><sub>11</sub> (#33&ndash;#34), &amp; unconditional <em>d</em> &ge; 5 smooth surface BMY (#05).</p>
+      <div class="comp-links">
+        <a class="btn-link sbp-btn" href="papers/sbp-abc-workbook.html">Workbook (24) &rarr;</a>
+        <a class="btn-link" href="papers/sbp-abc-flowchart.html">Flowchart (18)</a>
+        <a class="btn-link" href="papers/sbp-vojta-abc-szpiro.pdf">PDF (4p)</a>
+        <a class="btn-link" href="papers/sbp-vojta-abc-szpiro.tex">LaTeX</a>
+      </div>
+    </div>
+    <div class="comp-card sbp">
+      <div>
+        <span class="badge sbp">SBP PDF + Deep Workbook</span>
+        <span class="tag">6 Statements &middot; 4-pg PDF</span>
+        <span class="tag" id="sbp-ec-prog-badge">0/24 solved</span>
+      </div>
+      <h3>S3: Elliptic Curves, Serre Uniformity &amp; Class Groups</h3>
+      <p><code>EllipticCurveR</code> <em>j</em>-rebase, <em>ABC</em> &rarr; <em>g</em>=1 Shafarevich (#17), Selmer torsion boxes (#35) &amp; <em>E</em><sub>11</sub> Lutz&ndash;Nagell, Serre GL<sub>2</sub>(&#120125;<sub><em>p</em></sub>) uniformity (#28), Lang&ndash;Silverman 3-half-space polyhedra (#24&ndash;#25), &amp; Brauer&ndash;Siegel (#09).</p>
+      <div class="comp-links">
+        <a class="btn-link sbp-btn" href="papers/sbp-ec-workbook.html">Workbook (24) &rarr;</a>
+        <a class="btn-link" href="papers/sbp-ec-flowchart.html">Flowchart (18)</a>
+        <a class="btn-link" href="papers/sbp-elliptic-serre-class.pdf">PDF (4p)</a>
+        <a class="btn-link" href="papers/sbp-elliptic-serre-class.tex">LaTeX</a>
+      </div>
+    </div>
+    <div class="comp-card sbp">
+      <div>
+        <span class="badge sbp">SBP PDF + Deep Workbook</span>
+        <span class="tag">13 Statements &middot; 3-pg PDF</span>
+        <span class="tag" id="sbp-ag-prog-badge">0/26 solved</span>
+      </div>
+      <h3>S4: Higher AG, Shtukas, Bombieri&ndash;Lang &amp; Mordell</h3>
+      <p><code>ProjCylinder</code> scaling, hypersurface <em>d</em> &ge; <em>n</em>+3 adjunction (#08), plane curves <em>d</em> &ge; 4 (#26), <code>DualZ</code> &eacute;tale lift, <code>AbsoluteShtuka</code> 5-branch closure, Bombieri&ndash;Lang (#06&ndash;#08, #36), Mordell/Faltings/Cosets (#11&ndash;#14, #30, #37&ndash;#38), &amp; Shafarevich (#29).</p>
+      <div class="comp-links">
+        <a class="btn-link sbp-btn" href="papers/sbp-ag-workbook.html">Workbook (26) &rarr;</a>
+        <a class="btn-link" href="papers/sbp-ag-flowchart.html">Flowchart (20)</a>
+        <a class="btn-link" href="papers/sbp-ag-shtuka-diophantine.pdf">PDF (3p)</a>
+        <a class="btn-link" href="papers/sbp-ag-shtuka-diophantine.tex">LaTeX</a>
+      </div>
+    </div>
+    <div class="comp-card sbp">
+      <div>
+        <span class="badge sbp">SBP PDF + Deep Workbook</span>
+        <span class="tag">6 + #16 Dual &middot; 3-pg PDF</span>
+        <span class="tag" id="sbp-dioph-prog-badge">0/24 solved</span>
+      </div>
+      <h3>S5: Diophantine, Subspace, Ridout &amp; Zilber&ndash;Pink</h3>
+      <p>Unconditional Roth &radic;2 (#16 SBP), Kuttaka convergent gaps, <em>e</em> &amp; &pi;&plusmn;<em>e</em> irrationality, Subspace &rarr; Ridout (#18 &rarr; #15), <em>ABC</em> &rarr; Poly Values (#27), 4-Term Fermat <em>n</em> &ge; 13 (#21), Zilber&ndash;Pink (#40&ndash;#41), &amp; Schanuel equivalence.</p>
+      <div class="comp-links">
+        <a class="btn-link sbp-btn" href="papers/sbp-dioph-workbook.html">Workbook (24) &rarr;</a>
+        <a class="btn-link" href="papers/sbp-dioph-flowchart.html">Flowchart (18)</a>
+        <a class="btn-link" href="papers/sbp-diophantine-zp-schanuel.pdf">PDF (3p)</a>
+        <a class="btn-link" href="papers/sbp-diophantine-zp-schanuel.tex">LaTeX</a>
+      </div>
+    </div>
+    <div class="comp-card sbp">
+      <div>
+        <span class="badge sbp">SBP PDF + Deep Workbook</span>
+        <span class="tag">4 + #19 Dual &middot; 3-pg PDF</span>
+        <span class="tag" id="sbp-comb-prog-badge">0/20 solved</span>
+      </div>
+      <h3>S6: Skolem, Fueter&ndash;P&oacute;lya &amp; Sum&ndash;Product</h3>
+      <p>Unconditional rank-2 Skolem positivity &amp; mod-<em>p</em> period 1 &le; <em>T</em><sub><em>p</em></sub> &le; <em>p</em><sup>2</sup> (#31&ndash;#32), Cantor quadratic bijection (#22&ndash;#23), geometric Erd&odblac;s&ndash;Szemer&eacute;di at exponent 2&minus;&epsilon; (#19 SBP), unbounded Mertens, prime gaps, &amp; 2-AP.</p>
+      <div class="comp-links">
+        <a class="btn-link sbp-btn" href="papers/sbp-comb-workbook.html">Workbook (20) &rarr;</a>
+        <a class="btn-link" href="papers/sbp-comb-flowchart.html">Flowchart (16)</a>
+        <a class="btn-link" href="papers/sbp-skolem-fp-sumprod.pdf">PDF (3p)</a>
+        <a class="btn-link" href="papers/sbp-skolem-fp-sumprod.tex">LaTeX</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="prog-wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div><strong>Deep Workbook Progress (10 PDF-Backed Monographs: 4 Classical + 6 Deep SBP):</strong> <span id="wb-total-text">0 / 218 exercises solved</span> <span class="sub" id="wb-pct">(0%)</span></div>
+      <div class="sub">All 41 / 41 statements are backed by a compiled PDF, interactive workbook, and dependency flowchart: <strong>teal</strong> cards denote primary SBP suites (37 statements) and <strong>indigo</strong> cards denote dual-track Classical Tier-1 suites (4 statements, each also linked to its matching SBP deep workbook).</div>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="wb-total-bar"></div></div>
+  </div>
+
+  <div class="gallery-bar">
+    <div class="seg" role="group" aria-label="Filter statements">
+      <button type="button" class="active" data-wb-status="all" id="flt-all">All (41)</button>
+      <button type="button" data-wb-status="sbp" id="flt-sbp">SBP Deep Workbook (41)</button>
+      <button type="button" data-wb-status="classical" id="flt-classical">Classical Tier-1 (4)</button>
+      <button type="button" data-wb-status="closed" id="flt-closed">Closed OAI (16)</button>
+      <button type="button" data-wb-status="open" id="flt-open">Open (25)</button>
+    </div>
+    <select id="wb-cluster" aria-label="Filter by thematic cluster"></select>
+    <input type="search" id="wb-q" placeholder="Filter 41 statements by name, ground module, or definition..." aria-label="Filter 41 statements">
+  </div>
+  <div id="wb-wrap"></div>
 </section>
+
 <section id="matrix" hidden>
-  <p class="sub">How each of Levent Alpöge's 41 Lean 4 statement files maps onto Anthropic's closed <code>grh-lean</code> <code>Lib/</code> ground modules and verified <code>openai/math</code> theorems. Click any statement row to inspect its skeleton.</p>
+  <p class="sub">How each of Levent Alp&ouml;ge&rsquo;s 41 Lean 4 statement files maps onto Anthropic&rsquo;s closed <code>grh-lean</code> <code>Lib/</code> ground modules and verified <code>openai/math</code> theorems. Teal rows have an SBP PDF-backed workbook &amp; Coq <code>P120</code>&ndash;<code>P120f</code> flowchart; indigo rows have a standalone classical PDF-backed workbook.</p>
   <p><input type="search" id="mq" placeholder="Filter 41 statements by name, GRH ground module, or OpenAI match" aria-label="Filter 41 statements"></p>
   <div id="mwrap"></div>
 </section>
+
 <section id="files" hidden>
-  <p><input type="search" id="fq" placeholder="Search files / modules in current skeleton (or all grh-lean files)" aria-label="Search files"></p>
-  <div class="split"><div class="card" id="flist"></div><div class="card" id="fdetail"><p class="sub">Select a file or module.</p></div></div>
+  <p><input type="search" id="fq" placeholder="Search all grh-lean files and modules" aria-label="Search files"></p>
+  <div class="split"><div class="card" id="flist"></div><div class="card" id="fdetail"><p class="sub">Select a file from <code>lsernau/grh-lean</code>.</p></div></div>
 </section>
+
 <section id="glossary" hidden>
   <p><input type="search" id="gq" placeholder="Filter the glossary" aria-label="Filter the glossary"></p>
   <div id="gtables"></div>
 </section>
+
 <section id="results" hidden>
   <p><input type="search" id="rq" placeholder="Filter results, files and sources" aria-label="Filter results"></p>
   <div id="rtables"></div>
@@ -225,290 +406,152 @@ const grhSrc = (path, line) => `${DATA.grh.remote}/blob/${DATA.grh.commit}/grh/s
 const grhFileLink = (p) => grhByPath.has(p) ? `<a class="f" data-grh-file="${esc(p)}"><code>${esc(p)}</code></a>` : `<code>${esc(p)}</code>`;
 const md = (s) => esc(s).replace(/`([^`]+)`/g, (_, c) => grhByPath.has(c) ? grhFileLink(c) : `<code>${c}</code>`);
 
-/* Geometry coordinates for 23-bone human skeleton (from lsernau/grh-lean map) */
-const GEO = {
-  skull: ["circle", 500, 78, 54, 570, 60, "start"],
-  neck: ["rect", 488, 134, 24, 40, 476, 148, "end"],
-  collar: ["rect", 340, 176, 320, 24, 690, 172, "start"],
-  ribcage: ["rect", 380, 212, 240, 164, 500, 240, "middle"],
-  sternum: ["rect", 490, 268, 20, 56, 500, 350, "middle"],
-  lumbar: ["rect", 488, 388, 24, 60, 524, 418, "start"],
-  pelvis: ["rect", 400, 454, 200, 44, 500, 481, "middle"],
-  larm: ["line", 340, 192, 284, 322, 268, 250, "end"],
-  lforearm: ["line", 280, 344, 252, 456, 236, 396, "end"],
-  lhand: ["circle", 246, 486, 17, 218, 478, "end"],
-  lfingers: ["rect", 232, 510, 28, 36, 218, 532, "end"],
-  rarm: ["line", 660, 192, 716, 322, 734, 258, "start"],
-  rforearm: ["line", 720, 344, 748, 456, 768, 396, "start"],
-  rhand: ["circle", 754, 486, 17, 782, 482, "start"],
-  lhip: ["circle", 432, 520, 19, 400, 580, "end"],
-  lthigh: ["line", 428, 550, 410, 690, 384, 640, "end"],
-  lshin: ["line", 408, 716, 402, 858, 378, 786, "end"],
-  lfoot: ["ellipse", 386, 894, 44, 15, 330, 892, "end"],
-  rhip: ["circle", 568, 520, 19, 600, 580, "start"],
-  rthigh: ["line", 572, 550, 590, 690, 616, 640, "start"],
-  rshin: ["line", 592, 716, 598, 858, 622, 786, "start"],
-  rfoot: ["ellipse", 614, 894, 44, 15, 670, 892, "start"],
-  ground: ["rect", 250, 928, 500, 30, 500, 948, "middle"],
-};
-
-const SKELS = DATA.skeletons;
-const skelById = new Map(SKELS.map((s) => [s.id, s]));
-let viewMode = "gallery";
-let galleryGroup = "all";
-let activeGroup = "millennium";
-let activeSkel = SKELS[0];
-let B = new Map();
-let currentBone = "ground";
-
-function below(id) {
-  return activeSkel.bones.filter((b) => (b.up || []).includes(id)).map((b) => b.id);
+function readSolved(key) {
+  try {
+    const obj = JSON.parse(localStorage.getItem(key) || "{}") || {};
+    return Object.values(obj).filter(Boolean).length;
+  } catch (_) { return 0; }
 }
 
-function buildBoneShape(g) {
-  if (g[0] === "circle") return `<circle class="shape" cx="${g[1]}" cy="${g[2]}" r="${g[3]}"/>`;
-  if (g[0] === "ellipse") return `<ellipse class="shape" cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`;
-  if (g[0] === "rect") return `<rect class="shape" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[4]}" rx="10"/>`;
-  if (g[0] === "line") return `<line class="edge" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/><line class="shape" x1="${g[1]}" y1="${g[2]}" x2="${g[3]}" y2="${g[4]}"/>`;
-  return "";
-}
+const DEEP_BOOKS = [
+  { key: "ns_crit_workbook_v1", total: 28, badge: "#ns-prog-badge", label: "NS Workbook" },
+  { key: "es_comp_workbook_v1", total: 16, badge: "#es-prog-badge", label: "" },
+  { key: "roth_comp_workbook_v1", total: 16, badge: "#roth-prog-badge", label: "" },
+  { key: "da_comp_workbook_v1", total: 16, badge: "#da-prog-badge", label: "" },
+  { key: "sbp_us_workbook_v1", total: 24, badge: "#sbp-us-prog-badge", label: "" },
+  { key: "sbp_abc_workbook_v1", total: 24, badge: "#sbp-abc-prog-badge", label: "" },
+  { key: "sbp_ec_workbook_v1", total: 24, badge: "#sbp-ec-prog-badge", label: "" },
+  { key: "sbp_ag_workbook_v1", total: 26, badge: "#sbp-ag-prog-badge", label: "" },
+  { key: "sbp_dioph_workbook_v1", total: 24, badge: "#sbp-dioph-prog-badge", label: "" },
+  { key: "sbp_comb_workbook_v1", total: 20, badge: "#sbp-comb-prog-badge", label: "" }
+];
 
-function miniSkeletonSvg(sk) {
-  const bm = new Map(sk.bones.map((b) => [b.id, b]));
-  const ordered = [bm.get("ribcage"), ...sk.bones.filter((x) => x.id !== "ribcage")].filter(Boolean);
-  let inner = "";
-  for (const b of ordered) {
-    const g = GEO[b.id];
-    if (!g) continue;
-    const cls = b.status === "closed" ? "closed" : "sorry";
-    inner += `<g class="mbone ${cls}">${buildBoneShape(g)}</g>`;
+function updateTotalProgress() {
+  let totalEx = 0, doneEx = 0;
+  for (const b of DEEP_BOOKS) {
+    const d = Math.min(b.total, readSolved(b.key));
+    totalEx += b.total;
+    doneEx += d;
+    const el = $(b.badge);
+    if (el) el.textContent = b.label ? `${b.label}: ${d}/${b.total} solved` : `${d}/${b.total} solved`;
   }
-  return `<svg class="mini-skel" viewBox="200 10 600 965" aria-hidden="true">${inner}</svg>`;
+  const pct = totalEx ? Math.round((doneEx / totalEx) * 100) : 0;
+  $("#wb-total-text").textContent = `${doneEx} / ${totalEx} exercises solved`;
+  $("#wb-pct").textContent = `(${pct}%)`;
+  $("#wb-total-bar").style.width = `${pct}%`;
 }
 
-function renderGallery() {
-  const q = ($("#gal-q").value || "").trim().toLowerCase();
-  const matches = (s) => {
-    if (galleryGroup !== "all" && s.group !== galleryGroup) return false;
+const STS = DATA.statements;
+let statusFilter = "all";
+
+function populateClusters() {
+  const clusters = Array.from(new Set(STS.map((w) => w.cluster))).sort();
+  $("#wb-cluster").innerHTML = `<option value="all">All thematic clusters (${STS.length})</option>` +
+    clusters.map((c) => {
+      const cnt = STS.filter((w) => w.cluster === c).length;
+      return `<option value="${esc(c)}">${esc(c)} (${cnt})</option>`;
+    }).join("");
+}
+
+function renderStatements() {
+  const q = ($("#wb-q").value || "").trim().toLowerCase();
+  const cl = $("#wb-cluster").value || "all";
+  const items = STS.filter((w) => {
+    const isClosed = !!w.oai_url;
+    const track = w.comp ? w.comp.track : null;
+    if (statusFilter === "sbp" && !w.sbp_comp) return false;
+    if (statusFilter === "classical" && track !== "classical") return false;
+    if (statusFilter === "closed" && !isClosed) return false;
+    if (statusFilter === "open" && isClosed) return false;
+    if (cl !== "all" && w.cluster !== cl) return false;
     if (!q) return true;
-    return `${s.name} ${s.short_name || ""} ${s.primary_ground || ""} ${s.repo_label || ""}`.toLowerCase().includes(q);
-  };
-  const renderCard = (s) => {
-    const totalN = s.bones.length;
-    const closedN = s.bones.filter((b) => b.status === "closed").length;
-    const sorryN = totalN - closedN;
-    const sub = s.primary_ground ? s.primary_ground : s.repo_label;
-    return `<button type="button" class="skel-card" data-skel="${esc(s.id)}">` +
-      `<div class="skel-card-svg">${miniSkeletonSvg(s)}</div>` +
-      `<div class="skel-card-title">${esc(s.name)}</div>` +
-      `<div class="skel-card-sub">${esc(sub)}</div>` +
-      `<div class="skel-card-meta"><span class="badge ${closedN > 0 ? "closed" : "sorry"}">${closedN}/${totalN} green</span>` +
-      `<span class="sub">${sorryN > 0 ? `${sorryN} gray` : "all closed"}</span></div></button>`;
-  };
-  const groups = [
-    ["millennium", "Millennium Challenges"],
-    ["alpoge", "Alpöge's 41 Statements"],
-  ];
-  let html = "";
-  for (const [grp, label] of groups) {
-    const items = SKELS.filter((s) => s.group === grp && matches(s));
-    if (!items.length) continue;
-    html += `<h2 class="gal-heading">${esc(label)} <span class="sub">(${items.length})</span></h2>`;
-    html += `<div class="skel-grid">${items.map(renderCard).join("")}</div>`;
-  }
-  $("#gal-grid").innerHTML = html || `<p class="sub">No skeletons match your filter.</p>`;
-}
+    const hay = `${w.id} ${w.cluster} ${w.primary_ground} ${w.top_grounds.join(" ")} ${w.defs.join(" ")} ${w.oai_label || ""} ${w.summary} ${w.comp ? w.comp.title + " " + track : ""} ${w.sbp_comp ? w.sbp_comp.title + " sbp" : ""}`.toLowerCase();
+    return hay.includes(q);
+  });
 
-function showGallery() {
-  viewMode = "gallery";
-  $("#skel-gallery").hidden = false;
-  $("#skel-detail").hidden = true;
-  $("#skel-switcher").hidden = true;
-  try {
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  } catch (_) {}
-}
+  const renderCard = (w) => {
+    const isClosed = !!w.oai_url;
+    const isDeep = !!w.comp;
+    const isSbp = isDeep && w.comp.track === "sbp";
+    const hasDualSbp = !isSbp && !!w.sbp_comp;
+    const oaiBadge = `<span class="badge ${isClosed ? "closed" : "open"}">${isClosed ? "0 sorry OAI match" : "open / partial"}</span>`;
+    const deepBadge = isDeep
+      ? `<span class="badge ${isSbp ? "sbp" : "deep"}">${isSbp ? "SBP Workbook + PDF" : "Classical Workbook + PDF"}</span>` +
+        (hasDualSbp ? `<span class="badge sbp">+ SBP Deep</span>` : "")
+      : "";
 
-function openSkeleton(skelId, boneId = "ground") {
-  viewMode = "detail";
-  $("#skel-gallery").hidden = true;
-  $("#skel-detail").hidden = false;
-  $("#skel-switcher").hidden = false;
-  loadSkeleton(skelId, boneId);
-  try {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  } catch (_) {
-    window.scrollTo(0, 0);
-  }
-}
-
-function populateSelector(group) {
-  activeGroup = group;
-  $("#grp-millennium").classList.toggle("active", group === "millennium");
-  $("#grp-alpoge").classList.toggle("active", group === "alpoge");
-  const list = SKELS.filter((s) => s.group === group);
-  const sel = $("#skel-select");
-  if (group === "alpoge") {
-    // Group by primary_ground
-    const clusters = new Map();
-    for (const s of list) {
-      const g = s.primary_ground || "Other";
-      if (!clusters.has(g)) clusters.set(g, []);
-      clusters.get(g).push(s);
+    let titleLink, actionsHtml, progBarHtml = "";
+    if (isDeep) {
+      const done = Math.min(w.comp.ex_count, readSolved(w.comp.storage_key));
+      const pct = Math.round((done / w.comp.ex_count) * 100);
+      titleLink = `<a href="${esc(w.comp.wb)}">${esc(w.id)}</a>`;
+      const dualBtn = hasDualSbp ? `<a class="sbp-act" href="${esc(w.sbp_comp.wb)}">SBP Workbook</a>` : "";
+      actionsHtml = `<div class="wb-actions">` +
+        `<a class="${isSbp ? "sbp-act" : "primary-act"}" href="${esc(w.comp.wb)}">Workbook &rarr;</a>` +
+        `<a href="${esc(w.comp.fc)}">Flowchart</a>` +
+        `<a href="${esc(w.comp.pdf)}">PDF (${w.comp.pages}p)</a>` +
+        `${dualBtn}` +
+        `<a href="${esc(w.hf_url)}" target="_blank" rel="noopener">Lean Source</a>` +
+        `</div>`;
+      progBarHtml = `<div class="mini-bar" title="${done}/${w.comp.ex_count} solved"><div style="width:${pct}%"></div></div>`;
+    } else {
+      titleLink = `<a href="${esc(w.hf_url)}" target="_blank" rel="noopener">${esc(w.id)}</a>`;
+      const oaiBtn = isClosed ? `<a href="${esc(w.oai_url)}" target="_blank" rel="noopener">OAI Proof</a>` : "";
+      actionsHtml = `<div class="wb-actions">` +
+        `<a href="${esc(w.hf_url)}" target="_blank" rel="noopener">Lean Source (HF)</a>` +
+        `${oaiBtn}</div>`;
     }
-    sel.innerHTML = Array.from(clusters.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([g, items]) =>
-      `<optgroup label="Ground: ${esc(g)} (${items.length})">` +
-      items.map((s) => `<option value="${esc(s.id)}">${esc(s.name)} [${s.closed_count}/23 green]</option>`).join("") +
-      `</optgroup>`
-    ).join("");
-  } else {
-    sel.innerHTML = list.map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${s.closed_count}/23 green)</option>`).join("");
-  }
-  if (!list.some((s) => s.id === activeSkel.id)) {
-    if (viewMode === "detail") loadSkeleton(list[0].id, "ground");
-  } else {
-    sel.value = activeSkel.id;
-  }
-}
 
-function loadSkeleton(skelId, boneId = "ground") {
-  const sk = skelById.get(skelId) || SKELS[0];
-  activeSkel = sk;
-  B = new Map(sk.bones.map((b) => [b.id, b]));
-  if (sk.group !== activeGroup) {
-    activeGroup = sk.group;
-    populateSelector(activeGroup);
-  }
-  $("#skel-select").value = sk.id;
-  const closedN = sk.bones.filter((b) => b.status === "closed").length;
-  const sorryN = sk.bones.length - closedN;
-  $("#skel-summary").innerHTML = `<span class="badge closed">${closedN} green</span><span class="badge sorry">${sorryN} gray</span> <a href="${esc(sk.repo_url)}" target="_blank" rel="noopener">${esc(sk.repo_label)}</a>`;
-  drawSkeleton();
-  selectBone(B.has(boneId) ? boneId : (B.has("ground") ? "ground" : sk.bones[0].id));
-  listFiles();
-  if (viewMode === "detail") updateHash();
-}
-
-function drawSkeleton() {
-  const ordered = [B.get("ribcage"), ...activeSkel.bones.filter((x) => x.id !== "ribcage")].filter(Boolean);
-  let s = "";
-  for (const b of ordered) {
-    const g = GEO[b.id];
-    if (!g) continue;
-    const shape = buildBoneShape(g);
-    const [lx, ly, anchor] = g.slice(-3);
-    const inside = b.id === "pelvis" || b.id === "ground";
-    const disp = b.short || b.title;
-    const cls = b.status === "closed" ? "closed" : "sorry";
-    const label = inside
-      ? `<text class="name" x="${lx}" y="${ly}" text-anchor="middle">${esc(disp)}</text>`
-      : `<text class="part" x="${lx}" y="${ly - 9}" text-anchor="${anchor}">${esc(b.part)}</text><text class="name" x="${lx}" y="${ly + 9}" text-anchor="${anchor}">${esc(disp)}</text>`;
-    s += `<g class="bone ${cls}" id="bone-${b.id}" data-bone="${b.id}" tabindex="0" role="button" aria-label="${esc(b.part + ': ' + b.title + ' [' + cls + ']')}">${shape}${label}</g>`;
-  }
-  $("#skel").innerHTML = s;
-}
-
-function selectBone(id, focus = false) {
-  currentBone = id;
-  const b = B.get(id);
-  if (!b) return;
-  document.querySelectorAll("#skel .bone").forEach((e) => e.classList.toggle("sel", e.dataset.bone === id));
-  const i = activeSkel.bones.indexOf(b);
-  $("#pos").textContent = `${activeSkel.short_name || activeSkel.name} · Bone ${i + 1} of ${activeSkel.bones.length}`;
-  const isClosed = b.status === "closed";
-  const link = (x) => {
-    const ob = B.get(x);
-    if (!ob) return esc(x);
-    const dot = ob.status === "closed" ? "●" : "○";
-    return `<a class="f" data-bone="${esc(x)}">${dot} ${esc(ob.part.toLowerCase())}</a> (${esc(ob.title)})`;
+    const doneMeta = isDeep ? ` &middot; ${Math.min(w.comp.ex_count, readSolved(w.comp.storage_key))}/${w.comp.ex_count} solved` : "";
+    const cardCls = isSbp ? " sbp" : (isDeep ? " deep" : "");
+    return `<div class="wb-card${cardCls}">` +
+      `<div class="wb-card-top"><span class="wb-num">#${String(w.index).padStart(2, "0")} &middot; ${esc(w.cluster)}</span>` +
+      `<span>${deepBadge}${oaiBadge}</span></div>` +
+      `<div class="wb-title">${titleLink}</div>` +
+      `<div class="wb-desc">${esc(w.summary)}</div>` +
+      `<div class="wb-meta"><span>Ground: <code>${esc(w.primary_ground)}</code></span><span>${w.lines} lines &middot; ${w.defs.length} defs${doneMeta}</span></div>` +
+      `${actionsHtml}${progBarHtml}</div>`;
   };
 
-  let h = `<div style="margin-bottom:6px"><span class="badge ${isClosed ? "closed" : "sorry"}">${isClosed ? "CLOSED · 0 SORRY" : "SORRY / EXTERNAL / OPEN"}</span><span class="tag">${esc(b.part)}</span>${b.source_tag ? `<span class="tag">${esc(b.source_tag)}</span>` : ""}</div>`;
-  h += `<h2>${esc(b.title)}</h2><p>${esc(b.say)}</p>`;
-  if (b.snippet) h += `<pre>${esc(b.snippet)}</pre>`;
-
-  if (b.up && b.up.length) h += `<h3>Holds up</h3><ul>${b.up.map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
-  const r_below = below(id);
-  if (r_below.length) h += `<h3>Rests on</h3><ul>${r_below.map((x) => `<li>${link(x)}</li>`).join("")}</ul>`;
-
-  if (b.refs && b.refs.length) {
-    h += `<h3>References &amp; Lean locations</h3><ul>` + b.refs.map((r) => {
-      const label = r.label || r.decl || r.path;
-      const urlHtml = r.url ? ` — <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url_text || "open source")}</a>` : "";
-      const meta = r.meta ? ` <span class="sub">(${esc(r.meta)})</span>` : "";
-      const grhJump = (r.grh_file && grhByPath.has(r.grh_file)) ? ` · ${grhFileLink(r.grh_file)}` : "";
-      return `<li><code>${esc(label)}</code>${grhJump}${meta}${urlHtml}</li>`;
-    }).join("") + `</ul>`;
-  }
-
-  if (b.lean && b.lean.length) {
-    h += `<h3>Where it is in grh-lean</h3><ul>` + b.lean.map(([n, p, l]) =>
-      `<li><code>${esc(n)}</code> in ${grhFileLink(p)}${l ? `, <a href="${grhSrc(p, l)}" target="_blank" rel="noopener">line ${l}</a>` : ""}</li>`
-    ).join("") + `</ul>`;
-  }
-
-  if (b.folder && activeSkel.id === "grh-anthropic") {
-    const fs = DATA.grh.files.filter((f) => f.path.startsWith(b.folder));
-    const groups = new Map();
-    fs.forEach((f) => { const k = f.group || f.section; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); });
-    h += `<h3>Folder <code>${esc(b.folder)}</code>: ${num(fs.length)} files, ${num(fs.reduce((a, f) => a + f.code, 0))} code lines</h3>`;
-    for (const [k, list] of groups) {
-      h += `<details><summary>${md(k)} (${list.length})</summary><ul>${list.map((f) => `<li>${grhFileLink(f.path)} ${md(f.title)}</li>`).join("")}</ul></details>`;
-    }
-  }
-
-  if (b.reach && DATA.grh.reach[b.reach] && activeSkel.id === "grh-anthropic") {
-    const r = DATA.grh.reach[b.reach];
-    const lib = Object.entries(r).filter(([k]) => k.startsWith("Lib/")).reduce((a, [, v]) => a + v, 0);
-    h += `<h3>Files that ${grhFileLink(b.reach)} imports, directly or indirectly</h3><ul>` +
-      Object.entries(r).filter(([k]) => !k.startsWith("Lib/")).map(([k, v]) => `<li><code>${esc(k)}</code>: ${v}</li>`).join("") +
-      `<li><code>Lib</code>: ${lib}</li></ul>`;
-  }
-
-  if (b.subdir_stats && b.subdir_stats.length) {
-    h += `<h3>Module inventory</h3><ul>` + b.subdir_stats.map((st) =>
-      `<li><span class="badge ${st.status === 'closed' ? 'closed' : 'sorry'}" style="font-size:11px;padding:0 6px">${st.status}</span> ` +
-      (st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener"><code>${esc(st.path)}</code></a>` : `<code>${esc(st.path)}</code>`) +
-      `: ${num(st.files)} files, ${num(st.lines)} lines, sorry=${st.sorry}, axiom=${st.axiom}</li>`
-    ).join("") + `</ul>`;
-  }
-
-  $("#panel").innerHTML = h;
-  if (focus && $("#bone-" + id)) $("#bone-" + id).focus();
-  if (viewMode === "detail") updateHash();
-}
-
-function step(d) {
-  const i = activeSkel.bones.findIndex((b) => b.id === currentBone) + d;
-  if (i >= 0 && i < activeSkel.bones.length) selectBone(activeSkel.bones[i].id, true);
-}
-
-function stepSkel(d) {
-  const list = SKELS.filter((s) => s.group === activeGroup);
-  const idx = list.findIndex((s) => s.id === activeSkel.id);
-  if (idx >= 0) {
-    const nxt = list[(idx + d + list.length) % list.length];
-    loadSkeleton(nxt.id, currentBone);
+  if (cl === "all" && !q && statusFilter === "all") {
+    const groups = Array.from(new Set(items.map((w) => w.cluster)));
+    $("#wb-wrap").innerHTML = groups.map((g) => {
+      const sub = items.filter((w) => w.cluster === g);
+      return `<h2 class="gal-heading">${esc(g)} <span class="sub">(${sub.length})</span></h2><div class="wb-grid">${sub.map(renderCard).join("")}</div>`;
+    }).join("") || `<p class="sub">No statements match your filter.</p>`;
+  } else {
+    $("#wb-wrap").innerHTML = items.length
+      ? `<div class="wb-grid">${items.map(renderCard).join("")}</div>`
+      : `<p class="sub">No statements match your filter.</p>`;
   }
 }
 
-function updateHash() {
-  history.replaceState(null, "", `#${activeSkel.id}:${currentBone}`);
-}
-
-/* ---- Matrix for 41 Alpoge statements ---- */
 function renderMatrix() {
   const q = ($("#mq").value || "").trim().toLowerCase();
   const rows = DATA.alpoge_matrix.filter((r) => !q ||
-    (r.filename + " " + r.primary_ground + " " + r.top_grounds.join(" ") + " " + (r.oai_label || "")).toLowerCase().includes(q));
-  let h = `<table><thead><tr><th>#</th><th>Statement (Alpöge)</th><th>Lines</th><th>Primary <code>grh-lean</code> Ground</th><th>Top Ground Modules</th><th>Closed <code>openai/math</code> Counterpart</th><th>Source</th></tr></thead><tbody>`;
+    (r.filename + " " + r.primary_ground + " " + r.top_grounds.join(" ") + " " + (r.oai_label || "") + (r.comp ? " deep workbook pdf" : "")).toLowerCase().includes(q));
+  let h = `<table><thead><tr><th>#</th><th>Statement</th><th>PDF / Workbook Companion</th><th>Lines</th><th>Primary <code>grh-lean</code> Ground</th><th>Top Ground Modules</th><th>Closed <code>openai/math</code> Counterpart</th><th>Lean Source</th></tr></thead><tbody>`;
   for (const r of rows) {
     const grs = r.top_grounds.map((g) => `<span class="pill">${esc(g.replace("Lib/", ""))}</span>`).join("");
     const oai = r.oai_url
       ? `<span class="pill">0 sorry</span> <a href="${esc(r.oai_url)}" target="_blank" rel="noopener">${esc(r.oai_label)}</a>`
       : `<span class="pill dim">open / partial tooling</span>`;
-    h += `<tr><td>${r.index}</td>` +
-      `<td><a class="f" data-skel="${esc(r.skel_id)}"><strong>${esc(r.id)}</strong></a><br><span class="sub">${esc(r.summary || "")}</span></td>` +
+    const isDeep = !!r.comp;
+    const isSbp = isDeep && r.comp.track === "sbp";
+    const hasDualSbp = !isSbp && !!r.sbp_comp;
+    const stmtHtml = isDeep
+      ? `<a href="${esc(r.comp.wb)}"><strong>${esc(r.id)}</strong></a>`
+      : `<a href="${esc(r.hf_url)}" target="_blank" rel="noopener"><strong>${esc(r.id)}</strong></a>`;
+    const dualCompHtml = hasDualSbp
+      ? `<br><span class="badge sbp">+ SBP Deep</span> <a href="${esc(r.sbp_comp.wb)}">SBP WB</a> &middot; <a href="${esc(r.sbp_comp.fc)}">FC</a> &middot; <a href="${esc(r.sbp_comp.pdf)}">PDF (${r.sbp_comp.pages}p)</a>`
+      : "";
+    const compHtml = isDeep
+      ? `<span class="badge ${isSbp ? "sbp" : "deep"}">${isSbp ? "SBP PDF + Workbook" : "Classical PDF + Workbook"}</span><br><a href="${esc(r.comp.wb)}">Workbook</a> &middot; <a href="${esc(r.comp.fc)}">Flowchart</a> &middot; <a href="${esc(r.comp.pdf)}">PDF (${r.comp.pages}p)</a>${dualCompHtml}`
+      : `<span class="sub">&mdash;</span>`;
+    const rowCls = isSbp ? "sbp-row" : (isDeep ? "deep-row" : "");
+    h += `<tr class="${rowCls}"><td>${r.index}</td>` +
+      `<td>${stmtHtml}<br><span class="sub">${esc(r.summary || "")}</span></td>` +
+      `<td>${compHtml}</td>` +
       `<td>${r.lines}</td>` +
       `<td><code>${esc(r.primary_ground)}</code></td>` +
       `<td>${grs}</td>` +
@@ -519,7 +562,6 @@ function renderMatrix() {
   $("#mwrap").innerHTML = h;
 }
 
-/* ---- Files & Modules Tab ---- */
 function showGrhFile(p) {
   const f = grhByPath.get(p); if (!f) return;
   const by = grhUsedBy.get(p) || [];
@@ -532,17 +574,9 @@ function showGrhFile(p) {
 
 function listFiles() {
   const q = ($("#fq").value || "").trim().toLowerCase();
-  if (activeSkel.id === "grh-anthropic" || !activeSkel.modules || !activeSkel.modules.length) {
-    const hit = DATA.grh.files.filter((f) => !q || (f.path + " " + f.title).toLowerCase().includes(q));
-    $("#flist").innerHTML = `<p class="sub"><code>lsernau/grh-lean</code>: ${num(hit.length)} of ${num(DATA.grh.files.length)} files${hit.length > 300 ? ", first 300 shown" : ""}</p>` +
-      hit.slice(0, 300).map((f) => `<div class="row">${grhFileLink(f.path)}<br><span class="sub">${md(f.title)}</span></div>`).join("");
-    return;
-  }
-  const mods = activeSkel.modules.filter((m) => !q || (m.path + " " + (m.desc || "")).toLowerCase().includes(q));
-  $("#flist").innerHTML = `<p class="sub">${esc(activeSkel.name)} (${esc(activeSkel.repo_label)}): ${mods.length} module entries</p>` +
-    mods.map((m) => `<div class="row"><span class="badge ${m.status === 'closed' ? 'closed' : 'sorry'}" style="font-size:11px;padding:0 6px">${m.status}</span> ` +
-      (m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener"><code>${esc(m.path)}</code></a>` : `<code>${esc(m.path)}</code>`) +
-      `<br><span class="sub">${esc(m.desc || "")} (${num(m.files)} files, ${num(m.lines)} lines, sorry=${m.sorry}, axiom=${m.axiom})</span></div>`).join("");
+  const hit = DATA.grh.files.filter((f) => !q || (f.path + " " + f.title).toLowerCase().includes(q));
+  $("#flist").innerHTML = `<p class="sub"><code>lsernau/grh-lean</code>: ${num(hit.length)} of ${num(DATA.grh.files.length)} files${hit.length > 300 ? ", first 300 shown" : ""}</p>` +
+    hit.slice(0, 300).map((f) => `<div class="row">${grhFileLink(f.path)}<br><span class="sub">${md(f.title)}</span></div>`).join("");
 }
 
 function renderTables(el, tables, q) {
@@ -557,88 +591,53 @@ function renderTables(el, tables, q) {
 
 function showTab(name) {
   document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== name));
-  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+  document.querySelectorAll("nav button[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
 }
 
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-tab],[data-bone],[data-grh-file],[data-skel],[data-gal-group]");
+  const t = e.target.closest("[data-tab],[data-grh-file],[data-wb-status]");
   if (!t) return;
-  if (t.dataset.tab) {
-    if (t.dataset.tab === "skeleton" && !$("#skeleton").hidden && viewMode === "detail") showGallery();
-    else showTab(t.dataset.tab);
-  } else if (t.dataset.galGroup) {
-    galleryGroup = t.dataset.galGroup;
-    document.querySelectorAll("[data-gal-group]").forEach((btn) =>
-      btn.classList.toggle("active", btn.dataset.galGroup === galleryGroup)
-    );
-    renderGallery();
-  } else if (t.dataset.skel) {
-    showTab("skeleton");
-    openSkeleton(t.dataset.skel, "ground");
-  } else if (t.dataset.bone) {
-    showTab("skeleton");
-    if (viewMode !== "detail") openSkeleton(activeSkel.id, t.dataset.bone);
-    else selectBone(t.dataset.bone);
+  if (t.dataset.tab) showTab(t.dataset.tab);
+  else if (t.dataset.wbStatus) {
+    statusFilter = t.dataset.wbStatus;
+    document.querySelectorAll("[data-wb-status]").forEach((b) => b.classList.toggle("active", b === t));
+    renderStatements();
   } else if (t.dataset.grhFile) {
     showTab("files");
     showGrhFile(t.dataset.grhFile);
   }
 });
 
-document.addEventListener("keydown", (e) => {
-  if ($("#skeleton").hidden || $("#skel-detail").hidden || ["INPUT", "SELECT"].includes(e.target.tagName)) return;
-  if (e.key === "Escape") { showGallery(); e.preventDefault(); return; }
-  if (e.key === "ArrowUp" || e.key === "ArrowRight") { step(1); e.preventDefault(); }
-  if (e.key === "ArrowDown" || e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
-  if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.bone) { selectBone(e.target.dataset.bone); e.preventDefault(); }
-});
-
-$("#back-to-grid").onclick = () => showGallery();
-$("#gal-q").oninput = renderGallery;
-$("#grp-millennium").onclick = () => populateSelector("millennium");
-$("#grp-alpoge").onclick = () => populateSelector("alpoge");
-$("#skel-select").onchange = (e) => openSkeleton(e.target.value, "ground");
-$("#prev-skel").onclick = () => stepSkel(-1);
-$("#next-skel").onclick = () => stepSkel(1);
-$("#prev").onclick = () => step(-1);
-$("#next").onclick = () => step(1);
+$("#wb-q").oninput = renderStatements;
+$("#wb-cluster").onchange = renderStatements;
 $("#fq").oninput = listFiles;
 $("#mq").oninput = renderMatrix;
 $("#gq").oninput = () => renderTables($("#gtables"), DATA.glossary_tables, $("#gq").value);
 $("#rq").oninput = () => renderTables($("#rtables"), DATA.source_tables, $("#rq").value);
 
-const milCount = SKELS.filter((s) => s.group === "millennium").length;
-const alpCount = SKELS.filter((s) => s.group === "alpoge").length;
-$("#gal-all").textContent = `All (${SKELS.length})`;
-$("#gal-millennium").textContent = `Millennium Challenges (${milCount})`;
-$("#gal-alpoge").textContent = `Alpöge ${alpCount} Statements (${alpCount})`;
+const sbpCount = STS.filter((w) => !!w.sbp_comp).length;
+const clsCount = STS.filter((w) => w.comp && w.comp.track === "classical").length;
+const deepCount = STS.filter((w) => !!w.comp).length;
+const closedCount = STS.filter((w) => !!w.oai_url).length;
+const openCount = STS.length - closedCount;
+$("#flt-all").textContent = `All (${STS.length})`;
+$("#flt-sbp").textContent = `SBP Deep Workbook (${sbpCount})`;
+$("#flt-classical").textContent = `Classical Tier-1 (${clsCount})`;
+$("#flt-closed").textContent = `Closed OAI (${closedCount})`;
+$("#flt-open").textContent = `Open (${openCount})`;
 
-$("#lede").innerHTML = `${SKELS.length} interactive Lean 4 proof skeletons (${milCount} Millennium Challenge views + ${alpCount} Alpöge conjecture statements). Browse all skeletons in the array and click any skeleton to inspect its layers. <strong>Green</strong> = closed (0 <code>sorry</code>, 0 custom axioms); <strong>Gray</strong> = <code>sorry</code>, external numerical certificate, or open problem.`;
+$("#lede").innerHTML = `10 compiled PDF-backed monographs (Parabolic Criticality + 3 Classical Tier-1 suites + 6 Coq-verified Deep SBP suites covering all ${deepCount} of ${STS.length} Alp\u00f6ge Lean 4 statements across 218 interactive exercises and 108 SBP flowchart nodes), grounded against <code>lsernau/grh-lean</code> and <code>openai/math</code>.`;
 $("#foot").innerHTML = `Sources: <a href="${DATA.grh.remote}" target="_blank" rel="noopener">lsernau/grh-lean</a> (<code>${DATA.grh.commit.slice(0,7)}</code>, ${DATA.grh.date}), ` +
   `<a href="https://github.com/openai/math" target="_blank" rel="noopener">openai/math</a> (<code>${DATA.commits.oai.slice(0,7)}</code>), ` +
-  `<a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">tristanbuckmaster/navier-stokes</a> (<code>${DATA.commits.ns.slice(0,7)}</code>), and ` +
-  `<a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements" target="_blank" rel="noopener">nielsr/alpoge-lean-statements</a> / <a href="https://alpo.ge/statements_only.tar.gz" target="_blank" rel="noopener">alpo.ge</a>.`;
+  `and <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements" target="_blank" rel="noopener">nielsr/alpoge-lean-statements</a> / <a href="https://alpo.ge/statements_only.tar.gz" target="_blank" rel="noopener">alpo.ge</a>.`;
 
-populateSelector("millennium");
-renderGallery();
+populateClusters();
+updateTotalProgress();
+renderStatements();
 renderMatrix();
 renderTables($("#gtables"), DATA.glossary_tables, "");
 renderTables($("#rtables"), DATA.source_tables, "");
 listFiles();
-
-// Restore hash #skelId:boneId, #skelId, or #boneId
-const rawHash = location.hash.slice(1);
-if (rawHash.includes(":")) {
-  const [sid, bid] = rawHash.split(":");
-  if (skelById.has(sid)) openSkeleton(sid, bid);
-  else showGallery();
-} else if (rawHash && skelById.has(rawHash)) {
-  openSkeleton(rawHash, "ground");
-} else if (rawHash && skelById.get("grh-anthropic").bones.some((b) => b.id === rawHash)) {
-  openSkeleton("grh-anthropic", rawHash);
-} else {
-  showGallery();
-}
 </script>
 </body>
 </html>

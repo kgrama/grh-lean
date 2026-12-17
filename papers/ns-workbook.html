@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parabolic Criticality and Phase Transitions via Exercises</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
+  --ok-bg: #daf5e3; --ok-ink: #14532d; --ok-bd: #86efac;
+  --warm-bg: #fef7e8; --warm-bd: #e5c687; --warm-ink: #7c510a;
+  --prob-bg: #fbfcfe; --sol-bg: #f6f8fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
+    --ok-bg: #143622; --ok-ink: #86efac; --ok-bd: #22c55e;
+    --warm-bg: #261e10; --warm-bd: #8a6423; --warm-ink: #f3cd82;
+    --prob-bg: #181c24; --sol-bg: #12151b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.topbar {
+  background: var(--surface); border-bottom: 1px solid var(--hair);
+  padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px;
+  align-items: center; justify-content: space-between; font-size: 14px;
+}
+.topbar .brand { color: var(--ink2); font-weight: 600; }
+.topbar .links { display: flex; flex-wrap: wrap; gap: 14px; }
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.topbar a:hover { text-decoration: underline; }
+.wrap { max-width: 60em; margin: 0 auto; padding: 24px 20px 64px; }
+h1.title { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; text-align: center; }
+.subtitle { text-align: center; color: var(--ink2); font-size: 15px; margin: 0 0 18px; }
+.lede {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px;
+  padding: 16px 20px; margin-bottom: 18px;
+}
+.dash {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px;
+  padding: 14px 18px; margin-bottom: 20px;
+}
+.dash-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.bar-outer {
+  height: 10px; border-radius: 999px; background: var(--hair); overflow: hidden; margin: 10px 0 12px;
+}
+.bar-inner { height: 100%; width: 0%; background: #22a055; transition: width .2s ease; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button {
+  font: inherit; font-size: 13px; padding: 5px 11px; border: 0;
+  background: var(--surface); color: var(--ink2); cursor: pointer; font-weight: 500;
+}
+.seg button.active { background: var(--accent); color: #fff; }
+button.btn {
+  font: inherit; font-size: 13px; padding: 5px 11px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 500;
+}
+button.btn:hover { border-color: var(--accent); color: var(--accent); }
+.toc {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px;
+  padding: 14px 18px; margin-bottom: 26px;
+}
+.toc h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+.toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 18px; }
+.toc a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.toc a:hover { text-decoration: underline; }
+.part { margin-top: 32px; }
+.part-head {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between;
+  border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-bottom: 14px;
+}
+.part-head h2 { margin: 0; font-size: 21px; }
+.part-count {
+  font-size: 13px; font-weight: 600; color: var(--ink2);
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 999px; padding: 2px 10px;
+}
+.part-intro { color: var(--ink2); margin: 0 0 16px; }
+.prob {
+  background: var(--prob-bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px 18px; margin: 16px 0; transition: border-color .15s;
+}
+.prob.solved { border-color: var(--ok-bd); }
+.prob.review { border-left: 4px solid var(--warm-bd); }
+.prob-top {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.prob-title-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.prob-check {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; font-size: 16px;
+}
+.prob-check input { width: 17px; height: 17px; accent-color: #1e8a47; cursor: pointer; }
+.tag {
+  font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--ink2); background: var(--surface); text-decoration: none;
+}
+a.tag:hover { border-color: var(--accent); color: var(--accent); }
+.tag.lookback { background: var(--warm-bg); border-color: var(--warm-bd); color: var(--warm-ink); font-weight: 600; }
+.tag.done-pill { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); font-weight: 600; display: none; }
+.prob.solved .tag.done-pill { display: inline-block; }
+.prob-body p:first-child { margin-top: 0; }
+.prob-body p:last-child { margin-bottom: 6px; }
+details.fold {
+  margin-top: 8px; background: var(--sol-bg); border: 1px solid var(--hair);
+  border-radius: 6px; padding: 6px 12px;
+}
+details.fold summary {
+  cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); user-select: none;
+}
+details.fold .fold-inner { margin-top: 8px; font-size: 15px; }
+details.fold .fold-inner p:first-child { margin-top: 0; }
+details.fold .fold-inner p:last-child { margin-bottom: 0; }
+.box-note {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 8px;
+  padding: 14px 18px; margin-top: 32px; font-size: 14px; color: var(--ink2);
+}
+.box-note strong { color: var(--ink); }
+.math-block { overflow-x: auto; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 14px; }
+  .wrap { padding: 16px 12px 48px; }
+  h1.title { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">KGrama · Problem Workbook</span>
+  <nav class="links" aria-label="Companion pages">
+    <a href="ns-flowchart.html">Flowchart</a>
+    <a href="ns-prelinimary.pdf">Paper PDF</a>
+    <a href="ns-prelinimary.tex">LaTeX source</a>
+    <a href="../index.html">Main Index</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="title">Parabolic Criticality and Phase Transitions via Exercises</h1>
+  <p class="subtitle">Author: KGrama · 28 self-contained problems unpacking <em>ns-prelinimary.pdf</em></p>
+
+  <section class="lede">
+    <p>
+      This workbook reorganizes the companion manuscript (<a href="ns-prelinimary.pdf">PDF</a> · <a href="ns-flowchart.html">Flowchart</a>) into six progressive problem sheets.
+      Every exercise is completely self-contained: using only algebra, induction, trigonometry, and single-variable calculus, you reconstruct the full chain from continued-fraction determinants and $n$-dimensional dyadic Navier&ndash;Stokes shell criticality through the unforced semicritical fold $\Omega_{\mathrm{fold}}=\tfrac{4}{9}\Omega_\star$, the forced saddle-node threshold $F_{\mathrm{crit}}$, and large-data Leray telescoping.
+    </p>
+  </section>
+
+  <section class="dash" aria-label="Workbook progress">
+    <div class="dash-row">
+      <div>
+        <strong>Progress:</strong> <span id="prog-text">0 / 28 solved</span>
+        <span id="prog-pct" style="color:var(--ink2);font-size:13px;margin-left:6px">(0%)</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn" id="btn-continue">Continue &rarr;</button>
+        <div class="seg" role="group" aria-label="Filter problems">
+          <button type="button" class="active" data-filter="all">All</button>
+          <button type="button" data-filter="todo">Unchecked</button>
+          <button type="button" data-filter="done">Solved</button>
+          <button type="button" data-filter="review">Looking back</button>
+        </div>
+        <button type="button" class="btn" id="btn-hints">Show all hints</button>
+        <button type="button" class="btn" id="btn-reset">Reset</button>
+      </div>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="prog-bar"></div></div>
+    <div id="part-pills" style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px"></div>
+  </section>
+
+  <nav class="toc" aria-label="Workbook parts">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#part-1">Part I. Continued-Fraction Recurrences &amp; Stability</a> (P1.1&ndash;P1.5)</li>
+      <li><a href="#part-2">Part II. Parabolic Transition at $\rho = 1/4$</a> (P2.1&ndash;P2.5)</li>
+      <li><a href="#part-3">Part III. $n$-D Dyadic Shell Resolvent &amp; Scaling</a> (P3.1&ndash;P3.4)</li>
+      <li><a href="#part-4">Part IV. Unforced Enstrophy, Fold &amp; Viscosity</a> (P4.1&ndash;P4.6)</li>
+      <li><a href="#part-5">Part V. Forced Saddle-Node, CFL Trap &amp; Scaling Laws</a> (P5.1&ndash;P5.5)</li>
+      <li><a href="#part-6">Part VI. Large-Data Leray Telescoping &amp; PDE Caveats</a> (P6.1&ndash;P6.3)</li>
+    </ul>
+  </nav>
+
+  <!-- ==================== PART I ==================== -->
+  <section class="part" id="part-1">
+    <div class="part-head">
+      <h2>Part I. Continued-Fraction Recurrences &amp; General Stability</h2>
+      <span class="part-count" data-part-count="part-1">0 / 5</span>
+    </div>
+    <p class="part-intro">
+      Given real coefficient sequences $(a_k)_{k\ge 0}$ and $(b_k)_{k\ge 0}$, define $(P_k)_{k\ge 0}$ and $(Q_k)_{k\ge 0}$ by $P_0=0, P_1=a_0$, $Q_0=1, Q_1=b_0$, and the three-term recurrence
+      $P_{k+2}=b_{k+1}P_{k+1}+a_{k+1}P_k$, $Q_{k+2}=b_{k+1}Q_{k+1}+a_{k+1}Q_k$. When $Q_k\neq 0$, put $C_k=P_k/Q_k$.
+    </p>
+
+    <article class="prob" id="p1-1" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-1"> Problem 1.1 &middot; Casorati determinant and non-simultaneous vanishing</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S1">Flowchart S1 &middot; Lem. 2.1</a>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $a_k\neq 0$ for all $k\ge 0$. Prove by induction that for every integer $k\ge 0$,</p>
+        <p class="math-block">$$P_{k+1}Q_k - P_k Q_{k+1} = (-1)^k \prod_{j=0}^{k} a_j \neq 0.$$</p>
+        <p>Deduce that $(P_k, Q_k)\neq (0,0)$ for every $k\ge 0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Substitute $P_{k+2}=b_{k+1}P_{k+1}+a_{k+1}P_k$ and $Q_{k+2}=b_{k+1}Q_{k+1}+a_{k+1}Q_k$ into $P_{k+2}Q_{k+1}-P_{k+1}Q_{k+2}$; the $b_{k+1}$ terms cancel identically.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>For $k=0$, $P_1 Q_0 - P_0 Q_1 = a_0\cdot 1 - 0\cdot b_0 = a_0 = (-1)^0 a_0\neq 0$. Assuming the identity at $k$, we compute</p>
+        <p>$$P_{k+2}Q_{k+1}-P_{k+1}Q_{k+2}=(b_{k+1}P_{k+1}+a_{k+1}P_k)Q_{k+1}-P_{k+1}(b_{k+1}Q_{k+1}+a_{k+1}Q_k)=-a_{k+1}(P_{k+1}Q_k-P_k Q_{k+1})=(-1)^{k+1}\prod_{j=0}^{k+1}a_j\neq 0.$$</p>
+        <p>If $P_k=Q_k=0$ held for some $k$, then $P_{k+1}Q_k-P_k Q_{k+1}=0$, contradicting the nonzero product.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p1-2" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-2"> Problem 1.2 &middot; Constant-coefficient numerator shift</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S1">Flowchart S1 &middot; Lem. 2.2</a>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $a_k\equiv c$ and $b_k\equiv b$ for all $k\ge 0$. Prove that $P_{k+1}=c\,Q_k$ for every $k\ge 0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Induct on the adjacent pair $(P_{k+1}=c\,Q_k,\, P_{k+2}=c\,Q_{k+1})$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>For $k=0$, $P_1=c=c\,Q_0$ and $P_2=bP_1+cP_0=bc=c\,Q_1$. Assuming $P_{k+1}=c\,Q_k$ and $P_{k+2}=c\,Q_{k+1}$, we obtain $P_{k+3}=bP_{k+2}+cP_{k+1}=c(bQ_{k+1}+cQ_k)=c\,Q_{k+2}$, completing the induction.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p1-3" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-3"> Problem 1.3 &middot; Forward Stieltjes positivity and uniform convergent bound</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S2">Flowchart S2 &middot; Prop. 2.3</a>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $a_k\ge 0$ and $b_k\ge b_{\min}>0$ for every $k\ge 0$. Show that for all $k\ge 0$:</p>
+        <p>(i) $Q_k\ge b_{\min}^k &gt; 0$; &nbsp; (ii) $0\le P_k\le \dfrac{a_0}{b_0}Q_k$, hence $0\le C_k\le a_0/b_0$.</p>
+        <p>Specialize to $b_k=s+\nu k_k^2$ with $\nu>0$, $s\ge 0$, and $k_k\ge 1$ to get $Q_k\ge (s+\nu)^k$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Because $a_{k+1}\ge 0$ and $Q_k>0$, dropping $a_{k+1}Q_k$ gives $Q_{k+2}\ge b_{k+1}Q_{k+1}$. For (ii), prove $b_0 P_k\le a_0 Q_k$ linearly across $k,k+1\mapsto k+2$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>(i) Induct on the pair $Q_k\ge b_{\min}^k>0$ and $Q_{k+1}\ge b_{\min}^{k+1}>0$. Base $k=0$: $Q_0=1$ and $Q_1=b_0\ge b_{\min}>0$. Inductive step: $Q_{k+2}=b_{k+1}Q_{k+1}+a_{k+1}Q_k\ge b_{k+1}Q_{k+1}\ge b_{\min}^{k+2}>0$.</p>
+        <p>(ii) At $k=0,1$, $0=P_0\le a_0 Q_0/b_0$ and $b_0 P_1 = b_0 a_0 = a_0 Q_1$ with $P_1=a_0\ge 0$. From $0\le P_k,P_{k+1}$ and $b_0 P_j\le a_0 Q_j$ ($j=k,k+1$), nonnegativity of $a_{k+1},b_{k+1}$ gives $P_{k+2}\ge 0$ and $b_0 P_{k+2}=b_{k+1}(b_0 P_{k+1})+a_{k+1}(b_0 P_k)\le a_0(b_{k+1}Q_{k+1}+a_{k+1}Q_k)=a_0 Q_{k+2}$. Dividing by $b_0 Q_k>0$ yields $0\le C_k\le a_0/b_0$. If $b_k=s+\nu k_k^2$ ($k_k\ge 1$), set $b_{\min}=s+\nu$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p1-4" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-4"> Problem 1.4 &middot; Variable-coefficient Worpitzky stability</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S3">Flowchart S3 &middot; Thm. 2.4</a>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $b_k>0$ and $a_{k+1}\ge -\frac{1}{4}b_k b_{k+1}$ for all $k\ge 0$. Prove by induction on $k\ge 0$ that</p>
+        <p>$$Q_k>0 \qquad\text{and}\qquad Q_{k+1}\ge \frac{1}{2}b_k Q_k.$$</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Split $b_{k+1}Q_{k+1}$ as $\frac12 b_{k+1}Q_{k+1} + \frac12 b_{k+1}Q_{k+1}$ and use $Q_{k+1}\ge\frac12 b_k Q_k$ on the second half.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>For $k=0$, $Q_0=1>0$ and $Q_1=b_0>\frac{1}{2}b_0 Q_0$. Assume $Q_k>0$ and $Q_{k+1}\ge\frac12 b_k Q_k$ (so $Q_{k+1}>0$). Multiplying by $b_{k+1}>0$ gives $\frac12 b_{k+1}Q_{k+1}\ge \frac14 b_k b_{k+1}Q_k$, while $Q_k>0$ gives $a_{k+1}Q_k\ge -\frac14 b_k b_{k+1}Q_k$. Adding in the recurrence gives</p>
+        <p>$$Q_{k+2} = \frac12 b_{k+1}Q_{k+1} + \left(\frac12 b_{k+1}Q_{k+1} + a_{k+1}Q_k\right) \ge \frac12 b_{k+1}Q_{k+1}.$$</p>
+      </div></details>
+    </article>
+
+    <article class="prob review" id="p1-5" data-part="part-1" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-5"> Problem 1.5 &middot; Looking back: poles vs. forward cascades</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S3">Flowchart S1&ndash;S3</a>
+      </div>
+      <div class="prob-body">
+        <p>Explain why a convergent $C_N=P_N/Q_N$ with $a_k\neq 0$ can blow up only through a denominator zero $Q_N=0$ (and never via $0/0$), and why forward cascades ($a_k\ge 0$) or signed cascades inside $[-\frac14 b_k b_{k+1},\infty)$ forbid finite-index poles.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Combine Problems 1.1, 1.3, and 1.4.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>By Problem 1.1, $a_k\neq 0$ forces $(P_N,Q_N)\neq(0,0)$, so whenever $Q_N=0$ we necessarily have $P_N\neq 0$ (a genuine pole). Conversely, both Problem 1.3 ($a_k\ge 0$) and Problem 1.4 ($a_{k+1}\ge -\frac14 b_k b_{k+1}$) guarantee $Q_k>0$ for all $k\ge 0$, blocking poles completely.</p>
+      </div></details>
+    </article>
+  </section>
+
+  <!-- ==================== PART II ==================== -->
+  <section class="part" id="part-2">
+    <div class="part-head">
+      <h2>Part II. The Parabolic Transition at $\rho = 1/4$</h2>
+      <span class="part-count" data-part-count="part-2">0 / 5</span>
+    </div>
+    <p class="part-intro">
+      Specialize to $a_k\equiv -\rho b^2$ and $b_k\equiv b$ with $b>0$ and $\rho\ge 0$, so $Q_{k+2}=b Q_{k+1}-\rho b^2 Q_k$, $Q_0=1, Q_1=b$, and $P_{k+1}=-\rho b^2 Q_k$. The characteristic polynomial $p(\lambda)=\lambda^2-b\lambda+\rho b^2$ has discriminant $\Delta=b^2(1-4\rho)$.
+    </p>
+
+    <article class="prob" id="p2-1" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-1"> Problem 2.1 &middot; Subcritical shift identities and geometric convergence ($0\le\rho&lt;1/4$)</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S4">Flowchart S4 &middot; Thm. 2.5</a>
+      </div>
+      <div class="prob-body">
+        <p>Let $0\le\rho&lt;1/4$, $d=\sqrt{1-4\rho}\in(0,1]$, and $r_\pm=\frac{b}{2}(1\pm d)$. Prove:</p>
+        <p>(i) $0\le r_- &lt; b/2 &lt; r_+\le b$, $r_++r_-=b$, and $r_+ r_-=\rho b^2$;</p>
+        <p>(ii) $Q_{k+1}-r_- Q_k=r_+^{k+1}$ and $Q_{k+1}-r_+ Q_k=r_-^{k+1}$ for all $k\ge 0$, yielding the Binet formula $Q_k=\dfrac{r_+^{k+1}-r_-^{k+1}}{r_+-r_-}\ge r_+^k&gt;0$;</p>
+        <p>(iii) $\left|\dfrac{P_{k+1}}{Q_{k+1}}-(-r_-)\right|=\dfrac{r_-^{k+2}}{Q_{k+1}}\le r_-\left(\dfrac{r_-}{r_+}\right)^{k+1}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">For (ii), use $b=r_++r_-$ and $\rho b^2=r_+ r_-$ in the recurrence; for (iii), use Problem 1.2 ($P_{k+1}=-r_+ r_- Q_k$).</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>(i) Direct arithmetic: $d\in(0,1]$ puts $0\le r_-&lt;b/2&lt;r_+\le b$, $r_++r_-=b$, and $r_+r_-=\frac{1-d^2}{4}b^2=\rho b^2$.</p>
+        <p>(ii) Base $k=0$: $Q_1-r_- Q_0=b-r_-=r_+$. Inductive step: $Q_{k+2}-r_- Q_{k+1}=(r_++r_-)Q_{k+1}-r_+r_- Q_k-r_- Q_{k+1}=r_+(Q_{k+1}-r_- Q_k)=r_+^{k+2}$. Swapping $r_+\leftrightarrow r_-$ gives $Q_{k+1}-r_+ Q_k=r_-^{k+1}$. Subtracting gives Binet's formula, and $Q_{k+1}=r_+^{k+1}+r_- Q_k\ge r_+^{k+1}$ inductively proves $Q_k\ge r_+^k&gt;0$.</p>
+        <p>(iii) By Problem 1.2, $\frac{P_{k+1}}{Q_{k+1}}+r_- = \frac{-r_+r_- Q_k+r_- Q_{k+1}}{Q_{k+1}} = \frac{r_-(Q_{k+1}-r_+ Q_k)}{Q_{k+1}} = \frac{r_-^{k+2}}{Q_{k+1}}\ge 0$. Since $Q_{k+1}\ge r_+^{k+1}$, this is bounded by $r_-(r_-/r_+)^{k+1}$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p2-2" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-2"> Problem 2.2 &middot; Parabolic Jordan state and $O(1/k)$ error ($\rho = 1/4$)</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S5">Flowchart S5 &middot; Thm. 2.6</a>
+      </div>
+      <div class="prob-body">
+        <p>At $\rho=1/4$ ($b&gt;0$), verify that the companion matrix $A=\begin{pmatrix}b &amp; -b^2/4\\ 1 &amp; 0\end{pmatrix}$ is non-diagonalizable with repeated eigenvalue $b/2$. Prove by induction that</p>
+        <p>$$Q_k = (k+1)\left(\frac{b}{2}\right)^k &gt; 0, \qquad \frac{P_{k+1}}{Q_{k+1}}=-\frac{k+1}{k+2}\,\frac{b}{2}, \qquad \left|\frac{P_{k+1}}{Q_{k+1}}-\left(-\frac{b}{2}\right)\right|=\frac{b/2}{k+2}.$$</p>
+        <p>Also prove that for $w\in\R$, $w=\dfrac{-b^2/4}{b+w}\iff w=-b/2$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Notice $2(k+2)-(k+1)=k+3$ after factoring $(b/2)^{k+2}$, and for the fixed point clear denominators to obtain $(w+b/2)^2=0$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>If $A$ were diagonalizable over $\R$, then $A=\frac{b}{2}I_2$, contradicting $A_{21}=1\neq 0$. Next verify $(Q_k, Q_{k+1})=((k+1)(b/2)^k,(k+2)(b/2)^{k+1})$: true for $k=0$, and $Q_{k+2}=b(k+2)(b/2)^{k+1}-\frac14 b^2(k+1)(b/2)^k=(2(k+2)-(k+1))(b/2)^{k+2}=(k+3)(b/2)^{k+2}$. Problem 1.2 gives $P_{k+1}/Q_{k+1}=-\frac14 b^2 Q_k/Q_{k+1}=-\frac{k+1}{k+2}\frac{b}{2}$, so subtracting $-b/2$ leaves $\frac{b/2}{k+2}>0$. Finally $w(b+w)+\frac14 b^2=(w+b/2)^2=0\iff w=-b/2$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p2-3" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-3"> Problem 2.3 &middot; Supercritical absence of real fixed points and early denominators ($\rho &gt; 1/4$)</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S6">Flowchart S6 &middot; Thm. 2.7(i)&ndash;(ii)</a>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $b&gt;0$ and $\rho&gt;1/4$. Show that no real $w\in\R$ solves $w=\dfrac{-\rho b^2}{b+w}$, and compute $Q_2, Q_3, Q_4, Q_5$ explicitly as factored polynomials in $\rho$ and $b$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Complete the square in $w(b+w)+\rho b^2$, and unwind $Q_{k+2}=b Q_{k+1}-\rho b^2 Q_k$ from $Q_0=1, Q_1=b$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>If $w=-\rho b^2/(b+w)$, then $b+w\neq 0$ (since $b>0$), so $0=w(b+w)+\rho b^2=(w+b/2)^2+(\rho-1/4)b^2>0$, contradiction. Direct recurrence computation gives $Q_2=(1-\rho)b^2$, $Q_3=(1-2\rho)b^3$, $Q_4=(1-3\rho+\rho^2)b^4$, and $Q_5=(1-4\rho+3\rho^2)b^5=(1-\rho)(1-3\rho)b^5$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p2-4" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-4"> Problem 2.4 &middot; Elliptic formula and quantized denominator poles</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S6">Flowchart S6 &middot; Thm. 2.7(iii)&ndash;(iv)</a>
+      </div>
+      <div class="prob-body">
+        <p>For $\rho&gt;1/4$, define $\theta\in(0,\pi/2)$ by $\cos\theta=\dfrac{1}{2\sqrt{\rho}}$. Prove $Q_k=(b\sqrt{\rho})^k\dfrac{\sin((k+1)\theta)}{\sin\theta}$ for all $k\ge 0$, and show that for $N\ge 2$, $Q_N=0$ holds if and only if</p>
+        <p>$$\rho=\rho_{N,m}:=\frac{1}{4\cos^2\!\left(\frac{m\pi}{N+1}\right)}$$</p>
+        <p>for an integer $m\ge 1$ with $\frac{m\pi}{N+1}&lt;\frac{\pi}{2}$. Evaluate the first-zero branch $\rho_2,\rho_3$ and show $\rho_N\downarrow 1/4$ as $N\to\infty$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Use $\sin((k+3)\theta)+\sin((k+1)\theta)=2\cos\theta\sin((k+2)\theta)$ and $2\sqrt{\rho}\cos\theta=1$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>The formula gives $Q_0=1$ and $Q_1=b\sqrt{\rho}(2\cos\theta)=b$. The sine identity shows $(b\sqrt{\rho})^{k+2}\frac{\sin((k+3)\theta)}{\sin\theta} = b(b\sqrt{\rho})^{k+1}\frac{\sin((k+2)\theta)}{\sin\theta} - \rho b^2(b\sqrt{\rho})^k\frac{\sin((k+1)\theta)}{\sin\theta}$, verifying the recurrence. Thus $Q_N=0\iff \sin((N+1)\theta)=0\iff (N+1)\theta=m\pi$ for $m\ge 1$ with $\theta=\frac{m\pi}{N+1}\in(0,\pi/2)$, giving $\rho_{N,m}=\frac{1}{4\cos^2(m\pi/(N+1))}$ (where $P_N\neq 0$ by Problem 1.1). For $m=1$, $\rho_2=1$, $\rho_3=1/2$, and $\rho_N\to 1/4$ as $\cos(\pi/(N+1))\to 1$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob review" id="p2-5" data-part="part-2" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-5"> Problem 2.5 &middot; Looking back: comparison of the three $\rho$-regimes</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S5">Flowchart S4&ndash;S6</a>
+      </div>
+      <div class="prob-body">
+        <p>Why is $\rho=1/4$ itself free of poles ($Q_k&gt;0$ for all $k$) even though it is the exact accumulation point $\lim_{N\to\infty}\rho_N$ of finite-index poles from $\rho&gt;1/4$?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Track how the first crossing step $N\approx \pi/\theta - 1$ moves to infinity as $\theta=\arccos(\frac{1}{2\sqrt{\rho}})\downarrow 0$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>At $\rho=1/4$, $\theta=0$ and $\sin((k+1)\theta)/\sin\theta$ degenerates into the linear factor $k+1$ (the Jordan block $(k+1)(b/2)^k$), which never vanishes for $k\ge 0$. As $\rho\downarrow 1/4$, $\theta\sim 2\sqrt{\rho-1/4}\downarrow 0$, so the first zero of $\sin((N+1)\theta)$ retreats to $N\sim\pi/\theta\to\infty$.</p>
+      </div></details>
+    </article>
+  </section>
+
+  <!-- ==================== PART III ==================== -->
+  <section class="part" id="part-3">
+    <div class="part-head">
+      <h2>Part III. $n$-Dimensional Dyadic Shell Resolvent &amp; Sobolev Criticality</h2>
+      <span class="part-count" data-part-count="part-3">0 / 4</span>
+    </div>
+    <p class="part-intro">
+      For dimension $n\ge 2$ and dyadic shell wavenumbers $k_m=2^m$, set $\beta_{n,m}=k_m^{1+n/2}$, flux $\Pi_m=c_n\beta_{n,m}u_m^2 u_{m+1}$, and shell RHS
+      $\mathcal{N}_0(u;f)=-\nu k_0^2 u_0-c_n\beta_{n,0}u_0 u_1+f_0$, $\mathcal{N}_m(u;f)=-\nu k_m^2 u_m+c_n\beta_{n,m-1}u_{m-1}^2-c_n\beta_{n,m}u_m u_{m+1}+f_m$ ($m\ge 1$).
+    </p>
+
+    <article class="prob" id="p3-1" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-1"> Problem 3.1 &middot; Finite-shell energy telescoping</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S7">Flowchart S7 &middot; Prop. 2.9</a>
+      </div>
+      <div class="prob-body">
+        <p>For $f\equiv 0$ and every $M\ge 0$, prove by induction on $M$ that</p>
+        <p>$$\sum_{m=0}^{M} u_m\,\mathcal{N}_m(u;0) = -\nu\sum_{m=0}^{M} k_m^2 u_m^2 - \Pi_M.$$</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Verify $u_{M+1}\mathcal{N}_{M+1}(u;0)$ produces $+c_n\beta_{n,M}u_M^2 u_{M+1} = +\Pi_M$, cancelling $-\Pi_M$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>At $M=0$, $u_0\mathcal{N}_0(u;0)=-\nu k_0^2 u_0^2 - c_n\beta_{n,0}u_0^2 u_1 = -\nu k_0^2 u_0^2 - \Pi_0$. Adding $u_{M+1}\mathcal{N}_{M+1}(u;0) = -\nu k_{M+1}^2 u_{M+1}^2 + \Pi_M - \Pi_{M+1}$ to the induction hypothesis cancels $\Pi_M$ identically.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p3-2" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-2"> Problem 3.2 &middot; Two-level continued-fraction resolvent</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S7">Flowchart S7 &middot; Prop. 2.10</a>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $s u_{m+1}=\mathcal{N}_{m+1}(u;f)$ and $s u_{m+2}=\mathcal{N}_{m+2}(u;f)$. Set $b_j=s+\nu k_{m+j}^2$ ($j=1,2$), $d_2=b_2+c_n\beta_{n,m+2}u_{m+3}$, and $a_1=c_n\beta_{n,m+1}(c_n\beta_{n,m+1}u_{m+1}^2+f_{m+2})$. When $d_2\neq 0$ and $b_1+a_1/d_2\neq 0$, prove</p>
+        <p>$$u_{m+1}=\frac{c_n\beta_{n,m}u_m^2+f_{m+1}}{b_1+\dfrac{a_1}{d_2}}.$$</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Solve the shell-$(m+2)$ equation for $u_{m+2}$ and substitute into the shell-$(m+1)$ equation.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Rearranging $s u_{m+2}=\mathcal{N}_{m+2}(u;f)$ gives $d_2 u_{m+2} = c_n\beta_{n,m+1}u_{m+1}^2+f_{m+2}$. Dividing by $d_2\neq 0$ and substituting $u_{m+2}$ into $(s+\nu k_{m+1}^2+c_n\beta_{n,m+1}u_{m+2})u_{m+1}=c_n\beta_{n,m}u_m^2+f_{m+1}$ produces $(b_1+a_1/d_2)u_{m+1}=c_n\beta_{n,m}u_m^2+f_{m+1}$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p3-3" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-3"> Problem 3.3 &middot; Worpitzky $\rho_m = 1/4$ equals critical $\dot H^{(n-2)/2}(\R^n)$ scaling</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S8">Flowchart S8 &middot; Thm. 2.11</a>
+      </div>
+      <div class="prob-body">
+        <p>Define the static shell continued-fraction ratio $\rho_m:=\dfrac{(c_n\beta_{n,m}u_m)^2}{(\nu k_m^2)(\nu k_{m+1}^2)}$. Prove that for all $n\ge 2$ and $m\ge 0$,</p>
+        <p>$$\rho_m = \frac{c_n^2}{4\nu^2}\,k_m^{n-2}\,u_m^2, \qquad \text{and therefore}\qquad \rho_m\le\frac14 \iff k_m^{(n-2)/2}|u_m|\le \frac{\nu}{c_n}.$$</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Use $k_{m+1}=2k_m$, $\beta_{n,m}^2=k_m^{n+2}$, and write $\rho_m=\frac14\bigl(\frac{c_n}{\nu}X\bigr)^2$ with $X=k_m^{(n-2)/2}|u_m|\ge 0$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Since $k_{m+1}^2=4k_m^2$ and $\beta_{n,m}^2=k_m^{n+2}$, $\rho_m=\frac{c_n^2 k_m^{n+2} u_m^2}{\nu^2 k_m^2(4k_m^2)}=\frac{c_n^2}{4\nu^2}k_m^{n-2}u_m^2$. Putting $X=k_m^{(n-2)/2}|u_m|\ge 0$ gives $X^2=k_m^{n-2}u_m^2$ and $\rho_m=\frac14(c_n X/\nu)^2$, so $\rho_m\le 1/4\iff c_n X/\nu\le 1\iff X\le \nu/c_n$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob review" id="p3-4" data-part="part-3" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-4"> Problem 3.4 &middot; Looking back: unconditional 2D entry vs. $n\ge 3$ supercriticality</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S8">Flowchart S8 &middot; Cor. 2.12</a>
+      </div>
+      <div class="prob-body">
+        <p>At $n=2$, suppose $\sum_{m=0}^{N-1} u_m^2\le E_0$ for all $N\ge 1$. Prove there exists a finite shell $m_0$ with $\rho_{m_0}&lt;1/4$. Why does this energy argument fail to prevent $\rho_m&gt;1/4$ when $n\ge 3$?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Take $N &gt; E_0 c_2^2/\nu^2$ for the $n=2$ pigeonhole step; compare $k_m^{n-2}$ at $n=2$ vs.\ $n\ge 3$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Put $\delta=\nu^2/c_2^2>0$ and pick integer $N>E_0/\delta$. Then $\sum_{m=0}^{N-1}u_m^2\le E_0<N\delta$, so some $m_0<N$ satisfies $u_{m_0}^2<\delta$, yielding $\rho_{m_0}=\frac{c_2^2}{4\nu^2}u_{m_0}^2<1/4$. For $n\ge 3$, $k_m^{n-2}=2^{(n-2)m}\to\infty$, so finite $L^2$ energy ($k_m^2 u_m^2$ summed in $L^2$) no longer forces $k_m^{(n-2)/2}|u_m|$ below $\nu/c_n$.</p>
+      </div></details>
+    </article>
+  </section>
+
+  <!-- ==================== PART IV ==================== -->
+  <section class="part" id="part-4">
+    <div class="part-head">
+      <h2>Part IV. Unforced Enstrophy: Core, Semicritical Fold, Separatrix &amp; Viscosity</h2>
+      <span class="part-count" data-part-count="part-4">0 / 6</span>
+    </div>
+    <p class="part-intro">
+      Study the unforced scalar enstrophy ODE $\dot\Omega=g(\Omega):=C_S\Omega^{3/2}-\nu\lambda_1\Omega$ ($C_S,\nu,\lambda_1&gt;0$), with $\Omega_\star=(\nu\lambda_1/C_S)^2$, $s=\sqrt{\Omega_\star}$, $r_\star=1/s=C_S/(\nu\lambda_1)$, $\Omega_{\mathrm{fold}}=\frac{4}{9}\Omega_\star$, and $F_{\mathrm{crit}}=\frac{4(\nu\lambda_1)^3}{27 C_S^2}$.
+    </p>
+
+    <article class="prob" id="p4-1" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-1"> Problem 4.1 &middot; Unforced trichotomy and the $\frac{1}{4}\Omega_\star$ contraction core</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S9">Flowchart S9 &middot; Prop. 3.1, &sect;3.2</a>
+      </div>
+      <div class="prob-body">
+        <p>Factor $g(\Omega)=C_S\Omega(\sqrt{\Omega}-\sqrt{\Omega_\star})$ to classify the sign of $\dot\Omega$ on $(0,\Omega_\star)$, $\{\Omega_\star\}$, and $(\Omega_\star,\infty)$. Then prove that on $[0,\frac14\Omega_\star]$, $\dot\Omega\le -\frac12\nu\lambda_1\Omega$ and $\Omega(t)\le\Omega(0)e^{-\frac12\nu\lambda_1 t}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">When $\Omega\le\frac14\Omega_\star$, $C_S\sqrt{\Omega}\le\frac12 C_S\sqrt{\Omega_\star}=\frac12\nu\lambda_1$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Since $C_S\Omega>0$ for $\Omega>0$ and $\sqrt{\cdot}$ is strictly increasing, $g(\Omega)<0$ on $(0,\Omega_\star)$, $g(\Omega_\star)=0$, and $g(\Omega)>0$ on $(\Omega_\star,\infty)$. On $[0,\frac14\Omega_\star]$, $\sqrt{\Omega}\le\frac12 s$, so $C_S\sqrt{\Omega}-\nu\lambda_1\le-\frac12\nu\lambda_1$ and $g(\Omega)\le-\frac12\nu\lambda_1\Omega$; Gronwall/integration gives $\Omega(t)\le\Omega(0)e^{-\frac12\nu\lambda_1 t}$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p4-2" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-2"> Problem 4.2 &middot; Intrinsic unforced fold minimum at $\Omega_{\mathrm{fold}} = \frac{4}{9}\Omega_\star$</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S10">Flowchart S10 &middot; Thm. 3.2(i)</a>
+      </div>
+      <div class="prob-body">
+        <p>Without calculus, put $x=\sqrt{\Omega}\ge 0$ and prove the exact algebraic identity</p>
+        <p>$$g(\Omega)+F_{\mathrm{crit}} = C_S\left(x-\frac{2}{3}s\right)^2\left(x+\frac{1}{3}s\right).$$</p>
+        <p>Deduce that $g(\Omega)\ge -F_{\mathrm{crit}}$ on $[0,\infty)$, with equality if and only if $\Omega=\Omega_{\mathrm{fold}}=\frac{4}{9}\Omega_\star$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Recall $\nu\lambda_1=C_S s$ and $F_{\mathrm{crit}}=\frac{4}{27}C_S s^3$, then expand $(x-\frac23 s)^2(x+\frac13 s)$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Expanding $(x-\frac23 s)^2(x+\frac13 s)=(x^2-\frac43 sx+\frac49 s^2)(x+\frac13 s)=x^3-sx^2+\frac4{27}s^3$. Multiplying by $C_S$ gives $C_S\Omega^{3/2}-\nu\lambda_1\Omega+\frac{4}{27}C_S s^3=g(\Omega)+F_{\mathrm{crit}}$. Since $C_S>0$ and $x+\frac13 s>0$ for all $x\ge 0$, the product is $\ge 0$ and vanishes iff $x=\frac23 s$, i.e., $\Omega=\frac49\Omega_\star$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p4-3" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-3"> Problem 4.3 &middot; Pairwise contraction below $\Omega_{\mathrm{fold}}$ vs. semicritical gap amplification</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S10">Flowchart S10 &middot; Thm. 3.2(ii)&ndash;(iii)</a>
+      </div>
+      <div class="prob-body">
+        <p>Take $0\le\Omega_1\le\Omega_2$ with $x_i=\sqrt{\Omega_i}$, verify $g(\Omega_2)-g(\Omega_1)=C_S(x_2-x_1)(x_1^2+x_1 x_2+x_2^2-s(x_1+x_2))$, and prove:</p>
+        <p>(i) if $0\le\Omega_1\le\Omega_2\le\Omega_{\mathrm{fold}}$, then $g(\Omega_2)\le g(\Omega_1)\le 0$ and $(\Omega_2+\Delta t\,g(\Omega_2))-(\Omega_1+\Delta t\,g(\Omega_1))\le\Omega_2-\Omega_1$ ($\forall\Delta t&gt;0$);</p>
+        <p>(ii) if $\Omega_{\mathrm{fold}}\le\Omega_1&lt;\Omega_2&lt;\Omega_\star$, then $g(\Omega_1)&lt;g(\Omega_2)&lt;0$, yet $\Omega_2-\Omega_1 &lt; (\Omega_2+\Delta t\,g(\Omega_2))-(\Omega_1+\Delta t\,g(\Omega_1))$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Shift variables around $\frac23 s$: put $u=\frac23 s-x_1$, $v=\frac23 s-x_2$ in (i), and $u=x_1-\frac23 s$, $v=x_2-\frac23 s$ in (ii).</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>(i) With $u=\frac23 s-x_1\in[0,\frac23 s]$ and $v=\frac23 s-x_2\in[0,\frac23 s]$, algebra gives $x_1^2+x_1 x_2+x_2^2-s(x_1+x_2)=-[u(s-u-v/2)+v(s-v-u/2)]\le 0$ since $u+v/2\le\frac23 s+\frac13 s=s$ and $v+u/2\le s$. With $x_2-x_1\ge 0$, $g(\Omega_2)\le g(\Omega_1)\le 0$, shrinking Euler gaps.</p>
+        <p>(ii) With $u=x_1-\frac23 s\ge 0$ and $v=x_2-\frac23 s>0$, substitution yields $x_1^2+x_1 x_2+x_2^2-s(x_1+x_2)=s(u+v)+u^2+uv+v^2>0$. Thus $g(\Omega_1)<g(\Omega_2)<0$, so adding $\Delta t(g(\Omega_2)-g(\Omega_1))>0$ strictly expands the gap.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p4-4" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-4"> Problem 4.4 &middot; Reciprocal linearization and exact finite-time blow-up</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S11">Flowchart S11 &middot; Thm. 3.4</a>
+      </div>
+      <div class="prob-body">
+        <p>For $\Omega_0&gt;\Omega_\star$, set $r_0=1/\sqrt{\Omega_0}&lt;r_\star$ and $T(\Omega_0)=\dfrac{2}{\nu\lambda_1}\ln\left(\dfrac{r_\star}{r_\star-r_0}\right)$. Show that $r(t)=r_\star-(r_\star-r_0)e^{\frac12\nu\lambda_1 t}$ solves $\dot r=\frac12\nu\lambda_1 r-\frac12 C_S$ with $r(T(\Omega_0))=0$, and construct an explicit time $t_K\in[0,T(\Omega_0))$ where $\Omega(t_K)=r(t_K)^{-2}&gt;M$ for any $M\in\R$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Put $K=\max(|M|+1, r_0^{-2}+1)$, $\varepsilon=1/\sqrt{K}\in(0,r_0)$, and solve $r(t_K)=\varepsilon$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Differentiating $r(t)$ gives $\dot r = -\frac12\nu\lambda_1(r_\star-r_0)e^{\frac12\nu\lambda_1 t} = \frac12\nu\lambda_1(r(t)-r_\star) = \frac12\nu\lambda_1 r(t)-\frac12 C_S$, and $e^{\frac12\nu\lambda_1 T(\Omega_0)}=\frac{r_\star}{r_\star-r_0}$ gives $r(T(\Omega_0))=0$. Setting $\varepsilon=1/\sqrt{K}\in(0,r_0)$ and $t_K=\frac{2}{\nu\lambda_1}\ln\!\left(\frac{r_\star-\varepsilon}{r_\star-r_0}\right)\in(0,T(\Omega_0))$ gives $r(t_K)=\varepsilon$ and $\Omega(t_K)=K>M$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p4-5" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-5"> Problem 4.5 &middot; Constructive slowing down and discrete supercritical escape</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S12">Flowchart S12 &middot; Props. 3.5&ndash;3.6</a>
+      </div>
+      <div class="prob-body">
+        <p>(i) Given any $T_{\min}&gt;0$, construct an explicit $\Omega_0&gt;\Omega_\star$ such that $T(\Omega_0)=T_{\min}+1$.</p>
+        <p>(ii) If $\Omega_{n+1}\ge\Omega_n+\Delta t\,g(\Omega_n)$ with $\Omega_0&gt;\Omega_\star$, prove $\Omega_n\ge(1+\Delta t\,\eta_0)^n\Omega_0\to\infty$ ($\eta_0=C_S\sqrt{\Omega_0}-\nu\lambda_1$). Similarly, if $r_{n+1}\le (1+\frac12\Delta t\,\nu\lambda_1)r_n-\frac12\Delta t\,C_S$ with $r_0&lt;r_\star$, prove $r_{N_{\mathrm{hit}}}\le 0$ for some $N_{\mathrm{hit}}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">In (i), put $e=\exp(-\frac12\nu\lambda_1(T_{\min}+1))$ and $r_0=r_\star(1-e)$. In (ii), rewrite the second recurrence as $r_\star-r_{n+1}\ge q(r_\star-r_n)$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>(i) Set $r_0=r_\star(1-e)$ and $\Omega_0=r_0^{-2}>\Omega_\star$; then $r_\star/(r_\star-r_0)=e^{-1}$, so $T(\Omega_0)=T_{\min}+1$.</p>
+        <p>(ii) Inductively $\Omega_n\ge\Omega_0\implies C_S\sqrt{\Omega_n}-\nu\lambda_1\ge\eta_0>0\implies\Omega_{n+1}\ge(1+\Delta t\,\eta_0)\Omega_n$. For $r_n$, using $q r_\star-\frac12\Delta t\,C_S=r_\star$ gives $r_\star-r_n\ge q^n(r_\star-r_0)$ with $q=1+\frac12\Delta t\,\nu\lambda_1>1$, which exceeds $r_\star$ in finite $N_{\mathrm{hit}}$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob review" id="p4-6" data-part="part-4" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-6"> Problem 4.6 &middot; Looking back: critical viscosity phase diagram</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S13">Flowchart S13 &middot; Prop. 3.7</a>
+      </div>
+      <div class="prob-body">
+        <p>Fix $\Omega_0,\lambda_1,C_S&gt;0$ and put $\nu_{\mathrm{crit}}=C_S\sqrt{\Omega_0}/\lambda_1$. Show $g(\Omega_0)=\Omega_0\lambda_1(\nu_{\mathrm{crit}}-\nu)$, and locate the critical viscosity cutoffs separating the strong core ($&gt;2\nu_{\mathrm{crit}}$), lower contraction ($\frac32\nu_{\mathrm{crit}}&lt;\nu&lt;2\nu_{\mathrm{crit}}$), semicritical band ($\nu_{\mathrm{crit}}&lt;\nu\le\frac32\nu_{\mathrm{crit}}$), separatrix ($\nu=\nu_{\mathrm{crit}}$), and blow-up ($\nu&lt;\nu_{\mathrm{crit}}$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Compute $\Omega_0/\Omega_\star = (\nu_{\mathrm{crit}}/\nu)^2$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>$g(\Omega_0)=\Omega_0(C_S\sqrt{\Omega_0}-\nu\lambda_1)=\Omega_0\lambda_1(\nu_{\mathrm{crit}}-\nu)$. Since $\Omega_0/\Omega_\star=(\nu_{\mathrm{crit}}/\nu)^2$, comparing against $\frac14$, $\frac49$, and $1$ yields the exact cutoffs $\nu=2\nu_{\mathrm{crit}}$, $\frac32\nu_{\mathrm{crit}}$, and $\nu_{\mathrm{crit}}$.</p>
+      </div></details>
+    </article>
+  </section>
+
+  <!-- ==================== PART V ==================== -->
+  <section class="part" id="part-5">
+    <div class="part-head">
+      <h2>Part V. Steadily Forced Dynamics, Saddle-Node Sharpness &amp; CFL Trapping</h2>
+      <span class="part-count" data-part-count="part-5">0 / 5</span>
+    </div>
+    <p class="part-intro">
+      Study $\dot\Omega=\mathcal{F}_F(\Omega):=C_S\Omega^{3/2}-\nu\lambda_1\Omega+F$ ($F\ge 0$), where $\Omega_{\mathrm{fold}}=\frac49\Omega_\star$ and $F_{\mathrm{crit}}=\frac{4}{27}\nu\lambda_1\Omega_\star$.
+    </p>
+
+    <article class="prob" id="p5-1" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-1"> Problem 5.1 &middot; Exact saddle-node factorization and continuous three-phase transition</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S14">Flowchart S14 &middot; Thm. 4.1, Prop. 4.2</a>
+      </div>
+      <div class="prob-body">
+        <p>For $x=\sqrt{\Omega}\ge 0$ and $s=\sqrt{\Omega_\star}$, derive the identity $\mathcal{F}_F(\Omega)=(F-F_{\mathrm{crit}})+C_S(x-\frac23 s)^2(x+\frac13 s)$ and deduce the continuous trichotomy: two equilibria $\Omega_-&lt;\Omega_{\mathrm{fold}}&lt;\Omega_+$ for $0&lt;F&lt;F_{\mathrm{crit}}$, one semistable double equilibrium $\Omega_{\mathrm{fold}}$ at $F=F_{\mathrm{crit}}$, and finite-time blow-up from every $\Omega_0\ge 0$ for $F&gt;F_{\mathrm{crit}}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Combine Problem 4.2 ($g(\Omega)=\mathcal{F}_0(\Omega)$) with $f'(x)=3C_S x(x-\frac23 s)$ and $\int^\infty \Omega^{-3/2}\,\mathrm{d}\Omega &lt; \infty$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Adding $F$ to Problem 4.2 gives $\mathcal{F}_F(\Omega)=(F-F_{\mathrm{crit}})+C_S(x-\frac23 s)^2(x+\frac13 s)$. For $F>0$, $f(x)=\mathcal{F}_F(x^2)$ strictly decreases on $(0,\frac23 s)$ and strictly increases on $(\frac23 s,\infty)$ with $f(0)=F>0$, $f(\frac23 s)=F-F_{\mathrm{crit}}$, and $f(\infty)=+\infty$. This gives two roots ($0<F<F_{\mathrm{crit}}$), a double root at $\Omega_{\mathrm{fold}}$ ($F=F_{\mathrm{crit}}$), or $\mathcal{F}_F\ge F-F_{\mathrm{crit}}>0$ with $\dot\Omega\sim C_S\Omega^{3/2}$ forcing finite-time blow-up ($F>F_{\mathrm{crit}}$).</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p5-2" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-2"> Problem 5.2 &middot; CFL-guarded discrete trapping below $\Omega_{\mathrm{fold}}$</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S15">Flowchart S15 &middot; Thm. 4.3(i)</a>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $0\le F\le F_{\mathrm{crit}}$ and $\Delta t\,\nu\lambda_1\le 1$. If $0\le\Omega_n$ and $\Omega_{n+1}\le\Omega_n+\Delta t\,\mathcal{F}_F(\Omega_n)$ with $\Omega_0\le\Omega_{\mathrm{fold}}$, prove by induction that $\Omega_n\le\Omega_{\mathrm{fold}}$ for every $n\ge 0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Set $y=\frac23 s-\sqrt{\Omega_k}\in[0,\frac23 s]$, note $\Omega_{\mathrm{fold}}-\Omega_k=y(\frac43 s-y)$, and bound $y(s-y)\le\frac14 s^2$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Assuming $0\le\Omega_k\le\Omega_{\mathrm{fold}}$, put $y=\frac23 s-\sqrt{\Omega_k}\in[0,\frac23 s]$. By Problem 5.1 and $F\le F_{\mathrm{crit}}$, $\mathcal{F}_F(\Omega_k)\le C_S y^2(s-y)$. Completing the square gives $y(s-y)\le \frac14 s^2$, and using $\Delta t\,C_S s=\Delta t\,\nu\lambda_1\le 1$ plus $y\le\frac23 s\implies\frac14 s\le\frac43 s-y$, we obtain $\Delta t\,\mathcal{F}_F(\Omega_k)\le(\Delta t\,C_S s)\frac{ys}{4}\le y(\frac43 s-y)=\Omega_{\mathrm{fold}}-\Omega_k$, hence $\Omega_{k+1}\le\Omega_{\mathrm{fold}}$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p5-3" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-3"> Problem 5.3 &middot; Threshold sharpness ($6.75\times$) and finite-duration forcing kicks</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S16">Flowchart S16 &middot; Thm. 4.3(iii), Prop. 4.4</a>
+      </div>
+      <div class="prob-body">
+        <p>Compare $F_{\mathrm{crit}}$ with $F_{\mathrm{kick},0}:=\nu\lambda_1\Omega_\star$ (forcing sufficient to push $g(\Omega_\star)+F&gt;0$) and show $F_{\mathrm{kick},0}/F_{\mathrm{crit}}=27/4=6.75$. Then show that for any $F&gt;F_{\mathrm{crit}}$, forcing rest data $\Omega_0=0$ for $K&gt;\Omega_\star/(\Delta t(F-F_{\mathrm{crit}}))$ discrete steps suffices to launch unforced blow-up thereafter.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Show $\Omega_n\ge n\Delta t(F-F_{\mathrm{crit}})$ for $n\le K$, then hand off to Problem 4.5(ii) and Problem 4.4.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>$F_{\mathrm{kick},0}/F_{\mathrm{crit}} = (\nu\lambda_1\Omega_\star)/(\frac{4}{27}\nu\lambda_1\Omega_\star) = 27/4 = 6.75$. Since $\mathcal{F}_F(\Omega)\ge F-F_{\mathrm{crit}}>0$ for all $\Omega\ge 0$, any forced supersolution from $\Omega_0=0$ satisfies $\Omega_K\ge K\Delta t(F-F_{\mathrm{crit}})>\Omega_\star$. Removing the forcing for $n\ge K$ leaves $\Omega_K>\Omega_\star$ inside the unforced blow-up regime of Problems 4.4 and 4.5(ii).</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p5-4" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-4"> Problem 5.4 &middot; Local saddle-node normal form and algebraic approach</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S14">Flowchart S14 &middot; &sect;4.4</a>
+      </div>
+      <div class="prob-body">
+        <p>Put $x=\frac23 s+y$ and $F=F_{\mathrm{crit}}+\mu$ in $\dot x=\frac{f(x)}{2x}$. Expand near $(y,\mu)=(0,0)$ to derive</p>
+        <p>$$\dot y = \frac{3 C_S}{4}y^2 + \frac{3}{4s}\mu + O(y^3,y\mu,\mu^2),$$</p>
+        <p>and deduce that at $\mu=0$, approaching trajectories from below ($y&lt;0$) decay algebraically as $|y(t)|\sim\dfrac{4}{3 C_S t}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Use Problem 5.1 ($f(x)=C_S y^2(s+y)+\mu$) and expand $(2(\frac23 s+y))^{-1}=\frac{3}{4s}(1+O(y))$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>From Problem 5.1, $\dot y = \frac{C_S y^2(s+y)+\mu}{2(\frac23 s+y)} = \frac{3}{4s}\bigl(C_S s y^2 + \mu + O(y^3,y\mu,\mu^2)\bigr) = \frac{3C_S}{4}y^2 + \frac{3}{4s}\mu + O(\dots)$. At $\mu=0$, integrating $\dot y\sim\frac{3C_S}{4}y^2$ gives $-y(t)^{-1}\sim\frac{3C_S}{4}t$, so $|y(t)|\sim\frac{4}{3C_S t}$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob review" id="p5-5" data-part="part-5" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-5"> Problem 5.5 &middot; Looking back: three distinct slowing-down laws</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S19">Flowchart S19 &middot; &sect;5</a>
+      </div>
+      <div class="prob-body">
+        <p>Contrast the critical scaling laws at: (a) the continued-fraction Jordan point $\rho=1/4$, (b) the unforced separatrix $\Omega_\star$, and (c) the forced saddle-node $F_{\mathrm{crit}}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Compare $(k+1)(b/2)^k$ ($O(1/k)$ error), $T\sim\frac{2}{\nu\lambda_1}\ln(1/\varepsilon)$, and $T_{\mathrm{bottleneck}}\propto |\mu|^{-1/2}$ / $|y|\sim 1/(At)$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>(a) Spectral Jordan coalescence ($\rho=1/4$) replaces geometric $O((r_-/r_+)^k)$ decay by algebraic $O(1/k)$ error while keeping $Q_k>0$. (b) The unstable unforced equilibrium $\Omega_\star$ yields logarithmic escape-time divergence $\ln(s/\varepsilon)$. (c) The forced saddle-node fold yields algebraic bottleneck passage $|\mu|^{-1/2}$ for $\mu>0$ and $O(1/t)$ approach at $\mu=0$.</p>
+      </div></details>
+    </article>
+  </section>
+
+  <!-- ==================== PART VI ==================== -->
+  <section class="part" id="part-6">
+    <div class="part-head">
+      <h2>Part VI. Large-Data Leray Telescoping &amp; PDE Comparison Direction</h2>
+      <span class="part-count" data-part-count="part-6">0 / 3</span>
+    </div>
+    <p class="part-intro">
+      Couple nonnegative enstrophy $(\Omega_n)$ to a nonnegative energy sequence $(E_n)$ satisfying $E_{n+1}+2\nu\Delta t\,\Omega_n\le E_n$ and $\Omega_{n+1}\le\Omega_n+\Delta t(C_S\Omega_n^{3/2}-\nu\lambda_1\Omega_n)$.
+    </p>
+
+    <article class="prob" id="p6-1" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-1"> Problem 6.1 &middot; Discrete Leray telescoping and guaranteed $\frac{1}{4}\Omega_\star$ core entry</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S17">Flowchart S17 &middot; Thm. 6.1(i)&ndash;(ii)</a>
+      </div>
+      <div class="prob-body">
+        <p>For arbitrary large $E_0,\Omega_0\ge 0$, prove $E_N+2\nu\Delta t\sum_{j=0}^{N-1}\Omega_j\le E_0$ and $\Omega_N\le\frac{E_0}{2\nu\Delta t}$. Then prove there exists a finite step $k_0\ge 0$ with</p>
+        <p>$$k_0\,\Delta t \le \frac{2 C_S^2 E_0}{\nu^3\lambda_1^2}+\Delta t \qquad\text{and}\qquad \Omega_{k_0}&lt;\frac14\Omega_\star.$$</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Put $\delta=\frac14\Omega_\star$, $M=E_0/(2\nu\Delta t\,\delta)$, and choose integer $N_{\mathrm{enter}}\in(M,M+1]$ for the pigeonhole step.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>Telescoping $E_{j+1}-E_j\le -2\nu\Delta t\,\Omega_j$ gives $E_N+2\nu\Delta t\sum_{j=0}^{N-1}\Omega_j\le E_0$, so $\sum_{j=0}^{N-1}\Omega_j\le E_0/(2\nu\Delta t)$ and (from index $N+1$) $\Omega_N\le E_0/(2\nu\Delta t)$. Set $\delta=\frac14(\nu\lambda_1/C_S)^2$, $M=E_0/(2\nu\Delta t\,\delta)$, and $N_{\mathrm{enter}}=\lfloor M\rfloor+1>M$. Since $\sum_{j=0}^{N_{\mathrm{enter}}-1}\Omega_j\le M\delta<N_{\mathrm{enter}}\delta$, some $k_0\le N_{\mathrm{enter}}-1\le M$ satisfies $\Omega_{k_0}<\delta=\frac14\Omega_\star$, with $k_0\Delta t\le M\Delta t=\frac{2C_S^2 E_0}{\nu^3\lambda_1^2}<\frac{2C_S^2 E_0}{\nu^3\lambda_1^2}+\Delta t$.</p>
+      </div></details>
+    </article>
+
+    <article class="prob" id="p6-2" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-2"> Problem 6.2 &middot; Post-entry exponential decay and discrete Gronwall bound</label>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S18">Flowchart S18 &middot; Thm. 6.1(iii), Eq. (6.4)</a>
+      </div>
+      <div class="prob-body">
+        <p>(i) Assuming $\Delta t\,\nu\lambda_1&lt;1$ and $\Omega_{k_0}&lt;\frac14\Omega_\star$, put $\gamma=\Delta t(\nu\lambda_1-C_S\sqrt{\Omega_{k_0}})$. Prove $\frac12\Delta t\,\nu\lambda_1&lt;\gamma&lt;1$ and $\Omega_{k_0+m}\le(1-\gamma)^m\Omega_{k_0}\le e^{-\gamma m}\Omega_{k_0}\to 0$.</p>
+        <p>(ii) Without assuming $E_n$, use $1+x\le e^x$ to prove $\Omega_N\le\exp\bigl(\Delta t\,C_S\sum_{j=0}^{N-1}\sqrt{\Omega_j}-\nu\lambda_1\Delta t\,N\bigr)\Omega_0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Induct jointly on $\Omega_{k_0+m}\le\Omega_{k_0}$ and $\Omega_{k_0+m+1}\le(1-\gamma)\Omega_{k_0+m}$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>(i) $0\le C_S\sqrt{\Omega_{k_0}}<\frac12\nu\lambda_1$ puts $\gamma\in(\frac12\Delta t\,\nu\lambda_1,\Delta t\,\nu\lambda_1]\subset(0,1)$. If $\Omega_{k_0+m}\le\Omega_{k_0}$, then $\Delta t(C_S\sqrt{\Omega_{k_0+m}}-\nu\lambda_1)\le-\gamma$, so $\Omega_{k_0+m+1}\le(1-\gamma)\Omega_{k_0+m}\le\Omega_{k_0}$; using $1-\gamma\le e^{-\gamma}$ yields $(1-\gamma)^m\Omega_{k_0}\le e^{-\gamma m}\Omega_{k_0}\to 0$.</p>
+        <p>(ii) Putting $\alpha_j=\Delta t(C_S\sqrt{\Omega_j}-\nu\lambda_1)$ gives $\Omega_{j+1}\le(1+\alpha_j)\Omega_j\le e^{\alpha_j}\Omega_j$, which telescopes by multiplication.</p>
+      </div></details>
+    </article>
+
+    <article class="prob review" id="p6-3" data-part="part-6" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-3"> Problem 6.3 &middot; Looking back: comparison direction and PDE caveats</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <a class="tag" href="ns-flowchart.html#S19">Flowchart S19 &middot; &sect;6.2</a>
+      </div>
+      <div class="prob-body">
+        <p>Why does finite-time blow-up of the upper comparison ODE $\dot\Omega=C_S\Omega^{3/2}-\nu\lambda_1\Omega+F$ never by itself prove finite-time blow-up of a 3D Navier&ndash;Stokes solution satisfying $\dot\Omega_{\mathrm{NS}}\le C_S\Omega_{\mathrm{NS}}^{3/2}-\nu\lambda_1\Omega_{\mathrm{NS}}+F$?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Check which direction $\Omega_{\mathrm{NS}}(t) \le \Omega_{\mathrm{ODE}}(t)$ goes.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner">
+        <p>An upper differential inequality bounds $\Omega_{\mathrm{NS}}(t)\le\Omega_{\mathrm{ODE}}(t)$ from above. If $\Omega_{\mathrm{ODE}}$ blows up, the upper bound simply becomes vacuous; only trapping of $\Omega_{\mathrm{ODE}}$ (e.g., Problem 5.2 below $\Omega_{\mathrm{fold}}$ or Problem 6.1 under energy telescoping) transfers as a regularity bound onto $\Omega_{\mathrm{NS}}$. Proving singularity formation requires a lower bound or full PDE mechanism.</p>
+      </div></details>
+    </article>
+  </section>
+
+  <section class="box-note">
+    <p><strong>Note.</strong> Further work on the unforced regime&mdash;extending the intrinsic fold $\Omega_{\mathrm{fold}}$, the semicritical amplification band $[\Omega_{\mathrm{fold}},\Omega_\star)$, and the critical-separatrix structure&mdash;is currently in progress.</p>
+    <p style="margin-bottom:0"><strong>AI Usage Disclosure.</strong> The research direction, threshold hypotheses (including the identification of the semicritical and critical transitions in both the forced and unforced regimes), scope, and initial manuscript framing are due to KGrama. AI assistance was used extensively to draft and expand the step-by-step algebraic proofs, check discrete inequalities and boundary cases, build this interactive workbook and flowchart, and typeset the LaTeX manuscript. All proofs are presented in full so that every step can be verified directly by hand, and the author takes full responsibility for the final text.</p>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "ns_crit_workbook_v1";
+const PARTS = [
+  { id: "part-1", short: "Part I" },
+  { id: "part-2", short: "Part II" },
+  { id: "part-3", short: "Part III" },
+  { id: "part-4", short: "Part IV" },
+  { id: "part-5", short: "Part V" },
+  { id: "part-6", short: "Part VI" }
+];
+
+let solved = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) solved = JSON.parse(raw) || {};
+} catch (_) { solved = {}; }
+
+let currentFilter = "all";
+let hintsOpen = false;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solved)); } catch (_) {}
+}
+
+function updateUI() {
+  const probs = Array.from(document.querySelectorAll(".prob"));
+  let totalDone = 0;
+  const partCounts = new Map(PARTS.map((p) => [p.id, { done: 0, total: 0 }]));
+
+  for (const el of probs) {
+    const id = el.id;
+    const isDone = !!solved[id];
+    const cb = el.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone;
+    el.classList.toggle("solved", isDone);
+    if (isDone) totalDone++;
+    const pc = partCounts.get(el.dataset.part);
+    if (pc) {
+      pc.total++;
+      if (isDone) pc.done++;
+    }
+    const isReview = el.dataset.review === "1";
+    const show =
+      currentFilter === "all" ||
+      (currentFilter === "todo" && !isDone) ||
+      (currentFilter === "done" && isDone) ||
+      (currentFilter === "review" && isReview);
+    el.hidden = !show;
+  }
+
+  const total = probs.length;
+  const pct = total ? Math.round((totalDone / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${totalDone} / ${total} solved`;
+  document.getElementById("prog-pct").textContent = `(${pct}%)`;
+  document.getElementById("prog-bar").style.width = `${pct}%`;
+
+  for (const p of PARTS) {
+    const c = partCounts.get(p.id);
+    const badge = document.querySelector(`[data-part-count="${p.id}"]`);
+    if (badge && c) badge.textContent = `${c.done} / ${c.total}`;
+  }
+
+  document.getElementById("part-pills").innerHTML = PARTS.map((p) => {
+    const c = partCounts.get(p.id);
+    const allOk = c && c.done === c.total;
+    const style = allOk
+      ? "background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600"
+      : "background:var(--page);border-color:var(--hair);color:var(--ink2)";
+    return `<a href="#${p.id}" style="text-decoration:none;border:1px solid;border-radius:999px;padding:1px 8px;${style}">${p.short}: ${c.done}/${c.total}</a>`;
+  }).join("");
+}
+
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest('input[data-prob]');
+  if (!cb) return;
+  solved[cb.dataset.prob] = cb.checked;
+  saveState();
+  updateUI();
+});
+
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+    updateUI();
+  });
+});
+
+document.getElementById("btn-continue").addEventListener("click", () => {
+  const next = Array.from(document.querySelectorAll(".prob")).find((el) => !solved[el.id]);
+  if (next) {
+    if (next.hidden) {
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      updateUI();
+    }
+    next.scrollIntoView({ behavior: "smooth", block: "center" });
+    history.replaceState(null, "", `#${next.id}`);
+  }
+});
+
+document.getElementById("btn-hints").addEventListener("click", () => {
+  hintsOpen = !hintsOpen;
+  document.querySelectorAll("details.hint").forEach((d) => { d.open = hintsOpen; });
+  document.getElementById("btn-hints").textContent = hintsOpen ? "Hide all hints" : "Show all hints";
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  solved = {};
+  saveState();
+  updateUI();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  updateUI();
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

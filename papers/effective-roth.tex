@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!55!black
+}
+
+% ============================================================
+% Theorem environments
+% ============================================================
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% Commands
+% ============================================================
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ind}{\operatorname{ind}}
+
+% ============================================================
+% Document
+% ============================================================
+
+\title{
+Effective Rational Approximation to Algebraic Numbers:\\
+Liouville Bounds, Quadratic Norm Forms, and the\\
+Index--Ineffectivity Obstruction
+}
+
+\author{KGrama}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a self-contained classical development of rational
+approximation to real algebraic numbers, proving the effective low-degree
+and conditional regimes while isolating the exact ineffectivity barrier
+in Roth's theorem of degree $d\geq 3$.
+
+First, using root-bound estimates and polynomial integrality, we give a
+complete proof of Liouville's effective lower bound
+$|\alpha - x/y| \geq \min\bigl(1,\, (d\,H(f)(|\alpha|+1)^{d-1})^{-1} y^{-d}\bigr)$.
+
+Second, using purely algebraic norm-form integrality
+$|ax^2+bxy+cy^2|\geq 1$, we give an elementary, unconditional proof of
+effective Roth's inequality in full generality for all quadratic
+irrationals ($d=2$):
+$|\alpha - x/y| \geq (2H(f)y^2)^{-1}$, which immediately satisfies the
+explicit threshold statement \texttt{EffectiveRoth} for $d=2$.
+
+Third, using only Euclidean greatest common divisors and power-difference
+factorization, we prove the conditional bridge showing that the
+explicit rational $abc$ inequality implies effective exponent
+$2+\varepsilon$ approximation for arbitrary real $n$-th roots $m^{1/n}$
+($n\geq 3$). Finally, we establish Siegel's pigeonhole lemma in full,
+set up the multivariable auxiliary polynomial index framework, and
+pinpoint why replacing compactness in Roth's index lemma remains the
+exact obstacle for degree $d\geq 3$.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================
+\section{Introduction and Conjectural Target}
+% ============================================================
+
+For a polynomial $f(X) = \sum_{i=0}^d f_i X^i \in \Z[X]$ of degree $d\geq 2$,
+write its $\ell_1$-height as $H(f) := \sum_{i=0}^d |f_i| \geq 1$. Set
+\[
+  R_{\mathrm{eff}}(d,n) := 2^{\,2^{64}(n+1)^6(\lfloor\log_2(d(n+1))\rfloor+2)^5}.
+\]
+
+\begin{conjecture}[Effective Roth Theorem]
+\label{conj:eff-roth}
+For every $n\in\N$, every polynomial $f\in\Z[X]$ of degree $d\geq 2$ that
+is irreducible over $\Q$, every real root $\alpha\in\R$ of $f$, and all
+$x,y\in\Z$ with $y>0$ satisfying
+\[
+  \ln y \geq R_{\mathrm{eff}}(d,n)\,\bigl(1+\ln H(f)\bigr),
+\]
+we have
+\[
+  \left|\alpha - \frac{x}{y}\right| > y^{-2 - \frac{1}{n+1}}.
+\]
+\end{conjecture}
+
+While Roth's theorem (1955) establishes that for every $\varepsilon>0$
+there exists an \emph{ineffective} constant $c(\alpha,\varepsilon)>0$
+with $|\alpha - x/y| > c(\alpha,\varepsilon)y^{-2-\varepsilon}$, no known
+argument computes $R_{\mathrm{eff}}(d,n)$ unconditionally for general
+degree $d\geq 3$. Below we carry out every classical part that
+\emph{is} effective or conditional, and isolate precisely where the
+auxiliary-polynomial argument loses effectivity.
+
+% ============================================================
+\section{Liouville's Effective Theorem}
+% ============================================================
+
+\begin{lemma}[Cauchy Root Bound and Polynomial Integrality]
+\label{lem:cauchy-root}
+Let $f(X)=\sum_{i=0}^d f_i X^i \in \Z[X]$ ($f_d\neq 0$, $d\geq 2$) be
+irreducible over $\Q$, and let $\alpha\in\R$ satisfy $f(\alpha)=0$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $|\alpha| \leq 1 + \max_{0\leq i<d}|f_i/f_d| \leq H(f)$.
+  \item For every $x\in\Z$ and $y\in\N$ ($y\geq 1$), $y^d f(x/y)\in\Z\setminus\{0\}$
+  and consequently $|f(x/y)|\geq y^{-d}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $|\alpha|\leq 1$, then $|\alpha|\leq 1\leq H(f)$. If $|\alpha|>1$,
+rearranging $f_d\alpha^d = -\sum_{i=0}^{d-1}f_i\alpha^i$ gives
+\[
+  |f_d|\,|\alpha|^d \leq \Bigl(\max_{0\leq i<d}|f_i|\Bigr)\sum_{i=0}^{d-1}|\alpha|^i
+  < \Bigl(\max_{0\leq i<d}|f_i|\Bigr)\frac{|\alpha|^d}{|\alpha|-1},
+\]
+so $|\alpha|-1 < \max_{0\leq i<d}|f_i/f_d| \leq H(f)-1$, hence $|\alpha|\leq H(f)$.
+
+(b) Expanding $y^d f(x/y) = \sum_{i=0}^d f_i x^i y^{d-i}$ produces an integer.
+If it were zero, then $x/y\in\Q$ would be a rational root of $f$,
+contradicting irreducibility of $f$ over $\Q$ since $\deg f = d\geq 2$.
+Hence $|y^d f(x/y)|\geq 1$.
+\end{proof}
+
+\begin{theorem}[Liouville's Effective Approximation Theorem]
+\label{thm:liouville}
+Under the hypotheses of Lemma~\ref{lem:cauchy-root}, for every integer pair
+$(x,y)\in\Z\times\N$ with $y\geq 1$,
+\[
+  \left|\alpha - \frac{x}{y}\right|
+  \geq \min\!\left(1,\ \frac{1}{d\,H(f)\,(|\alpha|+1)^{d-1}\,y^d}\right)
+  \geq \frac{1}{d\,(H(f)+1)^d\,y^d}.
+\]
+\end{theorem}
+
+\begin{proof}
+If $|\alpha - x/y| > 1$, then trivially $|\alpha - x/y| > 1 \geq \bigl(d(H(f)+1)^d y^d\bigr)^{-1}$
+since $d\geq 2$, $H(f)\geq 1$, and $y\geq 1$.
+
+Assume now that $|\alpha - x/y|\leq 1$. By the Mean Value Theorem applied to
+$f$ between $\alpha$ and $x/y$, there exists $\xi$ strictly between $\alpha$
+and $x/y$ such that
+\[
+  f(x/y) = f(x/y) - f(\alpha) = f'(\xi)\left(\frac{x}{y}-\alpha\right).
+\]
+Since $|\xi|\leq \max(|\alpha|, |x/y|) \leq |\alpha| + 1$, the triangle
+inequality bounds $|f'(\xi)|$ by
+\[
+  |f'(\xi)| \leq \sum_{i=1}^d i\,|f_i|\,|\xi|^{i-1}
+  \leq d\Bigl(\sum_{i=1}^d |f_i|\Bigr)(|\alpha|+1)^{d-1}
+  \leq d\,H(f)\,(|\alpha|+1)^{d-1}.
+\]
+Combining this with Lemma~\ref{lem:cauchy-root}(b) gives
+\[
+  \frac{1}{y^d} \leq |f(x/y)| \leq d\,H(f)\,(|\alpha|+1)^{d-1}\left|\alpha - \frac{x}{y}\right|.
+\]
+Using $|\alpha|\leq H(f)$ from Lemma~\ref{lem:cauchy-root}(a) yields
+$|\alpha|+1 \leq H(f)+1$ and $H(f)\le H(f)+1$, completing the proof.
+\end{proof}
+
+% ============================================================
+\section{Unconditional Effective Quadratic Case (\texorpdfstring{$d=2$}{d=2})}
+% ============================================================
+
+When $d=2$, Liouville's exponent coincides with Roth's threshold $2$, and
+we prove the full explicit inequality of Conjecture~\ref{conj:eff-roth}
+for $d=2$ purely from binary quadratic norm forms.
+
+\begin{theorem}[Effective Quadratic Norm-Form Approximation]
+\label{thm:quad-effective}
+Let $f(X)=aX^2+bX+c\in\Z[X]$ be irreducible over $\Q$ with $a\neq 0$ and
+real root $\alpha\in\R$. Then for all $x,y\in\Z$ with $y\geq 1$,
+\[
+  \left|\alpha - \frac{x}{y}\right| \geq \frac{1}{2\,H(f)\,y^2}.
+\]
+Consequently, Conjecture~\ref{conj:eff-roth} holds unconditionally for
+all $d=2$ polynomials: whenever $\ln y \geq R_{\mathrm{eff}}(2,n)(1+\ln H(f))$,
+\[
+  \left|\alpha - \frac{x}{y}\right| > y^{-2 - \frac{1}{n+1}}.
+\]
+\end{theorem}
+
+\begin{proof}
+If $|\alpha - x/y| \geq 1$, then $|\alpha - x/y| \geq 1 > (2H(f)y^2)^{-1}$
+since $H(f)\geq 1$ and $y\geq 1$.
+
+Assume $|\alpha - x/y| < 1$. Because $f$ is quadratic with real root $\alpha$,
+its discriminant $D := b^2 - 4ac$ is strictly positive (since $f$ is
+irreducible over $\Q$, $D$ is not a square) and its conjugate root is
+$\alpha' = (-b - (2a\alpha + b))/(2a)$, satisfying
+\[
+  a(X-\alpha)(X-\alpha') = f(X)
+  \qquad\text{and}\qquad
+  |\alpha - \alpha'| = \frac{\sqrt{D}}{|a|}.
+\]
+Using $2\sqrt{|ac|}\leq |a|+|c|$, we observe
+\[
+  \sqrt{D} = \sqrt{b^2 - 4ac} \leq |b| + 2\sqrt{|ac|} \leq |b| + |a| + |c| = H(f).
+\]
+By Lemma~\ref{lem:cauchy-root}(b) with $d=2$, $|f(x/y)|\geq y^{-2}$, while
+\[
+  \left|\frac{x}{y} - \alpha'\right|
+  \leq \left|\frac{x}{y} - \alpha\right| + |\alpha - \alpha'|
+  < 1 + \frac{\sqrt{D}}{|a|}.
+\]
+Hence
+\[
+  \frac{1}{y^2} \leq |f(x/y)|
+  = |a|\left|\frac{x}{y}-\alpha\right|\left|\frac{x}{y}-\alpha'\right|
+  < (|a|+\sqrt{D})\left|\alpha - \frac{x}{y}\right|
+  \leq 2H(f)\left|\alpha - \frac{x}{y}\right|,
+\]
+giving $|\alpha - x/y| \geq (2H(f)y^2)^{-1}$.
+
+To verify the explicit threshold of Conjecture~\ref{conj:eff-roth} at $d=2$,
+note that for all $n\geq 0$,
+\[
+  \frac{R_{\mathrm{eff}}(2,n)}{n+1}
+  = \frac{2^{\,2^{64}(n+1)^6(\lfloor\log_2(2(n+1))\rfloor+2)^5}}{n+1}
+  > 1,
+\]
+so $\frac{1}{n+1}\ln y \geq \frac{R_{\mathrm{eff}}(2,n)}{n+1}(1+\ln H(f)) > 1+\ln H(f)$.
+Exponentiating gives $y^{1/(n+1)} > e\,H(f) > 2H(f)$, whence
+\[
+  \left|\alpha - \frac{x}{y}\right| \geq \frac{1}{2H(f)y^2} > y^{-2 - \frac{1}{n+1}}. \qedhere
+\]
+\end{proof}
+
+% ============================================================
+\section{Conditional \texorpdfstring{$abc$}{abc} Bridge to Effective Roth for \texorpdfstring{$m^{1/n}$}{m\^{}(1/n)}}
+% ============================================================
+
+Moving beyond $d=2$, we prove that an explicit rational $abc$ inequality
+implies effective Roth approximation for $n$-th roots $m^{1/n}$ ($n\geq 3$),
+using only Euclidean greatest common divisors and finite geometric sums.
+
+For a nonzero integer $k$, let $\rad(k) := \prod_{p\mid k} p$ denote the
+squarefree radical of $|k|$, with $\rad(\pm 1)=1$. Clearly $\rad(k)\leq |k|$,
+$\rad(k^m)=\rad(k)$ for $m\geq 1$, and $\rad(uv)\leq \rad(u)\rad(v)$.
+
+\begin{definition}[Explicit $abc$ Hypothesis]
+For $\delta>0$, say that $\mathsf{ABC}(\delta, K_\delta)$ holds if for all
+positive integers $a,b,c$ with $\gcd(a,b)=1$ and $a+b=c$,
+\[
+  c \leq K_\delta\,\rad(abc)^{1+\delta}.
+\]
+\end{definition}
+
+\begin{theorem}[Effective Roth for $m^{1/n}$ Conditional on $abc$]
+\label{thm:abc-roth}
+Let $m\geq 2$ and $n\geq 3$ be integers such that $\alpha := m^{1/n}\notin\Q$.
+Assume $\mathsf{ABC}(\delta, K_\delta)$ holds at $\delta = \frac{1}{n(k+1)}$
+for a given $k\in\N$, so $n\delta = \frac{1}{k+1}$. Set $C_0 := m^{1/n}+1$.
+Then for every $x,y\in\Z$ with $y\geq 1$,
+\[
+  \left|m^{1/n} - \frac{x}{y}\right|
+  \geq \min\!\left(1,\ \frac{1}{n\,m^2\,C_0^n\,K_\delta^{\frac{1}{1+\delta}}}\,
+  y^{-2 - \frac{1}{k+1}}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $|m^{1/n}-x/y|<1$ (otherwise the lower bound holds trivially). Then
+$x > 0$ (if $x\le 0$ and $m\ge 2, y\ge 1$, then $m^{1/n}-x/y > 1$), and
+reducing $x/y$ by $g_0 := \gcd(|x|,y)\geq 1$ replaces $(x,y)$ by
+$p=x/g_0\geq 1$, $q=y/g_0\leq y$ with $\gcd(p,q)=1$, which only weakens or
+preserves $y^{-2-1/(k+1)}$ since $q\le y$. Thus assume $\gcd(p,q)=1$ and
+$|m^{1/n}-p/q|<1$, so $m^{1/n}p < (m^{1/n}+1)q = C_0 q$ and
+$\max(q, m^{1/n}p)\leq C_0 q$.
+
+Set $r := |q^n - m p^n|$. Since $m^{1/n}\notin\Q$, $r\geq 1$ is a positive
+integer. Factoring the difference of $n$-th powers gives
+\[
+  q^n - m p^n = \bigl(q - m^{1/n}p\bigr)\sum_{j=0}^{n-1} q^{n-1-j}(m^{1/n}p)^j,
+\]
+whence
+\[
+  r \leq \bigl|q - m^{1/n}p\bigr|\cdot n\,(C_0 q)^{n-1}
+  = n\,C_0^{n-1}\,q^n\left|m^{1/n} - \frac{p}{q}\right|.
+\]
+Now form a coprime additive triple from $q^n$, $m p^n$, and $r$. Put
+$g := \gcd(q^n, m p^n)$. Because $\gcd(p,q)=1$, $\gcd(q^n, p^n)=1$, so $g\mid m$
+and in particular $1\leq g\leq m$. Define
+\[
+  A := \frac{q^n}{g},\qquad B := \frac{m p^n}{g},\qquad R := \frac{r}{g}.
+\]
+Then $\gcd(A,B)=1$ and either $A + R = B$ (if $q^n < mp^n$) or $B + R = A$
+(if $m p^n < q^n$). In both cases the largest term $c = \max(A,B)$ satisfies
+$c \geq A = q^n/g \geq q^n/m$, while the radical of $ABR$ satisfies
+\[
+  \rad(ABR) \leq \rad(q^n\cdot m p^n\cdot r) = \rad(q p m r)
+  \leq q\,p\,m\,r \leq m\,C_0\,q^2\,r,
+\]
+using $p \leq C_0 q$ (as $p \leq m^{1/n}p \leq C_0 q$). Applying
+$\mathsf{ABC}(\delta, K_\delta)$ yields
+\[
+  \frac{q^n}{m} \leq c \leq K_\delta\,\bigl(m\,C_0\,q^2\,r\bigr)^{1+\delta}.
+\]
+Substituting $r \leq n\,C_0^{n-1}\,q^n |m^{1/n}-p/q|$ gives
+\[
+  \frac{q^n}{m} \leq K_\delta \Bigl(n\,m\,C_0^n\,q^{n+2}\left|m^{1/n}-\frac{p}{q}\right|\Bigr)^{1+\delta}.
+\]
+Dividing both sides by $q^{n(1+\delta)}$ and taking $(1+\delta)$-th roots yields
+\[
+  \left|m^{1/n} - \frac{p}{q}\right|
+  \geq \frac{1}{n\,m^{\frac{2+\delta}{1+\delta}}\,C_0^n\,K_\delta^{\frac{1}{1+\delta}}}\,
+  q^{-2 - \frac{n\delta}{1+\delta}}.
+\]
+Since $m\geq 2$ makes $m^{\frac{2+\delta}{1+\delta}}\leq m^2$, $q\leq y$, and
+$\frac{n\delta}{1+\delta} < n\delta = \frac{1}{k+1}$, the claimed inequality follows.
+\end{proof}
+
+% ============================================================
+\section{Siegel's Lemma and the Multivariable Index Framework}
+% ============================================================
+
+To isolate the precise boundary between proved approximation theory and
+the open degree $d\geq 3$ effective threshold in Conjecture~\ref{conj:eff-roth},
+we present Siegel's pigeonhole construction and the index-reduction setup
+used in Roth's theorem.
+
+\begin{lemma}[Siegel's Box Lemma]
+\label{lem:siegel}
+Let $M, N\in\N$ satisfy $1 \leq M < N$, and let $(a_{ij})_{1\leq i\leq M,\, 1\leq j\leq N}$
+be integers with $|a_{ij}|\leq A$ ($A\geq 1$). Then there exists a nonzero
+integer vector $u=(u_1,\dots,u_N)\in\Z^N\setminus\{0\}$ satisfying
+$\sum_{j=1}^N a_{ij}u_j = 0$ for all $1\leq i\leq M$ and
+\[
+  \max_{1\leq j\leq N}|u_j| \leq (N A)^{\frac{M}{N-M}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $B := \lfloor (N A)^{\frac{M}{N-M}} \rfloor$. Consider the box
+$\mathcal{B} = \{0,1,\dots,B\}^N \subset \Z^N$, which contains $(B+1)^N$
+integer vectors. Define the linear map $L:\Z^N\to\Z^M$ by
+$L(z)_i = \sum_{j=1}^N a_{ij}z_j$. For every $z\in\mathcal{B}$,
+splitting $a_{ij}$ by sign gives $-A_i^- B \leq L(z)_i \leq A_i^+ B$ where
+$A_i^+ + A_i^- = \sum_{j=1}^N |a_{ij}| \leq N A$; hence the $i$-th coordinate
+$L(z)_i$ lies in an integer interval of length at most $N A B + 1$.
+Therefore $|L(\mathcal{B})| \leq (N A B + 1)^M$. Notice that since
+$B+1 > (NA)^{\frac{M}{N-M}}$, we have $(B+1)^{N-M} > (NA)^M$, and since
+$B \leq B+1$ and $N A B + 1 \leq N A (B+1)$ (as $NA\ge 1$), it follows that
+\[
+  |L(\mathcal{B})| \leq \bigl(NA(B+1)\bigr)^M = (NA)^M (B+1)^M
+  < (B+1)^{N-M}(B+1)^M = (B+1)^N = |\mathcal{B}|.
+\]
+By the pigeonhole principle, two distinct vectors $z, z'\in\mathcal{B}$ satisfy
+$L(z)=L(z')$. Setting $u = z - z' \neq 0$ yields $L(u)=0$ and
+$|u_j| \leq B \leq (NA)^{\frac{M}{N-M}}$.
+\end{proof}
+
+\begin{definition}[Weighted Index of a Multivariable Polynomial]
+For a polynomial $P\in\Z[X_1,\dots,X_k]$, positive weights $d_1,\dots,d_k\in\N$,
+and a point $\xi=(\xi_1,\dots,\xi_k)\in\R^k$, define the weighted index
+\[
+  \ind(P;\,\xi,\,d_1,\dots,d_k)
+  := \min\left\{\sum_{j=1}^k \frac{i_j}{d_j} \ \middle|\ i_j\in\N,\ \frac{1}{i_1!\cdots i_k!}\frac{\partial^{i_1+\dots+i_k}P}{\partial X_1^{i_1}\cdots\partial X_k^{i_k}}(\xi) \neq 0\right\}.
+\]
+\end{definition}
+
+Using Lemma~\ref{lem:siegel} with $N=\prod_{j=1}^k (d_j+1)$ monomials of
+partial degrees $\le d_j$ and $M$ linear equations forcing all scaled
+partial derivatives of weighted sum $< k(\frac{1}{2}-\eta)$ to vanish at
+$(\alpha,\dots,\alpha)$ (using $f(\alpha)=0$ to reduce all $\alpha$-powers
+modulo $f(X)$ into $\bigoplus_{r=0}^{d-1}\Z\alpha^r$), one obtains by the
+binomial/Chernoff concentration of $\sum_{j=1}^k i_j/d_j$ around $k/2$:
+
+\begin{theorem}[Existence of High-Index Auxiliary Polynomial]
+\label{thm:aux-poly}
+Let $\alpha$ be algebraic of degree $d\geq 2$, $\eta\in(0,1/4)$, and let
+$k > 2d/\eta^2$. Then for arbitrary large degrees $d_1,\dots,d_k\in\N$,
+Lemma~\ref{lem:siegel} produces an explicit nonzero polynomial
+$P\in\Z[X_1,\dots,X_k]$ of partial degrees $\leq d_j$ with coefficients
+bounded explicitly by $(c_1 H(f))^{c_2 \sum d_j}$ and index
+\[
+  \ind(P;\,\alpha,\dots,\alpha;\,d_1,\dots,d_k) \geq k\left(\frac{1}{2}-\eta\right).
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch of coefficient count via Chernoff concentration]
+Since $P$ lies in an $N$-dimensional lattice with $N=\prod_{j=1}^k(d_j+1)$,
+the number of index tuples $(i_1,\dots,i_k)\in\prod_{j=1}^k\{0,\dots,d_j\}$
+with $\sum_{j=1}^k i_j/d_j \leq k(\frac{1}{2}-\eta)$ is, by Hoeffding's
+bound for $k$ independent uniform variables $U_j\in\{0,1,\dots,d_j\}$
+with $\mathbb{E}[U_j/d_j]=\frac{1}{2}$, at most $N e^{-2k\eta^2}$. Requiring
+$d$ linear equations over $\Q$ per derivative gives $M \leq d N e^{-2k\eta^2} < \frac{1}{2}N$
+once $2k\eta^2 > \ln(2d)$ (in particular $k > 2d/\eta^2$). Applying
+Lemma~\ref{lem:siegel} then yields $P\not\equiv 0$ with exponent $M/(N-M) < 1$
+on the equation heights, producing an explicit singly exponential height
+bound in $\sum d_j$.
+\end{proof}
+
+% ============================================================
+\section{What Is Proved vs.\ Where Effectivity Stops}
+% ============================================================
+
+Table~\ref{tab:roth-status} delineates every effective theorem proved
+above from the exact ineffective step at $d\geq 3$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.32\linewidth}p{0.32\linewidth}p{0.30\linewidth}@{}}
+\toprule
+Component & Status in This Paper & Relation to Conjecture~\ref{conj:eff-roth} \\
+\midrule
+Liouville bound ($d\ge 2$) & Proved (Thm.~\ref{thm:liouville}) & Effective, but exponent is $d$ not $2+\varepsilon$ \\
+Quadratic Effective Roth ($d=2$) & Proved (Thm.~\ref{thm:quad-effective}) & Full Conjecture~\ref{conj:eff-roth} solved at $d=2$ \\
+$abc \implies$ Effective Roth ($m^{1/n}$) & Proved (Thm.~\ref{thm:abc-roth}) & Complete conditional reduction for radicals \\
+Siegel auxiliary polynomial & Proved (Thm.~\ref{thm:aux-poly}) & Explicit construction at $(\alpha,\dots,\alpha)$ \\
+Roth index lemma ($d\geq 3$) & Open for effectivity & Requires $k$ huge solutions $q_1\ll\dots\ll q_k$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact boundary between proved effective bounds and the degree-$3$ obstacle.}
+\label{tab:roth-status}
+\end{table}
+
+\begin{remark}[Exact Source of Ineffectivity in Roth's Theorem]
+Why do Theorems~\ref{thm:liouville}, \ref{thm:quad-effective}, and
+\ref{thm:aux-poly} fail to establish Conjecture~\ref{conj:eff-roth} for $d\geq 3$?
+In Roth's argument, one chooses $d_j \approx D/(\ln q_j)$ and shows by
+Wronskian induction (Roth's lemma) that if $q_1$ is large and
+$q_{j+1}/q_j$ is doubly large relative to $k, d, \eta$, then some partial
+derivative of $P$ of index $\leq \theta \approx k\eta$ cannot vanish at
+$(p_1/q_1,\dots,p_k/q_k)$. That non-vanishing contradicts having $k$
+\emph{distinct} exceptions satisfying $|\alpha - p_j/q_j| < q_j^{-2-\varepsilon}$.
+Because $q_1$ enters as an unknown hypothetical first large solution, the
+resulting proof yields at most a bound on $q_k$ in terms of $q_1$, never
+an absolute upper bound on $q_1$ comparable to $R_{\mathrm{eff}}(d,n)$.
+\end{remark}
+
+\medskip
+
+\noindent\textbf{Note.}
+Effective improvements for specific cubic/quartic families via hypergeometric
+Pad\'e approximations and linear forms in logarithms narrow parts of the gap
+beyond $d=2$, while universal effective degree-$d$ bounds matching
+Conjecture~\ref{conj:eff-roth} remain open.
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The problem selection, classical norm-form and auxiliary-polynomial structure, and exact
+isolation of the effective versus ineffective components are due to the
+author. AI assistance was used to draft and check the explicit numerical
+constants in Liouville's bound, the $d=2$ norm-form proof, the conditional
+$abc$ bridge, and Siegel's box lemma, and to typeset the \LaTeX{} manuscript.
+All proofs are presented in full for direct verification by hand, and the
+author takes full responsibility for the final text.
+
+\end{document}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective Rational Approximation — Proof Flowchart</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
+  --band-1: #fdfaf3; --bd-1: #e2cfa6; --fill-1: #fff6e3; --str-1: #b7791f;
+  --band-2: #f3faf6; --bd-2: #b7e2c7; --fill-2: #e4f7ec; --str-2: #1e733b;
+  --band-3: #f4f8fe; --bd-3: #bfd4f2; --fill-3: #e9f2fe; --str-3: #2563eb;
+  --band-4: #fdf5f3; --bd-4: #ecc1b8; --fill-4: #fde8e3; --str-4: #b4432f;
+  --fill-wip: #eef1f5; --str-wip: #64748b;
+  --ok-bg: #daf5e3; --ok-ink: #14532d; --ok-bd: #22c55e;
+  --slate-bg: #ebedf0; --slate-ink: #3f4652; --slate-bd: #cbd2db;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
+    --band-1: #1d1810; --bd-1: #5c4620; --fill-1: #2a2113; --str-1: #eab308;
+    --band-2: #0f1f17; --bd-2: #225436; --fill-2: #163022; --str-2: #4ade80;
+    --band-3: #101928; --bd-3: #243b61; --fill-3: #17243a; --str-3: #60a5fa;
+    --band-4: #231312; --bd-4: #612c27; --fill-4: #341a18; --str-4: #f87171;
+    --fill-wip: #232731; --str-wip: #94a3b8;
+    --ok-bg: #143622; --ok-ink: #86efac; --ok-bd: #22c55e;
+    --slate-bg: #262a33; --slate-ink: #cbd2db; --slate-bd: #4b5362;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--hair); padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.topbar h1 { font-size: 19px; margin: 0; }
+.topbar .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.topbar a:hover { text-decoration: underline; }
+main { padding: 16px 24px 40px; max-width: 1480px; margin: 0 auto; }
+.split { display: grid; grid-template-columns: minmax(480px, 1.55fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; }
+.walk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+button.btn { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 500; }
+button.btn:hover { border-color: var(--accent); color: var(--accent); }
+.sub { color: var(--ink2); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; font-size: 12px; color: var(--ink2); }
+.swatch { display: inline-flex; align-items: center; gap: 5px; }
+.swatch i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid; }
+svg.fc { width: 100%; height: auto; display: block; }
+.fc text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+.fc .band-title { font-size: 13px; font-weight: 700; fill: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+.fc .node { cursor: pointer; } .fc .node:focus { outline: none; }
+.fc .node rect { rx: 8; ry: 8; stroke-width: 1.7; transition: stroke-width .12s, filter .12s; }
+.fc .node .nid { font-size: 11px; font-weight: 700; } .fc .node .ntitle { font-size: 13px; font-weight: 700; } .fc .node .nsub { font-size: 11.5px; fill: var(--ink2); }
+.fc .node.b1 rect { fill: var(--fill-1); stroke: var(--str-1); } .fc .node.b1 .nid { fill: var(--str-1); }
+.fc .node.b2 rect { fill: var(--fill-2); stroke: var(--str-2); } .fc .node.b2 .nid { fill: var(--str-2); }
+.fc .node.b3 rect { fill: var(--fill-3); stroke: var(--str-3); } .fc .node.b3 .nid { fill: var(--str-3); }
+.fc .node.b4 rect { fill: var(--fill-4); stroke: var(--str-4); } .fc .node.b4 .nid { fill: var(--str-4); }
+.fc .node.wip rect { fill: var(--fill-wip); stroke: var(--str-wip); stroke-dasharray: 5 3; } .fc .node.wip .nid { fill: var(--str-wip); }
+.fc .node:hover rect, .fc .node:focus rect { stroke: var(--accent); stroke-width: 2.6; }
+.fc .node.sel rect { stroke: var(--accent); stroke-width: 3.4; filter: drop-shadow(0 0 5px rgba(37,125,224,.32)); }
+.fc .node .done-dot { fill: #16a34a; opacity: 0; } .fc .node.solved .done-dot { opacity: 1; }
+.fc .e { fill: none; stroke: var(--str-wip); stroke-width: 1.5; stroke-linejoin: round; transition: opacity .15s; }
+.fc .e.main { stroke: var(--str-2); stroke-width: 1.8; } .fc .e.wip { stroke-dasharray: 5 3; }
+.fc.hl .e { opacity: 0.13; } .fc.hl .e.on { opacity: 1; stroke-width: 2.4; }
+.fc #ah-slate { fill: var(--str-wip); } .fc #ah-main { fill: var(--str-2); }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin-right: 6px; border: 1px solid; }
+.badge.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
+.badge.slate { background: var(--slate-bg); color: var(--slate-ink); border-color: var(--slate-bd); }
+.tag { display: inline-block; font-size: 12px; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+.eqbox { background: var(--page); border: 1px solid var(--hair); border-radius: 6px; padding: 8px 12px; margin: 10px 0; overflow-x: auto; font-size: 14px; }
+#panel h2 { font-size: 18px; margin: 6px 0; } #panel h3 { font-size: 13px; color: var(--ink2); margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .03em; }
+#panel ul { margin: 4px 0; padding-left: 18px; } #panel a { color: var(--accent); cursor: pointer; text-decoration: none; } #panel a:hover { text-decoration: underline; }
+.sticky-panel { position: sticky; top: 14px; } @media (max-width: 980px) { .sticky-panel { position: static; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Effective Rational Approximation &mdash; Proof Flowchart</h1>
+    <div class="sub">Author: KGrama &middot; Statement #16 &middot; Pure algebraic proof for $d=2$, $abc\implies m^{1/n}$, &amp; exact $d\ge 3$ barrier</div>
+  </div>
+  <nav class="links" aria-label="Companion pages">
+    <a href="roth-workbook.html">Workbook</a>
+    <a href="effective-roth.pdf">Paper PDF</a>
+    <a href="effective-roth.tex">LaTeX source</a>
+    <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/EffectiveRoth.lean" target="_blank" rel="noopener">Lean Spec (#16)</a>
+    <a href="../index.html">Main Index</a>
+  </nav>
+</header>
+
+<main>
+  <div class="split">
+    <div class="card">
+      <div class="walk">
+        <button type="button" class="btn" id="prev-btn">&larr; Prev node</button>
+        <button type="button" class="btn" id="next-btn">Next node &rarr;</button>
+        <span class="sub" id="node-pos">Node 1 of 11</span>
+        <span class="sub" id="wb-status" style="margin-left:4px"></span>
+        <div class="legend">
+          <span class="swatch"><i style="background:var(--fill-1);border-color:var(--str-1)"></i> Liouville</span>
+          <span class="swatch"><i style="background:var(--fill-2);border-color:var(--str-2)"></i> Uncond. d=2</span>
+          <span class="swatch"><i style="background:var(--fill-3);border-color:var(--str-3)"></i> abc Bridge</span>
+          <span class="swatch"><i style="background:var(--fill-4);border-color:var(--str-4)"></i> Siegel Aux</span>
+          <span class="swatch"><i style="background:var(--fill-wip);border-color:var(--str-wip);border-style:dashed"></i> d>=3 Gap</span>
+        </div>
+      </div>
+
+      <svg class="fc" id="fc" viewBox="0 0 1080 860" role="group" aria-label="Dependency flowchart for Effective Roth companion">
+        <defs>
+          <marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z"/></marker>
+          <marker id="ah-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z"/></marker>
+        </defs>
+        <rect x="14" y="14"  width="1052" height="144" rx="10" fill="var(--band-1)" stroke="var(--bd-1)"/>
+        <text class="band-title" x="30" y="36">Band I &middot; Polynomial Integrality &amp; Liouville&rsquo;s Effective Theorem</text>
+        <rect x="14" y="174" width="1052" height="148" rx="10" fill="var(--band-2)" stroke="var(--bd-2)"/>
+        <text class="band-title" x="30" y="196">Band II &middot; Complete Unconditional Quadratic Proof (d = 2)</text>
+        <rect x="14" y="338" width="1052" height="162" rx="10" fill="var(--band-3)" stroke="var(--bd-3)"/>
+        <text class="band-title" x="30" y="360">Band III &middot; Conditional Effective Roth for Radicals (abc implies m^{1/n})</text>
+        <rect x="14" y="516" width="1052" height="330" rx="10" fill="var(--band-4)" stroke="var(--bd-4)"/>
+        <text class="band-title" x="30" y="538">Band IV &middot; Multivariable Siegel Construction &amp; Ineffectivity Bottleneck (d &gt;= 3)</text>
+        <g id="fc-edges"></g>
+        <g id="fc-nodes"></g>
+      </svg>
+      <p class="sub" style="margin:10px 0 0">Green corner dot reflects solved exercises in <a href="roth-workbook.html">roth-workbook.html</a>.</p>
+    </div>
+    <div class="card sticky-panel" id="panel" aria-live="polite"></div>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = "roth_comp_workbook_v1";
+const NODES = [
+  { id:"R1", band:"b1", x:80,  y:56,  w:420, h:76, sec:"Lem. 2.1", title:"Cauchy Root Bound & Integrality", sub:"|alpha| <= H(f) and |f(x/y)| >= y^{-d}", eq:"$$|y^d f(x/y)| \\ge 1 \\implies |f(x/y)| \\ge y^{-d}$$", summary:"Irreducibility over Q prevents f(x/y) from vanishing, forcing the denominator integer norm bound.", deps:[], next:["R2","R3"], probs:["p1-1","p1-2"] },
+  { id:"R2", band:"b1", x:580, y:56,  w:420, h:76, sec:"Thm. 2.2", title:"Liouville Effective Bound", sub:"MVT + derivative cap => d(H+1)^d y^d", eq:"$$\\left|\\alpha - \\frac{x}{y}\\right| \\ge \\frac{1}{d(H(f)+1)^d y^d}$$", summary:"Effective for every degree d >= 2, though exponent d exceeds Roth's 2 + eps for d >= 3.", deps:["R1"], next:["R11"], probs:["p1-3","p1-4"] },
+
+  { id:"R3", band:"b2", x:80,  y:216, w:420, h:80, sec:"Thm. 3.1", title:"Quadratic Norm Separation (d = 2)", sub:"sqrt(b^2-4ac) <= H(f) => |alpha - x/y| >= (2H y^2)^{-1}", eq:"$$\\frac{1}{y^2} \\le |a|\\left|\\frac{x}{y}-\\alpha\\right|\\left|\\frac{x}{y}-\\alpha'\\right| \\le 2H(f)\\left|\\alpha-\\frac{x}{y}\\right|$$", summary:"Proves exponent 2 algebraically for all quadratics directly from binary quadratic norm forms.", deps:["R1"], next:["R4"], probs:["p2-1","p2-2"] },
+  { id:"R4", band:"b2", x:580, y:216, w:420, h:80, sec:"Thm. 3.1", title:"Full EffectiveRoth at d = 2 (PROVED)", sub:"R_eff(2,n) >> n+1 clears 2 H(f) y^2", eq:"$$\\ln y \\ge R_{\\mathrm{eff}}(2,n)(1+\\ln H(f)) \\implies \\left|\\alpha-\\frac{x}{y}\\right| > y^{-2-\\frac{1}{n+1}}$$", summary:"UNCONDITIONAL CLOSURE FOR d=2: satisfies Alpoege's exact threshold inequality for every quadratic polynomial.", deps:["R3"], next:["R11"], probs:["p2-3","p2-4"] },
+
+  { id:"R5", band:"b3", x:32,  y:382, w:310, h:88, sec:"Thm. 4.2", title:"Power-Diff Factorization", sub:"r = |q^n - m p^n| <= n C_0^{n-1} q^n |m^{1/n}-p/q|", eq:"$$q^n - mp^n = (q-m^{1/n}p)\\sum_{j=0}^{n-1} q^{n-1-j}(m^{1/n}p)^j$$", summary:"Converts small rational error into anomalously small integer power difference r >= 1.", deps:[], next:["R6"], probs:["p3-1"] },
+  { id:"R6", band:"b3", x:385, y:382, w:310, h:88, sec:"Thm. 4.2", title:"Coprime Triple via gcd", sub:"g = gcd(q^n, mp^n) divides m; rad(ABR) <= m C_0 q^2 r", eq:"$$A=\\frac{q^n}{g},\\ B=\\frac{mp^n}{g},\\ R=\\frac{r}{g},\\quad \\gcd(A,B)=1$$", summary:"Standard Euclidean gcd extracts a coprime triple without auxiliary algebraic machinery.", deps:["R5"], next:["R7"], probs:["p3-2"] },
+  { id:"R7", band:"b3", x:738, y:382, w:310, h:88, sec:"Thm. 4.2", title:"abc => Effective Roth (m^{1/n})", sub:"delta = 1/(n(k+1)) cancels q^n to q^{-2 - 1/(k+1)}", eq:"$$\\left|m^{1/n}-\\frac{x}{y}\\right| \\ge C(m,n,K_\\delta)\\, y^{-2-\\frac{1}{k+1}}$$", summary:"Establishes an effective constant for arbitrary n-th roots conditional solely on explicit abc.", deps:["R6"], next:["R11"], probs:["p3-3","p3-4"] },
+
+  { id:"R8", band:"b4", x:40,  y:560, w:300, h:84, sec:"Lem. 5.1", title:"Siegel Box Lemma", sub:"(NA)^{M/(N-M)} height bound via pigeonhole", eq:"$$L(z)=L(z'),\\ u=z-z'\\neq 0,\\ \\|u\\|_\\infty \\le (NA)^{\\frac{M}{N-M}}$$", summary:"Explicit quantitative construction of small integer nullvectors for underdetermined systems.", deps:[], next:["R9"], probs:["p4-1"] },
+  { id:"R9", band:"b4", x:390, y:560, w:300, h:84, sec:"Thm. 5.3", title:"Auxiliary Index Polynomial", sub:"k > 2d/eta^2 => ind(P; alpha) >= k(1/2 - eta)", eq:"$$M \\le d N e^{-2k\\eta^2} < \\frac{N}{2}$$", summary:"Hoeffding concentration keeps linear equation count M below N/2, preserving singly exponential heights.", deps:["R8"], next:["R10"], probs:["p4-2"] },
+  { id:"R10", band:"b4", x:740, y:560, w:300, h:84, sec:"Sec. 6", title:"Taylor Contradiction Framework", sub:"Low-index derivative != 0 => q_k contradiction", eq:"$$Q_*^{-k} \\le |Q(\\mathbf{x})| \\le C_{\\mathrm{Siegel}}\\,Q_*^{-(2+\\varepsilon)k(1/2-\\eta-\\theta)}$$", summary:"If the non-vanishing index theorem holds at (p_1/q_1,...,p_k/q_k), no additional huge solution q_k can exist.", deps:["R9"], next:["R11"], probs:["p4-3"] },
+
+  { id:"R11", band:"wip", x:180, y:694, w:720, h:118, sec:"Sec. 6 Barrier", title:"Exact Open Gap for Specialists: Effective Index Lemma (d >= 3)", sub:"Hypothetical first large solution q_1 prevents an absolute effective threshold R_eff(d,n)", eq:"$$q_1\\text{ unknown} \\implies q_k \\le \\Phi(q_1,\\alpha,\\varepsilon), \\quad\\text{NOT } q_1 \\le R_{\\mathrm{eff}}(d,n)$$", summary:"OPEN FOR SPECIALISTS: Everything up to Theorem 5.3 and the d=2 and abc->m^{1/n} results is effective. Resolving EffectiveRoth generally for d >= 3 requires eliminating the dependence on the first hypothetical large approximation q_1.", deps:["R2","R4","R7","R10"], next:[], probs:["p4-4"] }
+];
+const BAND_LABEL = { b1:"I · Liouville", b2:"II · d=2 Unconditional", b3:"III · abc Bridge", b4:"IV · Siegel Setup", wip:"Open Effectivity Gap" };
+const byId = new Map(NODES.map((n) => [n.id, n]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+let solved = {}; try { solved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) {}
+function isNodeSolved(n) { return n.probs.length > 0 && n.probs.every((p) => !!solved[p]); }
+function buildSvg() {
+  const eG = document.getElementById("fc-edges"), nG = document.getElementById("fc-nodes"), ns = "http://www.w3.org/2000/svg";
+  const paths = [];
+  for (const u of NODES) for (const vid of u.next) {
+    const v = byId.get(vid); if (!v) continue;
+    const x1 = u.x + u.w/2, y1 = u.y + u.h, x2 = v.x + v.w/2, y2 = v.y, my = (y1+y2)/2;
+    const isWip = u.band === "wip" || v.band === "wip", isMain = !isWip && u.band === "b2";
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("class", "e" + (isMain?" main":"") + (isWip?" wip":""));
+    p.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+    p.setAttribute("data-u", u.id); p.setAttribute("data-v", v.id);
+    p.setAttribute("marker-end", isMain ? "url(#ah-main)" : "url(#ah-slate)");
+    paths.push(p);
+  }
+  paths.forEach((p) => eG.appendChild(p));
+  for (const n of NODES) {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", `node ${n.band}` + (isNodeSolved(n) ? " solved" : ""));
+    g.setAttribute("data-node", n.id); g.setAttribute("tabindex", "0");
+    const r = document.createElementNS(ns, "rect"); r.setAttribute("x", n.x); r.setAttribute("y", n.y); r.setAttribute("width", n.w); r.setAttribute("height", n.h); g.appendChild(r);
+    const dot = document.createElementNS(ns, "circle"); dot.setAttribute("class","done-dot"); dot.setAttribute("cx", n.x+n.w-12); dot.setAttribute("cy", n.y+12); dot.setAttribute("r","4.5"); g.appendChild(dot);
+    const mk = (cls, x, y, txt) => { const t = document.createElementNS(ns, "text"); t.setAttribute("class", cls); t.setAttribute("x", x); t.setAttribute("y", y); t.textContent = txt; return t; };
+    g.appendChild(mk("nid", n.x+12, n.y+18, `${n.id} · ${n.sec}`)); g.appendChild(mk("ntitle", n.x+12, n.y+38, n.title)); g.appendChild(mk("nsub", n.x+12, n.y+58, n.sub));
+    nG.appendChild(g);
+  }
+}
+function highlight(id) { const svg = document.getElementById("fc"); svg.classList.add("hl"); svg.querySelectorAll(".e").forEach((el) => el.classList.toggle("on", el.dataset.u === id || el.dataset.v === id)); }
+let currentId = "R1";
+function selectNode(id, updateUrl = true) {
+  const n = byId.get(id) || NODES[0]; currentId = n.id;
+  document.querySelectorAll(".fc .node").forEach((el) => el.classList.toggle("sel", el.dataset.node === n.id));
+  highlight(n.id);
+  document.getElementById("node-pos").textContent = `Node ${NODES.indexOf(n)+1} of ${NODES.length}`;
+  const linkNode = (nid) => { const m = byId.get(nid); return m ? `<li><a data-jump="${m.id}"><strong>${m.id}</strong> &middot; ${esc(m.title)}</a> <span class="sub">(${esc(m.sec)})</span></li>` : esc(nid); };
+  const sc = n.probs.filter((p) => !!solved[p]).length;
+  let badge = `<span class="badge slate">${esc(BAND_LABEL[n.band])}</span><span class="badge ${sc===n.probs.length?"ok":"slate"}">${sc}/${n.probs.length} workbook solved</span>`;
+  let h = `<div style="margin-bottom:6px">${badge}<span class="tag">${esc(n.sec)}</span></div><h2>${esc(n.id)}: ${esc(n.title)}</h2><div class="eqbox">${esc(n.eq)}</div><p>${esc(n.summary)}</p>`;
+  if (n.probs.length) h += `<h3>Workbook Exercises</h3><ul>` + n.probs.map((p) => `<li><a href="roth-workbook.html#${esc(p)}">Problem ${esc(p.slice(1).replace("-","."))}</a><span class="sub">${solved[p]?" (solved)":""}</span></li>`).join("") + `</ul>`;
+  if (n.deps.length) h += `<h3>Rests on</h3><ul>${n.deps.map(linkNode).join("")}</ul>`;
+  if (n.next.length) h += `<h3>Feeds into</h3><ul>${n.next.map(linkNode).join("")}</ul>`;
+  const panel = document.getElementById("panel"); panel.innerHTML = h;
+  if (window.renderMathInElement) renderMathInElement(panel, { delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false });
+  if (updateUrl) try { history.replaceState(null, "", `#${n.id}`); } catch (_) {}
+}
+buildSvg();
+const allP = Array.from(new Set(NODES.flatMap((n) => n.probs)));
+document.getElementById("wb-status").textContent = `(Workbook: ${allP.filter((p)=>!!solved[p]).length}/${allP.length} solved)`;
+document.addEventListener("click", (e) => { const nEl = e.target.closest("[data-node]"); if (nEl) { selectNode(nEl.dataset.node); return; } const jEl = e.target.closest("[data-jump]"); if (jEl) selectNode(jEl.dataset.jump); });
+document.getElementById("fc").addEventListener("mouseover", (e) => { const nEl = e.target.closest("[data-node]"); if (nEl) highlight(nEl.dataset.node); });
+document.getElementById("fc").addEventListener("mouseleave", () => highlight(currentId));
+document.getElementById("prev-btn").addEventListener("click", () => selectNode(NODES[(NODES.findIndex((n)=>n.id===currentId)-1+NODES.length)%NODES.length].id));
+document.getElementById("next-btn").addEventListener("click", () => selectNode(NODES[(NODES.findIndex((n)=>n.id===currentId)+1)%NODES.length].id));
+window.addEventListener("DOMContentLoaded", () => { const h = location.hash.slice(1); selectNode(byId.has(h) ? h : "R1", false); });
+</script>
+</body>
+</html>

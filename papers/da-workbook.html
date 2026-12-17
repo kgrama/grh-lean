@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedekind Zeta Quotients &amp; Artin Holomorphy via Exercises</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
+  --ok-bg: #daf5e3; --ok-ink: #14532d; --ok-bd: #86efac;
+  --warm-bg: #fef7e8; --warm-bd: #e5c687; --warm-ink: #7c510a;
+  --prob-bg: #fbfcfe; --sol-bg: #f6f8fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
+    --ok-bg: #143622; --ok-ink: #86efac; --ok-bd: #22c55e;
+    --warm-bg: #261e10; --warm-bd: #8a6423; --warm-ink: #f3cd82;
+    --prob-bg: #181c24; --sol-bg: #12151b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--hair); padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: 14px; }
+.topbar .brand { color: var(--ink2); font-weight: 600; }
+.topbar .links { display: flex; flex-wrap: wrap; gap: 14px; }
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.topbar a:hover { text-decoration: underline; }
+.wrap { max-width: 60em; margin: 0 auto; padding: 24px 20px 64px; }
+h1.title { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; text-align: center; }
+.subtitle { text-align: center; color: var(--ink2); font-size: 15px; margin: 0 0 18px; }
+.lede, .dash, .toc { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 16px 20px; margin-bottom: 18px; }
+.dash-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.bar-outer { height: 10px; border-radius: 999px; background: var(--hair); overflow: hidden; margin: 10px 0 12px; }
+.bar-inner { height: 100%; width: 0%; background: #22a055; transition: width .2s ease; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; padding: 5px 11px; border: 0; background: var(--surface); color: var(--ink2); cursor: pointer; font-weight: 500; }
+.seg button.active { background: var(--accent); color: #fff; }
+button.btn { font: inherit; font-size: 13px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 500; }
+button.btn:hover { border-color: var(--accent); color: var(--accent); }
+.toc h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+.toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 18px; }
+.toc a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.toc a:hover { text-decoration: underline; }
+.part { margin-top: 32px; }
+.part-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-bottom: 14px; }
+.part-head h2 { margin: 0; font-size: 21px; }
+.part-count { font-size: 13px; font-weight: 600; color: var(--ink2); background: var(--surface); border: 1px solid var(--hair); border-radius: 999px; padding: 2px 10px; }
+.part-intro { color: var(--ink2); margin: 0 0 16px; }
+.prob { background: var(--prob-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 16px 0; transition: border-color .15s; }
+.prob.solved { border-color: var(--ok-bd); }
+.prob.review { border-left: 4px solid var(--warm-bd); }
+.prob-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.prob-title-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.prob-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; font-size: 16px; }
+.prob-check input { width: 17px; height: 17px; accent-color: #1e8a47; cursor: pointer; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); background: var(--surface); text-decoration: none; }
+a.tag:hover { border-color: var(--accent); color: var(--accent); }
+.tag.lookback { background: var(--warm-bg); border-color: var(--warm-bd); color: var(--warm-ink); font-weight: 600; }
+.tag.done-pill { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); font-weight: 600; display: none; }
+.prob.solved .tag.done-pill { display: inline-block; }
+.prob-body p:first-child { margin-top: 0; }
+.prob-body p:last-child { margin-bottom: 6px; }
+details.fold { margin-top: 8px; background: var(--sol-bg); border: 1px solid var(--hair); border-radius: 6px; padding: 6px 12px; }
+details.fold summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); user-select: none; }
+details.fold .fold-inner { margin-top: 8px; font-size: 15px; }
+.box-note { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 18px; margin-top: 32px; font-size: 14px; color: var(--ink2); }
+.box-note strong { color: var(--ink); }
+@media (max-width: 640px) { .topbar { padding: 10px 14px; } .wrap { padding: 16px 12px 48px; } h1.title { font-size: 22px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">KGrama &middot; Dedekind &amp; Artin Workbook (#10 + #04)</span>
+  <nav class="links" aria-label="Companion pages">
+    <a href="da-flowchart.html">Flowchart</a>
+    <a href="dedekind-artin.pdf">Paper PDF</a>
+    <a href="dedekind-artin.tex">LaTeX source</a>
+    <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/DedekindConjecture.lean" target="_blank" rel="noopener">Lean #10</a>
+    <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ArtinHolomorphy.lean" target="_blank" rel="noopener">Lean #04</a>
+    <a href="../index.html">Main Index</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="title">Artin Formalism, Brauer Induction &amp; Aramata&ndash;Brauer via Exercises</h1>
+  <p class="subtitle">Author: KGrama &middot; 16 self-contained problems unpacking <em>dedekind-artin.pdf</em></p>
+
+  <section class="lede">
+    <p>
+      This workbook reorganizes the companion manuscript (<a href="dedekind-artin.pdf">PDF</a> &middot; <a href="da-flowchart.html">Flowchart</a>) covering Alp&ouml;ge&rsquo;s <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/DedekindConjecture.lean" target="_blank" rel="noopener">#10 DedekindConjecture</a> and <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ArtinHolomorphy.lean" target="_blank" rel="noopener">#04 ArtinHolomorphy</a>. Using representation theory of finite groups, inertia-invariant determinants, and Hecke&ndash;Tate / Brauer foundations, you reconstruct Artin formalism, meromorphic continuation, monomial/abelian holomorphy, and Heilbronn&rsquo;s proof of the Aramata&ndash;Brauer theorem, pinning the non-normal / non-solvable gap cleanly.
+    </p>
+  </section>
+
+  <section class="dash" aria-label="Workbook progress">
+    <div class="dash-row">
+      <div><strong>Progress:</strong> <span id="prog-text">0 / 16 solved</span> <span id="prog-pct" style="color:var(--ink2);font-size:13px;margin-left:6px">(0%)</span></div>
+      <div class="controls">
+        <button type="button" class="btn" id="btn-continue">Continue &rarr;</button>
+        <div class="seg" role="group" aria-label="Filter problems">
+          <button type="button" class="active" data-filter="all">All</button>
+          <button type="button" data-filter="todo">Unchecked</button>
+          <button type="button" data-filter="done">Solved</button>
+          <button type="button" data-filter="review">Looking back</button>
+        </div>
+        <button type="button" class="btn" id="btn-hints">Show all hints</button>
+        <button type="button" class="btn" id="btn-reset">Reset</button>
+      </div>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="prog-bar"></div></div>
+    <div id="part-pills" style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px"></div>
+  </section>
+
+  <nav class="toc" aria-label="Workbook parts">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#part-1">Part I. Local Euler Factors &amp; Convergence</a> (P1.1&ndash;P1.4)</li>
+      <li><a href="#part-2">Part II. Artin Formalism &amp; Zeta Factorization</a> (P2.1&ndash;P2.4)</li>
+      <li><a href="#part-3">Part III. Brauer Meromorphy &amp; Monomial Cases</a> (P3.1&ndash;P3.4)</li>
+      <li><a href="#part-4">Part IV. Aramata&ndash;Brauer Proof &amp; Non-Normal Gap</a> (P4.1&ndash;P4.4)</li>
+    </ul>
+  </nav>
+
+  <!-- PART I -->
+  <section class="part" id="part-1">
+    <div class="part-head"><h2>Part I. Local Euler Factors &amp; Convergence</h2><span class="part-count" data-part-count="part-1">0 / 4</span></div>
+    <p class="part-intro">Unpacking <code>IsFrobeniusAt</code>, <code>inertiaInvariants</code>, and <code>IsEulerFactor</code> from #04.</p>
+
+    <article class="prob" id="p1-1" data-part="part-1">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-1"> Problem 1.1 &middot; Inertia normality &amp; Frobenius action on $V^I$</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D1">Flowchart D1 &middot; Lem. 2.1(a)</a></div>
+      <div class="prob-body"><p>Show that $I(\mathfrak{Q}|\mathfrak{p})$ is normal in $D(\mathfrak{Q}|\mathfrak{p})$, deduce $\rho(\sigma)(V^I)\subseteq V^I$ for every $\sigma\in D$, and verify that any two Frobenius lifts agree on $V^I$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Compute $\rho(\gamma)\rho(\sigma)v = \rho(\sigma)\rho(\sigma^{-1}\gamma\sigma)v$, and check $\sigma_1^{-1}\sigma_2\in I$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because $\sigma^{-1}\gamma\sigma\in I$ whenever $\gamma\in I,\sigma\in D$, $\rho(\sigma)$ preserves $V^I$. Since Frobenius lifts share reduction modulo $\mathfrak{Q}$, their ratio lies in $I$ and acts trivially on $V^I$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p1-2" data-part="part-1">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-2"> Problem 1.2 &middot; Independence of prime $\mathfrak{Q}\mid\mathfrak{p}$</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D1">Flowchart D1 &middot; Lem. 2.1(b)</a></div>
+      <div class="prob-body"><p>For $\tau\in G$ and $\mathfrak{Q}'=\tau\mathfrak{Q}$, verify $I(\mathfrak{Q}'|\mathfrak{p})=\tau I(\mathfrak{Q}|\mathfrak{p})\tau^{-1}$ and show $\tau\operatorname{Frob}_\mathfrak{Q}\tau^{-1}$ is a Frobenius lift at $\mathfrak{Q}'$, preserving $\det(I-z\,\rho(\operatorname{Frob})|_{V^I})$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Apply $\tau$ to $\operatorname{Frob}_\mathfrak{Q}(\tau^{-1}x) - (\tau^{-1}x)^{\mathrm{N}\mathfrak{p}}\in \mathfrak{Q}$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>$\rho(\tau)$ conjugates the action on $V^{I(\mathfrak{Q})}$ to that on $V^{I(\tau\mathfrak{Q})}$, leaving the characteristic determinant invariant.</p></div></details>
+    </article>
+
+    <article class="prob" id="p1-3" data-part="part-1">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-3"> Problem 1.3 &middot; Weyl averaging &amp; unitary Frobenius eigenvalues</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D2">Flowchart D2 &middot; Prop. 2.2</a></div>
+      <div class="prob-body"><p>By averaging any Hermitian inner product over $G$, prove every $\rho(g)$ is unitary, so all eigenvalues of $\rho(\operatorname{Frob}_\mathfrak{Q})|_{V^I}$ have modulus $1$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Actually $\operatorname{Frob}_\mathfrak{Q}$ already has finite order in $G$, so $\rho(\operatorname{Frob}_\mathfrak{Q})^m = I$ forces $|\alpha|=1$ even more directly!</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because $G$ is finite, $\rho(\operatorname{Frob}_\mathfrak{Q})^{|G|}=I$, hence all eigenvalues are $|G|$-th roots of unity with $|\alpha_{\mathfrak{p},j}|=1$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p1-4" data-part="part-1">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-4"> Problem 1.4 &middot; Absolute Euler convergence on $\operatorname{Re}(s)&gt;1$</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D2">Flowchart D2 &middot; Prop. 2.2</a></div>
+      <div class="prob-body"><p>Using $|\alpha_{\mathfrak{p},j}|=1$ and the bound that at most $[K:\mathbb{Q}]$ primes of $\mathcal{O}_K$ share a prime power norm, deduce that $L(s,\rho,L/K)$ converges absolutely and has no zeros on $\operatorname{Re}(s)&gt;1$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Compare $\sum_\mathfrak{p}\sum_j |\alpha_{\mathfrak{p},j}|\mathrm{N}(\mathfrak{p})^{-\sigma}$ with $d\dim(V)\sum_{n\ge 1} n^{-\sigma}$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $\sum n^{-\sigma}&lt;\infty$ for $\sigma=\operatorname{Re}(s)&gt;1$, the product $\prod_\mathfrak{p}\prod_{j=1}^{r_\mathfrak{p}}(1-\alpha_{\mathfrak{p},j}\mathrm{N}(\mathfrak{p})^{-s})^{-1}$ converges absolutely and vanishes nowhere on $\operatorname{Re}(s)&gt;1$.</p></div></details>
+    </article>
+  </section>
+
+  <!-- PART II -->
+  <section class="part" id="part-2">
+    <div class="part-head"><h2>Part II. Artin Formalism &amp; Dedekind Factorization</h2><span class="part-count" data-part-count="part-2">0 / 4</span></div>
+    <p class="part-intro">Connecting Artin $L$-functions of subgroups to intermediate Dedekind zeta functions.</p>
+
+    <article class="prob" id="p2-1" data-part="part-2">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-1"> Problem 2.1 &middot; Block-cyclic shift determinant identity</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D3">Flowchart D3 &middot; Thm. 3.1(c)</a></div>
+      <div class="prob-body"><p>For any linear operator $A$ on an $r$-dimensional space $U$ and integer $f\ge 1$, prove the determinant of the $f\times f$ block cyclic shift with top-right block $A$ satisfies $\det(I_{fr}-z C_f(A))=\det(I_r - z^f A)$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Perform block row/column eliminations (replacing the first block row by $\sum_{j=0}^{f-1} z^j R_{j+1}$ or multiplying by lower-triangular unipotent blocks).</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Left-multiplying block rows downward eliminates the subdiagonal $-zI$ blocks, accumulating $-z^f A$ in the top-left corner and leaving an upper-triangular block determinant equal to $\det(I_r - z^f A)$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p2-2" data-part="part-2">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-2"> Problem 2.2 &middot; Double cosets $H\backslash G/D$ &amp; induction invariance</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D4">Flowchart D4 &middot; Thm. 3.1(c)</a></div>
+      <div class="prob-body"><p>Prove $H\backslash G/D \leftrightarrow \{\mathfrak{P}\subset\mathcal{O}_E : \mathfrak{P}\mid\mathfrak{p}\}$ and combine with Problem 2.1 (at $z=\mathrm{N}(\mathfrak{p})^{-s}$, $f_g = f(\mathfrak{P}_g/\mathfrak{p})$) to conclude $L(s,\operatorname{Ind}_H^G\theta,L/K)=L(s,\theta,L/E)$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Identify the $D$-orbit supported on $HgD$ with $\operatorname{Ind}_{D_g}^D(\theta^g)$ where $D_g = g^{-1}Hg\cap D$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Taking $I$-invariants reduces the shift to length $f_g=[D:D_g I]$, whose monodromy after $f_g$ steps is $\theta(\operatorname{Frob}_{\mathfrak{Q}'|\mathfrak{P}_g})$, matching $\mathrm{N}(\mathfrak{p})^{-f_g s} = \mathrm{N}(\mathfrak{P}_g)^{-s}$ factor by factor.</p></div></details>
+    </article>
+
+    <article class="prob" id="p2-3" data-part="part-2">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-3"> Problem 2.3 &middot; Regular representation &amp; Dedekind factorization</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D5">Flowchart D5 &middot; Cor. 3.2</a></div>
+      <div class="prob-body"><p>Combine $L(s,\mathbf{1}_H,L/E)=\zeta_E(s)$ with Problem 2.2 to deduce $\zeta_L(s)=\zeta_K(s)\prod_{\chi\ne 1} L(s,\chi,L/K)^{\chi(1)}$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">For $H=\{1\}$, $\operatorname{Ind}_{\{1\}}^G\mathbf{1}$ is the regular representation $\bigoplus_{\chi\in\operatorname{Irr}(G)} \chi^{\oplus\chi(1)}$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Apply additivity $L(s,\rho_1\oplus\rho_2)=L(s,\rho_1)L(s,\rho_2)$ and $L(s,\mathbf{1}_G,L/K)=\zeta_K(s)$.</p></div></details>
+    </article>
+
+    <article class="prob review" id="p2-4" data-part="part-2" data-review="1">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-4"> Problem 2.4 &middot; Expressing non-Galois quotients in Galois closures</label><span class="tag lookback">Looking back</span><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D5">Flowchart D5 &middot; Cor. 3.2</a></div>
+      <div class="prob-body"><p>For an arbitrary (possibly non-normal) extension $K/k$ inside a Galois closure $L/k$ with $G=\operatorname{Gal}(L/k)$, $H=\operatorname{Gal}(L/K)$, write $\zeta_K(s)/\zeta_k(s)$ purely in terms of irreducible $L$-functions of $G$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">What is $\langle \operatorname{Ind}_H^G\mathbf{1}_H, \mathbf{1}_G\rangle_G$ by Frobenius reciprocity?</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By Frobenius reciprocity, $\mathbf{1}_G$ appears once in $\operatorname{Ind}_H^G\mathbf{1}_H$, so $\zeta_K(s)/\zeta_k(s)=\prod_{\chi\ne 1} L(s,\chi,L/k)^{\langle\operatorname{Ind}_H^G\mathbf{1}_H,\chi\rangle}$.</p></div></details>
+    </article>
+  </section>
+
+  <!-- PART III -->
+  <section class="part" id="part-3">
+    <div class="part-head"><h2>Part III. Brauer Meromorphy &amp; Monomial / Abelian Cases</h2><span class="part-count" data-part-count="part-3">0 / 4</span></div>
+    <p class="part-intro">Turning Hecke&ndash;Tate 1D holomorphy + Brauer induction into unconditional meromorphy and solvable subclasses.</p>
+
+    <article class="prob" id="p3-1" data-part="part-3">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-1"> Problem 3.1 &middot; Brauer induction &implies; meromorphic continuation</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D6">Flowchart D6 &middot; Thm. 4.1(a)</a></div>
+      <div class="prob-body"><p>Given Brauer&rsquo;s formula $\chi=\sum_{i=1}^m n_i\operatorname{Ind}_{H_i}^G\psi_i$ ($n_i\in\mathbb{Z}$, $\dim\psi_i=1$), prove $L(s,\chi,L/K)=\prod_{i=1}^m L(s,\psi_i,L/L^{H_i})^{n_i}$ and conclude global meromorphy on $\mathbb{C}$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Separate $n_i&gt;0$ and $n_i&lt;0$ by rewriting $\chi+\sum_{n_i&lt;0}|n_i|\operatorname{Ind}\psi_i = \sum_{n_i&gt;0} n_i\operatorname{Ind}\psi_i$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By additivity and induction invariance, equality holds on $\operatorname{Re}(s)&gt;1$, and each $1$-dimensional factor $L(s,\psi_i,L/L^{H_i})$ is meromorphic on $\mathbb{C}$ by Hecke&ndash;Tate.</p></div></details>
+    </article>
+
+    <article class="prob" id="p3-2" data-part="part-3">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-2"> Problem 3.2 &middot; Complete holomorphy for monomial representations</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D7">Flowchart D7 &middot; Thm. 4.1(b)</a></div>
+      <div class="prob-body"><p>If $\chi=\operatorname{Ind}_H^G\psi$ with $\dim\psi=1$ and $\langle\chi,\mathbf{1}_G\rangle=0$, prove $L(s,\chi,L/K)$ is entire.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Check $\langle\psi,\mathbf{1}_H\rangle=\langle\operatorname{Ind}_H^G\psi,\mathbf{1}_G\rangle=0$, so $\psi\ne\mathbf{1}_H$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $\psi\ne\mathbf{1}_H$ is $1$-dimensional, $L(s,\psi,L/L^H)$ has no pole at $s=1$ and is entire by Hecke&ndash;Tate.</p></div></details>
+    </article>
+
+    <article class="prob" id="p3-3" data-part="part-3">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-3"> Problem 3.3 &middot; Direct-product virtual character identity</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D8">Flowchart D8 &middot; Thm. 4.1(c)</a></div>
+      <div class="prob-body"><p>Let $K,M$ be Galois over $F=K\cap M$ with $G_1=\operatorname{Gal}(K/F), G_2=\operatorname{Gal}(M/F)$. Verify $(r_{G_1}-\mathbf{1}_{G_1})\boxtimes(r_{G_2}-\mathbf{1}_{G_2}) = r_{G_1\times G_2}-r_{G_1}\boxtimes\mathbf{1}-\mathbf{1}\boxtimes r_{G_2}+\mathbf{1}$ and prove <code>Compositum</code> when $G_1, G_2$ are abelian.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">When $G_1,G_2$ are abelian, every $\chi_1\boxtimes\chi_2$ ($\chi_1\ne 1,\chi_2\ne 1$) has degree $1$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Corollary 3.2 writes $\frac{\zeta_{KM}\zeta_F}{\zeta_K\zeta_M} = \prod_{\chi_1\ne 1,\chi_2\ne 1} L(s,\chi_1\boxtimes\chi_2,KM/F)$, where each factor is an entire Hecke $L$-function.</p></div></details>
+    </article>
+
+    <article class="prob review" id="p3-4" data-part="part-3" data-review="1">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-4"> Problem 3.4 &middot; Smallest non-monomial obstruction ($SL_2(\mathbb{F}_3)$)</label><span class="tag lookback">Looking back</span><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D7">Flowchart D7 &middot; Sec. 4</a></div>
+      <div class="prob-body"><p>Check why $S_3$ and $A_4$ are $M$-groups (every irreducible character is monomial), while $\mathrm{SL}_2(\mathbb{F}_3)$ of order $24$ has an irreducible $2$-dimensional character that is not monomial, requiring Brauer weights $n_i&lt;0$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">What subgroups of index $2$ exist in $\mathrm{SL}_2(\mathbb{F}_3)$?</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Its abelianization is $\mathbb{Z}/3\mathbb{Z}$, so $\mathrm{SL}_2(\mathbb{F}_3)$ has no index-$2$ subgroup! Thus a $2$-dimensional irreducible character cannot be induced from a $1$-dimensional character of an index-$2$ subgroup, forcing negative Brauer coefficients $n_i=-1$.</p></div></details>
+    </article>
+  </section>
+
+  <!-- PART IV -->
+  <section class="part" id="part-4">
+    <div class="part-head"><h2>Part IV. Complete Aramata&ndash;Brauer Proof &amp; Remaining Gaps</h2><span class="part-count" data-part-count="part-4">0 / 4</span></div>
+    <p class="part-intro">Heilbronn&rsquo;s 4-line cyclic-restriction proof settling <code>Quotient</code> whenever $K/k$ is Galois, and isolating the open frontier.</p>
+
+    <article class="prob" id="p4-1" data-part="part-4">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-1"> Problem 4.1 &middot; The order-of-vanishing virtual class function $\theta$</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D9">Flowchart D9 &middot; Thm. 5.1</a></div>
+      <div class="prob-body"><p>Fix $s_0\in\mathbb{C}$ and $a_\chi = \operatorname{ord}_{s=s_0}L(s,\chi,L/K)\in\mathbb{Z}$. For $\theta(g)=\sum_\chi a_\chi\chi(g)$, prove $\operatorname{ord}_{s=s_0}(\zeta_L/\zeta_K) = \frac{1}{|G|}\sum_{g\in G}\operatorname{Re}(\theta(1)-\theta(g))$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Verify $\theta(1)=\operatorname{ord}_{s=s_0}\zeta_L$ and $\langle\theta,\mathbf{1}_G\rangle=\operatorname{ord}_{s=s_0}\zeta_K$ are real integers.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because $\theta(1)-\frac{1}{|G|}\sum_{g\in G}\theta(g)\in\mathbb{Z}\subset\mathbb{R}$, taking $\operatorname{Re}$ leaves the difference unchanged and splits into the sum over $g\in G$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p4-2" data-part="part-4">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-2"> Problem 4.2 &middot; Cyclic restriction &amp; cancellation of $b_{\mathbf{1}_C}$</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D10">Flowchart D10 &middot; Thm. 5.1</a></div>
+      <div class="prob-body"><p>For $C=\langle g\rangle\le G$, write $\operatorname{Res}_C^G\theta = \sum_{\psi\in\widehat{C}} b_\psi\psi$. Using Frobenius reciprocity, show $b_\psi\ge 0$ for every $\psi\ne\mathbf{1}_C$ and deduce $\operatorname{Re}(\theta(1)-\theta(g)) = \sum_{\psi\ne\mathbf{1}_C} b_\psi(1-\operatorname{Re}\psi(g))\ge 0$, proving Aramata&ndash;Brauer.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Since $C=\operatorname{Gal}(L/L^C)$ is cyclic, every $L(s,\psi,L/L^C)$ ($\psi\ne\mathbf{1}_C$) is entire; also $|\psi(g)|=1\implies \operatorname{Re}\psi(g)\le 1$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>The possibly-negative pole term $b_{\mathbf{1}_C}(1-\mathbf{1}_C(g))=0$ cancels identically! Every remaining $b_\psi\ge 0$ and $1-\operatorname{Re}\psi(g)\ge 0$, so averaging over $g\in G$ shows $\operatorname{ord}_{s=s_0}(\zeta_L/\zeta_K)\ge 0$ everywhere.</p></div></details>
+    </article>
+
+    <article class="prob" id="p4-3" data-part="part-4">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-3"> Problem 4.3 &middot; Coupling non-normal quotients to $A_5$</label><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D11">Flowchart D11 &middot; Rem. 6.1</a></div>
+      <div class="prob-body"><p>Verify that for an $A_5$-extension $L/k$ and $K=L^{A_4}$ (degree $5$ non-normal), $\zeta_K(s)/\zeta_k(s) = L(s, \rho_4, L/k)$ where $\rho_4=\operatorname{Ind}_{A_4}^{A_5}\mathbf{1}-\mathbf{1}$ is an irreducible $4$-dimensional representation of $A_5$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">$A_5$ acts $2$-transitively on the $5$ cosets $A_5/A_4$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By Burnside&rsquo;s $2$-transitive permutation lemma, $\|\operatorname{Ind}_{A_4}^{A_5}\mathbf{1}\|^2 = 2$, so removing $\mathbf{1}_{A_5}$ leaves a single irreducible $4$-dimensional constituent.</p></div></details>
+    </article>
+
+    <article class="prob review" id="p4-4" data-part="part-4" data-review="1">
+      <div class="prob-top"><div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-4"> Problem 4.4 &middot; Where specialists must take over (Open Gap)</label><span class="tag lookback">Looking back</span><span class="tag done-pill">Solved</span></div><a class="tag" href="da-flowchart.html#D12">Flowchart D11&ndash;D12 &middot; Sec. 6</a></div>
+      <div class="prob-body"><p>Summarize why Aramata&ndash;Brauer solves <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/DedekindConjecture.lean" target="_blank" rel="noopener"><code>Quotient</code></a> for every Galois $K/k$ (and <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ArtinHolomorphy.lean" target="_blank" rel="noopener"><code>ArtinConjecture</code></a> for monomial/solvable cases) yet leaves non-normal quotients (e.g., $A_5/A_4$) and icosahedral/higher-rank non-solvable representations open.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Compare $\theta(1)-\theta(g)$ against $\operatorname{Ind}_H^G\mathbf{1}_H(1) - \dots$ when $H\ne\{1\}$ is non-normal.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>When $H\ne\{1\}$ is non-normal, replacing $\theta(1)$ by $\langle\theta,\operatorname{Ind}_H^G\mathbf{1}_H\rangle$ breaks the cyclic cancellation in Problem 4.2, and for non-solvable simple groups like $A_5$, global automorphic base-change (Langlands&ndash;Tunnell) does not yet cover general $4$-dimensional or icosahedral representations.</p></div></details>
+    </article>
+  </section>
+
+  <aside class="box-note">
+    <strong>Summary &amp; Attribution.</strong> All 16 exercises unpack <a href="dedekind-artin.pdf">dedekind-artin.pdf</a> (author: KGrama). Progress saves locally under <code>da_comp_workbook_v1</code> and syncs with <a href="da-flowchart.html">da-flowchart.html</a>.
+  </aside>
+</main>
+
+<script>
+const STORAGE_KEY = "da_comp_workbook_v1";
+const PARTS = [
+  { id: "part-1", short: "I. Euler Factors" },
+  { id: "part-2", short: "II. Formalism" },
+  { id: "part-3", short: "III. Brauer" },
+  { id: "part-4", short: "IV. Aramata-Brauer" }
+];
+let solved = {}; try { solved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) {}
+let currentFilter = "all", hintsOpen = false;
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solved)); } catch (_) {} }
+function updateUI() {
+  const probs = Array.from(document.querySelectorAll(".prob")); let totalDone = 0;
+  const partCounts = new Map(PARTS.map((p) => [p.id, { done: 0, total: 0 }]));
+  for (const el of probs) {
+    const id = el.id, isDone = !!solved[id], cb = el.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone; el.classList.toggle("solved", isDone); if (isDone) totalDone++;
+    const pc = partCounts.get(el.dataset.part); if (pc) { pc.total++; if (isDone) pc.done++; }
+    const isReview = el.dataset.review === "1";
+    el.hidden = !(currentFilter === "all" || (currentFilter === "todo" && !isDone) || (currentFilter === "done" && isDone) || (currentFilter === "review" && isReview));
+  }
+  const total = probs.length, pct = total ? Math.round((totalDone / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${totalDone} / ${total} solved`;
+  document.getElementById("prog-pct").textContent = `(${pct}%)`;
+  document.getElementById("prog-bar").style.width = `${pct}%`;
+  for (const p of PARTS) { const c = partCounts.get(p.id), badge = document.querySelector(`[data-part-count="${p.id}"]`); if (badge && c) badge.textContent = `${c.done} / ${c.total}`; }
+  document.getElementById("part-pills").innerHTML = PARTS.map((p) => {
+    const c = partCounts.get(p.id), ok = c && c.done === c.total;
+    const st = ok ? "background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600" : "background:var(--page);border-color:var(--hair);color:var(--ink2)";
+    return `<a href="#${p.id}" style="text-decoration:none;border:1px solid;border-radius:999px;padding:1px 8px;${st}">${p.short}: ${c.done}/${c.total}</a>`;
+  }).join("");
+}
+document.addEventListener("change", (e) => { const cb = e.target.closest('input[data-prob]'); if (!cb) return; solved[cb.dataset.prob] = cb.checked; saveState(); updateUI(); });
+document.querySelectorAll("[data-filter]").forEach((btn) => btn.addEventListener("click", () => { currentFilter = btn.dataset.filter; document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn)); updateUI(); }));
+document.getElementById("btn-continue").addEventListener("click", () => {
+  const next = Array.from(document.querySelectorAll(".prob")).find((el) => !solved[el.id]);
+  if (next) { if (next.hidden) { currentFilter = "all"; document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all")); updateUI(); } next.scrollIntoView({ behavior: "smooth", block: "center" }); history.replaceState(null, "", `#${next.id}`); }
+});
+document.getElementById("btn-hints").addEventListener("click", () => { hintsOpen = !hintsOpen; document.querySelectorAll("details.hint").forEach((d) => { d.open = hintsOpen; }); document.getElementById("btn-hints").textContent = hintsOpen ? "Hide all hints" : "Show all hints"; });
+document.getElementById("btn-reset").addEventListener("click", () => { solved = {}; saveState(); updateUI(); });
+window.addEventListener("DOMContentLoaded", () => { updateUI(); if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); });
+</script>
+</body>
+</html>

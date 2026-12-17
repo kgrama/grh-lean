@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=0.95in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=teal!60!black,
+    citecolor=teal!60!black,
+    urlcolor=teal!60!black
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\DAW}{\mathsf{DAW}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\gcdN}{\operatorname{gcd}}
+
+\title{\textbf{Elliptic Cylinders, Selmer Torsion, Serre Uniformity,}\\
+\large Effective Shafarevich, Lang--Silverman Heights, and Brauer--Siegel Class Groups}
+\author{KGrama}
+\date{Standalone Pure-Math Coq Engine (\texttt{engine/P00V}, \texttt{P111}, \texttt{P115a}, \texttt{P120c}, \texttt{P120d}, \texttt{P120f})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the Sign-Binary / Projective (\textbf{SBP}) elliptic-curve, Galois-Selmer, and class-group companion spanning six Alp\"oge frontier statements: \texttt{ClassGroupsAndFields} (\#09), \texttt{EffectiveShafarevich} (\#17), \texttt{HeightConjecture} (\#24), \texttt{LangSilvermanConjecture} (\#25), \texttt{SerreUniformityQuestion} (\#28), and \texttt{TorsionConjecture} (\#35). Working over concrete carriers in \texttt{engine/} (\texttt{EllipticCurveR}, \texttt{ECPoint}, \texttt{P00V\_SelmerCylinder} over $\Gal(\Q(\sqrt{D})/\Q) \cong \texttt{bool}$, and quadratic discriminant lists), we prove unconditionally: coordinate-scaling $j$-invariant invariance, point height non-negativity $h(P) = \ln(1+x^2+y^2) \ge 0$, the exact $m_{\mathrm{sel}}^r$ Galois Selmer-cylinder torsion ceiling, and quadratic discriminant box counting into \texttt{class\_groups\_usb}. Conditionally, we prove Effective Shafarevich for genus-$1$ curves from $ABC$ (\texttt{P111}: $A, B \le K(6R_0)^2$), the 3-half-space Lang--Silverman and Brauer--Siegel polyhedron equivalences (\texttt{P115a}), uniform degree-$d$ torsion extraction via \texttt{torsion\_usb}, and the formal formulation of Serre's mod-$p$ Galois surjectivity ceiling.
+\end{abstract}
+
+\tableofcontents
+
+\section{Verification Scope Table}
+
+Table~\ref{tab:scope-s3} separates unconditional concrete theorems in \texttt{engine/} from conditional $ABC$-driven or global uniform-witness reductions.
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{4.2cm}p{3.4cm}@{}}
+\toprule
+\textbf{Statement / Carrier} & \textbf{Coq Status} & \textbf{Unconditional Content} & \textbf{Open / Conditional Input} \\
+\midrule
+\texttt{EllipticCurveR} $j$-Rebase \& \texttt{ECPoint} Height (\texttt{P120f}) & \textbf{Unconditional} (\texttt{Qed}) & Exact $j$-invariance under $(u^4 A, u^6 B)$; $h(P) \ge 0$; $E_{11}$ discriminant $-496$ & General Szpiro/Height slopes over all $E$ \\
+Effective Shafarevich ($g=1$) (\texttt{P111}, \texttt{P201c}) & \textbf{Cond. on $ABC$} (\texttt{Qed}) & $ABC \implies \forall R_0,\, A, B \le K(6R_0)^2$ for bad-prime ceiling $R_0$ & Global \texttt{abc\_rationals\_usb} witness (and higher genus $g \ge 2$) \\
+Selmer-Cylinder Torsion (\texttt{P00V}, \texttt{P120d}, \texttt{P120f}) & \textbf{Unconditional} (\texttt{Qed}) & Exact $\DAW(\texttt{torsion\_usb}\, m_{\mathrm{sel}}\, r)$ bounding torsion by $m_{\mathrm{sel}}^r$ & Uniform bound $r(d)$ on Selmer rank across degree-$d$ number fields \\
+Uniform Torsion Conjecture (\#35) (\texttt{P120d}) & \textbf{Cond. on $\DAW$} (\texttt{Qed}) & $\DAW$ with ceiling $B(d)$ closes \texttt{torsion\_conjecture\_pinpoint} & Uniform degree-$d$ torsion bound $B(d)$ \\
+Height \& Lang--Silverman (\#24--\#25) (\texttt{P115a}, \texttt{P120d}) & \textbf{Polyh. Equiv.} (\texttt{Qed}) & 3-half-space polyhedron equiv.\ \& $\DAW(\texttt{lang\_silverman\_usb})$ & Uniform $(c, c_2)$ across all curves \& non-torsion $P$ \\
+Serre Uniformity (\#28) (\texttt{P115a}) & \textbf{Pinpoint Form.} & Formalized prime ceiling $P_0$ for surjective $\bar{\rho}_{E,p}$ & Proving $P_0 = 37$ over all non-CM $E/\Q$ \\
+Class Groups / Brauer--Siegel (\#09) (\texttt{P120c}, \texttt{P120f}) & \textbf{Uncond. Box / Cond.} & Unconditional box $\DAW$; \texttt{brauer\_siegel\_polyhedron} $\iff h_K R_K \le C_0 D_K^{1/2+\varepsilon}$ & Analytic lower bound on regulator $R_K$ \\
+\bottomrule
+\end{tabular}
+\caption{Verification audit of Suite S3 in \texttt{engine/} (\texttt{0 Admitted}, \texttt{0} custom axioms).}
+\label{tab:scope-s3}
+\end{table}
+
+\section{Elliptic Curve Carriers and Coordinate Rebase (\texttt{P120f})}
+
+In \texttt{engine/P120f\_ConcreteCylinderCarriers.v}, integer Weierstrass models $(A, B)$ with $A, B \ge 1$ inject into \texttt{EllipticCurveR} via \texttt{ec\_of\_nat\_weierstrass}$(A, B)$, with discriminant and $j$-invariant
+\[
+  \Delta(E) = -16(4 A^3 + 27 B^2), \qquad
+  j(E) = 1728 \cdot \frac{4 A^3}{4 A^3 + 27 B^2}.
+\]
+Under any non-zero coordinate change \texttt{ec\_rebase}$(E, u)$ replacing $(A, B) \mapsto (u^4 A, u^6 B)$, homogeneity degree $12$ cancels in $j(\texttt{ec\_rebase}(E,u)) = j(E)$ (\texttt{ec\_rebase\_j\_invariant}). On points $P : \texttt{ECPoint}$, the canonical height proxy $h(P) = 0$ at $\mathcal{O}$ and $h(x, y) = \ln(1 + x^2 + y^2)$ obeys $h(P) \ge 0$ unconditionally (\texttt{ec\_point\_height\_nonneg}) because $1 + x^2 + y^2 \ge 1$.
+
+\section{Effective Shafarevich for Genus 1 (\#17, \texttt{P111}, \texttt{P201c})}
+
+\begin{theorem}[Effective Shafarevich for $g=1$ — \texttt{abc\_implies\_shafarevich\_g1\_bounded}]
+Assume rational \texttt{abc\_conjecture}. Fix any bad-prime radical ceiling $R_0 \ge 1$. Then there exists an explicit computable constant $M > 0$ such that for every coprime Weierstrass curve $y^2 = x^3 + A x + B$ ($A, B \ge 1$, $\gcdN(4A^3, 27B^2) = 1$) whose bad primes satisfy $\rad(A)\rad(B)\rad(\Delta_{\mathrm{core}}(A,B)) \le R_0$, both coefficients obey
+\[
+  A \le M \quad\text{and}\quad B \le M,
+\]
+leaving only finitely many isomorphism classes of elliptic curves with good reduction outside $S$.
+\end{theorem}
+
+\begin{proof}
+Setting $\varepsilon = 1$ in Szpiro's discriminant-height consequence of $ABC$ (\texttt{abc\_implies\_szpiro\_disc\_height}) yields $K > 0$ such that $\Delta_{\mathrm{core}} = 4 A^3 + 27 B^2 \le K \cdot (6 \rad(A)\rad(B)\rad(\Delta_{\mathrm{core}}))^2$. Under the bad-prime hypothesis, $6\rad(A)\rad(B)\rad(\Delta_{\mathrm{core}}) \le 6 R_0$, so $\Delta_{\mathrm{core}} \le K(6 R_0)^2 =: M$. Because $A \le A^3 \le 4A^3 + 27B^2 = \Delta_{\mathrm{core}}$ and $B \le B^2 \le \Delta_{\mathrm{core}}$, both $A$ and $B$ lie below $M$. (Theorem \texttt{im\_abc\_implies\_shafarevich\_g1} in \texttt{P201c} lifts this verbatim onto \texttt{int\_master} carriers.)
+\end{proof}
+
+\section{Selmer-Cylinder Torsion Bounds (\#35) and Serre Uniformity (\#28)}
+
+\subsection{Galois Selmer Cylinders and \texttt{torsion\_usb}}
+
+In \texttt{engine/P00V\_SelmerCylinder.v}, \texttt{P120d}, and \texttt{P120f}, let $G$ be a Galois group (instantiated concretely by $\Gal(\Q(\sqrt{D})/\Q) \cong \texttt{bool}$ with group operation \texttt{xorb}). A $m_{\mathrm{sel}}$-Selmer cylinder supported on active local primes $\text{active\_gens}$ of length $r$ constrains cocycles $c : G \to \Z$ modulo $m_{\mathrm{sel}} > 0$ via their evaluation vector $\texttt{cocycle\_vec}(m_{\mathrm{sel}}, \text{active\_gens}, c) \in (\Z/m_{\mathrm{sel}}\Z)^r$.
+
+\begin{theorem}[Unconditional Selmer-Cylinder Torsion \& Uniform Reduction]
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Unconditional Selmer Bound (\texttt{usb\_torsion\_selmer\_unconditional\_witness}):} Whenever a list of Selmer-cylinder cocycles $cs$ has distinct residue vectors (\texttt{NoDup (map (cocycle\_vec ...) cs)}), the pigeonhole principle forces
+  \[
+    |cs| \le m_{\mathrm{sel}}^r,
+  \]
+  certifying $\DAW(\texttt{torsion\_usb}\, m_{\mathrm{sel}}\, r)$ unconditionally.
+  \item \textbf{Uniform Degree-$d$ Torsion (\texttt{usb\_witness\_closes\_torsion}):} Given a uniform degree-$d$ witness $\DAW$ bounding $\texttt{tors\_order}(d, E) \le B(d)$ across all elliptic curves over degree-$d$ fields, \texttt{torsion\_conjecture\_pinpoint} (\#35) holds cleanly.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Serre's Uniformity Question (\#28, \texttt{P115a})}
+
+In \texttt{engine/P115a\_ArithmeticPinpoints.v}, Serre's uniformity question (\#28) is formalized as \texttt{serre\_uniformity\_pinpoint}: there exists a uniform prime ceiling $P_0 \in \N$ (conjecturally $P_0 = 37$) such that for every non-CM elliptic curve $E/\Q$ and every prime $p > P_0$, the mod-$p$ Galois representation $\bar{\rho}_{E,p} : \Gal(\overline{\Q}/\Q) \to \mathrm{GL}_2(\mathbb{F}_p)$ is surjective. Whenever $\bar{\rho}_{E,p}$ is surjective, its image cannot factor through a Borel or Cartan subgroup, ruling out rational $p$-isogenies and tying directly into torsion ceilings on Selmer cylinders.
+
+\section{Height, Lang--Silverman (\#24--\#25), and Class Groups (\#09)}
+
+\subsection{Lang--Silverman Polyhedron Equivalence (\texttt{P115a}, \texttt{P120d})}
+
+Define \texttt{lang\_silverman\_usb} with numerator $P(E, P) = \exp(c\ln|\Delta_E| + c_2)$ and denominator $Q_{\mathrm{den}}(E, P) = \texttt{pos\_guard}(\exp(\hat{h}(E, P)))$. Notice the inversion of numerator and denominator relative to height ceilings: because Lang--Silverman is a \emph{lower} height bound on non-torsion points, we check $\exp(c\ln|\Delta_E|+c_2) \le \exp(\hat{h}(E,P))$. Theorem \texttt{lang\_silverman\_polyhedron\_feasible\_iff} (\texttt{P115a}) proves the 3-half-space feasibility equivalence:
+\[
+  \exists (u_h, u_D),\ \Bigl\{ -u_h + c\, u_D \le -c_2,\ u_h \le \hat{h}(P),\ -u_D \le -\ln|\Delta_E| \Bigr\}
+  \iff c\ln|\Delta_E| + c_2 \le \hat{h}(P),
+\]
+and \texttt{usb\_witness\_closes\_lang\_silverman} closes \#24/\#25 directly from $\DAW(\texttt{lang\_silverman\_usb})$.
+
+\subsection{Brauer--Siegel Polyhedron and Discriminant Boxes (\texttt{P115a}, \texttt{P120c}, \texttt{P120f})}
+
+For number-field class number--regulator products $h_R(k) = h_k R_k$ and discriminants $D_k \ge 1$, \texttt{class\_groups\_usb} uses $P(k) = h_R(k)$ and $Q_{\mathrm{den}}(k) = C_0 D_k^{1/2 + \varepsilon}$. While the analytic regulator lower bound remains the open Brauer--Siegel input over general non-normal families, \texttt{cyl\_quad\_number\_field\_pell\_and\_abc\_witness} (\texttt{P120f}) proves unconditionally that any duplicate-free discriminant list $D_s(X) \subseteq \{1,\dots,X\}$ satisfies $|D_s(X)| \le X \le \max(1,X^2)^{1/2+\varepsilon}$, building $\DAW(\texttt{class\_groups\_usb})$ unconditionally on discriminant boxes.
+
+\section{Remaining Specialist Frontier}
+
+Settling these six statements unconditionally over $\overline{\Q}$ reduces to supplying: (1) rational $ABC$ and higher-genus Shafarevich finiteness outside $S$ (\#17); (2) a uniform prime ceiling $P_0 = 37$ ruling out exceptional non-CM Borel/split-Cartan images (\#28) and uniform $d$-torsion rank bounds $r(d)$ (\#35); (3) uniform lower bounds on canonical heights of non-torsion points (\#24, \#25); and (4) effective Brauer--Siegel regulator lower bounds (\#09).
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The SBP elliptic-curve, Selmer-cylinder, and class-group carrier formulations and scope boundaries are due to the author. AI assistance was used to verify the pure-math Coq/Rocq 9.1.1 \texttt{engine/} proofs and assist with \LaTeX{} typesetting. The author takes full responsibility for the final text.
+
+\end{document}

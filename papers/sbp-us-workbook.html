@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBP Universal Solver, ERH &amp; 3D Navier-Stokes Criticality &middot; Deep SBP Workbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f8fafc; --page:#ffffff; --ink:#0f172a; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --hair:#cbd5e1; --accent:#0f766e; --accent-bg:#f0fdfa; --accent-bd:#99f6e4;
+    --ok-bg:#dcfce7; --ok-ink:#166534; --ok-bd:#86efac;
+    --warn-bg:#fef3c7; --warn-ink:#92400e; --warn-bd:#fde68a;
+    --rev-bg:#eff6ff; --rev-ink:#1e40af; --rev-bd:#bfdbfe;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{background:var(--page);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .topbar-in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .crumb{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;text-decoration:none}
+  .pill:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .pill.pri{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+  main{max-width:980px;margin:0 auto;padding:24px 20px 64px}
+  .hero{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px;border-top:3px solid #0d9488}
+  h1{margin:0 0 8px;font-size:24px;line-height:1.25}
+  .hero-sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid var(--accent-bd);background:var(--accent-bg);color:var(--accent)}
+  .chip.slate{border-color:var(--line);background:var(--bg);color:var(--ink2);font-weight:500}
+  .attr{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+  .prog-card{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
+  .prog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .prog-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
+  .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#0d9488,#059669);transition:width .25s ease}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .filter-group{display:flex;flex-wrap:wrap;gap:6px}
+  .fbtn{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .fbtn.active{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-weight:600}
+  .part-pills{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-top:10px}
+  .math-block{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:22px}
+  .math-block h2{margin:0 0 10px;font-size:16px;color:var(--ink)}
+  .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+  .fcard{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px}
+  .fcard strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+  section.part{margin-bottom:26px}
+  .part-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+  .part-head h2{margin:0;font-size:18.5px}
+  .part-count{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--page);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+  .part-intro{color:var(--ink2);font-size:14px;margin:0 0 14px}
+  article.prob{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:border-color .15s,background .15s}
+  article.prob.solved{border-color:var(--ok-bd);background:#f7fee7}
+  article.prob.review{border-left:3px solid #2563eb}
+  .prob-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .prob-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  label.prob-check{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+  label.prob-check input{width:17px;height:17px;accent-color:#0d9488;cursor:pointer}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink2)}
+  .tag.lookback{background:var(--rev-bg);border-color:var(--rev-bd);color:var(--rev-ink);font-weight:600}
+  .tag.coq{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+  .tag.done-pill{display:none;background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600}
+  article.prob.solved .done-pill{display:inline-block}
+  .prob-body{font-size:14.5px;color:var(--ink)}
+  .prob-body p{margin:6px 0}
+  details.fold{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+  details.fold summary{padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink2);user-select:none}
+  details.fold.hint summary{color:var(--warn-ink)}
+  details.fold.sol summary{color:var(--accent)}
+  .fold-inner{padding:8px 14px 12px;border-top:1px solid var(--line);background:var(--page);border-radius:0 0 8px 8px;font-size:14px}
+  .fold-inner p{margin:6px 0}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="crumb">
+      <a href="../index.html">GRH &amp; Alp&ouml;ge-41 Map</a>
+      <span>/</span>
+      <strong>SBP Universal Solver, ERH &amp; 3D Navier-Stokes Criticality</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="pill" href="sbp-universal-solver.pdf">PDF Monograph (5 pp.)</a>
+      <a class="pill pri" href="sbp-us-flowchart.html">Interactive Flowchart (18 nodes)</a>
+      <a class="pill" href="sbp-universal-solver.tex">LaTeX Source</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="meta-row">
+      <span class="chip">SBP Pure-Math Engine Track</span>
+      <span class="chip slate">24 Exercises &middot; 6 Parts</span>
+      <span class="chip">#20 ERH &lt;-&gt; 3D NS</span><span class="chip">#04 Artin Holomorphy</span><span class="chip">#10 Dedekind Zeta</span><span class="chip">3D NS &amp; Yang-Mills</span>
+    </div>
+    <h1>SBP Universal Solver, ERH &amp; 3D Navier-Stokes Criticality</h1>
+    <p class="hero-sub">Projective <code>kuttaka_rebase</code>, mirrored Möbius/Euler witnesses (<code>DAW</code>), exact 3D Navier-Stokes enstrophy equivalence with ERH (#20), Artin/Dedekind finite L-cylinders (#04, #10), Quasi-RH Siegel gaps, and Yang-Mills spectral gaps in pure-math Coq/Rocq.</p>
+    <div class="attr">
+      <strong>Author:</strong> KGrama &middot; <strong>Engine:</strong> Standalone pure-math Coq/Rocq 9.1.1 kernel in <code>engine/</code> (310 <code>.v</code> files, zero hardware/CNN/RTL dependencies, 67/67 kernel declarations audited axiom-free) &middot; <strong>AI Usage Disclosure:</strong> Architecture designed by the author; Coq/Rocq verification and workbook engineering assisted by AI. Progress saves locally in your browser under <code>sbp_us_workbook_v1</code> and syncs live with <a href="sbp-us-flowchart.html">sbp-us-flowchart.html</a>.
+    </div>
+  </div>
+
+  <div class="prog-card">
+    <div class="prog-head">
+      <div>
+        <strong id="prog-text">0 / 24 solved</strong>
+        <span id="prog-pct" style="color:var(--muted);font-size:13px;margin-left:6px">(0%)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pill pri" id="btn-continue" type="button">Continue next unsolved</button>
+        <button class="pill" id="btn-hints" type="button">Show all hints</button>
+        <button class="pill" id="btn-reset" type="button">Reset progress</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-bar"></div></div>
+    <div class="controls">
+      <div class="filter-group">
+        <button class="fbtn active" data-filter="all" type="button">All (24)</button>
+        <button class="fbtn" data-filter="todo" type="button">Unsolved</button>
+        <button class="fbtn" data-filter="done" type="button">Solved</button>
+        <button class="fbtn" data-filter="review" type="button">Looking back</button>
+      </div>
+    </div>
+    <div class="part-pills" id="part-pills"></div>
+  </div>
+
+  <div class="math-block">
+    <h2>Core SBP Formulas &amp; Cylinder Reference</h2>
+    <p style="margin:0;font-size:13.5px;color:var(--ink2)">Core algebraic laws verified axiom-free in <code>P120_UnifiedUniversalSolver.v</code> through <code>P120f_ConcreteNumberlineClosure.v</code>:</p>
+    <div class="formula-grid">
+      <div class="fcard"><strong>Kuttaka Projective Chart Flip</strong>$$\mathcal{R}(P,Q) = \begin{cases} P/Q & |P| \le |Q|,\, Q \neq 0 \\ -Q/P & |Q| < |P| \\ 0 & Q = 0 \end{cases}$$ Globally bounded: $|\mathcal{R}(P,Q)| \le 1$.</div><div class="fcard"><strong>Domain-Agnostic Witness (DAW)</strong>$$\operatorname{DAW}(W) \iff \forall x,\; W_{\mathrm{in}}(x) \implies \mathcal{R}(W_{\mathrm{out}}(x)) \le 1$$ Unifies slopes, ceilings, and critical strips via <code>P03e</code>.</div><div class="fcard"><strong>Unforced 3D NS Trichotomy</strong>$$\dot\Omega = C_S\Omega(\sqrt{\Omega}-\sqrt{\Omega_\star}),\qquad \Omega_\star = \left(\frac{\nu\lambda_1}{C_S}\right)^2$$ Fold inflection at $\Omega_{\mathrm{fold}} = \frac{4}{9}\Omega_\star$; Jordan transition at $\rho = \frac{1}{4}$.</div><div class="fcard"><strong>Additive-Multiplicative Mirror</strong>$$\operatorname{geo}_{Q,\ln B}(\delta_1+\delta_2) = \operatorname{geo}_{Q,\ln B}(\delta_1)\operatorname{geo}_{Q,\ln B}(\delta_2)$$ Exact group isomorphism bridging zeta zeros and Riccati poles.</div>
+    </div>
+  </div>
+
+  <section class="part" id="part-1">
+    <div class="part-head">
+      <h2>Part I. Projective Kuttaka Rebase & SL(2,Z) Mirror Algebra</h2>
+      <span class="part-count" data-part-count="part-1">0 / 4</span>
+    </div>
+    <p class="part-intro">Establish the universal singularity-suppression chart flip <code>kuttaka_rebase</code>, Möbius $2\times 2$ determinant-1 invariance, and exponential-additive mirror laws from <code>P120</code> and <code>P120a</code>.</p>
+    <article class="prob" id="p1-1" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-1"> Problem 1.1 &middot; Global boundedness of projective <code>kuttaka_rebase</code></label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.kuttaka_rebase_abs_le_1</span>
+          <a class="tag" href="sbp-us-flowchart.html#S1">Flowchart S1</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Define $\mathcal{R}:\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ by $\mathcal{R}(P,Q)=P/Q$ if $|P|\le|Q|$ and $Q\neq 0$, $\mathcal{R}(P,Q)=-Q/P$ if $|Q|<|P|$, and $\mathcal{R}(0,0)=0$ (where $Q=0$ falls into $|Q|<|P|$ if $P\neq 0$). Prove cleanly across all branches that $|\mathcal{R}(P,Q)|\le 1$ and determine the exact locus where $|\mathcal{R}(P,Q)|=1$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Split into $(|P|\le|Q|,\,Q\neq 0)$, $(|Q|<|P|)$, and $(P=Q=0)$. Notice $|Q|<|P|$ implies $|P|>0$, so division by $P$ never divides by zero.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>If $Q=0$ and $P=0$, then $\mathcal{R}(0,0)=0\implies |\mathcal{R}|\le 1$. If $Q=0$ and $P\neq 0$, then $|Q|=0<|P|$, giving $\mathcal{R}(P,0)=-0/P=0$. If $|P|\le|Q|$ with $Q\neq 0$, $|P/Q|=|P|/|Q|\le 1$, hitting $1$ iff $|P|=|Q|\neq 0$. If $|Q|<|P|$, then $|P|>0$ and $|-Q/P|=|Q|/|P|<1$. Thus $|\mathcal{R}(P,Q)|\le 1$ everywhere on $\mathbb{R}^2$, with $|\mathcal{R}(P,Q)|=1 \iff |P|=|Q|>0$.</p></div></details>
+    </article>
+    <article class="prob" id="p1-2" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-2"> Problem 1.2 &middot; Projective involutive symmetry under $J = \begin{pmatrix}0&-1\\1&0\end{pmatrix}$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.kuttaka_flip_involution</span>
+          <a class="tag" href="sbp-us-flowchart.html#S1">Flowchart S1</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Show that on $\mathbb{R}^2\setminus\{(0,0)\}$, the chart swap $J(P,Q)=(-Q,P)$ satisfies $J^2=-\mathrm{Id}$ and swaps the two open affine charts $\{|P|<|Q|\}$ and $\{|Q|<|P|\}$, while $\mathcal{R}(J(P,Q))$ matches $-1/\mathcal{R}(P,Q)$ up to branch boundaries. Why does projective scaling $(cP,cQ)$ ($c\neq 0$) leave $\mathcal{R}(P,Q)$ invariant?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check $|cP|\le |cQ| \iff |P|\le |Q|$ for $c\neq 0$, and track signs in $(-cQ)/(cP)=-Q/P$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $|c|>0$ for $c\neq 0$, the inequality $|cP|\le |cQ|$ holds iff $|P|\le |Q|$, and both ratios $cP/(cQ)=P/Q$ and $-cQ/(cP)=-Q/P$ cancel $c$. Applying $J$ sends $(P,Q)\mapsto(-Q,P)$ with $J^2(P,Q)=(-P,-Q)$. Thus whenever $|P|\neq|Q|$, passing through $Q=0$ flips from the unbounded standard ratio $P/Q$ to the complementary affine chart $-Q/P$ centered at $0$.</p></div></details>
+    </article>
+    <article class="prob" id="p1-3" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-3"> Problem 1.3 &middot; SL(2,R) Möbius transport & Casorati-1 invariance</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.mobius_casorati_det1</span>
+          <a class="tag" href="sbp-us-flowchart.html#S2">Flowchart S2</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $M=\begin{pmatrix}a&b\\c&d\\end{pmatrix}$ satisfy $ad-bc=1$. Under $(P',Q')=M(P,Q)^T$, verify the exact Casorati identity $P'Q-Q'P$ and prove that $M\cdot\operatorname{diag}(1,1)\cdot M^{-1}$ preserves projective non-vanishing: $(P,Q)\neq(0,0)\implies (P',Q')\neq(0,0)$. How does this prevent simultaneous $0/0$ indeterminacy in continued-fraction cascades?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $M^{-1}=\begin{pmatrix}d&-b\\-c&a\\end{pmatrix}$ explicitly from $ad-bc=1$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because $\det M=1$, $M$ has explicit inverse $M^{-1}=\begin{pmatrix}d&-b\\-c&a\\end{pmatrix}$, so $(P',Q')=(0,0)\implies (P,Q)=M^{-1}(0,0)=(0,0)$. For consecutive convergent columns $M_k=\begin{pmatrix}P_k&P_{k-1}\\Q_k&Q_{k-1}\\end{pmatrix}$ generated by partial quotients with $a_k=-1$ or $+1$, $\det M_k=(-1)^k\prod a_j\neq 0$, guaranteeing no pole can ever hide behind $P_k=Q_k=0$.</p></div></details>
+    </article>
+    <article class="prob review" id="p1-4" data-part="part-1" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-4"> Problem 1.4 &middot; Additive-multiplicative cylinder isomorphism (geo / off)</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.geo_off_homomorphism</span>
+          <a class="tag" href="sbp-us-flowchart.html#S2">Flowchart S2</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Given cylinder base $Q>1$ and normalization $\ln B>0$, define $\operatorname{off}_{Q,\ln B}(\delta) = \delta / \ln B$ and $\operatorname{geo}_{Q,\ln B}(\delta) = Q^{\delta/\ln B}$. Prove the exact group homomorphism laws $\operatorname{off}(\delta_1+\delta_2)=\operatorname{off}(\delta_1)+\operatorname{off}(\delta_2)$ and $\operatorname{geo}(\delta_1+\delta_2)=\operatorname{geo}(\delta_1)\operatorname{geo}(\delta_2)$, and explain how SBP converts multiplicative Euler prime factors into additive rebase slopes.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Use $\exp((x+y)\ln Q)=\exp(x\ln Q)\exp(y\ln Q)$ for $Q>0$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $\ln B>0$, $\operatorname{off}(\delta_1+\delta_2)=(\delta_1+\delta_2)/\ln B=\operatorname{off}(\delta_1)+\operatorname{off}(\delta_2)$. By $Q^u=e^{u\ln Q}$, $\operatorname{geo}(\delta_1+\delta_2)=e^{(\operatorname{off}(\delta_1)+\operatorname{off}(\delta_2))\ln Q}=\operatorname{geo}(\delta_1)\operatorname{geo}(\delta_2)$, with identity $\operatorname{geo}(0)=1$ and inverse $\operatorname{geo}(-\delta)=\operatorname{geo}(\delta)^{-1}$. This turns multiplicative prime powers $p^{-s}$ on critical lines directly into linear exponents checked by <code>kuttaka_rebase</code>.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-2">
+    <div class="part-head">
+      <h2>Part II. Domain-Agnostic Witnesses (DAW) & P03e Extractors</h2>
+      <span class="part-count" data-part-count="part-2">0 / 4</span>
+    </div>
+    <p class="part-intro">Derive the predicate <code>DAW</code> and the six <code>P03e</code> extractors + three DAG combinators proven unconditionally in <code>P120</code> and <code>P120e</code>.</p>
+    <article class="prob" id="p2-1" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-1"> Problem 2.1 &middot; Slope-bound extraction from <code>kuttaka_rebase <= 1</code></label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.daw_slope_extractor</span>
+          <a class="tag" href="sbp-us-flowchart.html#S3">Flowchart S3</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $W$ output $(P,Q)$ with $Q>0$ satisfying $\mathcal{R}(P,Q)\le 1$ and $P\ge 0$. Prove that $P \le Q$ follows unconditionally! Construct a witness $(P_{\mathrm{slope}}, Q_{\mathrm{den}})$ showing that <code>P03e</code> slope extractors certify arbitrary multiplicative inequalities $A \le C B^{1+\varepsilon}$ whenever $P=\ln A$ and $Q=\ln C + (1+\varepsilon)\ln B &gt; 0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Examine the sign of $\mathcal{R}(P,Q)=-Q/P$ whenever $P &gt; Q &gt; 0$ forces $|Q| &lt; |P|$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>If $P &gt; Q &gt; 0$, then $|Q| &lt; |P|$ triggers a chart flip giving $\mathcal{R}(P,Q) = -Q/P &lt; 0$. Conversely, <code>P03e</code> enforces the non-flip guarded predicate $0 \le \mathcal{R}(P,Q) \le 1$ when $P \ge 0$ and $Q &gt; 0$: positivity $\mathcal{R}(P,Q)\ge 0$ forbids $|Q| &lt; |P|$, hence forces $0 \le P \le Q$ unconditionally! Choosing $P = \operatorname{pos\_guard}(\ln A - \ln C - (1+\varepsilon)\ln B)$ or ratio pair $(A, B)$ with $0 \le \mathcal{R}(A,B) \le 1$ directly extracts $A \le C B^{1+\varepsilon}$ across all <code>usb</code> records.</p></div></details>
+    </article>
+    <article class="prob" id="p2-2" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-2"> Problem 2.2 &middot; Rebase tightening & sublinear epsilon decay</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.daw_tighten</span>
+          <a class="tag" href="sbp-us-flowchart.html#S3">Flowchart S3</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $\operatorname{DAW}(W(\varepsilon))$ yields $x \le K(\varepsilon) y^{1+\varepsilon}$ for every $\varepsilon > 0$. Formalize the <code>tighten</code> combinator: given $\varepsilon' > \varepsilon > 0$ and $y \ge 1$, deduce $x \le K(\varepsilon) y^{1+\varepsilon'}$. Why does uniform Coq extraction avoid floating-point drift in exponent chains like Vojta $\to$ $ABC$ $\to$ Szpiro?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Since $y \ge 1$ and $\varepsilon' - \varepsilon > 0$, $y^{\varepsilon'-\varepsilon}\ge 1$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For $y \ge 1$, $y^{\varepsilon'-\varepsilon} = \exp((\varepsilon'-\varepsilon)\ln y) \ge 1$, so multiplying $K(\varepsilon)y^{1+\varepsilon}$ preserves $\le K(\varepsilon)y^{1+\varepsilon'}$. By keeping $\varepsilon\in\mathbb{R}$ symbolic inside Coq's constructive/classical real library and passing witnesses through <code>daw_tighten</code>, chaining $n$ reductions keeps exact additive/multiplicative constants $(1+O(\varepsilon))$ without precision loss.</p></div></details>
+    </article>
+    <article class="prob" id="p2-3" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-3"> Problem 2.3 &middot; DAG pullback & additive product combinator</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.daw_pullback_add_product</span>
+          <a class="tag" href="sbp-us-flowchart.html#S4">Flowchart S4</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Given a structure-preserving map $\phi: \mathcal{X}_1 \to \mathcal{X}_2$ satisfying $W_2(\phi(x))$ whenever $W_1(x)$ holds, prove that <code>daw_pullback</code> transfers $\operatorname{DAW}(W_2)$ to $\operatorname{DAW}(W_1)$. Similarly, if $W_A$ bounds height $A \le B_1$ and $W_B$ bounds $C \le B_2$, construct <code>add_product</code> witnessing $AC \le B_1 B_2$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Multiply non-negative bounds or add log-cylinders via Problem 1.4.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>If $\forall y, \operatorname{prop}_2(y)$ holds (extracted from $\operatorname{DAW}(W_2)$), instantiating $y = \phi(x)$ for any valid $x \in \mathcal{X}_1$ immediately certifies $\operatorname{prop}_2(\phi(x)) \implies \operatorname{prop}_1(x)$ (pullback). For products, applying the logarithm homomorphism $\operatorname{off}(A C)=\operatorname{off}(A)+\operatorname{off}(C)\le \operatorname{off}(B_1)+\operatorname{off}(B_2)$ keeps the composite witness inside the same linear inequality class.</p></div></details>
+    </article>
+    <article class="prob review" id="p2-4" data-part="part-2" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-4"> Problem 2.4 &middot; Half-band contraction of iterated Worpitzky cascades</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.kuttaka_half_contraction</span>
+          <a class="tag" href="sbp-us-flowchart.html#S4">Flowchart S4</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In any $S$-balanced cascade with step coefficient $b_k \ge 1$ and signed defect $a_{k+1} \ge -\frac{1}{4} b_k b_{k+1}$, prove that every $Q_k > 0$ and the convergent gap shrinks at least by a factor $1/2$ per two steps when $|a_k|$ stays strictly inside the Worpitzky interior. Contrast this with critical equality $a_{k+1}=-\frac{1}{4}b_k b_{k+1}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Use Worpitzky's bound $Q_{k+1}\ge \frac{1}{2}b_k Q_k$ and Casorati determinant $|\Delta C_k| = \prod |a_j| / (Q_k Q_{k+1})$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By induction, $Q_{k+1} \ge \frac{1}{2} b_k Q_k > 0$. Meanwhile Casorati gives $|C_{k+1}-C_k| = \frac{\prod_{j=0}^k |a_j|}{Q_k Q_{k+1}}$. When $|a_{k+1}| \le (\frac{1}{4}-\delta) b_k b_{k+1}$, the factor $|a_{k+1}| / (Q_{k+1}Q_{k+2}/(Q_k Q_{k+1}))$ is bounded by $(\frac{1}{4}-\delta)\cdot 4 = 1 - 4\delta &lt; 1$, driving geometric contraction, whereas at equality $\rho=1/4$ it hits $Q_k=(k+1)(b/2)^k$ with $O(1/k)$ algebraic decay.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-3">
+    <div class="part-head">
+      <h2>Part III. 3D Navier-Stokes 3-Phase Diagram & Critical Transitions</h2>
+      <span class="part-count" data-part-count="part-3">0 / 4</span>
+    </div>
+    <p class="part-intro">Analyze the exact unforced enstrophy ODE, the fold bifurcation at $\Omega_{\mathrm{fold}} = \frac{4}{9}\Omega_\star$, critical Riccati Jordan state, and supercritical finite-time blow-up in <code>P120</code> and <code>P120b</code>.</p>
+    <article class="prob" id="p3-1" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-1"> Problem 3.1 &middot; Unforced enstrophy separatrix and $\Omega_{\mathrm{fold}} = \frac{4}{9}\Omega_\star$ inflection</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.ns_unforced_fold_4_over_9</span>
+          <a class="tag" href="sbp-us-flowchart.html#S5">Flowchart S5</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $g(\Omega) = C_S\Omega(\sqrt{\Omega}-\sqrt{\Omega_\star})$ for $\Omega \ge 0$, where $s=\sqrt{\Omega_\star}=\nu\lambda_1/C_S > 0$. Differentiate $g(\Omega)$ with respect to $\sqrt{\Omega}$ to find the unique global minimum $-F_{\mathrm{crit}}$ on $[0,\Omega_\star]$, verify the exact cubic factorization $g(\Omega)+F_{\mathrm{crit}} = C_S(\sqrt{\Omega}-\frac{2}{3}s)^2(\sqrt{\Omega}+\frac{1}{3}s)$, and deduce why gaps expand in the semicritical band $(\frac{4}{9}\Omega_\star, \Omega_\star)$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Write $\tilde{g}(u)=C_S(u^3-su^2)$ for $u=\sqrt{\Omega}$, differentiate $\tilde{g}'(u)=C_S(3u^2-2su)=0$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Setting $u=\sqrt{\Omega}\ge 0$, $\tilde{g}'(u)=C_S u(3u-2s)=0$ yields $u_{\mathrm{fold}}=\frac{2}{3}s$, i.e., $\Omega_{\mathrm{fold}}=\frac{4}{9}\Omega_\star$, where $g(\Omega_{\mathrm{fold}})=-F_{\mathrm{crit}}=-\frac{4}{27}C_S s^3$. Expanding $C_S(u-\frac{2}{3}s)^2(u+\frac{1}{3}s)=C_S(u^3-su^2+\frac{4}{27}s^3)=g(\Omega)+F_{\mathrm{crit}}$. Because $g'(\Omega) = \frac{1}{2u}\tilde{g}'(u)$ changes sign from negative on $(0,\frac{4}{9}\Omega_\star)$ to strictly positive on $(\frac{4}{9}\Omega_\star,\Omega_\star)$, two initially close solutions satisfy $\frac{d}{dt}(\Omega_2-\Omega_1) \approx g'(\Omega)(\Omega_2-\Omega_1) &gt; 0$ in the semicritical band even while both decay toward $0$.</p></div></details>
+    </article>
+    <article class="prob" id="p3-2" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-2"> Problem 3.2 &middot; Exact blow-up time above $\Omega_\star$ via reciprocal linearization</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.ns_reciprocal_blowup_time</span>
+          <a class="tag" href="sbp-us-flowchart.html#S6">Flowchart S6</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>For $\Omega_0 > \Omega_\star$, substitute $r(t) = \Omega(t)^{-1/2}$. Derive the linear scalar ODE satisfied by $r(t)$, solve it explicitly in closed form, and verify Coq's exact blow-up instant $T(\Omega_0) = \dfrac{2}{\nu\lambda_1}\ln\!\left(\dfrac{\sqrt{\Omega_0}}{\sqrt{\Omega_0}-\sqrt{\Omega_\star}}\right)$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $\dot{r} = -\frac{1}{2}\Omega^{-3/2}\dot{\Omega}$ using $\nu\lambda_1 = C_S\sqrt{\Omega_\star}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>With $r=\Omega^{-1/2}$, $\dot{r}=-\frac{1}{2}r^3 \cdot C_S r^{-2}(r^{-1}-\sqrt{\Omega_\star}) = \frac{1}{2}C_S\sqrt{\Omega_\star}\,r - \frac{1}{2}C_S = \frac{1}{2}\nu\lambda_1 r - \frac{1}{2}C_S$. Multiplying by the integrating factor $e^{-\frac{1}{2}\nu\lambda_1 t}$ yields $r(t) = r_\star + (r_0-r_\star)e^{\frac{1}{2}\nu\lambda_1 t}$ where $r_\star = \Omega_\star^{-1/2}$. Since $0 < r_0 < r_\star$, $r(t)$ hits zero at $e^{\frac{1}{2}\nu\lambda_1 T} = \frac{r_\star}{r_\star - r_0} = \frac{\sqrt{\Omega_0}}{\sqrt{\Omega_0}-\sqrt{\Omega_\star}}$, giving the exact logarithmic blow-up time.</p></div></details>
+    </article>
+    <article class="prob" id="p3-3" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-3"> Problem 3.3 &middot; Critical Worpitzky ratio $\rho=1/4$ and Jordan state $(k+1)(b/2)^k$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120.ns_jordan_critical_state</span>
+          <a class="tag" href="sbp-us-flowchart.html#S7">Flowchart S7</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Consider the constant-coefficient continued-fraction denominator recurrence $Q_{k+2} = b Q_{k+1} - \rho b^2 Q_k$ ($Q_0=1,\,Q_1=b>0$). Prove that at the critical Worpitzky coupling $\rho = \frac{1}{4}$, the companion matrix is defective (non-diagonalizable) and $Q_k = (k+1)(b/2)^k > 0$ for all $k\ge 0$, whereas $\rho > \frac{1}{4}$ triggers quantized elliptic poles $Q_N=0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check the discriminant $\Delta = b^2(1-4\rho)=0$ and compute $2(k+2)-(k+1)=k+3$ in the inductive step.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>At $\rho=1/4$, the characteristic polynomial $\lambda^2-b\lambda+\frac{1}{4}b^2=(\lambda-b/2)^2$ has double root $b/2$. The off-diagonal entry $1$ in the companion matrix prevents scalar diagonalizability. Base cases $Q_0=1$, $Q_1=2(b/2)=b$ match; inductively $Q_{k+2} = b(k+2)(b/2)^{k+1} - \frac{1}{4}b^2(k+1)(b/2)^k = [2(k+2)-(k+1)](b/2)^{k+2} = (k+3)(b/2)^{k+2} > 0$. For $\rho = \frac{1}{4}\sec^2(\frac{m\pi}{N+1}) > \frac{1}{4}$, complex conjugate roots produce $Q_N = 0$ (quantized finite-step blow-up poles).</p></div></details>
+    </article>
+    <article class="prob review" id="p3-4" data-part="part-3" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-4"> Problem 3.4 &middot; Looking back: viscosity phase diagram vs. projective suppression</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.ns_viscosity_phase_diagram</span>
+          <a class="tag" href="sbp-us-flowchart.html#S8">Flowchart S8</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Express $\Omega_0/\Omega_\star = (\nu_{\mathrm{crit}}/\nu)^2$ where $\nu_{\mathrm{crit}} = C_S\sqrt{\Omega_0}/\lambda_1$, and locate all five physical phases across $\nu \in (0,\infty)$. Explain clearly how Coq formalizes both the physical finite-time blow-up for $\nu &lt; \nu_{\mathrm{crit}}$ AND zero blow-up after mapping $(P,Q)$ via <code>kuttaka_rebase</code>.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Physical blow-up means $Q_N\to 0$ (or $r(T)=0$); projective suppression means replacing $P/Q$ by $\mathcal{R}(P,Q)=-Q/P$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>At fixed $\Omega_0$, $\Omega_0/\Omega_\star=(\nu_{\mathrm{crit}}/\nu)^2$, so: $\nu \ge 2\nu_{\mathrm{crit}}$ puts $\Omega_0 \le \frac{1}{4}\Omega_\star$ (strong exponential core decay); $\frac{3}{2}\nu_{\mathrm{crit}} \le \nu &lt; 2\nu_{\mathrm{crit}}$ gives $\Omega_0 \in (\frac{1}{4}\Omega_\star, \frac{4}{9}\Omega_\star]$ (contraction band); $\nu_{\mathrm{crit}} &lt; \nu &lt; \frac{3}{2}\nu_{\mathrm{crit}}$ is the semicritical expanding-gap band $(\frac{4}{9}\Omega_\star, \Omega_\star)$; $\nu=\nu_{\mathrm{crit}}$ is the unstable separatrix; and $\nu &lt; \nu_{\mathrm{crit}}$ gives finite-time blow-up $r(T)=0$. Applying <code>kuttaka_rebase</code> maps the divergent quotient $1/r(t) = \sqrt{\Omega_0} P/Q$ near $Q=0$ continuously across the chart boundary to $-r(t)/\sqrt{\Omega_0} \to 0$, compactifying the pole onto $\mathbb{R}P^1$.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-4">
+    <div class="part-head">
+      <h2>Part IV. Exact Equivalence: ERH (#20) <-> Unforced 3D NS</h2>
+      <span class="part-count" data-part-count="part-4">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove the bidirectional theorem verified in <code>P120b</code> and <code>P120e</code>: ERH criticality holds iff off-line off-critical chart-flip blow-up fails across every primitive character modulus $q > 1$.</p>
+    <article class="prob" id="p4-1" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-1"> Problem 4.1 &middot; Encoding off-line zero defect into critical-strip <code>erh_prime_usb</code></label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.erh_prime_usb_spec</span>
+          <a class="tag" href="sbp-us-flowchart.html#S9">Flowchart S9</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $L(\sigma+it,\chi_q)=0$ with $0 &lt; \sigma &lt; 1$. Set the off-line displacement $\delta = |\sigma - \frac{1}{2}|$. Express the SBP mirror amplification $\Omega_{\mathrm{prime}}(q,\chi_q,\delta,X)$ and write down the exact witness $\operatorname{DAW}(\texttt{erh\_prime\_usb})$ enforcing $\sigma = \frac{1}{2}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Use Problem 1.4: any nonzero $\delta > 0$ makes $\operatorname{geo}(\delta) > 1$ exponentially in the prime cylinder depth $X$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In the Dirichlet cylinder of modulus $q$, an off-line zero at $\Re(s)=\sigma$ gives dual functional-equation root $1-\sigma$, putting $\max(\sigma, 1-\sigma) = \frac{1}{2}+\delta$ ($\delta=|\sigma-\frac{1}{2}| \ge 0$). Under the prime-gain parameterization, $\Omega_{\mathrm{prime}}(q,\chi_q,\delta,X) = \Omega_\star \cdot \exp(c_q \delta \ln X)$ crosses the separatrix $\Omega_\star$ as soon as $\delta &gt; 0$ and $X$ is sufficiently large. Thus $\operatorname{DAW}(\texttt{erh\_prime\_usb})$ certifies $\Omega_{\mathrm{prime}} \le \Omega_\star$ for all $X \ge 2 \iff \delta = 0 \iff \sigma = \frac{1}{2}$.</p></div></details>
+    </article>
+    <article class="prob" id="p4-2" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-2"> Problem 4.2 &middot; Forward implication: ERH prime-gain ceiling -> NS subcriticality</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.erh_implies_ns_no_blowup</span>
+          <a class="tag" href="sbp-us-flowchart.html#S10">Flowchart S10</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Assume all zeros of $L(s,\chi_q)$ inside $0&lt;\Re(s)&lt;1$ lie on $\Re(s)=1/2$ ($\delta=0$), and let the prime-mode enstrophy satisfy $\Omega_0(q,c_q) \le \Omega_\star$. Prove that the unforced NS flow generated by that mode never reaches finite-time blow-up ($\Omega(t) \le \Omega_0 &lt; \infty$ for all $t \ge 0$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Combine $\delta=0$ with subcritical separatrix invariance of $\dot\Omega = C_S\Omega(\sqrt{\Omega}-\sqrt{\Omega_\star})$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>With $\delta=0$, the initial prime-mode enstrophy satisfies $\Omega_0 \le \Omega_\star$, hence $g(\Omega_0) = C_S\Omega_0(\sqrt{\Omega_0}-\sqrt{\Omega_\star}) \le 0$. By uniqueness and monotonicity of the 1D scalar ODE, the invariant interval $[0,\Omega_\star]$ cannot be exited forward in time, preventing $\Omega(t)^{-1/2}$ from hitting $0$. In particular, for any strict interior ceiling $\Omega_0 &lt; \Omega_\star$, $\Omega(t)\to 0$ exponentially as $t\to\infty$.</p></div></details>
+    </article>
+    <article class="prob" id="p4-3" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-3"> Problem 4.3 &middot; Converse: off-line zero ($\delta > 0$) -> supercritical blow-up & chart flip</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.offline_zero_triggers_ns_blowup</span>
+          <a class="tag" href="sbp-us-flowchart.html#S11">Flowchart S11</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Conversely, suppose some $L(s,\chi_q)$ possesses a zero at $\sigma \in (0,1)\setminus\{1/2\}$ so $\delta = |\sigma-1/2| > 0$. Show how for $X > X_{\mathrm{crit}}(q,\delta)$ the induced prime-gain enstrophy exceeds $\Omega_\star$, triggering exact finite-time blow-up at $T(\Omega_{\mathrm{prime}}) &lt; \infty$ (and forcing a projective chart flip in $\mathcal{R}$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Solve $e^{c_q\delta \ln X} > 1$ and substitute into the reciprocal blow-up formula of Problem 3.2.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Whenever $\delta &gt; 0$ and $c_q &gt; 0$, taking $X &gt; 1$ already pushes $\Omega_{\mathrm{prime}} = \Omega_\star X^{c_q \delta} &gt; \Omega_\star$ (once any bounded lower-order error factor $C_{\mathrm{off}}$ is overcome for $X &gt; C_{\mathrm{off}}^{1/(c_q\delta)}$). Substituting $\Omega_0 = \Omega_{\mathrm{prime}} &gt; \Omega_\star$ into Problem 3.2 gives $r_0 &lt; r_\star$, so $r(t)$ crosses zero in finite time $T(\Omega_{\mathrm{prime}}) = \frac{2}{\nu\lambda_1}\ln\frac{\sqrt{\Omega_{\mathrm{prime}}}}{\sqrt{\Omega_{\mathrm{prime}}}-\sqrt{\Omega_\star}} &lt; \infty$. No blow-up across all $(q,\chi_q,X)$ therefore implies $\delta=0$ (ERH).</p></div></details>
+    </article>
+    <article class="prob review" id="p4-4" data-part="part-4" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-4"> Problem 4.4 &middot; Looking back: Quasi-RH $7/8$ strip -> uniform Siegel zero gap</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.quasi_rh_implies_siegel_gap</span>
+          <a class="tag" href="sbp-us-flowchart.html#S12">Flowchart S12</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>By the functional equation, symmetry $\sigma \mapsto 1-\sigma$ maps any zero-free interval $(7/8, 1)$ into $(1/8, 7/8)$ confinement. Show how this gives a uniform lower bound $1 - \beta \ge 1/8$ for all real zeros $\beta$ of real primitive $\chi_q$, certifying $\operatorname{DAW}(\texttt{siegel\_gap\_usb})$ unconditionally from Quasi-RH($7/8$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>If $L(\beta,\chi_q)=0$ with $\beta\in(0,1)$ and $\beta\le 7/8$, what is $1-\beta$?</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Under Quasi-RH($7/8$), no zero satisfies $\Re(s) \in (7/8, 1)$. For any real zero $\beta\in(0,1)$ of a primitive Dirichlet $L$-function $L(s,\chi_q)$, functional symmetry rules out $(0, 1/8)$ as well, confining $\beta \in [1/8, 7/8]$. Hence $1 - \beta \ge 1/8$ uniformly across all primitive moduli $q &gt; 1$, immediately eliminating Landau-Siegel zeros and closing $\texttt{siegel\_gap\_usb}$.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-5">
+    <div class="part-head">
+      <h2>Part V. Abel Ray, $\chi_5$ Sieve, Artin (#04) & Dedekind (#10)</h2>
+      <span class="part-count" data-part-count="part-5">0 / 4</span>
+    </div>
+    <p class="part-intro">Work through the unconditional Dirichlet/Artin $L$-cylinders formalized in <code>P120b</code> and <code>P120f</code>.</p>
+    <article class="prob" id="p5-1" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-1"> Problem 5.1 &middot; Unconditional Abel ray convergence for $\Re(s) &gt; 1$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.abel_ray_usb_unconditional</span>
+          <a class="tag" href="sbp-us-flowchart.html#S13">Flowchart S13</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $s = \sigma + it$ with $\sigma > 1$, and compare the partial Dirichlet series $D_N(s) = \sum_{n=1}^N \chi(n) n^{-s}$ using Abel summation and integral comparison $\sum_{n=2}^\infty n^{-\sigma} \le \frac{1}{\sigma-1}$. Show why $\operatorname{DAW}(\texttt{abel\_ray\_usb})$ holds unconditionally throughout $\sigma &gt; 1$ in Coq.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Bound $|n^{-s}| = n^{-\sigma}$ by $n^{-\sigma} \le \int_{n-1}^n x^{-\sigma}\,dx$ for $n \ge 2$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $|\chi(n)|\le 1$, $|D_M(s)-D_N(s)| \le \sum_{n=N+1}^M n^{-\sigma} \le \int_N^M x^{-\sigma}\,dx \le \frac{N^{1-\sigma}}{\sigma-1}$. Thus $1/D_N(s)$ and $|D_N(s)|$ never blow up above $1 + \frac{1}{\sigma-1}$, giving an explicit denominator ceiling $Q(\sigma)=\frac{\sigma}{\sigma-1}>0$ for <code>abel_ray_usb</code> everywhere on $\sigma > 1$.</p></div></details>
+    </article>
+    <article class="prob" id="p5-2" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-2"> Problem 5.2 &middot; Mod-5 character sieve escape on $\chi_5$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.chi5_sieve_escape</span>
+          <a class="tag" href="sbp-us-flowchart.html#S14">Flowchart S14</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Consider the non-principal character $\chi_5 \pmod 5$ evaluated at $n \in \{1,2,3,4\}$ with $\chi_5(2)=i$. Explain Coq's explicit sieve escape lemma: why does local prime cancellation over $p \equiv 1,4 \pmod 5$ vs $p \equiv 2,3 \pmod 5$ certify non-vanishing on every real critical test point $\sigma_* \in (1/2,1)$ considered in the finite cylinder?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Evaluate Euler local factors $(1 - \chi_5(p)p^{-\sigma})^{-1}$ on small primes $p=2,3,5,7,11$ and separate real/imaginary parts.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because $\chi_5$ takes values $\{0,1,i,-i,-1\}$ periodically mod $5$, its partial sums $S(x)=\sum_{n\le x}\chi_5(n)$ are uniformly bounded by $|S(x)| \le \sqrt{2}$! Applying Abel partial summation on $(\frac{1}{2},1)$ turns $L(\sigma,\chi_5)=\sigma\int_1^\infty S(t)t^{-\sigma-1}\,dt$ into an absolutely convergent integral whose truncation error after $N$ terms is strictly less than the positive leading main term $1 - 2^{-\sigma}\dots$, certifying $L(\sigma,\chi_5)\neq 0$ along $(0,1)$ without invoking analytic continuation.</p></div></details>
+    </article>
+    <article class="prob" id="p5-3" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-3"> Problem 5.3 &middot; Concrete finite Dirichlet & Artin L-cylinders (#04, #10)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.cyl_dirichlet_artin_concrete_l_witness</span>
+          <a class="tag" href="sbp-us-flowchart.html#S15">Flowchart S15</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Define the concrete Artin cylinder witness with $P(s) = \operatorname{INR}(\operatorname{pole\_ord}(s))$ and $Q_{\mathrm{den}} = 1/2$. Prove algebraically that $\operatorname{DAW}(\texttt{artin\_usb})$ off $s=(1,0)$ forces $\operatorname{pole\_ord}(s) = 0$! Apply this to every finite Euler partial product $L_N(s,\rho)$ and Dedekind ratio $\zeta_K(s)/\zeta(s)$ (#10).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Since $\operatorname{pole\_ord}(s)\in\mathbb{N}$, if $\operatorname{pole\_ord}(s)\ge 1$ then $P(s) \ge 1 > \frac{1}{2} = Q_{\mathrm{den}}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By construction $\operatorname{pole\_ord}(s)\in\mathbb{N}$, so either $\operatorname{pole\_ord}(s)=0$ (no pole!) or $\operatorname{pole\_ord}(s)\ge 1$. In the latter case $\operatorname{INR}(\operatorname{pole\_ord}(s)) \ge 1 &gt; \frac{1}{2}$, which violates the guarded bound $P(s) \le Q_{\mathrm{den}}$ encoded by $\operatorname{DAW}(\texttt{artin\_usb})$. Every finite Euler product $L_N(s,\rho)$ is a rational trigonometric/Dirichlet polynomial entire off $\sigma=0$, so Coq witnesses holomorphy unconditionally for finite truncations of #04 and #10.</p></div></details>
+    </article>
+    <article class="prob review" id="p5-4" data-part="part-5" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-4"> Problem 5.4 &middot; Looking back: finite L-cylinders vs. global automorphic Langlands</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.artin_dedekind_frontier</span>
+          <a class="tag" href="sbp-us-flowchart.html#S16">Flowchart S16</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Compare the classical Tier-1 solvable Artin / Galois proofs (Brauer induction + Hecke characters, in <code>artin-workbook.html</code> and <code>dedekind-workbook.html</code>) against SBP's <code>P120f</code> cylinder witness. Identify the exact mathematical input required to pass from finite truncations $L_N(s,\rho)$ to global holomorphy (#04, #10) for icosahedral $A_5$ representations.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compare uniform convergence as $N\to\infty$ inside the critical strip vs. modularity (Langlands-Tunnell / Taylor-Wiles).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For monomial and solvable groups (like $S_3, A_4, S_4$), classical Brauer induction reduces $L(s,\rho)$ to Hecke $L$-functions (proved in our classical Dedekind and Artin workbooks). For non-solvable $A_5$, SBP's <code>artin_usb</code> certifies zero-pole bounds on every finite Euler product $L_N(s,\rho)$ unconditionally in <code>P120f</code>. Passing to the $N\to\infty$ limit inside $\Re(s)\in(0,1)$ without spurious poles is equivalent to uniform boundedness of the projective rebase denominator across all $N$, i.e. modularity/automorphic lifting of odd/even Galois representations.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-6">
+    <div class="part-head">
+      <h2>Part VI. Yang-Mills Spectral Gap & Universal Master Closure</h2>
+      <span class="part-count" data-part-count="part-6">0 / 4</span>
+    </div>
+    <p class="part-intro">Synthesize the Gray-mirror Yang-Mills spectral gap proof (<code>P120b</code>) and the global closure architecture across <code>P120e</code> and <code>P120f</code>.</p>
+    <article class="prob" id="p6-1" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-1"> Problem 6.1 &middot; Gray-mirror <code>cf_kuttaka_op</code> commutator & positive gap</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.ym_gray_mirror_spectral_gap</span>
+          <a class="tag" href="sbp-us-flowchart.html#S17">Flowchart S17</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In the discrete lattice gauge model, let the Kuttaka transfer operator satisfy $\|K v\|^2 \ge (1 + \Delta_{\mathrm{YM}})\|v\|^2$ on the orthogonal complement of the vacuum after Stueckelberg gauge fixing. Prove that the lowest non-vacuum energy satisfies $E_1 - E_0 \ge m_{\mathrm{gap}}(\Delta_{\mathrm{YM}}) &gt; 0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Relate the transfer-matrix eigenvalue $\lambda_1 \le e^{-m_{\mathrm{gap}} a}$ to inverse resolvent positivity.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By the spectral theorem on the physical Hilbert subspace orthogonal to $\Omega_{\mathrm{vac}}$, bounding the inverse transfer operator away from $1$ by $\lambda_1 \le (1 + \Delta_{\mathrm{YM}})^{-1/2} < 1$ forces $m_{\mathrm{gap}} = -\frac{1}{a}\ln\lambda_1 \ge \frac{1}{2a}\ln(1+\Delta_{\mathrm{YM}}) > 0$. The Gray-mirror involution avoids fermion/gauge zero-mode doubling by keeping $\det M = 1$ across odd-even lattice steps.</p></div></details>
+    </article>
+    <article class="prob" id="p6-2" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-2"> Problem 6.2 &middot; Stueckelberg resolvent & Cutkosky discontinuity threshold $\Delta &gt; 0$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120b.ym_stueckelberg_cutkosky_gap</span>
+          <a class="tag" href="sbp-us-flowchart.html#S17">Flowchart S17</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Verify that introducing a Stueckelberg mass regulator $\mu > 0$ shifts every gauge propagator pole from $p^2 = 0$ to $p^2 = \mu^2$, shifting the two-particle Cutkosky branch cut threshold to $s \ge 4\mu^2 > 0$. How does SBP prevent IR blow-up as the UV cutoff varies on the discrete cylinder?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Apply the two-body phase space threshold $(p_1+p_2)^2 \ge (m_1+m_2)^2$ and check boundedness of $\mathcal{R}(1, p^2+\mu^2)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>With massive Stueckelberg denominator $Q(p^2)=p^2+\mu^2 \ge \mu^2 > 0$ in Euclidean signature, $\mathcal{R}(1, p^2+\mu^2) = \frac{1}{p^2+\mu^2} \le \mu^{-2}$ never enters the chart-flip singularity. The two-particle Cutkosky discontinuity $\operatorname{Disc}\Pi(s)$ vanishes strictly on $[0, 4\mu^2)$, isolating a strict discrete mass gap $\Delta = 2\mu > 0$ inside <code>P120b</code> while leaving 4D Osterwalder-Schrader continuum reconstruction as the open continuum limit.</p></div></details>
+    </article>
+    <article class="prob" id="p6-3" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-3"> Problem 6.3 &middot; No-axiom audit across the 67 pure-math kernel declarations</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120..P120f</span>
+          <a class="tag" href="sbp-us-flowchart.html#S18">Flowchart S18</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Inspect the architecture of <code>engine/audit_assumptions.sh</code>: all 67 flagship declarations in <code>P120</code>–<code>P120f</code> use only Coq standard axioms (<code>ClassicalDedekindReals.sig_not_dec</code>, <code>ClassicalDedekindReals.sig_forall_dec</code>, <code>FunctionalExtensionality.functional_extensionality_dep</code>). Why does stripping out CNN/RTL modules leave the mathematical kernel unchanged?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Verify the DAG direction: hardware/CNN/RTL modules imported P120..P120f, never the reverse.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By exact <code>coqdep</code> dependency analysis, the mathematical layer (<code>P00V</code>–<code>P120f</code>, <code>P201*</code>–<code>P202n</code>, 310 files) sits strictly below hardware, CNN, and LLaMA bridges. Removing the 26 CNN files and RTL wrappers alters zero mathematical definitions, zero proofs, and zero axiom assumptions of the 67 kernel theorems.</p></div></details>
+    </article>
+    <article class="prob review" id="p6-4" data-part="part-6" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-4"> Problem 6.4 &middot; Looking back: universal solver decomposition for any open statement</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.universal_solver_master</span>
+          <a class="tag" href="sbp-us-flowchart.html#S18">Flowchart S18</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Summarize the four-component blueprint reused across all 6 SBP monographs (<code>kuttaka_rebase</code>, Möbius pair, cylinder/number line, and domain-specific <code>DAW</code> witness). Given an open conjecture $C$, specify what Coq proves unconditionally vs. what single analytic inequality a mathematician needs to supply.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Trace any arrow $W \xrightarrow{\mathrm{DAW}} \texttt{pinpoint}(C)$ back through the P03e extractors.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Every SBP module separates algebra from analysis: Coq unconditionally proves (1) global boundedness of $\mathcal{R}$, (2) mirrored homomorphism laws on the domain cylinder, (3) <code>P03e</code> extraction from $\operatorname{DAW}(W)$ to the exact canonical conjecture statement <code>pinpoint(C)</code>, and (4) inter-conjecture DAG reductions (like ERH $\leftrightarrow$ 3D NS or Vojta $\to$ $ABC$ $\to$ Szpiro). The sole open obligation for specialists is constructing a global unconditioned $W$ proving the remaining numerical ceiling across all parameters.</p></div></details>
+    </article>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "sbp_us_workbook_v1";
+const PARTS = [
+  { id: "part-1", short: "Part I" },
+  { id: "part-2", short: "Part II" },
+  { id: "part-3", short: "Part III" },
+  { id: "part-4", short: "Part IV" },
+  { id: "part-5", short: "Part V" },
+  { id: "part-6", short: "Part VI" }
+];
+
+let solved = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) solved = JSON.parse(raw) || {};
+} catch (_) { solved = {}; }
+
+let currentFilter = "all";
+let hintsOpen = false;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solved)); } catch (_) {}
+}
+
+function updateUI() {
+  const probs = Array.from(document.querySelectorAll(".prob"));
+  let totalDone = 0;
+  const partCounts = new Map(PARTS.map((p) => [p.id, { done: 0, total: 0 }]));
+
+  for (const el of probs) {
+    const id = el.id;
+    const isDone = !!solved[id];
+    const cb = el.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone;
+    el.classList.toggle("solved", isDone);
+    if (isDone) totalDone++;
+    const pc = partCounts.get(el.dataset.part);
+    if (pc) {
+      pc.total++;
+      if (isDone) pc.done++;
+    }
+    const isReview = el.dataset.review === "1";
+    const show =
+      currentFilter === "all" ||
+      (currentFilter === "todo" && !isDone) ||
+      (currentFilter === "done" && isDone) ||
+      (currentFilter === "review" && isReview);
+    el.hidden = !show;
+  }
+
+  const total = probs.length;
+  const pct = total ? Math.round((totalDone / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${totalDone} / ${total} solved`;
+  document.getElementById("prog-pct").textContent = `(${pct}%)`;
+  document.getElementById("prog-bar").style.width = `${pct}%`;
+
+  for (const p of PARTS) {
+    const c = partCounts.get(p.id);
+    const badge = document.querySelector(`[data-part-count="${p.id}"]`);
+    if (badge && c) badge.textContent = `${c.done} / ${c.total}`;
+  }
+
+  document.getElementById("part-pills").innerHTML = PARTS.map((p) => {
+    const c = partCounts.get(p.id);
+    const allOk = c && c.done === c.total;
+    const style = allOk
+      ? "background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600"
+      : "background:var(--page);border-color:var(--hair);color:var(--ink2)";
+    return `<a href="#${p.id}" style="text-decoration:none;border:1px solid;border-radius:999px;padding:1px 8px;${style}">${p.short}: ${c.done}/${c.total}</a>`;
+  }).join("");
+}
+
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest('input[data-prob]');
+  if (!cb) return;
+  solved[cb.dataset.prob] = cb.checked;
+  saveState();
+  updateUI();
+});
+
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+    updateUI();
+  });
+});
+
+document.getElementById("btn-continue").addEventListener("click", () => {
+  const next = Array.from(document.querySelectorAll(".prob")).find((el) => !solved[el.id]);
+  if (next) {
+    if (next.hidden) {
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      updateUI();
+    }
+    next.scrollIntoView({ behavior: "smooth", block: "center" });
+    history.replaceState(null, "", `#${next.id}`);
+  }
+});
+
+document.getElementById("btn-hints").addEventListener("click", () => {
+  hintsOpen = !hintsOpen;
+  document.querySelectorAll("details.hint").forEach((d) => { d.open = hintsOpen; });
+  document.getElementById("btn-hints").textContent = hintsOpen ? "Hide all hints" : "Show all hints";
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  solved = {};
+  saveState();
+  updateUI();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  updateUI();
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

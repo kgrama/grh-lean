@@ -1,0 +1,530 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!55!black
+}
+
+% ============================================================
+% Theorem environments
+% ============================================================
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% Commands
+% ============================================================
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\cO}{\mathcal{O}}
+
+% ============================================================
+% Document
+% ============================================================
+
+\title{
+Artin Formalism, Brauer Induction, and the Aramata--Brauer Theorem\\
+for Dedekind Zeta Quotients and $L$-Functions
+}
+
+\author{KGrama}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a self-contained classical development of Artin $L$-functions
+and Dedekind zeta quotients, proving the complete algebraic and
+representation-theoretic framework while isolating the exact non-abelian
+obstruction left to settle Artin's holomorphy conjecture and the full
+Dedekind conjecture.
+
+First, we show from first principles that the local Euler factors
+\[
+  P_\fp(z)=\det\bigl(I - z\,\rho(\Frob_\fQ)|_{V^{I(\fQ|\fp)}}\bigr)
+\]
+at $z=\Nm(\fp)^{-s}$ depend neither on the choice of prime $\fQ\mid\fp$
+nor on the Frobenius lift, and that the global Euler product converges
+absolutely to a nonvanishing holomorphic function on $\operatorname{Re}(s)>1$.
+
+Second, we prove the core functorial identities of Artin formalism---additivity
+under direct sums, induction invariance $L(s,\Ind_H^G\theta,L/K)=L(s,\theta,L/L^H)$
+via double-coset decomposition of decomposition and inertia groups, and
+the regular-representation factorization
+$\zeta_L(s)=\zeta_K(s)\prod_{\chi\neq 1} L(s,\chi,L/K)^{\chi(1)}$.
+
+Third, combining Hecke--Tate holomorphy for degree-$1$ characters with
+Brauer's induction theorem, we deduce unconditional meromorphic
+continuation of all Artin $L$-functions and holomorphy in the monomial
+(hence nilpotent and supersolvable) cases, as well as the abelian
+compositum formula. Finally, via Heilbronn's cyclic-restriction
+argument, we give a complete, four-line proof of the
+\textbf{Aramata--Brauer theorem}: $\zeta_K(s)/\zeta_k(s)$ is entire
+whenever $K/k$ is Galois, leaving precisely non-normal quotients and
+non-solvable irreducible representations for specialists.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================
+\section{Introduction and Conjectural Targets}
+% ============================================================
+
+Let $L/K$ be a finite Galois extension of number fields with Galois
+group $G=\Gal(L/K)$, and let $(\rho, V)$ be a finite-dimensional complex
+representation of $G$. For each nonzero prime ideal $\fp\subset\cO_K$
+with absolute norm $\Nm(\fp):=|\cO_K/\fp|$, choose a prime $\fQ\subset\cO_L$
+lying over $\fp$, let
+\[
+  D(\fQ|\fp):=\{\sigma\in G : \sigma(\fQ)=\fQ\},\qquad
+  I(\fQ|\fp):=\{\sigma\in D(\fQ|\fp) : \sigma(x)\equiv x\pmod{\fQ}\ \forall x\in\cO_L\}
+\]
+be its decomposition and inertia groups, and let $\Frob_\fQ\in D(\fQ|\fp)$
+be any lift satisfying $\Frob_\fQ(x)\equiv x^{\Nm(\fp)}\pmod{\fQ}$ for all
+$x\in\cO_L$. Write $V^{I(\fQ|\fp)}:=\{v\in V : \rho(\gamma)v=v\ \forall\gamma\in I(\fQ|\fp)\}$.
+The global Artin $L$-function is defined for $\operatorname{Re}(s)>1$ by
+\[
+  L(s,\rho,L/K) := \prod_{\fp\subset\cO_K}
+  \det\!\left(I - \Nm(\fp)^{-s}\rho(\Frob_\fQ)\big|_{V^{I(\fQ|\fp)}}\right)^{-1}.
+\]
+
+\begin{conjecture}[Artin Holomorphy Conjecture]
+\label{conj:artin}
+For every finite Galois extension $L/K$ of number fields and every
+nontrivial irreducible complex representation $(\rho, V)$ of $\Gal(L/K)$,
+$L(s,\rho,L/K)$ extends to an entire function on $\C$.
+\end{conjecture}
+
+\begin{conjecture}[Dedekind Quotient and Compositum Conjectures]
+\label{conj:dedekind}
+Let $\zeta_F(s)$ denote the Dedekind zeta function of a number field $F$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Quotient)} For any extension $K/k$ of number fields,
+  $\zeta_K(s)/\zeta_k(s)$ extends to an entire function on $\C$.
+  \item \emph{(Compositum)} For any number fields $K, M \subset \overline{\Q}$,
+  the ratio $\dfrac{\zeta_{KM}(s)\,\zeta_{K\cap M}(s)}{\zeta_K(s)\,\zeta_M(s)}$
+  extends to an entire function on $\C$.
+\end{enumerate}
+\end{conjecture}
+
+% ============================================================
+\section{Local Euler Factors and Absolute Convergence}
+% ============================================================
+
+\begin{lemma}[Well-Definedness of Local Artin Euler Factors]
+\label{lem:euler-wd}
+Let $\fp\subset\cO_K$ be a nonzero prime ideal and $(\rho,V)$ a
+finite-dimensional representation of $G=\Gal(L/K)$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item Every $\sigma\in D(\fQ|\fp)$ normalizes $I(\fQ|\fp)$, so
+  $\rho(\sigma)$ preserves $V^{I(\fQ|\fp)}$, and two Frobenius lifts
+  $\sigma_1,\sigma_2$ agree on $V^{I(\fQ|\fp)}$.
+  \item The polynomial $P_\fp(z) := \det\bigl(I - z\,\rho(\Frob_\fQ)|_{V^{I(\fQ|\fp)}}\bigr)$
+  does not depend on the choice of prime $\fQ\mid\fp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $I(\fQ|\fp)$ is the kernel of the reduction map
+$D(\fQ|\fp)\to \Gal\bigl((\cO_L/\fQ)/(\cO_K/\fp)\bigr)$, it is normal in
+$D(\fQ|\fp)$. For any $\sigma\in D(\fQ|\fp)$, $\gamma\in I(\fQ|\fp)$,
+and $v\in V^{I(\fQ|\fp)}$, we have
+\[
+  \rho(\gamma)\bigl(\rho(\sigma)v\bigr)
+  = \rho(\sigma)\,\rho(\sigma^{-1}\gamma\sigma)v
+  = \rho(\sigma)v,
+\]
+since $\sigma^{-1}\gamma\sigma\in I(\fQ|\fp)$. Hence $\rho(\sigma)$ maps
+$V^{I(\fQ|\fp)}$ to itself. Moreover, any two Frobenius lifts satisfy
+$\sigma_1^{-1}\sigma_2\in I(\fQ|\fp)$, so $\rho(\sigma_1)v = \rho(\sigma_2)v$
+on $V^{I(\fQ|\fp)}$.
+
+(b) Because $G$ acts transitively on the primes $\fQ\mid\fp$ in $\cO_L$,
+any other prime over $\fp$ has the form $\fQ'=\tau(\fQ)$ for some $\tau\in G$.
+Direct checking shows $I(\tau\fQ|\fp)=\tau I(\fQ|\fp)\tau^{-1}$, that
+$\rho(\tau)$ is a linear isomorphism $V^{I(\fQ|\fp)}\xrightarrow{\sim}V^{I(\tau\fQ|\fp)}$,
+and that $\tau\Frob_\fQ\tau^{-1}$ is a Frobenius lift at $\tau\fQ$:
+\[
+  (\tau\Frob_\fQ\tau^{-1})(x) - x^{\Nm(\fp)}
+  = \tau\bigl(\Frob_\fQ(\tau^{-1}x) - (\tau^{-1}x)^{\Nm(\fp)}\bigr)
+  \in \tau(\fQ)=\fQ'.
+\]
+Conjugating by $\rho(\tau)$ preserves determinants, so $P_\fp(z)$ is
+independent of $\fQ$.
+\end{proof}
+
+\begin{proposition}[Convergence and Nonvanishing for $\operatorname{Re}(s)>1$]
+\label{prop:euler-conv}
+For every finite-dimensional representation $(\rho, V)$ of $G=\Gal(L/K)$,
+the Euler product $L(s,\rho,L/K)$ converges absolutely and uniformly on
+compact subsets of $\{\operatorname{Re}(s)>1\}$ to a nowhere-vanishing
+holomorphic function.
+\end{proposition}
+
+\begin{proof}
+Fix a $G$-invariant Hermitian inner product on $V$ by averaging any inner
+product over the finite group $G$. Then every $\rho(g)$ is unitary, so
+all eigenvalues $\alpha_{\fp,1},\dots,\alpha_{\fp,r_\fp}$ of
+$\rho(\Frob_\fQ)|_{V^{I(\fQ|\fp)}}$ (where $r_\fp:=\dim V^{I(\fQ|\fp)}\leq \dim V$)
+are roots of unity and satisfy $|\alpha_{\fp,j}|=1$. Writing
+$d=[K:\Q]$, at most $d$ primes $\fp\subset\cO_K$ have a given prime norm
+$p^f\in\N$, so for $\sigma=\operatorname{Re}(s)>1$,
+\[
+  \sum_{\fp\subset\cO_K} \sum_{j=1}^{r_\fp} |\alpha_{\fp,j}|\,\Nm(\fp)^{-\sigma}
+  \leq (\dim V)\sum_{\fp\subset\cO_K} \Nm(\fp)^{-\sigma}
+  \leq d(\dim V)\sum_{n=1}^\infty n^{-\sigma} < \infty.
+\]
+Thus $\prod_\fp \prod_{j=1}^{r_\fp}(1 - \alpha_{\fp,j}\Nm(\fp)^{-s})^{-1}$
+converges absolutely and vanishes nowhere on $\operatorname{Re}(s)>1$.
+\end{proof}
+
+% ============================================================
+\section{Functoriality of Artin \texorpdfstring{$L$}{L}-Functions and Zeta Factorization}
+% ============================================================
+
+\begin{theorem}[Artin Formalism]
+\label{thm:artin-formalism}
+Let $L/K$ be Galois with group $G=\Gal(L/K)$. On $\operatorname{Re}(s)>1$:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Additivity)} $L(s,\rho_1\oplus\rho_2,L/K) = L(s,\rho_1,L/K)\,L(s,\rho_2,L/K)$.
+  \item \emph{(Trivial character)} $L(s,\mathbf{1}_G, L/K) = \zeta_K(s)$.
+  \item \emph{(Induction invariance)} For every subgroup $H\le G$ with
+  fixed field $E=L^H$ and every finite-dimensional representation $(\theta,W)$
+  of $H$,
+  \[
+    L(s,\Ind_H^G \theta, L/K) = L(s,\theta, L/E).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For $V=V_1\oplus V_2$, $(V_1\oplus V_2)^I = V_1^I\oplus V_2^I$ and
+$\rho(\Frob_\fQ)$ acts block-diagonally, factoring the local determinant
+at every $\fp$.
+
+(b) For $\rho=\mathbf{1}_G$, $V^{I(\fQ|\fp)}=\C$ and $\rho(\Frob_\fQ)=1$,
+so $L(s,\mathbf{1}_G,L/K) = \prod_\fp (1-\Nm(\fp)^{-s})^{-1} = \zeta_K(s)$.
+
+(c) Fix $\fp\subset\cO_K$ and $\fQ\mid\fp$ in $\cO_L$, with $D=D(\fQ|\fp)$,
+$I=I(\fQ|\fp)$, and Frobenius lift $\sigma=\Frob_\fQ\in D$. Realize the
+induced space as
+\[
+  \Ind_H^G W = \{f:G\to W \mid f(hg)=\theta(h)f(g)\ \forall h\in H,\ g\in G\},
+\]
+with $G$ acting by right translation $(g_0\cdot f)(g) = f(g g_0)$.
+
+Consider the right coset space $X = H\backslash G$ equipped with right
+$D$-multiplication. Two primes $g_1\fQ$ and $g_2\fQ$ of $\cO_L$ over $\fp$
+lie over the same prime of $\cO_E$ if and only if there exists
+$h\in H=\Gal(L/E)$ such that $h(g_1\fQ)=g_2\fQ$, i.e., $g_2^{-1}hg_1\in D$,
+which holds if and only if $Hg_1D = Hg_2D$. Hence the double cosets
+$H\backslash G/D$ biject canonically onto the primes $\fP\subset\cO_E$ dividing
+$\fp$ via $HgD \longleftrightarrow \fP_g := (g\fQ)\cap\cO_E$.
+
+Partitioning $X$ into $D$-orbits $X = \bigsqcup_g (HgD)$ decomposes
+$\Ind_H^G W$ as a $D$-module into $\bigoplus_g V_g$, where $V_g$ consists of
+equivariant functions supported on $HgD$. Restricting $f\in V_g$ via
+$d\mapsto f(gd)$ identifies $V_g$ with $\Ind_{D_g}^D(\theta^g)$, where
+\[
+  D_g := g^{-1}Hg \cap D \qquad\text{and}\qquad \theta^g(d) := \theta(gdg^{-1}).
+\]
+Inside $H=\Gal(L/E)$, the decomposition and inertia groups of $\fQ' := g\fQ$
+over $\fP_g$ are $D_H(\fQ'|\fP_g) = H\cap gDg^{-1} = g D_g g^{-1}$ and
+$I_H(\fQ'|\fP_g) = H\cap gIg^{-1} = g (D_g\cap I) g^{-1}$. Because $g$ commutes
+with $\cO_K/\fp$, the index $f_g := [D : D_g I]$ equals the residue field
+degree $f(\fP_g/\fp)=[\cO_E/\fP_g : \cO_K/\fp]$, and $\sigma^{f_g}$ generates
+$(D_g I)/I$ inside the cyclic quotient $\bar{D} = D/I$. Writing
+$\sigma^{f_g} = d_0 \gamma_0$ with $d_0\in D_g$ and $\gamma_0\in I$, the element
+$h_0 := g d_0 g^{-1} \in D_H(\fQ'|\fP_g)$ raises $x\in\cO_L$ modulo $\fQ'=g\fQ$
+to $x^{\Nm(\fp)^{f_g}} = x^{\Nm(\fP_g)}$ and is therefore a Frobenius lift
+$\Frob_{\fQ'|\fP_g}$.
+
+Since $I$ is normal in $D$, $V_g^I$ consists of functions supported on $D$ that
+are constant on right $I$-cosets, i.e., functions on the finite cyclic
+group $\bar{D}=D/I$ induced from $W^{I_g}$ (where $I_g := D_g\cap I = g^{-1}I_H(\fQ'|\fP_g)g$):
+choosing representatives $1,\sigma,\dots,\sigma^{f_g-1}$ of $\bar{D}/\bar{D}_g$,
+$\rho(\sigma)$ cyclically permutes the $f_g$ copies of $W^{I_g}$ and applies
+$\theta^g(d_0) = \theta(\Frob_{\fQ'|\fP_g})$ upon returning after $f_g$ steps.
+For any linear operator $A$ on a space $U$, the block cyclic shift of length $f_g$
+with monodromy $A$ satisfies the standard block-determinant identity
+\[
+  \det\!\left(I_{f_g \dim U} - z \begin{pmatrix}
+    0 & \cdots & 0 & A \\
+    I & \cdots & 0 & 0 \\
+    \vdots & \ddots & \vdots & \vdots \\
+    0 & \cdots & I & 0
+  \end{pmatrix}\right)
+  = \det\bigl(I_{\dim U} - z^{f_g} A\bigr).
+\]
+Setting $z = \Nm(\fp)^{-s}$ so $z^{f_g} = \Nm(\fp)^{-f_g s} = \Nm(\fP_g)^{-s}$
+and summing over all $g\in H\backslash G/D$ (i.e., over all $\fP_g\mid\fp$) gives
+\[
+  \det\!\left(I - \Nm(\fp)^{-s}\sigma\big|_{(\Ind_H^G W)^I}\right)
+  = \prod_{\fP\mid\fp} \det\!\left(I - \Nm(\fP)^{-s}\theta(\Frob_{\fQ'|\fP})\big|_{W^{I_H(\fQ'|\fP)}}\right).
+\]
+Multiplying over all primes $\fp\subset\cO_K$ proves $L(s,\Ind_H^G\theta,L/K)=L(s,\theta,L/E)$.
+\end{proof}
+
+\begin{corollary}[Dedekind Zeta Factorization]
+\label{cor:zeta-fact}
+For any finite Galois extension $L/K$ with $G=\Gal(L/K)$,
+\[
+  \zeta_L(s) = \zeta_K(s) \prod_{\substack{\chi\in\Irr(G) \\ \chi\neq \mathbf{1}_G}} L(s,\chi,L/K)^{\chi(1)}.
+\]
+More generally, for any intermediate field $E=L^H$,
+\[
+  \zeta_E(s) = L\bigl(s,\,\Ind_H^G \mathbf{1}_H,\, L/K\bigr)
+  = \zeta_K(s)\prod_{\chi\neq \mathbf{1}_G} L(s,\chi,L/K)^{\langle \Ind_H^G \mathbf{1}_H,\, \chi\rangle_G}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:artin-formalism}(b)--(c), $\zeta_E(s)=L(s,\mathbf{1}_H,L/E)=L(s,\Ind_H^G\mathbf{1}_H,L/K)$.
+Decomposing $\Ind_H^G\mathbf{1}_H = \bigoplus_{\chi\in\Irr(G)} \chi^{\oplus\langle \Ind_H^G\mathbf{1}_H,\chi\rangle}$
+and applying Theorem~\ref{thm:artin-formalism}(a) gives the general formula;
+for $H=\{1\}$, $\langle \Ind_{\{1\}}^G\mathbf{1},\chi\rangle = \chi(1)$ (the
+regular representation).
+\end{proof}
+
+% ============================================================
+\section{Meromorphy via Brauer Induction and Abelian Holomorphy}
+% ============================================================
+
+We invoke two foundational theorems of global class field theory and
+finite group theory:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Hecke--Tate / Global Artin Reciprocity)} For any degree-$1$
+  character $\psi:\Gal(L/E)\to\C^\times$, the Artin $L$-function
+  $L(s,\psi,L/E)$ coincides with a Hecke $L$-function of finite order
+  (and by Artin reciprocity, Dirichlet/ray-class $L$-functions). In
+  particular, $L(s,\psi,L/E)$ continues meromorphically to $\C$, is
+  \emph{entire} whenever $\psi\neq \mathbf{1}$, and has only a simple
+  pole at $s=1$ when $\psi=\mathbf{1}$.
+  \item \emph{(Brauer's Induction Theorem, 1947)} Every complex character
+  $\chi$ of a finite group $G$ is a $\Z$-linear combination
+  \[
+    \chi = \sum_{i=1}^m n_i\,\Ind_{H_i}^G \psi_i
+    \qquad (n_i\in\Z),
+  \]
+  where each $H_i\le G$ is a subgroup (in fact elementary) and each
+  $\psi_i: H_i\to\C^\times$ is a $1$-dimensional character.
+\end{enumerate}
+
+\begin{theorem}[Unconditional Meromorphy and Monomial / Abelian Holomorphy]
+\label{thm:meromorphy}
+Let $L/K$ be a Galois extension of number fields with group $G$.
+\begin{enumerate}[label=(\alph*)]
+  \item For every character $\chi$ of $G$, $L(s,\chi,L/K)$ continues to a
+  meromorphic function on all of $\C$.
+  \item If $\chi$ is \emph{monomial} (induced from a $1$-dimensional
+  character of some subgroup $H\le G$), or a nonnegative $\Z$-linear
+  combination of monomial characters (for instance whenever $G$ is nilpotent
+  or supersolvable, or for any representation with trivial fixed part in
+  such groups), Conjecture~\ref{conj:artin} holds: $L(s,\chi,L/K)$ is
+  entire once $\langle\chi,\mathbf{1}_G\rangle=0$.
+  \item If $K,M$ are finite abelian extensions of $F=K\cap M$ (so
+  $\Gal(KM/F)\cong G_1\times G_2$ is abelian), then Conjecture~\ref{conj:dedekind}(b)
+  holds: $\dfrac{\zeta_{KM}(s)\zeta_{K\cap M}(s)}{\zeta_K(s)\zeta_M(s)}$ is entire.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Writing $\chi = \sum_{i=1}^m n_i \Ind_{H_i}^G \psi_i$ via Brauer's theorem
+and moving negative terms to the denominator, Theorem~\ref{thm:artin-formalism}
+yields on $\operatorname{Re}(s)>1$:
+\[
+  L(s,\chi,L/K) = \prod_{i=1}^m L(s,\Ind_{H_i}^G\psi_i,L/K)^{n_i}
+  = \prod_{i=1}^m L(s,\psi_i,L/L^{H_i})^{n_i}.
+\]
+Each factor $L(s,\psi_i,L/L^{H_i})$ is meromorphic on $\C$ by Hecke--Tate,
+so the finite product is meromorphic on $\C$.
+
+(b) If $\chi = \Ind_H^G \psi$ with $\psi:H\to\C^\times$ one-dimensional and
+$\langle \chi,\mathbf{1}_G\rangle = \langle \psi,\mathbf{1}_H\rangle = 0$,
+then $\psi\neq\mathbf{1}_H$ by Frobenius reciprocity, so
+$L(s,\chi,L/K) = L(s,\psi,L/L^H)$ is entire by Hecke--Tate. Finite
+nilpotent and supersolvable groups are $M$-groups (every irreducible
+representation is monomial).
+
+(c) If $K/F$ and $M/F$ are finite abelian with $K\cap M=F$, then
+$KM/F$ is abelian with $\Gal(KM/F)\cong G_1\times G_2$ where
+$G_1=\Gal(K/F)$ and $G_2=\Gal(M/F)$. On the regular representations,
+$(r_{G_1}-\mathbf{1}_{G_1})\boxtimes (r_{G_2}-\mathbf{1}_{G_2})
+= r_{G_1\times G_2} - r_{G_1}\boxtimes\mathbf{1} - \mathbf{1}\boxtimes r_{G_2} + \mathbf{1}$,
+which decomposes solely into nontrivial $1$-dimensional characters
+$\chi_1\boxtimes\chi_2$ ($\chi_1\neq 1$, $\chi_2\neq 1$). Corollary~\ref{cor:zeta-fact}
+expresses the compositum ratio as $\prod_{\chi_1\neq 1,\chi_2\neq 1} L(s,\chi_1\boxtimes\chi_2,KM/F)$,
+a product of entire Hecke $L$-functions.
+\end{proof}
+
+% ============================================================
+\section{Complete Proof of the Aramata--Brauer Theorem}
+% ============================================================
+
+Even without Artin's holomorphy conjecture for non-abelian representations,
+the Dedekind quotient $\zeta_L(s)/\zeta_K(s)$ is unconditionally entire
+for \textbf{every} Galois extension $L/K$. We give Heilbronn's concise,
+self-contained proof of this classical theorem.
+
+\begin{theorem}[Aramata--Brauer Theorem]
+\label{thm:aramata-brauer}
+Let $L/K$ be any finite Galois extension of number fields with Galois
+group $G=\Gal(L/K)$. Then $\zeta_L(s)/\zeta_K(s)$ is an entire function
+on $\C$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:meromorphy}(a), every $L(s,\chi,L/K)$ ($\chi\in\Irr(G)$)
+is meromorphic on $\C$. Fix any complex number $s_0\in\C$, and let
+$a_\chi := \ord_{s=s_0} L(s,\chi,L/K) \in \Z$ denote the order of vanishing
+(negative if a pole) at $s=s_0$. Form the virtual class function
+\[
+  \theta(g) := \sum_{\chi\in\Irr(G)} a_\chi\,\chi(g) \qquad (g\in G).
+\]
+By orthogonality of irreducible characters and Corollary~\ref{cor:zeta-fact},
+\[
+  \theta(1) = \sum_{\chi\in\Irr(G)} a_\chi \chi(1) = \ord_{s=s_0}\zeta_L(s),
+  \qquad
+  \frac{1}{|G|}\sum_{g\in G} \theta(g) = \langle\theta,\mathbf{1}_G\rangle_G
+  = a_{\mathbf{1}_G} = \ord_{s=s_0}\zeta_K(s).
+\]
+Both numbers are integers (in particular real), so
+\[
+  \ord_{s=s_0}\frac{\zeta_L(s)}{\zeta_K(s)}
+  = \theta(1) - \frac{1}{|G|}\sum_{g\in G}\theta(g)
+  = \frac{1}{|G|}\sum_{g\in G} \operatorname{Re}\bigl(\theta(1) - \theta(g)\bigr).
+\]
+Now fix an arbitrary $g\in G$ and consider the cyclic subgroup $C:=\langle g\rangle \le G$.
+Expanding the restriction $\Res_C^G \theta$ into characters $\psi\in\widehat{C}$ gives
+\[
+  \Res_C^G \theta = \sum_{\psi\in\widehat{C}} b_\psi\,\psi,
+\]
+where by Frobenius reciprocity and Theorem~\ref{thm:artin-formalism}(c),
+\[
+  b_\psi = \langle \Res_C^G\theta,\ \psi\rangle_C
+  = \langle \theta,\ \Ind_C^G\psi\rangle_G
+  = \ord_{s=s_0} L(s, \Ind_C^G\psi, L/K)
+  = \ord_{s=s_0} L(s, \psi, L/L^C).
+\]
+Because $C=\Gal(L/L^C)$ is cyclic (hence abelian!), Hecke--Tate implies
+that $L(s,\psi,L/L^C)$ is \emph{entire} for every nontrivial character
+$\psi\neq\mathbf{1}_C$. Consequently, $b_\psi \geq 0$ for all $\psi\neq\mathbf{1}_C$.
+Evaluating $\Res_C^G\theta$ at $1$ and $g$, the trivial-character term
+$b_{\mathbf{1}_C}\cdot 1$ cancels identically:
+\[
+  \theta(1) - \theta(g) = \sum_{\psi\neq\mathbf{1}_C} b_\psi\bigl(1 - \psi(g)\bigr).
+\]
+Taking real parts, since $|\psi(g)|=1$ implies $1-\operatorname{Re}\psi(g)\geq 0$
+and $b_\psi\geq 0$, we obtain $\operatorname{Re}(\theta(1)-\theta(g))\geq 0$
+for every $g\in G$. Averaging over $g\in G$ proves
+$\ord_{s=s_0}(\zeta_L(s)/\zeta_K(s))\geq 0$ at every $s_0\in\C$, so
+$\zeta_L(s)/\zeta_K(s)$ is entire.
+\end{proof}
+
+% ============================================================
+\section{What Is Proved vs.\ What Remains Open}
+% ============================================================
+
+Table~\ref{tab:da-status} maps what is completely proved above against the
+remaining conjectures of Section~1.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.33\linewidth}p{0.31\linewidth}@{}}
+\toprule
+Result / Component & Status in This Paper & Remaining Specialist Gap \\
+\midrule
+Local Euler factor well-definedness & Proved (Lem.~\ref{lem:euler-wd}) & --- \\
+Convergence on $\operatorname{Re}(s)>1$ & Proved (Prop.~\ref{prop:euler-conv}) & --- \\
+Artin formalism \& $\zeta_E(s)$ formula & Proved (Thm.~\ref{thm:artin-formalism}, Cor.~\ref{cor:zeta-fact}) & --- \\
+Meromorphic continuation on all $\C$ & Proved (Thm.~\ref{thm:meromorphy}(a), mod Hecke--Tate + Brauer) & Sign cancellation of negative $n_i$ \\
+Monomial / Abelian holomorphy & Proved (Thm.~\ref{thm:meromorphy}(b--c)) & Non-solvable groups (e.g., $A_5$ / $\mathrm{PSL}_2$) \\
+Dedekind Quotient for $K/k$ Galois & Proved (Thm.~\ref{thm:aramata-brauer}, full Aramata--Brauer) & Non-normal $K/k$ \& general Compositum \\
+\bottomrule
+\end{tabular}
+\caption{Exact boundary between proved Artin/Dedekind theory and the open conjectures.}
+\label{tab:da-status}
+\end{table}
+
+\begin{remark}[Pinpointing the Non-Normal and Non-Solvable Gaps]
+Why do Theorems~\ref{thm:meromorphy} and~\ref{thm:aramata-brauer} stop short
+of full Conjectures~\ref{conj:artin} and~\ref{conj:dedekind}?
+\begin{enumerate}[label=(\arabic*)]
+  \item In Conjecture~\ref{conj:dedekind}(a), when $K/k$ is \emph{not}
+  Galois, passing to a Galois closure $L/k$ with $H=\Gal(L/K)$ gives
+  $\zeta_K/\zeta_k = L(s, \Ind_H^G\mathbf{1}_H - \mathbf{1}_G, L/k)$.
+  For instance, if $G\cong A_5$ and $H\cong A_4$ (degree-$5$ non-normal),
+  $\Ind_{A_4}^{A_5}\mathbf{1}-\mathbf{1}$ is an irreducible $4$-dimensional
+  representation of $A_5$, directly coupling Dedekind's non-normal
+  quotient to non-solvable Artin holomorphy.
+  \item In Conjecture~\ref{conj:artin}, Langlands--Tunnell handles solvable
+  $2$-dimensional cases ($\mathrm{GL}_2$ base change), while general
+  irreducible representations of simple groups such as $A_5$ or higher-rank
+  $\rho$ remain open in full generality.
+\end{enumerate}
+\end{remark}
+
+\medskip
+
+\noindent\textbf{Note.}
+Extending Heilbronn's cyclic-restriction argument to specific subgroup
+coset characters $\Ind_H^G\mathbf{1}_H - \mathbf{1}_G$ (for instance
+Frobenius groups or solvable closures $L/k$) handles large non-normal
+classes while leaving non-solvable simple Galois obstructions isolated.
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The manuscript architecture, selection of classical Artin/Brauer
+representation machinery, and exact scoping of proved versus open parts are due to the
+author. AI assistance was used to draft and check the double-coset induction
+proof, Heilbronn's cyclic-restriction proof of Aramata--Brauer, and the
+\LaTeX{} typesetting. Every step is presented in full for direct
+verification by hand, and the author takes full responsibility for the
+final text.
+
+\end{document}

@@ -1,0 +1,51 @@
+# Coq / Rocq compile artifacts
+*.vo
+*.vos
+*.vok
+*.vio
+*.vo.tmp
+*.glob
+.*.aux
+*.v.d
+.lia.cache
+.nia.cache
+.lra.cache
+.nra.cache
+*.cache
+Makefile.coq
+Makefile.coq.conf
+.Makefile.coq.d
+.Makefile.d
+.coqdeps.d
+_build/
+*.cm[ioxa]
+*.cmxs
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.lof
+*.lot
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.sw[a-p]
+.vscode/
+.idea/

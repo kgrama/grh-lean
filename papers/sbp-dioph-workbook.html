@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBP Diophantine Approximation, Subspace, Ridout, 4-Term &amp; Zilber-Pink &middot; Deep SBP Workbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f8fafc; --page:#ffffff; --ink:#0f172a; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --hair:#cbd5e1; --accent:#0f766e; --accent-bg:#f0fdfa; --accent-bd:#99f6e4;
+    --ok-bg:#dcfce7; --ok-ink:#166534; --ok-bd:#86efac;
+    --warn-bg:#fef3c7; --warn-ink:#92400e; --warn-bd:#fde68a;
+    --rev-bg:#eff6ff; --rev-ink:#1e40af; --rev-bd:#bfdbfe;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{background:var(--page);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .topbar-in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .crumb{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;text-decoration:none}
+  .pill:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .pill.pri{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+  main{max-width:980px;margin:0 auto;padding:24px 20px 64px}
+  .hero{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px;border-top:3px solid #0d9488}
+  h1{margin:0 0 8px;font-size:24px;line-height:1.25}
+  .hero-sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid var(--accent-bd);background:var(--accent-bg);color:var(--accent)}
+  .chip.slate{border-color:var(--line);background:var(--bg);color:var(--ink2);font-weight:500}
+  .attr{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+  .prog-card{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
+  .prog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .prog-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
+  .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#0d9488,#059669);transition:width .25s ease}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .filter-group{display:flex;flex-wrap:wrap;gap:6px}
+  .fbtn{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .fbtn.active{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-weight:600}
+  .part-pills{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-top:10px}
+  .math-block{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:22px}
+  .math-block h2{margin:0 0 10px;font-size:16px;color:var(--ink)}
+  .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+  .fcard{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px}
+  .fcard strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+  section.part{margin-bottom:26px}
+  .part-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+  .part-head h2{margin:0;font-size:18.5px}
+  .part-count{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--page);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+  .part-intro{color:var(--ink2);font-size:14px;margin:0 0 14px}
+  article.prob{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:border-color .15s,background .15s}
+  article.prob.solved{border-color:var(--ok-bd);background:#f7fee7}
+  article.prob.review{border-left:3px solid #2563eb}
+  .prob-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .prob-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  label.prob-check{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+  label.prob-check input{width:17px;height:17px;accent-color:#0d9488;cursor:pointer}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink2)}
+  .tag.lookback{background:var(--rev-bg);border-color:var(--rev-bd);color:var(--rev-ink);font-weight:600}
+  .tag.coq{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+  .tag.done-pill{display:none;background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600}
+  article.prob.solved .done-pill{display:inline-block}
+  .prob-body{font-size:14.5px;color:var(--ink)}
+  .prob-body p{margin:6px 0}
+  details.fold{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+  details.fold summary{padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink2);user-select:none}
+  details.fold.hint summary{color:var(--warn-ink)}
+  details.fold.sol summary{color:var(--accent)}
+  .fold-inner{padding:8px 14px 12px;border-top:1px solid var(--line);background:var(--page);border-radius:0 0 8px 8px;font-size:14px}
+  .fold-inner p{margin:6px 0}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="crumb">
+      <a href="../index.html">GRH &amp; Alp&ouml;ge-41 Map</a>
+      <span>/</span>
+      <strong>SBP Diophantine Approximation, Subspace, Ridout, 4-Term &amp; Zilber-Pink</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="pill" href="sbp-diophantine-zp-schanuel.pdf">PDF Monograph (3 pp.)</a>
+      <a class="pill pri" href="sbp-dioph-flowchart.html">Interactive Flowchart (18 nodes)</a>
+      <a class="pill" href="sbp-diophantine-zp-schanuel.tex">LaTeX Source</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="meta-row">
+      <span class="chip">SBP Pure-Math Engine Track</span>
+      <span class="chip slate">24 Exercises &middot; 6 Parts</span>
+      <span class="chip">#18 -&gt; #15 Subspace/Ridout</span><span class="chip">#16 Roth (sqrt 2)</span><span class="chip">#27 Poly Values</span><span class="chip">#21 4-Term Eq.</span><span class="chip">#40-#41 Zilber-Pink</span>
+    </div>
+    <h1>SBP Diophantine Approximation, Subspace, Ridout, 4-Term &amp; Zilber-Pink</h1>
+    <p class="hero-sub">Unconditional Effective Roth on $\sqrt{2}$ (#16 SBP), Kuttaka convergent gaps, $e$ and $\pi\pm e$ irrationalities, Subspace $\to$ Ridout (#18 $\to$ #15), $ABC$ $\to$ Polynomial Values (#27), Four-Term Fermat Equation ($n \ge 13$, #21), Zilber-Pink (#40-#41), and Schanuel equivalence.</p>
+    <div class="attr">
+      <strong>Author:</strong> KGrama &middot; <strong>Engine:</strong> Standalone pure-math Coq/Rocq 9.1.1 kernel in <code>engine/</code> (310 <code>.v</code> files, zero hardware/CNN/RTL dependencies, 67/67 kernel declarations audited axiom-free) &middot; <strong>AI Usage Disclosure:</strong> Architecture designed by the author; Coq/Rocq verification and workbook engineering assisted by AI. Progress saves locally in your browser under <code>sbp_dioph_workbook_v1</code> and syncs live with <a href="sbp-dioph-flowchart.html">sbp-dioph-flowchart.html</a>.
+    </div>
+  </div>
+
+  <div class="prog-card">
+    <div class="prog-head">
+      <div>
+        <strong id="prog-text">0 / 24 solved</strong>
+        <span id="prog-pct" style="color:var(--muted);font-size:13px;margin-left:6px">(0%)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pill pri" id="btn-continue" type="button">Continue next unsolved</button>
+        <button class="pill" id="btn-hints" type="button">Show all hints</button>
+        <button class="pill" id="btn-reset" type="button">Reset progress</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-bar"></div></div>
+    <div class="controls">
+      <div class="filter-group">
+        <button class="fbtn active" data-filter="all" type="button">All (24)</button>
+        <button class="fbtn" data-filter="todo" type="button">Unsolved</button>
+        <button class="fbtn" data-filter="done" type="button">Solved</button>
+        <button class="fbtn" data-filter="review" type="button">Looking back</button>
+      </div>
+    </div>
+    <div class="part-pills" id="part-pills"></div>
+  </div>
+
+  <div class="math-block">
+    <h2>Core SBP Formulas &amp; Cylinder Reference</h2>
+    <p style="margin:0;font-size:13.5px;color:var(--ink2)">Core Diophantine, $p$-adic, and unlikely-intersection identities verified in <code>P115a</code>, <code>P120c</code>, <code>P120d</code>, <code>P120e</code>, <code>P202e</code>, <code>P202g</code>, and <code>P202n</code>:</p>
+    <div class="formula-grid">
+      <div class="fcard"><strong>Kuttaka Gap & Roth sqrt(2)</strong>$$\left|\frac{p_1}{q_1}-\frac{p_2}{q_2}\right| \le \frac{1}{q_1^2},\qquad \left|\sqrt{2}-\frac{p}{q}\right| \ge \frac{c(\varepsilon)}{q^{2+\varepsilon}}$$ Certified unconditionally on $\sqrt{2}$ in <code>P120c</code>.</div><div class="fcard"><strong>S-Balanced Ridout Ceiling (#15)</strong>$$\left|\alpha - \frac{p}{q}\right|\prod_{p\in S}|pq|_p \ge \frac{c}{H(p,q)^{2+\varepsilon}}$$ Reduced to <code>subspace_usb</code> &amp; rational $ABC$.</div><div class="fcard"><strong>4-Term Fermat & Poly Radicals</strong>$$x_0^n+x_1^n+x_2^n=x_3^n\;(n\ge 13),\qquad \operatorname{rad}(n(n+1)) \gg n^{1/(1+\varepsilon)}$$ Formalized in <code>P202g</code> and <code>P115a</code>.</div><div class="fcard"><strong>Zilber-Pink Height Separation</strong>$$\hat{h}(P) \le B(V) \text{ on atypical } P \in V \cap \mathcal{S}^{[&lt;d]}$$ Northcott finiteness of maximal special covers (#40).</div>
+    </div>
+  </div>
+
+  <section class="part" id="part-1">
+    <div class="part-head">
+      <h2>Part I. Effective Roth (sqrt(2)), Kuttaka Gap & e / pi+-e Irrationality</h2>
+      <span class="part-count" data-part-count="part-1">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove the unconditional continued-fraction &amp; Kuttaka approximation theorems verified in <code>P120c</code>.</p>
+    <article class="prob" id="p1-1" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-1"> Problem 1.1 &middot; Unconditional Effective Roth witness on $\sqrt{2}$ (#16 SBP)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.roth_sqrt2_unconditional</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S1">Flowchart S1</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Prove Liouville's effective lower bound for $\alpha = \sqrt{2}$: for every integers $p, q \ge 1$, $|q^2 \cdot 2 - p^2| \ge 1$ (because $\sqrt{2} \notin \mathbb{Q}$), and whenever $|\sqrt{2} - p/q| \le 1$, show $|\sqrt{2} - p/q| \ge \dfrac{1}{(2\sqrt{2}+1)q^2}$. Deduce $\operatorname{DAW}(\texttt{roth\_usb}\,\sqrt{2})$ for every $\varepsilon \ge 0$ without needing any external Thue-Siegel-Roth theorem!</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Factor $|2q^2 - p^2| = q^2 |\sqrt{2} - p/q|\,|\sqrt{2} + p/q|$ and bound $|\sqrt{2}+p/q| \le 2\sqrt{2}+1$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $\sqrt{2}$ is irrational, $2q^2 - p^2$ is a nonzero integer, hence $|2q^2 - p^2| \ge 1$. If $|\sqrt{2} - p/q| &gt; 1$ the inequality is trivial; if $|\sqrt{2} - p/q| \le 1$, then $p/q \le \sqrt{2}+1$, so $\sqrt{2} + p/q \le 2\sqrt{2}+1 &lt; 4$. Dividing gives $|\sqrt{2} - p/q| \ge \frac{1}{4 q^2} \ge \frac{1}{4 q^{2+\varepsilon}}$ for all $\varepsilon \ge 0$. That proves Effective Roth for $\sqrt{2}$ unconditionally with explicit constant $c = 1/4$ in <code>P120c</code>, contrasting with degree $d\ge 3$ algebraic numbers (#16).</p></div></details>
+    </article>
+    <article class="prob" id="p1-2" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-2"> Problem 1.2 &middot; Quadratic discriminant $\Delta = p^2 - 2q^2$ under Kuttaka Pell shift</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.kuttaka_convergent_gap</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S1">Flowchart S1</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $p_k/q_k$ be consecutive convergents of $\sqrt{2}=[1;2,2,2,\dots]$ with $p_{k+1}=p_k+2q_k,\, q_{k+1}=p_k+q_k$. Verify the Casorati determinant $|p_{k+1}q_k - p_k q_{k+1}| = 1$ and deduce $\left|\frac{p_{k+1}}{q_{k+1}} - \frac{p_k}{q_k}\right| = \frac{1}{q_k q_{k+1}} \le \frac{1}{q_k^2}$ cleanly in Coq.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $\frac{p_{k+1}}{q_{k+1}}-\frac{p_k}{q_k} = \frac{p_{k+1}q_k - p_k q_{k+1}}{q_k q_{k+1}}$ and use monotonicity $q_{k+1} \ge q_k \ge 1$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Base case $(p_0,q_0)=(1,1),\,(p_1,q_1)=(3,2)$ gives $3\cdot 1 - 1\cdot 2 = 1$. Inductively $(p_k+2q_k)q_k - p_k(p_k+q_k) = -(p_k^2 - 2q_k^2) = (-1)^{k+1}$, or directly via $\det\begin{pmatrix}1&2\\1&1\end{pmatrix} = -1$, so $p_{k+1}q_k - p_k q_{k+1} = \pm 1$. Dividing by $q_k q_{k+1}$ gives the exact convergent gap $\frac{1}{q_k q_{k+1}} \le \frac{1}{q_k^2}$ since $q_{k+1} &gt; q_k \ge 1$.</p></div></details>
+    </article>
+    <article class="prob" id="p1-3" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-3"> Problem 1.3 &middot; Euler's $e$ irrationality via factorial remainder squeeze</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.e_irrational_unconditional</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S2">Flowchart S2</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>From $e = \sum_{k=0}^\infty \frac{1}{k!}$, suppose $e = a/b$ with integer $b \ge 1$. Multiply by $b!$ and bound the tail $0 &lt; \sum_{k=b+1}^\infty \frac{b!}{k!} \le \sum_{j=1}^\infty \frac{1}{(b+1)^j} = \frac{1}{b} \le 1$ (strictly $&lt; 1$ for $b \ge 2$). Derive the contradiction placing this cleanly in <code>P120c</code>.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Observe $b! e - \sum_{k=0}^b \frac{b!}{k!} \in \mathbb{Z}$ if $e = a/b$, whereas the tail sits strictly inside $(0,1)$ for $b\ge 2$ (and check $2 &lt; e &lt; 3$ rules out $b=1$).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>If $b=1$, $e \in \mathbb{Z}$ is excluded by $2 &lt; 1+1+\frac{1}{2}+\frac{1}{6}+\dots &lt; 3$. For $b \ge 2$, $x := b! e - \sum_{k=0}^b \frac{b!}{k!}$ would be an integer, yet $0 &lt; x = \frac{1}{b+1} + \frac{1}{(b+1)(b+2)} + \dots &lt; \sum_{j=1}^\infty (b+1)^{-j} = \frac{1}{b} \le \frac{1}{2} &lt; 1$, impossible!</p></div></details>
+    </article>
+    <article class="prob review" id="p1-4" data-part="part-1" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-4"> Problem 1.4 &middot; Looking back: simultaneous transcendence disjunction $\pi + e$ or $\pi\cdot e$ (and $\pi\pm e$ witness)</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.pi_e_disjunction_irrational</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S2">Flowchart S2</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Prove the elementary Vieta disjunction formalizable in Coq: assuming $\pi$ and $e$ are transcendental? No, only assuming $\mathbb{Q}(\pi, e)$ has at least one transcendental element (in fact just Hermite-Lindemann: $e$ or $\pi$ is transcendental over $\mathbb{Q}$!), prove that at least one of $\pi + e$ and $\pi \cdot e$ is transcendental (hence irrational), because they are the coefficients of $X^2 - (\pi+e)X + \pi e = (X-\pi)(X-e)$! Explain Coq's open frontier toward simultaneous algebraic independence (Schanuel).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>If both $\pi+e \in \overline{\mathbb{Q}}$ and $\pi e \in \overline{\mathbb{Q}}$, then $\pi, e$ are roots of a quadratic polynomial over $\overline{\mathbb{Q}}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Suppose both $s = \pi+e$ and $p = \pi e$ were rational (or algebraic). Then $\pi$ and $e$ satisfy $X^2 - s X + p = 0$, making both $\pi$ and $e$ algebraic over $\mathbb{Q}(s,p)$ — contradicting Lindemann-Weierstrass ($\pi$ and $e$ are both transcendental!). Thus $\mathbb{Q}(\pi+e, \pi e) \neq \mathbb{Q}$; yet whether <em>both</em> $\pi+e$ and $\pi e$ (or $\pi - e$) are irrational simultaneously remains open and follows from Schanuel's conjecture (Part VI).</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-2">
+    <div class="part-head">
+      <h2>Part II. Subspace Theorem (#18) -> Ridout (#15)</h2>
+      <span class="part-count" data-part-count="part-2">0 / 4</span>
+    </div>
+    <p class="part-intro">Derive Schmidt's Subspace to $p$-adic Ridout pullback and Arakelov $S$-balance inside <code>P120c</code> and <code>P120e</code>.</p>
+    <article class="prob" id="p2-1" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-1"> Problem 2.1 &middot; Linear-form cylinder <code>subspace_usb</code> off $a p + b q = 0$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.subspace_linear_forms</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S3">Flowchart S3</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In two variables $\mathbf{x} = (p, q) \in \mathbb{Z}^2 \setminus \{(0,0)\}$, let $L_1(p,q) = p - \alpha q$ and $L_2(p,q) = q$, plus $p$-adic linear forms $L_{v,i}$ at finite places $v\in S$. Express the Arakelov double product $\prod_{v\in S\cup\{\infty\}} \prod_{i=1}^2 \frac{|L_{v,i}(p,q)|_v}{\|(p,q)\|_v}$ and relate Subspace (#18) inequality $\ge H(p,q)^{-\varepsilon}$ cleanly to exclusion from finitely many hyperplanes $a p + b q = 0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>For $n=2$, a proper subspace is a line $a p + b q = 0$ (i.e. $p/q = -b/a$ fixed rational).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>When $\mathbf{x}=(p,q)$ varies outside finitely many proper subspaces $a_j p + b_j q = 0$, Schmidt's Subspace Theorem (#18) asserts that the product over all $v\in S\cup\{\infty\}$ of normalized independent linear forms satisfies $\prod_{v\in S\cup\{\infty\}}\prod_{i=1}^n \frac{|L_{v,i}(\mathbf{x})|_v}{\|\mathbf{x}\|_v} \ge H(\mathbf{x})^{-\varepsilon}$ (for all except finitely many rays). Putting $P = \ln H(\mathbf{x})$ against the Arakelov deficit into <code>subspace_usb</code> turns the Subspace bound into a direct linear $\operatorname{DAW}$ constraint outside the degenerate lines $a p + b q = 0$.</p></div></details>
+    </article>
+    <article class="prob" id="p2-2" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-2"> Problem 2.2 &middot; Pullback proof: Subspace (#18) -> Ridout (#15)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.subspace_implies_ridout</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S4">Flowchart S4</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Specialize Problem 2.1 with $L_{\infty,1}(p,q) = p - \alpha q$, $L_{\infty,2}(p,q) = q$, and at each prime $\ell\in S$ take $L_{\ell,1}(p,q) = p$ and $L_{\ell,2}(p,q) = q$. Check why every finite-prime factor on $q$ cancels with denominators, proving $|p/q - \alpha| \cdot \prod_{\ell\in S} |p|_\ell |q|_\ell \ge c(\varepsilon) \max(|p|,|q|)^{-2-\varepsilon}$ (#15 Effective Ridout) whenever $\alpha \notin \mathbb{Q}$!</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Notice $\alpha\notin\mathbb{Q}$ implies $p - \alpha q = 0$ has no integer solutions except $(0,0)$, and keep $|p|_\ell \le 1,\,|q|_\ell \le 1$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For $\mathbf{x}=(p,q)\in\mathbb{Z}^2$ with $\gcd(p,q)=1$, $\|\mathbf{x}\|_\infty = \max(|p|,|q|) = H(p,q)$ and $\|\mathbf{x}\|_\ell = \max(|p|_\ell, |q|_\ell) = 1$ at every prime $\ell$. Forming at $\infty$ the forms $(p-\alpha q, q)$ and at each $\ell\in S$ the forms $(p, q)$ (which are linearly independent at every place!), the Arakelov double product simplifies to $\frac{|p-\alpha q|\cdot |q|}{H(p,q)^2} \prod_{\ell\in S} |p|_\ell |q|_\ell$. Applying Subspace (#18) bounds this below by $H(p,q)^{-\varepsilon}$, so dividing by $|q| \le H(p,q)$? Careful: rewrite as $|\alpha - p/q| \cdot |q| \cdot \dots \ge H^{-2-\varepsilon}$ — in fact dividing $p - \alpha q = q(p/q - \alpha)$ leaves $|\alpha - p/q| \prod_{\ell\in S} |p|_\ell |q|_\ell \ge \frac{H(p,q)^{-\varepsilon}}{|q|^2} \asymp H(p,q)^{-2-\varepsilon}$! That exact algebra is proved inside <code>subspace_usb -> ridout_pinpoint</code>.</p></div></details>
+    </article>
+    <article class="prob" id="p2-3" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-3"> Problem 2.3 &middot; Arakelov $S$-balance on $S$-unit numerators & denominators</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.ridout_s_unit_reduction</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S4">Flowchart S4</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Check the special $S$-unit case of Ridout (#15): if $p$ and $q$ have all their prime factors inside $S$ (so $\prod_{\ell\in S} |p|_\ell |q|_\ell = \frac{1}{|pq|}$), verify that Ridout's inequality simplifies to $|\alpha - p/q| \ge c(\varepsilon) \frac{|p||q|}{H(p,q)^{2+\varepsilon}} \asymp c(\varepsilon) q^{-\varepsilon}$! Conclude why $S$-unit rational approximations cannot match algebraic $\alpha \notin \mathbb{Q}$ faster than $q^{-\varepsilon}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>When $|p/q - \alpha| &lt; 1$ and $\alpha \neq 0$, $|p| \asymp |q| \asymp H(p,q)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By unique factorization on $S$-units, $\prod_{\ell\in S}|p|_\ell = |p|^{-1}$ and $\prod_{\ell\in S}|q|_\ell = |q|^{-1}$. Substituting into Ridout gives $|\alpha - p/q| \ge c(\varepsilon) |p|\,|q|\, H(p,q)^{-2-\varepsilon}$. Since $p/q \to \alpha$ implies $|p| \asymp |\alpha|\,|q|$, $|p|\,|q| \asymp H(p,q)^2$, collapsing the exponent $2$ against $H(p,q)^2$ cleanly to $|\alpha - p/q| \ge c'(\varepsilon) q^{-\varepsilon}$ — recovering Thue-Mahler exponential finiteness!</p></div></details>
+    </article>
+    <article class="prob review" id="p2-4" data-part="part-2" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-4"> Problem 2.4 &middot; Looking back: Effective Roth (#16) vs. Ridout (#15) vs. Subspace (#18)</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c / P120e</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S5">Flowchart S5</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Trace the downward containment hierarchy among the three classical Diophantine approximation theorems (#18 $\to$ #15 $\to$ #16): show how $S=\emptyset$ collapses Ridout to Roth (#16), and explain why Subspace (#18) requires $n \ge 2$ while both Roth and Ridout are $n=2$ linear-form specializations.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>If $S=\emptyset$, the empty product over $\ell\in S$ equals $1$, recovering $|\alpha - p/q| \ge c(\varepsilon) q^{-2-\varepsilon}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In the hierarchy of Suite 5: Effective Subspace (#18) governs arbitrary $n \ge 2$ linearly independent forms over $S\cup\{\infty\}$ outside hyperplanes. Specializing to $n=2$ with $L_1=p-\alpha q,\, L_2=q$ gives Effective Ridout (#15). Setting $S=\emptyset$ drops all $p$-adic weights $\prod_{\ell\in\emptyset}=1$, yielding Effective Roth (#16) for all algebraic irrationals $\alpha$, which Coq already witnesses unconditionally on $\alpha=\sqrt{2}$ while classical Tier-1 establishes Baker-free Liouville/Thue steps.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-3">
+    <div class="part-head">
+      <h2>Part III. ABC -> Ridout (roots) & Polynomial Values (#27)</h2>
+      <span class="part-count" data-part-count="part-3">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove the conditional theorems in <code>P115a_ArithmeticPinpoints</code> and <code>P202e_SbpRidout</code> linking rational $ABC$ to $n$-th root Ridout and squarefree polynomial radicals.</p>
+    <article class="prob" id="p3-1" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-1"> Problem 3.1 &middot; Deriving Ridout for $\sqrt[n]{m}$ from rational $ABC$ (<code>P202e</code>)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P202e.abc_implies_ridout_nth_root</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S6">Flowchart S6</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $m \ge 2$ be non-$n$-th power and consider rational approximations $p/q \approx \sqrt[n]{m}$ ($p,q$ supported largely on bad prime set $S$ with product $R_S$, or tracking $S$-parts). Write down the exact integer triple $(a,b,c) = (p^n, -m q^n, p^n - m q^n)$ when $p^n &gt; m q^n$ (after dividing by $g=\gcd(p^n, m q^n)$) and prove how rational $ABC$ forces $|\sqrt[n]{m} - p/q| \prod_{\ell\in S} |p|_\ell |q|_\ell \ge c\, q^{-2-\varepsilon}$ (#15 for algebraic $n$-th roots).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Bound $|p^n - m q^n| \le C p^{n-1} |p - q\sqrt[n]{m}|$ while $\operatorname{rad}(p^n \cdot m q^n \cdot |p^n - m q^n|) \le m \operatorname{rad}(p)\operatorname{rad}(q)|p^n - m q^n|$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Assuming without loss of generality $p^n &gt; m q^n$ (after dividing any shared divisor $g = \gcd(p^n, m q^n) \le m$ by $\gcd(p,q)=1$), set $a = m q^n/g,\, b = (p^n - m q^n)/g,\, c = p^n/g$ so $a+b=c$. Decomposing $p = p_S p',\, q = q_S q'$ along the $S$-parts gives $\operatorname{rad}(abc) \le m R_S |p'| |q'| \cdot |p^n - m q^n| \asymp H(p,q)^2 \bigl(\prod_{\ell\in S}|p|_\ell |q|_\ell\bigr) q^n |\sqrt[n]{m} - p/q|$. Substituting into $c = p^n/g \le K \operatorname{rad}(abc)^{1+\varepsilon}$ cancels $p^n \asymp q^n$ against $q^n|\sqrt[n]{m}-p/q|$, yielding $|\sqrt[n]{m} - p/q| \prod_{\ell\in S}|p|_\ell |q|_\ell \ge c'\, q^{-2-\varepsilon}$ cleanly in <code>P202e</code>.</p></div></details>
+    </article>
+    <article class="prob" id="p3-2" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-2"> Problem 3.2 &middot; Consecutive polynomial radical $\operatorname{rad}(n(n+1)) \gg n^{1/(1+\varepsilon)}$ (#27)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.polynomial_values_rad_pinpoint</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S7">Flowchart S7</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Take the simplest squarefree quadratic $f(n) = n(n+1) \in \mathbb{Z}[x]$. Apply rational $ABC_\varepsilon$ to $(1, n, n+1)$ to prove $\operatorname{rad}(n(n+1)) \ge c(\varepsilon) n^{\frac{1}{1+\varepsilon}} = c(\varepsilon) n^{1 - \varepsilon'}$ for every $\varepsilon &gt; 0$, matching Coq's <code>abc_implies_poly_values_n_Sn</code> (#27 base family).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>$\gcd(1, n, n+1)=1$ and $\operatorname{rad}(1\cdot n \cdot (n+1)) = \operatorname{rad}(n(n+1))$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>The triple $(a,b,c)=(1,n,n+1)$ is always coprime with $a+b=c$ and $\operatorname{rad}(abc)=\operatorname{rad}(n(n+1))$. Rational $ABC_\varepsilon$ yields $n+1 \le K(\varepsilon)\operatorname{rad}(n(n+1))^{1+\varepsilon}$. Taking $(1+\varepsilon)$-th roots gives $\operatorname{rad}(n(n+1)) \ge K(\varepsilon)^{-1/(1+\varepsilon)} n^{1/(1+\varepsilon)}$, forcing the largest prime factor of $n(n+1)$ and its radical to grow nearly linearly as $n^{1-o(1)}$.</p></div></details>
+    </article>
+    <article class="prob" id="p3-3" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-3"> Problem 3.3 &middot; General Langevin conjecture: $\operatorname{rad}(f(n)) \gg n^{\deg f - 1 - \varepsilon}$ (#27)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.poly_values_general_degree</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S7">Flowchart S7</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>State Coq's full pinpoint <code>polynomial_values_rad_pinpoint</code> (Granville/Langevin theorem under $ABC$): for any polynomial $f\in\mathbb{Z}[x]$ of degree $d \ge 2$ with no repeated roots, explain why $ABC$ predicts $\operatorname{rad}(f(n)) \gg_{f,\varepsilon} n^{d - 1 - \varepsilon}$ and identify the missing analytic input beyond $n(n+1)$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Granville (1998) reduces general $f(n)$ to Belyi maps $\beta: \mathbb{P}^1 \to \mathbb{P}^1$ ramified only above $\{0,1,\infty\}$ so $ABC$ applies to Belyi triples $f_{\mathrm{num}} + g = h$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For $f(x)=\prod_{i=1}^d (x-\alpha_i)$ with distinct roots, $f(n)$ sits inside degree-$d$ binary forms $(u,v)=(n,1)$. Using Belyi covers sending $\{0,1,\infty\}$ into the roots of $f$, Elkies and Granville showed that $ABC$ forces $\operatorname{rad}(F(u,v)) \gg H(u,v)^{d-2-\varepsilon}$ for homogeneous $F$ (i.e. $d-1-\varepsilon$ for inhomogeneous $f(n)$). Coq proves $d=2$ ($n(n+1)$) unconditionally from $ABC$ and formalizes general $\deg f$ via <code>polynomial_values_rad_pinpoint</code>, leaving uniform Belyi construction and unconditional $ABC$ for specialists.</p></div></details>
+    </article>
+    <article class="prob review" id="p3-4" data-part="part-3" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-4"> Problem 3.4 &middot; Looking back: Hall's conjecture ($|x^3 - y^2| \gg x^{1/2-\varepsilon}$) inside $ABC \to \#27$</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.abc_hall_polynomial</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S8">Flowchart S8</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Check how $ABC$ applied to $(y^2, |x^3-y^2|, x^3)$ predicts Hall's inequality $|x^3 - y^2| \ge C(\varepsilon) x^{1/2-\varepsilon}$, confirming the unity of Szpiro (#34), Ridout (#15), and Polynomial Values (#27).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $\operatorname{rad}(x^3 y^2 |x^3-y^2|) \le x\, y\, |x^3-y^2| \approx x^{5/2} |x^3-y^2|$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Whenever $y^2 \approx x^3$ ($|x^3-y^2|=k &lt; x^3$), we have $y \asymp x^{3/2}$, so $\operatorname{rad}(x^3 y^2 |k|) \le x \cdot y \cdot |k| \asymp x^{5/2}|k|$. Applying $ABC_\varepsilon$ to $(y^2, |x^3-y^2|, x^3)$ yields $x^3 \le K (x^{5/2}|k|)^{1+\varepsilon}$, i.e. $|x^3 - y^2| \ge C(\varepsilon) x^{\frac{1}{2} - O(\varepsilon)}$, uniting Szpiro (#34), Ridout (#15), and polynomial radical separation (#27) directly under rational $ABC$.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-4">
+    <div class="part-head">
+      <h2>Part IV. Four-Term Fermat Equation (#21, P202d / P202g / P202n)</h2>
+      <span class="part-count" data-part-count="part-4">0 / 4</span>
+    </div>
+    <p class="part-intro">Analyze the uniform general-type Fermat threshold $n \ge 13$ ($k=3$) proved in <code>P202g_FueterPolya</code> and <code>P202n_FrontierCrossClosures</code>.</p>
+    <article class="prob" id="p4-1" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-1"> Problem 4.1 &middot; Four-Term Fermat equation $x_0^n + x_1^n + x_2^n = x_3^n$ & non-degenerate trivial locus</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P202g.fermat_4term_spec</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S9">Flowchart S9</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Unlike 3-term Fermat ($x^n+y^n=z^n$, no nontrivial solutions for $n\ge 3$), the 4-term equation $x_0^n+x_1^n+x_2^n=x_3^n$ ($k=3$ projective terms summing to the 4th) has trivial lines ($x_0+x_1=0, x_2=x_3$) and even Euler's $(95800)^4 + (217519)^4 + (414560)^4 = (422481)^4$ for $n=4$! Explain why Alpöge #21 restricts to primitive non-degenerate solutions with $n$ sufficiently large (or fixed uniform count $N_{\max}$ for $n \ge 13$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check Elkies (1988) for $n=4$ infinitely many solutions and check why $n \ge 13$ is the Wronskian general-type threshold.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For $n=3$ ($3^3+4^3+5^3=6^3$) and $n=4$ (Elkies' elliptic curves on $x_0^4+x_1^4+x_2^4=x_3^4$), infinitely many non-degenerate solutions exist. Once $n \ge 5$, the projective hypersurface is general type, and once $n \ge (2k-3)(k+1)+1 = 13$ (for $k=3$ independent variables), Brownawell-Masser / Cartan-Vojta $n$-conjecture geometry forbids degenerate linear vanishings and forces a uniform upper bound $N_{\max}$ on non-trivial primitive solutions.</p></div></details>
+    </article>
+    <article class="prob" id="p4-2" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-2"> Problem 4.2 &middot; Brownawell-Masser $n$-conjecture inequality for $k=3$ ($n \ge 13$)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P202g.fermat_4term_uniform_count</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S10">Flowchart S10</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In the $(k+1)$-term $n$-conjecture cylinder bound for coprime $A_0 + \dots + A_k = 0$ with no proper vanishing sub-sum, the Cartan-Vojta Wronskian exponent yields $\max_i |A_i| \le K(\varepsilon)\,\operatorname{rad}(\prod_{i=0}^k A_i)^{(2k-3+\varepsilon)}$. Specializing $A_i = x_i^n$ ($k=3$ for 4-term Fermat), derive the threshold $n \ge (2k-3)(k+1)+1 = 13$ that bounds $\max |x_i|$ uniformly in <code>fermat_4term_uniform_count</code>.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $\operatorname{rad}(x_0^n x_1^n x_2^n x_3^n) = \operatorname{rad}(x_0 x_1 x_2 x_3) \le (\max |x_i|)^{k+1}$ and compare $n$ against $(2k-3)(k+1)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>From $\operatorname{rad}(\prod_{i=0}^k x_i^n) \le (\max_i |x_i|)^{k+1}$, the Cartan-Vojta cylinder inequality $\max |x_i|^n \le K(\varepsilon)\operatorname{rad}^{2k-3+\varepsilon}$ forces $(\max |x_i|)^{n - (2k-3+\varepsilon)(k+1)} \le K(\varepsilon)$. At $k=3$, $(2k-3)(k+1) = 3 \cdot 4 = 12$, so choosing sufficiently small $\varepsilon &lt; 1/4$ makes every integer exponent $n \ge (2k-3)(k+1)+1 = 13$ yield a positive power $n - 12 - 4\varepsilon &gt; 0$ bounding $\max|x_i|$ uniformly — leaving at most $N_{\max}$ primitive solutions!</p></div></details>
+    </article>
+    <article class="prob" id="p4-3" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-3"> Problem 4.3 &middot; Specialization $k=2 \implies ABC$ collapse of the entire $n$-conjecture stack</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P202n.n_conjecture_k2_to_abc</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S10">Flowchart S10</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Verify what happens in Coq's <code>n_conjecture_cylinder</code> when $k=2$ ($A_0+A_1+A_2=0$, i.e. $a+b=c$): compute $(2k-3)(k+1)+1$ at $k=2$, notice $2(2)-3 = 1$, and prove that $k=2$ reproduces rational $ABC$ (#02) and Fermat $n \ge 1\cdot 3 + 1 = 4$ directly!</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Plug $k=2$ into $(2k-3)(k+1)+1$: $(4-3)(3)+1 = 4$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>At $k=2$, $(2k-3)=1$, so the cylinder bound reads $\max|A_i| \le K(\varepsilon)\operatorname{rad}(A_0 A_1 A_2)^{1+\varepsilon}$ — literally Rational $ABC$ (#02)! And the Fermat threshold drops to $1\cdot(2+1)+1 = 4$ (matching Fermat $n\ge 4$!). This embeds Suite 2 ($k=2$) and Suite 5 #21 ($k=3, n\ge 13$) inside a single uniform parametric Coq record in <code>P202g</code> / <code>P202n</code>.</p></div></details>
+    </article>
+    <article class="prob review" id="p4-4" data-part="part-4" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-4"> Problem 4.4 &middot; Looking back: proper subset vanishing & Euler $n=4$ exceptions</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P202g.fermat_nondegenerate_check</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S11">Flowchart S11</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Why must <code>fermat_4term_uniform_count</code> require that no proper subset of $\{x_0^n, x_1^n, x_2^n, -x_3^n\}$ sums to zero? Test what happens to $(1,-1,2,2)$ for $n$ odd vs. $(a,b,-a,-b)$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>If $x_0^n + x_1^n = 0$, then $x_2^n = x_3^n$ holds trivially for infinitely many $(x_0, x_2)$ regardless of $n \ge 13$!</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>If $x_0 = t, x_1 = -t, x_2 = s, x_3 = s$ (with $n$ odd, or any $n$ using signed coefficients), then $x_0^n + x_1^n = 0$ and $x_2^n = x_3^n$, yielding a 1-parameter infinite family $[t:-t:s:s]$ for <em>every</em> $n \ge 1$. Exclusion of vanishing sub-sums is therefore structurally identical to removing the exceptional locus $Z$ in Bombieri-Lang (#06-#08) and hyperplane union in Subspace (#18).</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-5">
+    <div class="part-head">
+      <h2>Part V. Zilber-Pink Heights (#41) -> Zilber-Pink Conjecture (#40)</h2>
+      <span class="part-count" data-part-count="part-5">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove the unlikely-intersections deduction from <code>height_ceiling_usb</code> + Northcott finiteness inside <code>P120d</code> and <code>P120e</code>.</p>
+    <article class="prob" id="p5-1" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-1"> Problem 5.1 &middot; Atypical intersections in Shimura varieties & semiabelian tori</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120d.zilber_pink_atypical_def</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S12">Flowchart S12</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Explain the dimension criterion defining an <em>atypical intersection</em> in Zilber-Pink (#40): if $V \subset X$ is an algebraic subvariety of a mixed Shimura variety $X$ (or torus $\mathbb{G}_m^N$) and $T \subset X$ is a special subvariety with $\dim(V \cap T) &gt; \dim V + \dim T - \dim X$, why is the union $\bigcup_{T\text{ special}} (V \cap T)_{\mathrm{atyp}}$ expected to lie in finitely many maximal atypical special subvarieties of $V$?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compare the special case $\dim V = 1$ (a curve) hitting codimension-$2$ special loci ($\dim(V\cap T)=0 &gt; 1 + (\dim X - 2) - \dim X = -1$).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Transverse generic dimension is $\dim V + \dim T - \dim X$; exceeding it means $V$ and $T$ meet unexpectedly (&ldquo;unlikely intersection&rdquo;). Zilber-Pink (#40) asserts that for any $V\subset X$, the union of all atypical components $V\cap T$ is covered by <em>finitely many</em> maximal atypical subvarieties $W_1,\dots,W_r \subset V$. For $\dim V=1$ inside an abelian/Shimura variety, every intersection with a codimension-$\ge 2$ special locus is atypical, recovering André-Oort and Manin-Mumford as special cases.</p></div></details>
+    </article>
+    <article class="prob" id="p5-2" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-2"> Problem 5.2 &middot; Zilber-Pink Heights (#41) -> Zilber-Pink (#40) via Northcott</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120d.zp_heights_implies_zp</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S13">Flowchart S13</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In Coq's <code>P120d</code>/<code>P120e</code>, assume Zilber-Pink Heights (#41): $\operatorname{DAW}(\texttt{height\_ceiling\_usb})$ bounds the height/complexity $\hat{h}(P) \le B(V)$ (or Faltings/Weil height of minimal field of definition / Galois orbit) of every point/component in maximal atypical intersections. Deduce finite special cover (#40) unconditionally by Northcott + Galois-orbit counting (Pila-Zannier strategy).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Once height $h(T) \le B(V)$ is bounded, only finitely many maximal special varieties $T$ of bounded complexity exist.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Given any height ceiling $\hat{h}(P) \le B(V)$ on atypical loci (#41), Northcott's theorem restricts candidate maximal atypical intersections to a finite height box. Combined with Galois orbit lower bounds $|G_{\mathbb{Q}}\cdot P| \gg \operatorname{disc}(T)^\delta$ vs. O-minimal Pila-Wilkie counting upper bounds $O(H^\varepsilon)$, the complexity of special varieties $T$ meeting $V$ atypically is bounded, leaving finitely many maximal special covers (#40).</p></div></details>
+    </article>
+    <article class="prob" id="p5-3" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-3"> Problem 5.3 &middot; Modular $Y(1)^n$ example: $x + y = 1$ torsion points & Andre-Oort specialization</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120d.zp_modular_example</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S14">Flowchart S14</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Illustrate the classical Manin-Mumford / Zilber-Pink phenomenon on the line $V: x + y = 1$ inside $\mathbb{G}_m^2$: find all roots of unity $(x,y)=(\zeta_a,\zeta_b)$ lying on $x+y=1$ and verify why $\zeta_6$ ($120^\circ$ equilateral triangle) gives the unique conjugate pair of atypical points.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Notice $|x|=|y|=|1-x|=1$ forces $x$ to sit on the intersection of the unit circle $|z|=1$ and shifted unit circle $|z-1|=1$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>If $x$ and $y=1-x$ are both roots of unity, $|x|=1$ and $|1-x|=1$, so $x$ lies equidistant from $0$ and $1$ at radius $1$. Those two circles intersect solely at $x = e^{\pm i\pi/3} = \frac{1 \pm i\sqrt{3}}{2}$ (primitive $6$-th roots of unity!), giving $(e^{i\pi/3}, e^{-i\pi/3})$ and its conjugate — literally a finite special subset covered by two $0$-dimensional torsion points, matching Manin-Mumford / Zilber-Pink (#40).</p></div></details>
+    </article>
+    <article class="prob review" id="p5-4" data-part="part-5" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-4"> Problem 5.4 &middot; Looking back: Habegger-Pila Pila-Zannier vs. <code>AbsoluteShtuka</code> #41 -> #40</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.zp_shtuka_reflection</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S14">Flowchart S14</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Compare the classical Pila-Zannier o-minimal counting strategy (Habegger-Pila) with Coq's <code>AbsoluteShtuka</code> branch for #41 $\to$ #40: what single open height bound prevents unconditionally closing general Shimura Zilber-Pink (#40) over $\overline{\mathbb{Q}}$ today?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Pila-Zannier needs large Galois orbits ($|G_K\cdot P| \gg \Delta^\delta$) AND upper bounds on height of atypical intersections (#41).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Even with Pila-Wilkie counting and Tsimerman's resolution of André-Oort (using Binyamini-Schmidt-Yafaev Galois bounds for $0$-dimensional special points), positive-dimensional atypical intersections in general Shimura varieties lack both universal Galois orbit lower bounds and global atypical height ceilings (#41). Coq isolates that exact missing bound in <code>height_ceiling_usb</code> while verifying the height-to-finiteness arrow #41 $\to$ #40 axiom-free.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-6">
+    <div class="part-head">
+      <h2>Part VI. Schanuel Transcendence Pinpoint & Suite-5 Synthesis</h2>
+      <span class="part-count" data-part-count="part-6">0 / 4</span>
+    </div>
+    <p class="part-intro">Formalize the linear-to-transcendence equivalence <code>schanuel_pinpoint</code> in <code>P120c</code> and audit all Suite-5 frontier links.</p>
+    <article class="prob" id="p6-1" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-1"> Problem 6.1 &middot; Formalizing <code>schanuel_pinpoint</code>: $\mathbb{Q}$-linear independence $\implies \operatorname{trdeg} \ge n$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.schanuel_pinpoint</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S15">Flowchart S15</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>State Schanuel's conjecture inside Coq's <code>schanuel_pinpoint</code>: if $z_1,\dots,z_n \in \mathbb{C}$ are linearly independent over $\mathbb{Q}$, then $\operatorname{trdeg}_{\mathbb{Q}} \mathbb{Q}(z_1,\dots,z_n, e^{z_1},\dots,e^{z_n}) \ge n$. Explain Coq's cylinder equivalence: how linear-independence hypotheses avoid trivial collapse $z_2 = 2z_1 \implies e^{z_2}=(e^{z_1})^2$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check $n=2$ with $z_1=1, z_2=2$: $\mathbb{Q}(1, 2, e, e^2) = \mathbb{Q}(e)$ has transcendence degree $1 &lt; 2$ precisely because $z_1, z_2$ are $\mathbb{Q}$-dependent!</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Without $\mathbb{Q}$-linear independence of $z_1,\dots,z_n$, exponential identities $e^{\sum c_i z_i} = \prod (e^{z_i})^{c_i}$ drop the transcendence degree below $n$. Under $\mathbb{Q}$-linear independence, Euler's exponential homomorphism maps linearly independent generators to multiplicatively independent values, so Schanuel asserts zero hidden algebraic relations among the $2n$ numbers beyond those already dropping rank to $\ge n$. Coq models the linear-vs-algebraic rank condition directly as a dimension-counting cylinder equivalence.</p></div></details>
+    </article>
+    <article class="prob" id="p6-2" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-2"> Problem 6.2 &middot; Testing Schanuel on $(1, i\pi)$: algebraic independence of $e$ and $\pi$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.schanuel_e_pi_indep</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S16">Flowchart S16</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Apply Problem 6.1 to $n=2$ with $z_1 = 1$ and $z_2 = i\pi$. Check that $1$ and $i\pi$ are $\mathbb{Q}$-linearly independent (because $\pi\in\mathbb{R}\setminus\{0\}$ and $i\notin\mathbb{R}$), compute $\mathbb{Q}(1, i\pi, e^1, e^{i\pi}) = \mathbb{Q}(i, \pi, e)$, and prove Schanuel $\implies \pi$ and $e$ are algebraically independent (immediately resolving $\pi+e$ and $\pi e$ irrationality from Part I!).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Recall Euler's identity $e^{i\pi} = -1 \in \mathbb{Q}$ and $[ \mathbb{Q}(i,\pi,e) : \mathbb{Q}(\pi, e) ] \le 2$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Suppose $a\cdot 1 + b\cdot i\pi = 0$ with $a,b\in\mathbb{Q}$; taking imaginary parts gives $b\pi=0 \implies b=0 \implies a=0$. Thus $\mathbb{Q}$-linear independence holds! Meanwhile $e^{z_1}=e$ and $e^{z_2}=e^{i\pi}=-1\in\mathbb{Q}$. Schanuel therefore forces $\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(1, i\pi, e, -1) = \operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(\pi, e) \ge 2$! Since two elements $\pi, e$ generate a field of transcendence degree $\ge 2$, $\pi$ and $e$ have zero nonzero polynomial relations over $\mathbb{Q}$ — proving both $\pi+e$ and $\pi\cdot e$ are transcendental.</p></div></details>
+    </article>
+    <article class="prob" id="p6-3" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-3"> Problem 6.3 &middot; Ax-Schanuel theorem (differential function-field analog vs. complex gap)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.ax_schanuel_contrast</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S17">Flowchart S17</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Explain why Ax proved Schanuel's theorem unconditionally for power series $\mathbb{C}[[t]]$ using Wronskians / derivations (parallel to Mason-Stothers in <code>AbsoluteShtuka</code>), whereas complex constant Schanuel ($z_i \in \mathbb{C}$) lacks a non-trivial differential operator vanishing on $\mathbb{Q}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>For power series $f(t)$, $\frac{d}{dt}(e^{f(t)}) = f'(t)e^{f(t)}$ gives a genuine derivation whose kernel is constants $\mathbb{C}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In differential fields $K[[t]]$, $D(e^f)/e^f = D(f)$ translates algebraic relations into differential Wronskian dependencies resolved linearly (Ax 1971), directly mirroring how <code>DualZ</code> and Shtuka entropy cylinders work in Coq. For complex constants $z_i \in \mathbb{C}$, there is no derivation over $\mathbb{Q}$ sending $e^z$ to $z' e^z$, which is precisely why Ax-Schanuel sits inside Zilber-Pink (#40, Pila-Tsimerman) while constant Schanuel remains open.</p></div></details>
+    </article>
+    <article class="prob review" id="p6-4" data-part="part-6" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-4"> Problem 6.4 &middot; Looking back: master Diophantine-transcendence map of Suite 5</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a / P120e / P202g</span>
+          <a class="tag" href="sbp-dioph-flowchart.html#S18">Flowchart S18</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Audit all seven covered theorems of Suite 5 (#15, #16 SBP, #18, #21, #27, #40, #41, plus Schanuel &amp; irrationalities): trace how Rational $ABC$, Subspace (#18), $n$-conjecture ($k=3$), and atypical Height Ceilings (#41) interlock inside <code>engine/</code>.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Match: #18 $\to$ #15 $\to$ #16; $ABC$ $\to$ #15 ($\sqrt[n]{m}$) &amp; #27 ($n(n+1)$); $n$-conj ($k=3$) $\to$ #21 ($n\ge 13$); #41 $\to$ #40.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Suite 5 proves unconditionally in Coq: Effective Roth for $\sqrt{2}$, Kuttaka $|p_1/q_1-p_2/q_2|\le q_1^{-2}$, $e$ and $\pi+e/\pi e$ disjunctions, and every implication arrow (#18 $\to$ #15 $\to$ #16, $ABC \to$ #15/#27, $k=3$ $n$-conjecture $\to$ #21 at $n \ge 13$, #41 $\to$ #40, and <code>schanuel_pinpoint</code>). Supplying global $\operatorname{DAW}$ witnesses for <code>subspace_usb</code>, <code>abc_rationals_usb</code>, $k=3$ cylinder, and atypical Shimura heights closes the analytic frontier.</p></div></details>
+    </article>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "sbp_dioph_workbook_v1";
+const PARTS = [
+  { id: "part-1", short: "Part I" },
+  { id: "part-2", short: "Part II" },
+  { id: "part-3", short: "Part III" },
+  { id: "part-4", short: "Part IV" },
+  { id: "part-5", short: "Part V" },
+  { id: "part-6", short: "Part VI" }
+];
+
+let solved = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) solved = JSON.parse(raw) || {};
+} catch (_) { solved = {}; }
+
+let currentFilter = "all";
+let hintsOpen = false;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solved)); } catch (_) {}
+}
+
+function updateUI() {
+  const probs = Array.from(document.querySelectorAll(".prob"));
+  let totalDone = 0;
+  const partCounts = new Map(PARTS.map((p) => [p.id, { done: 0, total: 0 }]));
+
+  for (const el of probs) {
+    const id = el.id;
+    const isDone = !!solved[id];
+    const cb = el.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone;
+    el.classList.toggle("solved", isDone);
+    if (isDone) totalDone++;
+    const pc = partCounts.get(el.dataset.part);
+    if (pc) {
+      pc.total++;
+      if (isDone) pc.done++;
+    }
+    const isReview = el.dataset.review === "1";
+    const show =
+      currentFilter === "all" ||
+      (currentFilter === "todo" && !isDone) ||
+      (currentFilter === "done" && isDone) ||
+      (currentFilter === "review" && isReview);
+    el.hidden = !show;
+  }
+
+  const total = probs.length;
+  const pct = total ? Math.round((totalDone / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${totalDone} / ${total} solved`;
+  document.getElementById("prog-pct").textContent = `(${pct}%)`;
+  document.getElementById("prog-bar").style.width = `${pct}%`;
+
+  for (const p of PARTS) {
+    const c = partCounts.get(p.id);
+    const badge = document.querySelector(`[data-part-count="${p.id}"]`);
+    if (badge && c) badge.textContent = `${c.done} / ${c.total}`;
+  }
+
+  document.getElementById("part-pills").innerHTML = PARTS.map((p) => {
+    const c = partCounts.get(p.id);
+    const allOk = c && c.done === c.total;
+    const style = allOk
+      ? "background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600"
+      : "background:var(--page);border-color:var(--hair);color:var(--ink2)";
+    return `<a href="#${p.id}" style="text-decoration:none;border:1px solid;border-radius:999px;padding:1px 8px;${style}">${p.short}: ${c.done}/${c.total}</a>`;
+  }).join("");
+}
+
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest('input[data-prob]');
+  if (!cb) return;
+  solved[cb.dataset.prob] = cb.checked;
+  saveState();
+  updateUI();
+});
+
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+    updateUI();
+  });
+});
+
+document.getElementById("btn-continue").addEventListener("click", () => {
+  const next = Array.from(document.querySelectorAll(".prob")).find((el) => !solved[el.id]);
+  if (next) {
+    if (next.hidden) {
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      updateUI();
+    }
+    next.scrollIntoView({ behavior: "smooth", block: "center" });
+    history.replaceState(null, "", `#${next.id}`);
+  }
+});
+
+document.getElementById("btn-hints").addEventListener("click", () => {
+  hintsOpen = !hintsOpen;
+  document.querySelectorAll("details.hint").forEach((d) => { d.open = hintsOpen; });
+  document.getElementById("btn-hints").textContent = hintsOpen ? "Hide all hints" : "Show all hints";
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  solved = {};
+  saveState();
+  updateUI();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  updateUI();
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

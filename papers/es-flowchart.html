@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdős–Szemerédi Sum–Product Theory — Proof Flowchart</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
+  --band-1: #fdfaf3; --bd-1: #e2cfa6; --fill-1: #fff6e3; --str-1: #b7791f;
+  --band-2: #f4f8fe; --bd-2: #bfd4f2; --fill-2: #e9f2fe; --str-2: #2563eb;
+  --band-3: #f3faf6; --bd-3: #b7e2c7; --fill-3: #e4f7ec; --str-3: #1e733b;
+  --band-4: #fdf5f3; --bd-4: #ecc1b8; --fill-4: #fde8e3; --str-4: #b4432f;
+  --fill-wip: #eef1f5; --str-wip: #64748b;
+  --ok-bg: #daf5e3; --ok-ink: #14532d; --ok-bd: #22c55e;
+  --slate-bg: #ebedf0; --slate-ink: #3f4652; --slate-bd: #cbd2db;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
+    --band-1: #1d1810; --bd-1: #5c4620; --fill-1: #2a2113; --str-1: #eab308;
+    --band-2: #101928; --bd-2: #243b61; --fill-2: #17243a; --str-2: #60a5fa;
+    --band-3: #0f1f17; --bd-3: #225436; --fill-3: #163022; --str-3: #4ade80;
+    --band-4: #231312; --bd-4: #612c27; --fill-4: #341a18; --str-4: #f87171;
+    --fill-wip: #232731; --str-wip: #94a3b8;
+    --ok-bg: #143622; --ok-ink: #86efac; --ok-bd: #22c55e;
+    --slate-bg: #262a33; --slate-ink: #cbd2db; --slate-bd: #4b5362;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--hair); padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.topbar h1 { font-size: 19px; margin: 0; }
+.topbar .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.topbar a:hover { text-decoration: underline; }
+main { padding: 16px 24px 40px; max-width: 1480px; margin: 0 auto; }
+.split { display: grid; grid-template-columns: minmax(480px, 1.55fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; }
+.walk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+button.btn { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 500; }
+button.btn:hover { border-color: var(--accent); color: var(--accent); }
+.sub { color: var(--ink2); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; font-size: 12px; color: var(--ink2); }
+.swatch { display: inline-flex; align-items: center; gap: 5px; }
+.swatch i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid; }
+svg.fc { width: 100%; height: auto; display: block; }
+.fc text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+.fc .band-title { font-size: 13px; font-weight: 700; fill: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+.fc .node { cursor: pointer; }
+.fc .node:focus { outline: none; }
+.fc .node rect { rx: 8; ry: 8; stroke-width: 1.7; transition: stroke-width .12s, filter .12s; }
+.fc .node .nid { font-size: 11px; font-weight: 700; }
+.fc .node .ntitle { font-size: 13px; font-weight: 700; }
+.fc .node .nsub { font-size: 11.5px; fill: var(--ink2); }
+.fc .node.b1 rect { fill: var(--fill-1); stroke: var(--str-1); } .fc .node.b1 .nid { fill: var(--str-1); }
+.fc .node.b2 rect { fill: var(--fill-2); stroke: var(--str-2); } .fc .node.b2 .nid { fill: var(--str-2); }
+.fc .node.b3 rect { fill: var(--fill-3); stroke: var(--str-3); } .fc .node.b3 .nid { fill: var(--str-3); }
+.fc .node.b4 rect { fill: var(--fill-4); stroke: var(--str-4); } .fc .node.b4 .nid { fill: var(--str-4); }
+.fc .node.wip rect { fill: var(--fill-wip); stroke: var(--str-wip); stroke-dasharray: 5 3; } .fc .node.wip .nid { fill: var(--str-wip); }
+.fc .node:hover rect, .fc .node:focus rect { stroke: var(--accent); stroke-width: 2.6; }
+.fc .node.sel rect { stroke: var(--accent); stroke-width: 3.4; filter: drop-shadow(0 0 5px rgba(37,125,224,.32)); }
+.fc .node .done-dot { fill: #16a34a; opacity: 0; }
+.fc .node.solved .done-dot { opacity: 1; }
+.fc .e { fill: none; stroke: var(--str-wip); stroke-width: 1.5; stroke-linejoin: round; transition: opacity .15s; }
+.fc .e.main { stroke: var(--str-3); stroke-width: 1.8; }
+.fc .e.wip { stroke-dasharray: 5 3; }
+.fc.hl .e { opacity: 0.13; }
+.fc.hl .e.on { opacity: 1; stroke-width: 2.4; }
+.fc #ah-slate { fill: var(--str-wip); } .fc #ah-main { fill: var(--str-3); }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin-right: 6px; border: 1px solid; }
+.badge.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
+.badge.slate { background: var(--slate-bg); color: var(--slate-ink); border-color: var(--slate-bd); }
+.tag { display: inline-block; font-size: 12px; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+.eqbox { background: var(--page); border: 1px solid var(--hair); border-radius: 6px; padding: 8px 12px; margin: 10px 0; overflow-x: auto; font-size: 14px; }
+#panel h2 { font-size: 18px; margin: 6px 0; }
+#panel h3 { font-size: 13px; color: var(--ink2); margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .03em; }
+#panel ul { margin: 4px 0; padding-left: 18px; }
+#panel a { color: var(--accent); cursor: pointer; text-decoration: none; }
+#panel a:hover { text-decoration: underline; }
+.sticky-panel { position: sticky; top: 14px; }
+@media (max-width: 980px) { .sticky-panel { position: static; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Erd&odblac;s&ndash;Szemer&eacute;di Sum&ndash;Product Theory &mdash; Proof Flowchart</h1>
+    <div class="sub">Author: KGrama &middot; Statement #19 &middot; Click any node to trace proved dependencies &amp; exact open gap</div>
+  </div>
+  <nav class="links" aria-label="Companion pages">
+    <a href="es-workbook.html">Workbook</a>
+    <a href="erdos-szemeredi.pdf">Paper PDF</a>
+    <a href="erdos-szemeredi.tex">LaTeX source</a>
+    <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ErdosSzemeredi.lean" target="_blank" rel="noopener">Lean Spec (#19)</a>
+    <a href="../index.html">Main Index</a>
+  </nav>
+</header>
+
+<main>
+  <div class="split">
+    <div class="card">
+      <div class="walk">
+        <button type="button" class="btn" id="prev-btn">&larr; Prev node</button>
+        <button type="button" class="btn" id="next-btn">Next node &rarr;</button>
+        <span class="sub" id="node-pos">Node 1 of 14</span>
+        <span class="sub" id="wb-status" style="margin-left:4px"></span>
+        <div class="legend">
+          <span class="swatch"><i style="background:var(--fill-1);border-color:var(--str-1)"></i> Progressions</span>
+          <span class="swatch"><i style="background:var(--fill-2);border-color:var(--str-2)"></i> Incidence</span>
+          <span class="swatch"><i style="background:var(--fill-3);border-color:var(--str-3)"></i> Energy 4/3</span>
+          <span class="swatch"><i style="background:var(--fill-4);border-color:var(--str-4)"></i> Lift &amp; Ruzsa</span>
+          <span class="swatch"><i style="background:var(--fill-wip);border-color:var(--str-wip);border-style:dashed"></i> Open Gap</span>
+        </div>
+      </div>
+
+      <svg class="fc" id="fc" viewBox="0 0 1080 980" role="group" aria-label="Dependency flowchart for Erdos-Szemeredi companion">
+        <defs>
+          <marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z"/></marker>
+          <marker id="ah-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z"/></marker>
+        </defs>
+        <rect x="14" y="14"  width="1052" height="150" rx="10" fill="var(--band-1)" stroke="var(--bd-1)"/>
+        <text class="band-title" x="30" y="36">Band I &middot; Extremal Benchmarks: Arithmetic &amp; Geometric Progressions</text>
+        <rect x="14" y="180" width="1052" height="150" rx="10" fill="var(--band-2)" stroke="var(--bd-2)"/>
+        <text class="band-title" x="30" y="202">Band II &middot; Planar Crossing Inequality &amp; Szemer&eacute;di&ndash;Trotter</text>
+        <rect x="14" y="346" width="1052" height="270" rx="10" fill="var(--band-3)" stroke="var(--bd-3)"/>
+        <text class="band-title" x="30" y="368">Band III &middot; Elekes 5/4 (3-Set Asymmetric) &amp; Solymosi 4/3</text>
+        <rect x="14" y="632" width="1052" height="334" rx="10" fill="var(--band-4)" stroke="var(--bd-4)"/>
+        <text class="band-title" x="30" y="654">Band IV &middot; Ruzsa Lifting, Field Embeddings &amp; Exact Remaining Open Gap</text>
+        <g id="fc-edges"></g>
+        <g id="fc-nodes"></g>
+      </svg>
+      <p class="sub" style="margin:10px 0 0">Green corner dot indicates all linked exercises solved in <a href="es-workbook.html">es-workbook.html</a>.</p>
+    </div>
+    <div class="card sticky-panel" id="panel" aria-live="polite"></div>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = "es_comp_workbook_v1";
+const NODES = [
+  { id:"E1", band:"b1", x:32,  y:56,  w:310, h:78, sec:"Lem. 2.2", title:"Multiplicative Energy CS", sub:"|A*A| * E_x(A) >= |A|^4", eq:"$$|A\\cdot A|\\cdot E_\\times(A) \\ge |A|^4$$", summary:"Cauchy-Schwarz turns high multiplicative energy into small product sets or vice versa.", deps:[], next:["E2","E8"], probs:["p1-1"] },
+  { id:"E2", band:"b1", x:385, y:56,  w:310, h:78, sec:"Prop. 2.3", title:"Interval Multiplication", sub:"{1..N}: E_x <= 2N^2(1+ln N)", eq:"$$|A\\cdot A| \\ge \\frac{N^2}{2(1+\\ln N)}$$", summary:"Elementary coprime factoring gives nearly quadratic products for arithmetic intervals without prime number theory.", deps:["E1"], next:["E13"], probs:["p1-2"] },
+  { id:"E3", band:"b1", x:738, y:56,  w:310, h:78, sec:"Thm. 2.4", title:"Geometric Dichotomy", sub:"ar^k: |A*A|=2N-1, |A+A|=N(N+1)/2", eq:"$$|\\Pi_h A|=h(N-1)+1,\\quad |\\Sigma_h A|=\\binom{N+h-1}{h}$$", summary:"Base-r uniqueness proves quadratic 2-fold and degree-h multi-fold addition unconditionally on geometric progressions.", deps:[], next:["E12","E13"], probs:["p1-3","p1-4"] },
+
+  { id:"E4", band:"b2", x:32,  y:222, w:310, h:78, sec:"Lem. 3.1", title:"Euler Planar Bound", sub:"cr(G) >= e - 3v + 6", eq:"$$e \\le 3v-6 \\implies \\operatorname{cr}(G) \\ge e - 3v + 6$$", summary:"Deleting one edge per crossing reduces any drawing to a simple planar subgraph.", deps:[], next:["E5"], probs:["p2-1"] },
+  { id:"E5", band:"b2", x:385, y:222, w:310, h:78, sec:"Thm. 3.2", title:"Crossing Number Ineq.", sub:"e >= 4v => cr(G) >= e^3/(64v^2)", eq:"$$\\operatorname{cr}(G) \\ge \\frac{e^3}{64v^2}$$", summary:"Random vertex retention with probability p = 4v/e boosts Euler's linear inequality to cubic crossing growth.", deps:["E4"], next:["E6"], probs:["p2-2"] },
+  { id:"E6", band:"b2", x:738, y:222, w:310, h:78, sec:"Thm. 3.3", title:"Szemeredi-Trotter", sub:"I(P,L) <= 4(|P||L|)^{2/3} + 4|P| + |L|", eq:"$$I(P,L) \\le 4\\,|P|^{2/3}|L|^{2/3} + 4|P| + |L|$$", summary:"Szekely's consecutive-point graph makes crossings at most |L|^2/2; grid examples show 2/3 is sharp.", deps:["E5"], next:["E7"], probs:["p2-3","p2-4"] },
+
+  { id:"E7", band:"b3", x:60,  y:388, w:430, h:86, sec:"Thm. 4.1", title:"Asymmetric 3-Set Elekes Bound", sub:"B*(A*C) points & c(s-x) lines => |A+B||A*C| >= N^{5/2}/128", eq:"$$\\max(|A+B|,|A\\cdot C|) \\ge \\frac{1}{8\\sqrt{2}}N^{5/4}$$", summary:"Directly addresses Alpoege's ThreeSets sets (A, B, C) over R\\{0}, reaching exponent 5/4 in one stroke.", deps:["E6"], next:["E11","E13"], probs:["p3-1","p3-2"] },
+  { id:"E8", band:"b3", x:560, y:388, w:460, h:86, sec:"Thm. 5.1", title:"Ray-Slope Dyadic Bucketing", sub:"E_x(A) = sum |L_s|^2; bucketing 2^j <= |L_s| < 2^{j+1}", eq:"$$4k\\,2^{2j} > \\sum_{s\\in S_j}|L_s|^2 \\ge \\frac{E_\\times(A)}{\\lfloor\\log_2 N\\rfloor+1}$$", summary:"Organizes product quadruples into ratio rays s in A/A and pigeonholes onto a single dyadic multiplicity band.", deps:["E1"], next:["E9"], probs:["p3-3"] },
+  { id:"E9", band:"b3", x:310, y:506, w:460, h:88, sec:"Thm. 5.1", title:"Solymosi Open-Sector 4/3 Bound", sub:"Disjoint open sectors (s_i, s_{i+1}) in R_{>0}^2", eq:"$$|A+A|^2\\cdot |A\\cdot A| \\ge \\frac{N^4}{8(\\lfloor\\log_2 N\\rfloor+1)}$$", summary:"Linear independence + strict angular separation between adjacent rays push exponent to 4/3 - o(1) on R_{>0}.", deps:["E8"], next:["E11","E13","E14"], probs:["p3-4"] },
+
+  { id:"E10", band:"b4", x:32,  y:678, w:310, h:82, sec:"Lem. 6.1", title:"Ruzsa Triangle Inequality", sub:"|U||V-W| <= |U-V||U-W| in any abelian group", eq:"$$|A||A-A|\\le |A+A|^2,\\quad |A||A/A|\\le |A\\cdot A|^2$$", summary:"Elementary difference-set control connecting sums to differences and products to ratios.", deps:[], next:["E12","E13"], probs:["p4-1"] },
+  { id:"E11", band:"b4", x:385, y:678, w:310, h:82, sec:"Prop. 6.2(a)", title:"Number-Field Embeddings", sub:"sigma: F -> C preserves |Sigma_h A|, |Pi_h A|", eq:"$$|A^+\\text{ or }-A^-| \\ge \\frac{1}{2}|A| \\text{ for real }\\sigma$$", summary:"Transfers any finite number-field configuration into C (or into R_{>0} whenever F has a real place).", deps:["E7","E9"], next:["E12","E14"], probs:["p4-2"] },
+  { id:"E12", band:"b4", x:738, y:678, w:310, h:82, sec:"Prop. 6.2(b)", title:"h-Fold Monotonicity", sub:"|Sigma_h A| >= |A+A|, |Pi_h A| >= |A*A|", eq:"$$x \\mapsto x+(h-2)a_0 \\text{ injective}$$", summary:"Shows 2-set lower bounds carry directly to h-fold sets, though only at exponent 4/3 rather than h - eps.", deps:["E3","E10","E11"], next:["E14"], probs:["p4-3"] },
+
+  { id:"E13", band:"wip", x:60,  y:826, w:450, h:104, sec:"Sec. 7 Gap I", title:"ThreeSets Barrier: 4/3 -> 2 - eps", sub:"Sharpness at 2/3 & complex sector loss", eq:"$$4/3 + o(1) \\quad\\longrightarrow\\quad 2 - \\frac{1}{n+1}$$", summary:"OPEN FOR SPECIALISTS: Closing ThreeSets requires pushing beyond Szemeredi-Trotter sharpness (Prob 2.4) and extending beyond real ordered sectors to complex/asymmetric C.", deps:["E2","E3","E7","E9","E10"], next:[], probs:["p4-4"] },
+  { id:"E14", band:"wip", x:560, y:826, w:460, h:104, sec:"Sec. 7 Gap II", title:"ManyTerms Barrier: 4/3 -> h - eps", sub:"Bourgain-Chang higher-energy growth needed", eq:"$$\\max(|\\Sigma_h A|,|\\Pi_h A|) \\gg_{h,d,\\varepsilon} |A|^{h-\\varepsilon}$$", summary:"OPEN FOR SPECIALISTS: Monotonicity only lifts 2-fold 4/3 bounds; reaching h - eps in number fields requires genuine multi-fold additive/multiplicative energy structure.", deps:["E9","E11","E12"], next:[], probs:["p4-4"] }
+];
+const BAND_LABEL = { b1:"I · Progressions", b2:"II · Incidence", b3:"III · Energy 4/3", b4:"IV · Lift & Ruzsa", wip:"Open Specialist Gap" };
+const byId = new Map(NODES.map((n) => [n.id, n]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+let solved = {};
+try { solved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) {}
+function isNodeSolved(n) { return n.probs.length > 0 && n.probs.every((p) => !!solved[p]); }
+function buildSvg() {
+  const eG = document.getElementById("fc-edges"), nG = document.getElementById("fc-nodes"), ns = "http://www.w3.org/2000/svg";
+  const paths = [];
+  for (const u of NODES) for (const vid of u.next) {
+    const v = byId.get(vid); if (!v) continue;
+    const x1 = u.x + u.w/2, y1 = u.y + u.h, x2 = v.x + v.w/2, y2 = v.y, my = (y1+y2)/2;
+    const isWip = u.band === "wip" || v.band === "wip";
+    const isMain = !isWip && u.band === "b3";
+    const cls = "e" + (isMain ? " main" : "") + (isWip ? " wip" : "");
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("class", cls);
+    p.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+    p.setAttribute("data-u", u.id); p.setAttribute("data-v", v.id);
+    p.setAttribute("marker-end", isMain ? "url(#ah-main)" : "url(#ah-slate)");
+    paths.push(p);
+  }
+  paths.forEach((p) => eG.appendChild(p));
+  for (const n of NODES) {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", `node ${n.band}` + (isNodeSolved(n) ? " solved" : ""));
+    g.setAttribute("data-node", n.id); g.setAttribute("tabindex", "0");
+    const r = document.createElementNS(ns, "rect"); r.setAttribute("x", n.x); r.setAttribute("y", n.y); r.setAttribute("width", n.w); r.setAttribute("height", n.h); g.appendChild(r);
+    const dot = document.createElementNS(ns, "circle"); dot.setAttribute("class","done-dot"); dot.setAttribute("cx", n.x+n.w-12); dot.setAttribute("cy", n.y+12); dot.setAttribute("r","4.5"); g.appendChild(dot);
+    const mk = (cls, x, y, txt) => { const t = document.createElementNS(ns, "text"); t.setAttribute("class", cls); t.setAttribute("x", x); t.setAttribute("y", y); t.textContent = txt; return t; };
+    g.appendChild(mk("nid", n.x+12, n.y+18, `${n.id} · ${n.sec}`));
+    g.appendChild(mk("ntitle", n.x+12, n.y+38, n.title));
+    g.appendChild(mk("nsub", n.x+12, n.y+58, n.sub));
+    nG.appendChild(g);
+  }
+}
+function highlight(id) {
+  const svg = document.getElementById("fc"); svg.classList.add("hl");
+  svg.querySelectorAll(".e").forEach((el) => el.classList.toggle("on", el.dataset.u === id || el.dataset.v === id));
+}
+let currentId = "E1";
+function selectNode(id, updateUrl = true) {
+  const n = byId.get(id) || NODES[0]; currentId = n.id;
+  document.querySelectorAll(".fc .node").forEach((el) => el.classList.toggle("sel", el.dataset.node === n.id));
+  highlight(n.id);
+  document.getElementById("node-pos").textContent = `Node ${NODES.indexOf(n)+1} of ${NODES.length}`;
+  const linkNode = (nid) => { const m = byId.get(nid); return m ? `<li><a data-jump="${m.id}"><strong>${m.id}</strong> &middot; ${esc(m.title)}</a> <span class="sub">(${esc(m.sec)})</span></li>` : esc(nid); };
+  const sc = n.probs.filter((p) => !!solved[p]).length;
+  let badge = `<span class="badge slate">${esc(BAND_LABEL[n.band])}</span>`;
+  badge += `<span class="badge ${sc === n.probs.length ? "ok" : "slate"}">${sc}/${n.probs.length} workbook solved</span>`;
+  let h = `<div style="margin-bottom:6px">${badge}<span class="tag">${esc(n.sec)}</span></div><h2>${esc(n.id)}: ${esc(n.title)}</h2><div class="eqbox">${esc(n.eq)}</div><p>${esc(n.summary)}</p>`;
+  if (n.probs.length) {
+    h += `<h3>Workbook Exercises</h3><ul>` + n.probs.map((p) => `<li><a href="es-workbook.html#${esc(p)}">Problem ${esc(p.slice(1).replace("-","."))}</a><span class="sub">${solved[p]?" (solved)":""}</span></li>`).join("") + `</ul>`;
+  }
+  if (n.deps.length) h += `<h3>Rests on</h3><ul>${n.deps.map(linkNode).join("")}</ul>`;
+  if (n.next.length) h += `<h3>Feeds into</h3><ul>${n.next.map(linkNode).join("")}</ul>`;
+  const panel = document.getElementById("panel"); panel.innerHTML = h;
+  if (window.renderMathInElement) renderMathInElement(panel, { delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false });
+  if (updateUrl) try { history.replaceState(null, "", `#${n.id}`); } catch (_) {}
+}
+buildSvg();
+const allP = Array.from(new Set(NODES.flatMap((n) => n.probs)));
+document.getElementById("wb-status").textContent = `(Workbook: ${allP.filter((p)=>!!solved[p]).length}/${allP.length} solved)`;
+document.addEventListener("click", (e) => {
+  const nEl = e.target.closest("[data-node]"); if (nEl) { selectNode(nEl.dataset.node); return; }
+  const jEl = e.target.closest("[data-jump]"); if (jEl) { selectNode(jEl.dataset.jump); }
+});
+document.getElementById("fc").addEventListener("mouseover", (e) => { const nEl = e.target.closest("[data-node]"); if (nEl) highlight(nEl.dataset.node); });
+document.getElementById("fc").addEventListener("mouseleave", () => highlight(currentId));
+document.getElementById("prev-btn").addEventListener("click", () => selectNode(NODES[(NODES.findIndex((n)=>n.id===currentId)-1+NODES.length)%NODES.length].id));
+document.getElementById("next-btn").addEventListener("click", () => selectNode(NODES[(NODES.findIndex((n)=>n.id===currentId)+1)%NODES.length].id));
+window.addEventListener("DOMContentLoaded", () => { const h = location.hash.slice(1); selectNode(byId.has(h) ? h : "E1", false); });
+</script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBP Elliptic Curves, Serre Uniformity, Shafarevich &amp; Class Groups &middot; 5-Band Dependency Flowchart</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f8fafc; --page:#ffffff; --ink:#0f172a; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --accent:#0f766e; --accent-bg:#f0fdfa; --accent-bd:#99f6e4;
+    --band-1:#f0fdfa; --bd-1:#99f6e4;
+    --band-2:#eff6ff; --bd-2:#bfdbfe;
+    --band-3:#fefce8; --bd-3:#fde68a;
+    --band-4:#f5f3ff; --bd-4:#ddd6fe;
+    --band-5:#ecfdf5; --bd-5:#a7f3d0;
+    --ok-bg:#dcfce7; --ok-ink:#166534; --ok-bd:#86efac;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px;line-height:1.55}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{background:var(--page);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .topbar-in{max-width:1360px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .crumb{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;text-decoration:none}
+  .pill:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .pill.pri{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+  main{max-width:1360px;margin:0 auto;padding:20px 20px 48px}
+  .head{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:16px;border-top:3px solid #0d9488;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h1{margin:0 0 4px;font-size:21px}
+  .sub{font-size:13px;color:var(--muted);margin:0}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+  @media(max-width:1040px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .sticky-panel{position:sticky;top:64px}
+  .fc{width:100%;height:auto;display:block}
+  .band-title{font-size:12.5px;font-weight:700;fill:#334155;letter-spacing:.02em}
+  .fc .e{fill:none;stroke:#94a3b8;stroke-width:1.45;opacity:.62;transition:opacity .15s,stroke-width .15s}
+  .fc .e.main{stroke:#0d9488;stroke-width:1.85;opacity:.8}
+  .fc.hl .e{opacity:.14}
+  .fc.hl .e.on{opacity:1;stroke:#0f766e;stroke-width:2.35}
+  .fc .node{cursor:pointer}
+  .fc .node rect{rx:9;ry:9;fill:#ffffff;stroke:#cbd5e1;stroke-width:1.4;transition:stroke .15s,stroke-width .15s,filter .15s}
+  .fc .node.b1 rect{stroke:#14b8a6}
+  .fc .node.b2 rect{stroke:#3b82f6}
+  .fc .node.b3 rect{stroke:#d97706}
+  .fc .node.b4 rect{stroke:#7c3aed}
+  .fc .node.b5 rect{stroke:#059669}
+  .fc .node.sel rect{stroke:#0f172a;stroke-width:2.5;filter:drop-shadow(0 2px 6px rgba(15,23,42,.15))}
+  .fc .node .nid{font-size:11px;font-weight:700;fill:#0f766e}
+  .fc .node .ntitle{font-size:12.5px;font-weight:700;fill:#0f172a}
+  .fc .node .nsub{font-size:11px;fill:#475569}
+  .fc .node .done-dot{fill:#cbd5e1}
+  .fc .node.solved .done-dot{fill:#16a34a}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;margin-right:6px;margin-bottom:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink2)}
+  .badge.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink)}
+  .badge.teal{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .eqbox{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;overflow-x:auto;font-size:13.5px}
+  .sticky-panel h2{margin:6px 0;font-size:17px;line-height:1.3}
+  .sticky-panel h3{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  .sticky-panel ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+  .sticky-panel li{margin:3px 0}
+  .sticky-panel a[data-jump]{cursor:pointer;font-weight:500}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="crumb">
+      <a href="../index.html">GRH &amp; Alp&ouml;ge-41 Map</a>
+      <span>/</span>
+      <a href="sbp-ec-workbook.html">Workbook (24 ex.)</a>
+      <span>/</span>
+      <strong>Flowchart</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span id="wb-status" style="font-size:12.5px;color:var(--muted)"></span>
+      <button class="pill" id="prev-btn" type="button">&larr; Prev Node</button>
+      <span id="node-pos" style="font-size:12.5px;color:var(--muted)">Node 1 of 18</span>
+      <button class="pill" id="next-btn" type="button">Next Node &rarr;</button>
+      <a class="pill pri" href="sbp-elliptic-serre-class.pdf">PDF (4 pp.)</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="head">
+    <div>
+      <h1>SBP Elliptic Curves, Serre Uniformity, Shafarevich &amp; Class Groups &middot; 5-Band SBP Theorem DAG</h1>
+      <p class="sub">From EllipticCurveR j-invariance and E_11 to Selmer torsion (#35), Serre GL_2(F_p) surjectivity (#28), ABC-&gt;Shafarevich (#17), Lang-Silverman (#24-#25), and Brauer-Siegel (#09).</p>
+    </div>
+    <div style="font-size:12px;color:var(--muted)">Author: KGrama &middot; Pure-math Coq kernel <code>engine/</code></div>
+  </div>
+
+  <div class="layout">
+    <div class="card">
+      <svg class="fc" id="fc" viewBox="0 0 1080 956" role="img" aria-label="Theorem dependency DAG">
+        <defs>
+          <marker id="ah-slate" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#94a3b8"/></marker>
+          <marker id="ah-main" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0d9488"/></marker>
+        </defs>
+        <rect x="14" y="14" width="1052" height="134" rx="10" fill="var(--band-1)" stroke="var(--bd-1)"/>
+        <text class="band-title" x="30" y="37">Band I · EllipticCurveR j-Invariance, ECPoint Heights &amp; E_11 Discriminant</text>
+        <rect x="14" y="162" width="1052" height="134" rx="10" fill="var(--band-2)" stroke="var(--bd-2)"/>
+        <text class="band-title" x="30" y="185">Band II · Rational ABC -&gt; Effective Shafarevich g=1 (#17, P111 / P201c)</text>
+        <rect x="14" y="310" width="1052" height="232" rx="10" fill="var(--band-3)" stroke="var(--bd-3)"/>
+        <text class="band-title" x="30" y="333">Band III · Selmer-Cylinder Torsion (#35) &amp; Serre Uniformity (#28, P115a)</text>
+        <rect x="14" y="556" width="1052" height="232" rx="10" fill="var(--band-4)" stroke="var(--bd-4)"/>
+        <text class="band-title" x="30" y="579">Band IV · Height (#24), Lang-Silverman (#25) &amp; Class Groups (#09)</text>
+        <rect x="14" y="802" width="1052" height="134" rx="10" fill="var(--band-5)" stroke="var(--bd-5)"/>
+        <text class="band-title" x="30" y="825">Band V · Suite-3 Arithmetic Frontier Synthesis</text>
+        <g id="fc-edges"></g>
+        <g id="fc-nodes"></g>
+      </svg>
+      <p class="sub" style="margin:10px 0 0">Click any node or use arrow keys to inspect exact Coq equations, prerequisites, consequences, and linked exercises in <a href="sbp-ec-workbook.html">sbp-ec-workbook.html</a>. Green corner dots track solved workbook problems via local browser storage.</p>
+    </div>
+
+    <div class="card sticky-panel" id="panel" aria-live="polite"></div>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = "sbp_ec_workbook_v1";
+const WB_FILE = "sbp-ec-workbook.html";
+const BAND_LABEL = {"b1": "Band I \u00b7 Weierstrass", "b2": "Band II \u00b7 Shafarevich", "b3": "Band III \u00b7 Torsion & Serre", "b4": "Band IV \u00b7 Heights & Class Groups", "b5": "Band V \u00b7 Closure"};
+const NODES = [
+  {
+    "id": "S1",
+    "sec": "P120f.EllipticCurveR",
+    "title": "Weierstrass Rebase & Height >= 0",
+    "sub": "(u^4 A, u^6 B) leaves j fixed; canonical h_hat >= 0",
+    "eq": "$$j(u^4 A, u^6 B) = j(A,B),\\qquad \\hat{h}([m]P)=m^2\\hat{h}(P)\\ge 0$$",
+    "summary": "Establishes scale invariance of the Weierstrass cylinder and Tate canonical height positivity.",
+    "deps": [],
+    "next": [
+      "S2",
+      "S12"
+    ],
+    "probs": [
+      "p1-1",
+      "p1-2"
+    ],
+    "band": "b1",
+    "x": 30,
+    "y": 52,
+    "w": 492,
+    "h": 80
+  },
+  {
+    "id": "S2",
+    "sec": "P120f.E11",
+    "title": "E_11 Core 31 & Nodal Chart Flip",
+    "sub": "Delta = -496; kuttaka_rebase compactifies j -> infinity",
+    "eq": "$$\\Delta(1,1) = -496,\\qquad j(1,1) = \\frac{6912}{31}$$",
+    "summary": "Verifies concrete discriminant and multiplicative reduction on E_11 plus moduli compactification.",
+    "deps": [
+      "S1"
+    ],
+    "next": [
+      "S3"
+    ],
+    "probs": [
+      "p1-3",
+      "p1-4"
+    ],
+    "band": "b1",
+    "x": 558,
+    "y": 52,
+    "w": 492,
+    "h": 80
+  },
+  {
+    "id": "S3",
+    "sec": "P111.shaf",
+    "title": "Bad-Prime Radical Ceiling R_0",
+    "sub": "rad(Delta/16) | 6 R_0 outside good primes",
+    "eq": "$$\\operatorname{rad}(\\Delta_E/16) \\le 6 \\prod_{p\\in S} p = 6 R_0$$",
+    "summary": "Packages bad reduction outside S into a finite squarefree radical parameter R_0.",
+    "deps": [
+      "S2"
+    ],
+    "next": [
+      "S4"
+    ],
+    "probs": [
+      "p2-1"
+    ],
+    "band": "b2",
+    "x": 30,
+    "y": 200,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S4",
+    "sec": "P111 / P201c",
+    "title": "ABC -> |A|, |B| <= K(6R_0)^2 (#17)",
+    "sub": "Frey triple (4A^3, 27B^2, Delta/16) + finite box search",
+    "eq": "$$ABC \\implies |A|, |B| \\le K(6R_0)^2 \\implies |\\mathcal{E}(S)| < \\infty$$",
+    "summary": "Proves finiteness and explicit search bounds for genus-1 curves with good reduction outside S.",
+    "deps": [
+      "S3"
+    ],
+    "next": [
+      "S5",
+      "S18"
+    ],
+    "probs": [
+      "p2-2",
+      "p2-3"
+    ],
+    "band": "b2",
+    "x": 376,
+    "y": 200,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S5",
+    "sec": "P111 / P115b",
+    "title": "g=1 Weierstrass vs. g>=2 Moduli (#29)",
+    "sub": "Why g>=2 passes from (A,B) boxes to Shtuka/Arakelov",
+    "eq": "$$g=1: (A,B)\\text{ box} \\quad vs.\\quad g\\ge 2: h_F(C) \\text{ on } \\mathcal{M}_g$$",
+    "summary": "Links genus-1 Shafarevich (#17) conceptually to higher-genus Shafarevich (#29) in Suite 4.",
+    "deps": [
+      "S4"
+    ],
+    "next": [
+      "S18"
+    ],
+    "probs": [
+      "p2-4"
+    ],
+    "band": "b2",
+    "x": 722,
+    "y": 200,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S6",
+    "sec": "P120f.torsion",
+    "title": "Selmer-Cylinder Box m_sel^r",
+    "sub": "Unconditional DAW(torsion_usb m_sel r) in Coq",
+    "eq": "$$|E(K)_{\\mathrm{tors}}| \\le m_{\\mathrm{sel}}^r \\iff \\operatorname{DAW}(\\texttt{torsion\\_usb}\\,m_{\\mathrm{sel}}\\,r)$$",
+    "summary": "Bounds torsion cardinality unconditionally whenever a finite Selmer rank cap r is given.",
+    "deps": [],
+    "next": [
+      "S7",
+      "S8"
+    ],
+    "probs": [
+      "p3-1"
+    ],
+    "band": "b3",
+    "x": 30,
+    "y": 348,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S7",
+    "sec": "P120d / P00V",
+    "title": "Uniform Torsion (#35) & Lutz-Nagell",
+    "sub": "B(d) pinpoint + E_11 trivial torsion verification",
+    "eq": "$$\\forall [K:\\mathbb{Q}]\\le d,\\; |E(K)_{\\mathrm{tors}}| \\le B(d);\\quad |E_{11}(\\mathbb{Q})_{\\mathrm{tors}}|=1$$",
+    "summary": "Extracts uniform torsion closure from DAW and verifies triviality on E_11 via Lutz-Nagell.",
+    "deps": [
+      "S6"
+    ],
+    "next": [
+      "S8",
+      "S18"
+    ],
+    "probs": [
+      "p3-2",
+      "p3-3"
+    ],
+    "band": "b3",
+    "x": 376,
+    "y": 348,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S8",
+    "sec": "P115a / P120d",
+    "title": "Isogeny-Torsion Coupling (#28 -> #35)",
+    "sub": "Order-p point puts im(rho_bar) in Borel subgroup",
+    "eq": "$$E(K)[p]\\neq 0 \\implies \\operatorname{im}\\bar{\\rho}_{E,p} \\subset B(\\mathbb{F}_p)$$",
+    "summary": "Connects prime-order rational torsion caps directly to Serre Galois image exclusion.",
+    "deps": [
+      "S6",
+      "S7"
+    ],
+    "next": [
+      "S10"
+    ],
+    "probs": [
+      "p3-4"
+    ],
+    "band": "b3",
+    "x": 722,
+    "y": 348,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S9",
+    "sec": "P115a.serre",
+    "title": "Serre Uniformity Pinpoint (#28)",
+    "sub": "exists P_0, all non-CM E/Q, p > P_0 => surj GL_2(F_p)",
+    "eq": "$$\\exists P_0,\\; \\forall E \\text{ non-CM},\\; \\forall p > P_0,\\; \\bar{\\rho}_{E,p}(G_{\\mathbb{Q}}) = \\mathrm{GL}_2(\\mathbb{F}_p)$$",
+    "summary": "Formalizes the exact curve-independent Galois surjectivity frontier P_0 = 37.",
+    "deps": [],
+    "next": [
+      "S10",
+      "S11"
+    ],
+    "probs": [
+      "p4-1"
+    ],
+    "band": "b3",
+    "x": 30,
+    "y": 446,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S10",
+    "sec": "P115a.dickson",
+    "title": "Dickson Subgroups & CM Exclusion",
+    "sub": "Borel, split/non-split Cartan normalizers vs CM torus",
+    "eq": "$$\\text{CM}: |\\operatorname{im}\\bar{\\rho}_{E,p}| \\le 2(p^2-1) \\ll p^4$$",
+    "summary": "Classifies maximal proper GL_2(F_p) containers and proves why CM curves require exclusion.",
+    "deps": [
+      "S8",
+      "S9"
+    ],
+    "next": [
+      "S11"
+    ],
+    "probs": [
+      "p4-2",
+      "p4-3"
+    ],
+    "band": "b3",
+    "x": 376,
+    "y": 446,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S11",
+    "sec": "P115a.frontier",
+    "title": "Non-Split Cartan Curves X_ns^+(p)",
+    "sub": "Lone open frontier beyond Borel/split Cartan",
+    "eq": "$$X_{\\mathrm{ns}}^+(p)(\\mathbb{Q}) \\setminus \\text{CM} = \\emptyset \\quad (p > 37)$$",
+    "summary": "Isolates rational points on high-genus non-split Cartan modular curves as #28's core gap.",
+    "deps": [
+      "S9",
+      "S10"
+    ],
+    "next": [
+      "S18"
+    ],
+    "probs": [
+      "p4-4"
+    ],
+    "band": "b3",
+    "x": 722,
+    "y": 446,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S12",
+    "sec": "P115a.poly",
+    "title": "Lang-Silverman 3-Half-Space Polyhedron",
+    "sub": "h_hat(P) >= c max(h(j), ln|Delta|) - c_2",
+    "eq": "$$c\\, h(j)\\le \\hat{h}(P)+c_2,\\quad c\\ln|\\Delta|\\le \\hat{h}(P)+c_2,\\quad c>0$$",
+    "summary": "Decomposes lower height bounds identically into three linear DAW half-spaces.",
+    "deps": [
+      "S1"
+    ],
+    "next": [
+      "S13"
+    ],
+    "probs": [
+      "p5-1"
+    ],
+    "band": "b4",
+    "x": 30,
+    "y": 594,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S13",
+    "sec": "P115a / P120d",
+    "title": "Height (#24) & Lang-Silverman (#25) DAW",
+    "sub": "h(j) vs ln|Delta_E| minimal comparison & usb closure",
+    "eq": "$$\\operatorname{DAW}(\\texttt{lang\\_silverman\\_usb}) \\implies \\#24 \\land \\#25$$",
+    "summary": "Separates j-height (#24) from discriminant height (#25) and closes both from one DAW.",
+    "deps": [
+      "S12"
+    ],
+    "next": [
+      "S14"
+    ],
+    "probs": [
+      "p5-2",
+      "p5-3"
+    ],
+    "band": "b4",
+    "x": 376,
+    "y": 594,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S14",
+    "sec": "P115a.hindry",
+    "title": "Szpiro -> Neron Local Height Bridge",
+    "sub": "Hindry-Silverman cancellation of bad-fiber terms",
+    "eq": "$$\\sigma_E = \\frac{\\ln|\\Delta_E|}{\\ln N_E} \\le 6+\\varepsilon \\implies \\hat{h}(P) \\ge c\\ln|\\Delta_E| - c_2$$",
+    "summary": "Connects Suite 2's Szpiro inequality dynamically to Suite 3's non-torsion height bounds.",
+    "deps": [
+      "S13"
+    ],
+    "next": [
+      "S18"
+    ],
+    "probs": [
+      "p5-4"
+    ],
+    "band": "b4",
+    "x": 722,
+    "y": 594,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S15",
+    "sec": "P120c.bs",
+    "title": "Brauer-Siegel Linear Polyhedron (#09)",
+    "sub": "ln(h_K R_K) vs (1/2 +- eps) ln|D_K|",
+    "eq": "$$\\left(\\tfrac{1}{2}-\\varepsilon\\right)\\ln|D_K|-c' \\le \\ln(h_K R_K) \\le \\left(\\tfrac{1}{2}+\\varepsilon\\right)\\ln|D_K|+c$$",
+    "summary": "Encodes asymptotic Brauer-Siegel growth inside P120c's logarithmic cylinder.",
+    "deps": [],
+    "next": [
+      "S16"
+    ],
+    "probs": [
+      "p6-1"
+    ],
+    "band": "b4",
+    "x": 30,
+    "y": 692,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S16",
+    "sec": "P120f.box",
+    "title": "Unconditional Box vs. Siegel Zero Gap",
+    "sub": "Upper class-number box Qed; lower depends on zeta_K(s)",
+    "eq": "$$\\operatorname{Res}_{s=1}\\zeta_K(s) = c_K \\frac{h_K R_K}{\\sqrt{|D_K|}} \\gg |D_K|^{-\\varepsilon}\\; (?)$$",
+    "summary": "Contrast effective convexity upper boxes with the open lower Siegel-zero obstruction.",
+    "deps": [
+      "S15"
+    ],
+    "next": [
+      "S17"
+    ],
+    "probs": [
+      "p6-2"
+    ],
+    "band": "b4",
+    "x": 376,
+    "y": 692,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S17",
+    "sec": "P120c.reg",
+    "title": "Class Number h_K vs. Regulator R_K Split",
+    "sub": "Imaginary R_K=1 vs real-field regulator absorption",
+    "eq": "$$h_K = \\frac{h_K R_K}{R_K},\\qquad r_1+r_2 \\ge 2 \\implies R_K \\text{ competes with } h_K$$",
+    "summary": "Explains why effective regulator bounds separate real quadratic class-number problems from #09.",
+    "deps": [
+      "S16"
+    ],
+    "next": [
+      "S18"
+    ],
+    "probs": [
+      "p6-3"
+    ],
+    "band": "b4",
+    "x": 722,
+    "y": 692,
+    "w": 326,
+    "h": 80
+  },
+  {
+    "id": "S18",
+    "sec": "P120d / P120f",
+    "title": "Suite-3 Cross-Track Master Closure",
+    "sub": "All 6 statements (#09, #17, #24, #25, #28, #35) mapped",
+    "eq": "$$\\{\\#02 \\to \\#17, \\#34 \\to \\#24/25\\},\\quad \\{\\#28 \\to \\#35\\},\\quad \\{\\#20 \\to \\#09\\}$$",
+    "summary": "Consolidates every dependency arrow linking elliptic, Galois, and class-group frontiers.",
+    "deps": [
+      "S4",
+      "S5",
+      "S7",
+      "S11",
+      "S14",
+      "S17"
+    ],
+    "next": [],
+    "probs": [
+      "p6-4"
+    ],
+    "band": "b5",
+    "x": 30,
+    "y": 840,
+    "w": 1020,
+    "h": 80
+  }
+];
+
+let solved = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) solved = JSON.parse(raw) || {};
+} catch (_) { solved = {}; }
+
+const byId = new Map(NODES.map((n) => [n.id, n]));
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function isNodeSolved(n) {
+  return n.probs.length > 0 && n.probs.every((p) => !!solved[p]);
+}
+
+function routeEdge(u, v) {
+  const ux = u.x + u.w / 2, uy = u.y + u.h / 2;
+  const vx = v.x + v.w / 2, vy = v.y + v.h / 2;
+  if (Math.abs(u.y - v.y) < 12) {
+    const goR = ux < vx;
+    const sx = goR ? u.x + u.w : u.x;
+    const ex = goR ? v.x : v.x + v.w;
+    return `M${sx},${uy} L${ex},${vy}`;
+  }
+  const sy = uy < vy ? u.y + u.h : u.y;
+  const ey = uy < vy ? v.y : v.y + v.h;
+  const my = (sy + ey) / 2;
+  return `M${ux},${sy} C${ux},${my} ${vx},${my} ${vx},${ey}`;
+}
+
+function buildSvg() {
+  let eHtml = "";
+  for (const v of NODES) {
+    for (const pid of v.deps) {
+      const u = byId.get(pid);
+      if (!u) continue;
+      const isMain = (u.band === "b1" && v.band === "b2") || v.band === "b5";
+      const cls = `e${isMain ? " main" : ""}`;
+      const mk = isMain ? "url(#ah-main)" : "url(#ah-slate)";
+      eHtml += `<path class="${cls}" data-u="${u.id}" data-v="${v.id}" d="${routeEdge(u, v)}" marker-end="${mk}"><title>${u.id} -> ${v.id}</title></path>`;
+    }
+  }
+  document.getElementById("fc-edges").innerHTML = eHtml;
+
+  let nHtml = "";
+  for (const n of NODES) {
+    const cls = `node ${n.band}${isNodeSolved(n) ? " solved" : ""}`;
+    nHtml += `<g class="${cls}" id="node-${n.id}" data-node="${n.id}" tabindex="0" role="button" aria-label="${esc(n.id)}: ${esc(n.title)}">` +
+      `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}"/>` +
+      `<circle class="done-dot" cx="${n.x + n.w - 13}" cy="${n.y + 13}" r="5"/>` +
+      `<text class="nid" x="${n.x + 12}" y="${n.y + 19}">${esc(n.id)} &middot; ${esc(n.sec)}</text>` +
+      `<text class="ntitle" x="${n.x + 12}" y="${n.y + 41}">${esc(n.title)}</text>` +
+      `<text class="nsub" x="${n.x + 12}" y="${n.y + 60}">${esc(n.sub)}</text>` +
+      `</g>`;
+  }
+  document.getElementById("fc-nodes").innerHTML = nHtml;
+}
+
+function highlight(id) {
+  const svg = document.getElementById("fc");
+  svg.classList.add("hl");
+  svg.querySelectorAll(".e").forEach((el) => {
+    const on = el.dataset.u === id || el.dataset.v === id;
+    el.classList.toggle("on", on);
+  });
+}
+
+let currentId = "S1";
+
+function selectNode(id, updateUrl = true) {
+  const n = byId.get(id) || NODES[0];
+  currentId = n.id;
+  document.querySelectorAll(".fc .node").forEach((el) => el.classList.toggle("sel", el.dataset.node === n.id));
+  highlight(n.id);
+
+  const idx = NODES.indexOf(n);
+  document.getElementById("node-pos").textContent = `Node ${idx + 1} of ${NODES.length}`;
+
+  const linkNode = (nid) => {
+    const m = byId.get(nid);
+    if (!m) return esc(nid);
+    return `<li><a data-jump="${m.id}"><strong>${m.id}</strong> &middot; ${esc(m.title)}</a> <span class="sub">(${esc(m.sec)})</span></li>`;
+  };
+
+  const nodeSolvedCount = n.probs.filter((p) => !!solved[p]).length;
+  let statusBadge = `<span class="badge teal">${esc(BAND_LABEL[n.band] || n.band)}</span>`;
+  if (n.probs.length > 0) {
+    const allOk = nodeSolvedCount === n.probs.length;
+    statusBadge += `<span class="badge ${allOk ? "ok" : ""}">${nodeSolvedCount}/${n.probs.length} workbook solved</span>`;
+  }
+
+  let h = `<div style="margin-bottom:6px">${statusBadge}<span class="tag">${esc(n.sec)}</span></div>`;
+  h += `<h2>${esc(n.id)}: ${esc(n.title)}</h2>`;
+  h += `<div class="eqbox">${esc(n.eq)}</div>`;
+  h += `<p>${esc(n.summary)}</p>`;
+
+  if (n.probs.length) {
+    h += `<h3>Workbook Exercises</h3><ul>` + n.probs.map((p) => {
+      const done = solved[p] ? " (solved)" : "";
+      const label = "Problem " + p.slice(1).replace("-", ".");
+      return `<li><a href="${WB_FILE}#${esc(p)}">${esc(label)}</a><span class="sub">${done}</span></li>`;
+    }).join("") + `</ul>`;
+  }
+
+  if (n.deps.length) {
+    h += `<h3>Rests on (Prerequisites)</h3><ul>${n.deps.map(linkNode).join("")}</ul>`;
+  }
+  if (n.next.length) {
+    h += `<h3>Feeds into (Consequences)</h3><ul>${n.next.map(linkNode).join("")}</ul>`;
+  }
+
+  const panel = document.getElementById("panel");
+  panel.innerHTML = h;
+  if (window.renderMathInElement) {
+    renderMathInElement(panel, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  if (updateUrl) {
+    try { history.replaceState(null, "", `#${n.id}`); } catch (_) {}
+  }
+}
+
+buildSvg();
+const allProbs = Array.from(new Set(NODES.flatMap((n) => n.probs)));
+const doneCount = allProbs.filter((p) => !!solved[p]).length;
+document.getElementById("wb-status").textContent = `(Workbook: ${doneCount}/${allProbs.length} solved)`;
+
+document.addEventListener("click", (e) => {
+  const nEl = e.target.closest("[data-node]");
+  if (nEl) { selectNode(nEl.dataset.node); return; }
+  const jEl = e.target.closest("[data-jump]");
+  if (jEl) { selectNode(jEl.dataset.jump); }
+});
+
+document.getElementById("fc").addEventListener("mouseover", (e) => {
+  const nEl = e.target.closest("[data-node]");
+  if (nEl) highlight(nEl.dataset.node);
+});
+document.getElementById("fc").addEventListener("mouseleave", () => highlight(currentId));
+
+document.getElementById("prev-btn").addEventListener("click", () => {
+  const i = (NODES.findIndex((n) => n.id === currentId) - 1 + NODES.length) % NODES.length;
+  selectNode(NODES[i].id);
+});
+document.getElementById("next-btn").addEventListener("click", () => {
+  const i = (NODES.findIndex((n) => n.id === currentId) + 1) % NODES.length;
+  selectNode(NODES[i].id);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+    e.preventDefault();
+    document.getElementById("prev-btn").click();
+  } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+    e.preventDefault();
+    document.getElementById("next-btn").click();
+  }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  const h = location.hash.slice(1);
+  selectNode(byId.has(h) ? h : "S1", false);
+});
+</script>
+</body>
+</html>

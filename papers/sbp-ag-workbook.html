@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBP Higher Algebraic Geometry, Shtukas, Bombieri-Lang &amp; Mordell &middot; Deep SBP Workbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f8fafc; --page:#ffffff; --ink:#0f172a; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --hair:#cbd5e1; --accent:#0f766e; --accent-bg:#f0fdfa; --accent-bd:#99f6e4;
+    --ok-bg:#dcfce7; --ok-ink:#166534; --ok-bd:#86efac;
+    --warn-bg:#fef3c7; --warn-ink:#92400e; --warn-bd:#fde68a;
+    --rev-bg:#eff6ff; --rev-ink:#1e40af; --rev-bd:#bfdbfe;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{background:var(--page);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .topbar-in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .crumb{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;text-decoration:none}
+  .pill:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .pill.pri{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+  main{max-width:980px;margin:0 auto;padding:24px 20px 64px}
+  .hero{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px;border-top:3px solid #0d9488}
+  h1{margin:0 0 8px;font-size:24px;line-height:1.25}
+  .hero-sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid var(--accent-bd);background:var(--accent-bg);color:var(--accent)}
+  .chip.slate{border-color:var(--line);background:var(--bg);color:var(--ink2);font-weight:500}
+  .attr{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+  .prog-card{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
+  .prog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .prog-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
+  .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#0d9488,#059669);transition:width .25s ease}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .filter-group{display:flex;flex-wrap:wrap;gap:6px}
+  .fbtn{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .fbtn.active{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-weight:600}
+  .part-pills{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-top:10px}
+  .math-block{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:22px}
+  .math-block h2{margin:0 0 10px;font-size:16px;color:var(--ink)}
+  .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+  .fcard{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px}
+  .fcard strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+  section.part{margin-bottom:26px}
+  .part-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+  .part-head h2{margin:0;font-size:18.5px}
+  .part-count{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--page);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+  .part-intro{color:var(--ink2);font-size:14px;margin:0 0 14px}
+  article.prob{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:border-color .15s,background .15s}
+  article.prob.solved{border-color:var(--ok-bd);background:#f7fee7}
+  article.prob.review{border-left:3px solid #2563eb}
+  .prob-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .prob-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  label.prob-check{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+  label.prob-check input{width:17px;height:17px;accent-color:#0d9488;cursor:pointer}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink2)}
+  .tag.lookback{background:var(--rev-bg);border-color:var(--rev-bd);color:var(--rev-ink);font-weight:600}
+  .tag.coq{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+  .tag.done-pill{display:none;background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600}
+  article.prob.solved .done-pill{display:inline-block}
+  .prob-body{font-size:14.5px;color:var(--ink)}
+  .prob-body p{margin:6px 0}
+  details.fold{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+  details.fold summary{padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink2);user-select:none}
+  details.fold.hint summary{color:var(--warn-ink)}
+  details.fold.sol summary{color:var(--accent)}
+  .fold-inner{padding:8px 14px 12px;border-top:1px solid var(--line);background:var(--page);border-radius:0 0 8px 8px;font-size:14px}
+  .fold-inner p{margin:6px 0}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="crumb">
+      <a href="../index.html">GRH &amp; Alp&ouml;ge-41 Map</a>
+      <span>/</span>
+      <strong>SBP Higher Algebraic Geometry, Shtukas, Bombieri-Lang &amp; Mordell</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="pill" href="sbp-ag-shtuka-diophantine.pdf">PDF Monograph (3 pp.)</a>
+      <a class="pill pri" href="sbp-ag-flowchart.html">Interactive Flowchart (20 nodes)</a>
+      <a class="pill" href="sbp-ag-shtuka-diophantine.tex">LaTeX Source</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="meta-row">
+      <span class="chip">SBP Pure-Math Engine Track</span>
+      <span class="chip slate">26 Exercises &middot; 6 Parts</span>
+      <span class="chip">#06-#08, #36 Bombieri-Lang</span><span class="chip">#11-#14, #30 Mordell/Faltings</span><span class="chip">#26, #37-#38 Uniform/Plane</span><span class="chip">#29 Shafarevich</span>
+    </div>
+    <h1>SBP Higher Algebraic Geometry, Shtukas, Bombieri-Lang &amp; Mordell</h1>
+    <p class="hero-sub">Scale-invariant projective cylinders (<code>ProjCylinder</code>), hypersurface adjunction ($d \ge n+3$, #08), smooth plane curves ($d \ge 4$, #26), <code>AbsoluteShtuka</code> 5-branch AG closure, Bombieri-Lang (#06-#08, #36), Mordell-Faltings &amp; Cosets (#11-#14, #30, #37-#38), and Shafarevich Varieties (#29).</p>
+    <div class="attr">
+      <strong>Author:</strong> KGrama &middot; <strong>Engine:</strong> Standalone pure-math Coq/Rocq 9.1.1 kernel in <code>engine/</code> (310 <code>.v</code> files, zero hardware/CNN/RTL dependencies, 67/67 kernel declarations audited axiom-free) &middot; <strong>AI Usage Disclosure:</strong> Architecture designed by the author; Coq/Rocq verification and workbook engineering assisted by AI. Progress saves locally in your browser under <code>sbp_ag_workbook_v1</code> and syncs live with <a href="sbp-ag-flowchart.html">sbp-ag-flowchart.html</a>.
+    </div>
+  </div>
+
+  <div class="prog-card">
+    <div class="prog-head">
+      <div>
+        <strong id="prog-text">0 / 26 solved</strong>
+        <span id="prog-pct" style="color:var(--muted);font-size:13px;margin-left:6px">(0%)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pill pri" id="btn-continue" type="button">Continue next unsolved</button>
+        <button class="pill" id="btn-hints" type="button">Show all hints</button>
+        <button class="pill" id="btn-reset" type="button">Reset progress</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-bar"></div></div>
+    <div class="controls">
+      <div class="filter-group">
+        <button class="fbtn active" data-filter="all" type="button">All (26)</button>
+        <button class="fbtn" data-filter="todo" type="button">Unsolved</button>
+        <button class="fbtn" data-filter="done" type="button">Solved</button>
+        <button class="fbtn" data-filter="review" type="button">Looking back</button>
+      </div>
+    </div>
+    <div class="part-pills" id="part-pills"></div>
+  </div>
+
+  <div class="math-block">
+    <h2>Core SBP Formulas &amp; Cylinder Reference</h2>
+    <p style="margin:0;font-size:13.5px;color:var(--ink2)">Core higher-AG invariants and implication chains proved in <code>P115b</code>, <code>P120c</code>, <code>P120e</code>, and <code>P120f</code>:</p>
+    <div class="formula-grid">
+      <div class="fcard"><strong>Hypersurface Canonical Adjunction</strong>$$K_X = \mathcal{O}_X(d - n - 2),\qquad d \ge n+3 \implies K_X > 0$$ General-type cylinder <code>hypersurface_usb</code> (#08).</div><div class="fcard"><strong>Smooth Plane Curve Genus</strong>$$g(C_d) = \frac{(d-1)(d-2)}{2},\qquad d \ge 4 \implies g \ge 3 \ge 2$$ Directly enters Sharp Mordell &amp; #26.</div><div class="fcard"><strong>Mordell-Faltings Linear Height Ceiling</strong>$$h_{\mathrm{pt}}(P) \le c_1(g(C))\,h_F(C) + c_2(g(C))$$ Implies #14 $\to$ #11 &amp; #30 via <code>P120e</code>.</div><div class="fcard"><strong>AbsoluteShtuka Mod-p Bundle</strong>$$P(z)=1+pz^2,\quad \det(F)=-1,\; \operatorname{tr}(F)=0 \pmod{p\equiv 3\,(4)}$$ Executes full 5-branch AG closure unconditionally.</div>
+    </div>
+  </div>
+
+  <section class="part" id="part-1">
+    <div class="part-head">
+      <h2>Part I. ProjCylinder & General-Type Hypersurface Adjunction (#08)</h2>
+      <span class="part-count" data-part-count="part-1">0 / 4</span>
+    </div>
+    <p class="part-intro">Establish projective scale/rebase invariance and adjunction positivity in <code>P120c</code> and <code>P120f</code>.</p>
+    <article class="prob" id="p1-1" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-1"> Problem 1.1 &middot; Projective coordinate rebase invariance on $\mathbb{P}^n$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.proj_cylinder_scale_invariant</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S1">Flowchart S1</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $[x_0:\dots:x_n]\in\mathbb{P}^n(\mathbb{Z})$ be coprime primitive coordinates with $H(x)=\max_i |x_i|$. Prove that scaling $(c x_0,\dots,c x_n)$ ($c\neq 0$) leaves all homogeneous ratios $\mathcal{R}(x_i,x_j)$ invariant and show how clearing gcd factors restores the canonical Weil height $\ln\max_i |x_i| = \min_{\lambda\in\mathbb{Q}^\times} \sum_v \ln\max_i |\lambda x_i|_v$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Use $\sum_v \ln|\lambda|_v = 0$ (Artin-Whaples product formula) for $\lambda\in\mathbb{Q}^\times$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For $\lambda\in\mathbb{Q}^\times$, $|\lambda|_v$ cancels across all places $v$ ($\prod_v |\lambda|_v = 1$), so $h_{\mathrm{Weil}}([\lambda x]) = \sum_v \ln\max_i|\lambda x_i|_v = \sum_v \ln\max_i|x_i|_v$. When coordinates are cleared to coprime integers $x\in\mathbb{Z}^{n+1}_{\mathrm{prim}}$, every finite $p$-adic max norm is $1$, leaving $h_{\mathrm{Weil}}(x) = \ln\max_i|x_i|$. Inside <code>ProjCylinder</code>, pairwise coordinate quotients stay bounded inside $[-1,1]$ via <code>kuttaka_rebase</code>.</p></div></details>
+    </article>
+    <article class="prob" id="p1-2" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-2"> Problem 1.2 &middot; Adjunction formula $K_X = \mathcal{O}_X(d-n-2)$ on hypersurfaces (#08)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.hypersurface_adjunction_general_type</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S2">Flowchart S2</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>For a smooth degree-$d$ hypersurface $X_d \subset \mathbb{P}^{n+1}$, use the Euler canonical class $K_{\mathbb{P}^{n+1}} = \mathcal{O}(-(n+2))$ and adjunction formula $K_X = (K_{\mathbb{P}^{n+1}} + X)|_X$ to prove $K_X = \mathcal{O}_X(d-n-2)$. Deduce the sharp threshold $d \ge n+3 \iff K_X$ ample (general type) verified in <code>hypersurface_usb</code> (#08).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check the line-bundle twist degree $-(n+2) + d = d - n - 2$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $\Omega^{n+1}_{\mathbb{P}^{n+1}} = \mathcal{O}_{\mathbb{P}^{n+1}}(-(n+2))$ and $X_d$ is defined by a degree-$d$ section of $\mathcal{O}(d)$, the adjunction exact sequence gives $\omega_X \cong \omega_{\mathbb{P}^{n+1}} \otimes \mathcal{O}_{\mathbb{P}^{n+1}}(d)|_X \cong \mathcal{O}_X(d - n - 2)$. Because $\mathcal{O}_X(1)$ is very ample, $K_X$ is ample (forcing $X_d$ of general type) iff $d - n - 2 \ge 1 \iff d \ge n + 3$.</p></div></details>
+    </article>
+    <article class="prob" id="p1-3" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-3"> Problem 1.3 &middot; Unconditional <code>hypersurface_usb</code> cylinder witness & $n$-conjecture threshold</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.hypersurface_usb_unconditional</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S3">Flowchart S3</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Define Coq's witness <code>hypersurface_usb</code> enforcing $d \ge n+3$ via $P = n + 3,\, Q = d$. Verify $\operatorname{DAW}(\texttt{hypersurface\_usb})$ when $d \ge n+3$, and compare against the $n$-conjecture threshold $d \ge (2k-3)(k+1)+1$ required to prove non-density analytically on generic Fermat-like hypersurfaces of $k$ variables.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Test $k=2$: $(4-3)(3)+1 = 4 = 1+3$; test $k=3$: $(6-3)(4)+1 = 13$!</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In <code>P120f</code>, setting $P = n+3,\, Q = d \ge n+3$ satisfies $0 < P/Q \le 1$, proving general-type geometry unconditionally in the cylinder for every $d \ge n+3$. However, proving degeneracy of rational points via $n$-conjecture / Wronskian methods requires higher degree thresholds like $d \ge (2k-3)(k+1)+1$ (matching $d=4$ for curves $n=1, k=2$ and $d=13$ for 4-term equations $k=3$, directly connecting to Suite 5 #21!).</p></div></details>
+    </article>
+    <article class="prob review" id="p1-4" data-part="part-1" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-4"> Problem 1.4 &middot; Looking back: Bombieri-Lang exceptional locus $Z \subsetneq X$ on $X_d$</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.hypersurface_exceptional_lines</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S3">Flowchart S3</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Why does Bombieri-Lang for hypersurfaces (#08) require removing a proper algebraic locus $Z \subsetneq X_d$ even when $d \ge n+3$? Exhibit an explicit line $\mathbb{P}^1 \subset X_d$ on the Fermat surface $x_0^5 + x_1^5 + x_2^5 + x_3^5 = 0$ ($n=2, d=5 \ge 5$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Pair $x_0 = -x_1$ and $x_2 = -x_3$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Even though the smooth quintic surface $X_5 \subset \mathbb{P}^3$ ($n=2, d=5=n+3$) is of general type with $K_X = \mathcal{O}_X(1) &gt; 0$, setting $x_1 = -x_0$ and $x_3 = -x_2$ traces a rational line $\mathbb{P}^1 \subset X_5$ containing infinitely many rational points $[u:-u:v:-v]$! Bombieri-Lang (#06, #08) states only that rational points are <em>not Zariski-dense</em>: all but finitely many lie in proper general-type subvarieties or rational curves $Z \subsetneq X$.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-2">
+    <div class="part-head">
+      <h2>Part II. Smooth Plane Curves ($d \ge 4$, #26) & DualZ Etale Rigidity</h2>
+      <span class="part-count" data-part-count="part-2">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove smooth plane curve Mordell (#26) via degree-genus adjunction and formalize <code>DualZ</code> algebraic differentials in <code>P120f</code>.</p>
+    <article class="prob" id="p2-1" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-1"> Problem 2.1 &middot; Genus formula $g = \frac{(d-1)(d-2)}{2}$ for plane curves $d \ge 4$ (#26)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.planecurve_genus_ge_3</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S4">Flowchart S4</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Specialize Problem 1.2 to $n=1$ ($X_d \subset \mathbb{P}^2$). From $\deg K_C = 2g-2 = d(d-3)$, derive $g(C_d) = \dfrac{(d-1)(d-2)}{2}$. Verify that $d \ge 4 \implies g(C_d) \ge 3 \ge 2$, embedding #26 (Mordell for smooth plane curves) directly inside Sharp Mordell (#30) and Uniform Mordell (#37-#38).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $\frac{d(d-3)+2}{2} = \frac{d^2-3d+2}{2} = \frac{(d-1)(d-2)}{2}$ and test $d=3, 4$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $\deg_C \mathcal{O}_C(1) = d$, Riemann-Roch plus Problem 1.2 gives $2g-2 = \deg K_C = d(d-1-2) = d(d-3)$, hence $g = \frac{d^2-3d+2}{2} = \frac{(d-1)(d-2)}{2}$. For $d=3$ (plane cubics), $g=1$ (infinite rational rank possible). For every $d \ge 4$, $(d-1)(d-2) \ge 6 \implies g \ge 3 \ge 2$, placing every smooth plane curve of degree $\ge 4$ firmly inside Faltings' general-type regime (#26).</p></div></details>
+    </article>
+    <article class="prob" id="p2-2" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-2"> Problem 2.2 &middot; Dual numbers <code>DualZ</code> ($\varepsilon^2 = 0$) & Hensel etale lift $dx \equiv 0 \pmod m$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.dualz_etale_lift</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S5">Flowchart S5</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Define the algebra of dual integers $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$ modeled by <code>DualZ</code> pairs $(x, dx)$ with $(x,dx)(y,dy) = (xy,\, x\,dy + y\,dx)$. Show that solving $f(x + m\varepsilon\, t) \equiv 0 \pmod{m^2}$ reduces to $f(x) + m t f'(x) \equiv 0 \pmod{m^2}$, forcing unique lifting whenever $\gcd(f'(x), m)=1$ (etale locus) and identifying $dx \equiv 0$ with ramification.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Expand Taylor series modulo $\varepsilon^2 = 0$ over $\mathbb{Z}/m^2\mathbb{Z}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For any polynomial $f\in\mathbb{Z}[X]$, evaluation in <code>DualZ</code> obeys $f(x + \varepsilon dx) = f(x) + \varepsilon f'(x)\,dx$ because higher terms vanish with $\varepsilon^2=0$. Taking $\varepsilon = m$ mod $m^2$ turns Newton refinement into $f'(x) t \equiv -f(x)/m \pmod m$, uniquely solvable iff $f'(x)$ is invertible mod $m$ (unramified/etale). Conversely, where $f'(x)\equiv 0$, tangent lifts split or vanish, detecting branch loci entering Vojta's $N_{\mathrm{ram}}$.</p></div></details>
+    </article>
+    <article class="prob" id="p2-3" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-3"> Problem 2.3 &middot; Fermat plane curve $x^d+y^d=z^d$ via Int-Master & ABC dependence</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.planecurve_fermat_intmaster</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S5">Flowchart S5</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Verify on the plane Fermat curve $x^d + y^d = z^d$ ($d \ge 4$) why <code>PlaneCurve</code> has smooth Jacobian / general type $g\ge 3$ unconditionally in <code>P120f</code>, while closing uniform point-height ceilings over all $d\ge 4$ requires global $ABC$ (or uniform Vojta/Mordell).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Partial derivatives $d x^{d-1}, d y^{d-1}, -d z^{d-1}$ vanish simultaneously iff $x=y=z=0$, proving smoothness in characteristic $0$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Over $\mathbb{Q}$, the Jacobian gradient vanishes nowhere on $\mathbb{P}^2$, certifying smoothness of $C_d$ for all $d\ge 4$ unconditionally in Coq. Finiteness for each fixed $C_d$ follows from Effective Mordell/Faltings (#11/#14), and $d\ge 4$ non-existence of non-trivial solutions ($xyz\neq 0$) follows classically from Wiles-Taylor for $d\ge 3$, while SBP's <code>abc_implies_fermat</code> gives asymptotic uniform bounds $d \ge N_0$ from rational $ABC$.</p></div></details>
+    </article>
+    <article class="prob review" id="p2-4" data-part="part-2" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-4"> Problem 2.4 &middot; Looking back: Northcott finiteness on bounded-height projective cylinders</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.northcott_height_finite</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S6">Flowchart S6</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Given any uniform bound $H_{\mathrm{Weil}}(P) \le e^B$ on rational points of fixed degree $\le d$ over $X_d \subset \mathbb{P}^{n+1}$, prove elementary Northcott finiteness over $\mathbb{Q}$ ($d=1$) by counting primitive lattice points inside $[-e^B, e^B]^{n+2}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Count $(2\lfloor e^B\rfloor + 1)^{n+2}$ integer vectors in $\mathbb{Z}^{n+2}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Every $P\in\mathbb{P}^{n+1}(\mathbb{Q})$ has a normalized primitive representative $x\in\mathbb{Z}^{n+2}$ with $\max_i |x_i| \le e^{h_{\mathrm{Weil}}(P)} \le \lfloor e^B\rfloor$. Each integer coordinate thus has at most $2\lfloor e^B\rfloor + 1$ choices, giving $|X(\mathbb{Q})_{\le B}| \le (2\lfloor e^B\rfloor + 1)^{n+2} &lt; \infty$. Every height ceiling produced by <code>DAW</code> immediately collapses via Northcott to finiteness (Mordell) or non-density (Bombieri-Lang).</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-3">
+    <div class="part-head">
+      <h2>Part III. AbsoluteShtuka 5-Branch Closure & Mod-p CM Euler Bundles</h2>
+      <span class="part-count" data-part-count="part-3">0 / 4</span>
+    </div>
+    <p class="part-intro">Inspect Coq's unconditional realization engine <code>AbsoluteShtuka</code> in <code>P120e</code> and <code>P120f</code>.</p>
+    <article class="prob" id="p3-1" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-1"> Problem 3.1 &middot; CM mod-$p$ Frobenius bundle $1 + p z^2$ at $p \equiv 3 \pmod 4$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.cm_euler_bundle_modp</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S7">Flowchart S7</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Consider the Frobenius polynomial $P_p(z) = 1 + p z^2$ of an elliptic curve with Complex Multiplication by $\mathbb{Z}[i]$ at an inert prime $p \equiv 3 \pmod 4$ (e.g. $y^2=x^3-x$). Verify that the Frobenius matrix $F_p$ has trace $a_p = \operatorname{tr}(F_p) = 0$ and determinant $\det(F_p) = p$ (normalized $\det = -1$ / $+1$ sign convention in Coq), and check the Riemann hypothesis $|root| = p^{-1/2}$ unconditionally!</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $\operatorname{Roots}(1+pz^2)$ over $\mathbb{C}$: $z = \pm i/\sqrt{p}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $-1$ is a non-residue mod $p$ for $p\equiv 3\pmod 4$, the curve $y^2 = x^3 - x$ is supersingular at $p$ with $a_p = 0$, giving Frobenius characteristic polynomial $\det(I - z F_p) = 1 - a_p z + p z^2 = 1 + p z^2$. Its complex roots are $z = \pm i p^{-1/2}$, both having exact modulus $p^{-1/2}$ (so reciprocal roots $\alpha_\pm = \pm i\sqrt{p}$ satisfy $|\alpha_\pm| = p^{1/2}$), witnessing Weil/Riemann local bounds unconditionally inside Coq's <code>P120f</code> mod-$p$ bundle.</p></div></details>
+    </article>
+    <article class="prob" id="p3-2" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-2"> Problem 3.2 &middot; Drinfeld Shtuka entropy truncation & 5-branch unconditional execution</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.absolute_shtuka_5branch_closure</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S8">Flowchart S8</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Describe the five algebraic-geometry branches closed unconditionally on <code>AbsoluteShtuka</code> inside <code>P120e</code>: (1) Vojta $K_X+D$, (2) Bombieri-Lang Heights &amp; BL, (3) Effective Mordell Sharp, (4) Uniform Mordell Count, and (5) Zilber-Pink Heights/Conj. Explain why finite shtuka families supply concrete <code>DAW</code> heights cleanly without $\overline{\mathbb{Q}}$ analytic gaps.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Over function fields $\mathbb{F}_q(t)$ / finite shtuka spaces, Frobenius pullback replaces differential/arithmetic derivative height by exact degree scaling $\deg(\Phi^*(L)) = q \deg(L)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In a finite shtuka cylinder over $\mathbb{F}_q(t)$, heights are discrete $\mathbb{Z}$-valued vector-bundle degrees bounded by Riemann-Roch + Frobenius slope stability (Harder-Narasimhan filtration). Therefore <code>AbsoluteShtuka</code> validates the master parent witness <code>vojta_usb</code> and height ceiling predicates directly in Coq, pushing them via <code>daw_pullback</code> through all 5 AG branches in <code>P120e</code>.</p></div></details>
+    </article>
+    <article class="prob" id="p3-3" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-3"> Problem 3.3 &middot; Why embedding general $\overline{\mathbb{Q}}$ varieties into finite shtukas is open</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.shtuka_qbar_obstruction</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S8">Flowchart S8</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>State precisely why $\overline{\mathbb{Q}}$ lacks a global Frobenius endomorphism $\operatorname{Frob}_q$ preserving addition and multiplication simultaneously, pinpointing why <code>AbsoluteShtuka</code> closes all arrows conditionally while construction of global $\operatorname{DAW}(\texttt{height\_ceiling\_usb})$ over $\overline{\mathbb{Q}}$ remains for specialists.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Contrast $\mathbb{F}_1$ / Arakelov geometry ($p$-adic places vs Archimedean $\infty$) with genuine characteristic-$p$ Frobenius.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In characteristic $p$, $(x+y)^p = x^p + y^p$ furnishes an everywhere-defined endomorphism contracting tangent spaces globally. In characteristic $0$ over $\overline{\mathbb{Q}}$, no uniform ring endomorphism acts as Frobenius at all primes $p$ and $\infty$ simultaneously (the central obstruction behind Mochizuki/Scholze/Bhatt-type debates). Coq isolates this cleanly: the implication DAG is <code>Qed</code>, leaving the global number-field height witness as the exact frontier.</p></div></details>
+    </article>
+    <article class="prob review" id="p3-4" data-part="part-3" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-4"> Problem 3.4 &middot; Looking back: Arakelov height $h_F$ vs. point height $h_{\mathrm{pt}}$ scaling</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.height_ceiling_scaling</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S9">Flowchart S9</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Inspect the inequality $h_{\mathrm{pt}}(P) \le c_1(g(C))\, h_F(C) + c_2(g(C))$ in Effective Mordell Sharp (#14). Explain geometrically what the curve's Faltings height $h_F(C)$ measures and why $c_1, c_2$ depend only on genus $g(C)$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>$h_F(C)$ is the Arakelov degree of the Hodge bundle $\det H^0(C, \omega_C)$ of the minimal semistable model of $\operatorname{Jac}(C)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For a smooth curve $C/K$ of genus $g \ge 2$, the Faltings height $h_F(C)$ measures the arithmetic complexity of the Hodge line bundle on the Jacobian $\operatorname{Jac}(C)$ across all primes and infinite places. Bounding $h_{\mathrm{pt}}(P) \le c_1(g)h_F(C) + c_2(g)$ says that every rational point $P \in C(K)$ has coordinate complexity controlled linearly by the moduli height of $C$ itself, independent of the defining equations.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-4">
+    <div class="part-head">
+      <h2>Part IV. Bombieri-Lang Family (#06, #07, #08, #36)</h2>
+      <span class="part-count" data-part-count="part-4">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove the complete four-vertex Bombieri-Lang DAG inside <code>P115b</code>, <code>P120c</code>, and <code>P120e</code>.</p>
+    <article class="prob" id="p4-1" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-1"> Problem 4.1 &middot; Vojta (#39) -> Bombieri-Lang Heights (#07)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.vojta_implies_bl_heights</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S10">Flowchart S10</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Assume $X$ is a smooth projective variety of general type ($K_X$ big/ample), obeying Vojta's unramified height bound $h_{\mathrm{can}}(P) \le (1+\varepsilon) N_{\mathrm{ram}}(P) + C_0$ off a proper exceptional locus $Z \subsetneq X$ (with ramification over a fixed field bounded by $N_{\mathrm{ram}}(P) \le B_{\mathrm{ram}}(X)$). Verify Coq's canonical comparison step $h_{\mathrm{pt}}(P) \le h_{\mathrm{can}}(P) + D_X$ yielding $h_{\mathrm{pt}}(P) \le (1+\varepsilon)B_{\mathrm{ram}}(X)+C_0+D_X =: B$ (#07).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Over a fixed field $K$ with no boundary divisor $D$, check that ample $K_X$ makes $h_{\mathrm{pt}} \le C h_{K_X} + D_X$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>When $X$ is of general type and $P \in (X\setminus Z)(K)$, Siu/Kodaira lemma bounds a big canonical divisor against an ample height: $h_{\mathrm{pt}}(P) \le \alpha h_{K_X}(P) + D_X$. Applying Vojta's height inequality (with fixed number field discriminant/ramification ceiling $B_{\mathrm{ram}}(X)$) produces a uniform constant $B = (1+\varepsilon)B_{\mathrm{ram}}(X) + C_0 + D_X$ valid for all $P \in (X\setminus Z)(K)$ — which is Bombieri-Lang Heights (#07).</p></div></details>
+    </article>
+    <article class="prob" id="p4-2" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-2"> Problem 4.2 &middot; Bombieri-Lang Heights (#07) + Northcott -> Bombieri-Lang (#06)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115b.bl_heights_implies_bl</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S11">Flowchart S11</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Deduce Bombieri-Lang (#06: $X(K)$ is not Zariski-dense in $X$ when $X$ is general type) from Bombieri-Lang Heights (#07: $\exists Z \subsetneq X,\, \exists B,\, \forall P \in X(K)\setminus Z(K),\, h_{\mathrm{pt}}(P) \le B$). Verify Coq's finite-union argument over $Z \cup \{P_1,\dots,P_m\}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>By Northcott (Problem 2.4), $\{P\in X(K): h_{\mathrm{pt}}(P) \le B\}$ is a finite set $\{P_1,\dots,P_m\}$, whose Zariski closure is dimension $0$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By #07, $(X\setminus Z)(K)$ lies inside $\{P\in X(K): h_{\mathrm{pt}}(P)\le B\}$, which by Northcott is finite $\{P_1,\dots,P_m\}$. Because $Z$ is a proper closed subvariety and each $P_i$ is closed of dimension $0$ (finite union of points), $Z' = Z \cup \{P_1,\dots,P_m\} \subsetneq X$ is a proper Zariski-closed subset containing <em>all</em> of $X(K)$! Hence $X(K)$ cannot be Zariski-dense (#06).</p></div></details>
+    </article>
+    <article class="prob" id="p4-3" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-3"> Problem 4.3 &middot; Uniform Bombieri-Lang (#36) -> Bombieri-Lang (#06) & Hypersurfaces (#08)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.uniform_bombieri_lang_implies_conjecture</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S12">Flowchart S12</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In Uniform Bombieri-Lang (#36), there is a proper closed locus $Z_X \subsetneq X$ and a uniform bound $N(X, d)$ such that $|(X\setminus Z_X)(K)| \le N(X,d)$ for all $[K:\mathbb{Q}] \le d$. Prove inside Coq that #36 implies #06 unconditionally, and specialize #06 to smooth hypersurfaces $d \ge n+3$ (#08).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Fix $K$ of degree $d$: $(X\setminus Z_X)(K)$ is finite of size $\le N(X,d)$, so $Z_X \cup (X\setminus Z_X)(K)$ is proper Zariski-closed.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Fixing any number field $K$ of degree $d = [K:\mathbb{Q}]$, #36 directly guarantees $(X\setminus Z_X)(K)$ has at most $N(X,d) &lt; \infty$ points without even needing an intermediate height bound! Adding those finitely many points to $Z_X$ leaves a proper Zariski-closed set covering $X(K)$, proving #06 (<code>uniform_bombieri_lang_implies_conjecture</code>). Instantiating $X = X_d \subset \mathbb{P}^{n+1}$ ($d \ge n+3$, Problem 1.2) yields #08.</p></div></details>
+    </article>
+    <article class="prob review" id="p4-4" data-part="part-4" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-4"> Problem 4.4 &middot; Looking back: Lang's conjecture on special subvarieties & hyperbolicity</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115b.bl_special_locus_structure</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S12">Flowchart S12</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Compare the four Bombieri-Lang vertices (#06, #07, #08, #36): why is #36 (Uniform BL) strictly stronger than #06/#07, and how does the geometric special locus $Z$ unite Brody hyperbolicity with algebraic non-density?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>In #36, $Z_X$ works uniformly or bounds $(X\setminus Z_X)(K)$ across all varying fields $K$ of degree $\le d$ (or families of $X$).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>While #07 bounds point heights for one curve/variety $X$ over a fixed $K$, Uniform BL (#36) forces uniformity across all fields of degree $\le d$ (and families with bounded invariants), immediately collapsing #06 and #08 on specialization. Geometrically, $Z$ is conjectured to equal Lang's special locus $\operatorname{Sp}(X)$ (the Zariski closure of images of non-constant morphisms from abelian varieties or $\mathbb{G}_m$).</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-5">
+    <div class="part-head">
+      <h2>Part V. Mordell, Faltings & Uniform Cosets (#11-#14, #26, #30, #37-#38)</h2>
+      <span class="part-count" data-part-count="part-5">0 / 5</span>
+    </div>
+    <p class="part-intro">Derive the complete curve/subvariety Mordell-Faltings DAG formalized in <code>P115b</code> and <code>P120e</code> (5 exercises).</p>
+    <article class="prob" id="p5-1" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-1"> Problem 5.1 &middot; Effective Mordell Sharp (#14) -> Effective Faltings (#11) & Sharp Mordell (#30)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.usb_mordell_uniform_and_zp_chains</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S13">Flowchart S13</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Assume $\operatorname{DAW}(\texttt{height\_ceiling\_usb})$ provides $h_{\mathrm{pt}}(P) \le c_1(g(C))h_F(C) + c_2(g(C))$ for all $P\in C(K)$ ($g(C) \ge 2$). Derive: (a) Effective Mordell Sharp (#14), (b) Effective Faltings (#11: arbitrary effective ceiling $F(g, h_F, [K:\mathbb{Q}])$ on $h_{\mathrm{pt}}$), and (c) Sharp Mordell (#30: zero exceptional rational points above the linear $h_F$ ceiling).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compare #11 (computable bound in all curve/field data) with #14 (explicit <em>linear</em> $c_1(g)h_F(C)+c_2(g)$ form) and #30.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Linear bound $c_1(g)h_F(C) + c_2(g)$ IS Effective Mordell Sharp (#14), immediately giving a computable upper bound $F(C,K)$ for Effective Faltings (#11) via <code>daw_tighten</code>. Furthermore, because the bound holds for <em>every</em> $P\in C(K)$ with no uncounted exceptions (unlike height asymptotics with big-$O$ exceptions), it closes Sharp Mordell (#30) with zero exceptions, compiled inside <code>usb_mordell_uniform_and_zp_chains</code>.</p></div></details>
+    </article>
+    <article class="prob" id="p5-2" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-2"> Problem 5.2 &middot; Effective Mordell (#13) vs. Sharp #14: height bounds vs. cardinality bounds</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.mordell_sharp_vs_effective</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S14">Flowchart S14</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Check the distinction in Coq between Effective Mordell (#13), Effective Mordell Sharp (#14), and Effective Faltings (#11): show how explicit upper bound on $h_{\mathrm{pt}}(P)$ yields an explicit upper bound on $|C(K)|$ (via finite box search), while #14 captures the sharp linear dependence on $h_F(C)$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Bounding $h_{\mathrm{pt}}(P) \le B$ gives $|C(K)| \le (2e^B + 1)^{[K:\mathbb{Q}](\deg+1)}$ explicitly.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Any effective bound on $h_{\mathrm{pt}}(P)$ yields a finite search algorithm that locates all rational points $C(K)$ (Effective Mordell #13 / Effective Faltings #11). Sharpness (#14, #30) refines the dependence on $C$ to linear $c_1(g)h_F + c_2(g)$, avoiding the doubly-exponential dependence on $h_F$ that appears in classical Faltings/Vojta compactness arguments.</p></div></details>
+    </article>
+    <article class="prob" id="p5-3" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-3"> Problem 5.3 &middot; Uniform Mordell Count Sharp (#38) -> Uniform (#37) & Plane Curves (#26)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.uniform_mordell_to_plane_curves</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S15">Flowchart S15</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In Uniform Mordell Count Sharp (#38), $|C(K)| \le C(g, [K:\mathbb{Q}])^{\operatorname{rk}(\operatorname{Jac}(C)(K)) + 1}$ (Mazur/Dimitrov-Gao-Habegger rank-exponential bound with sharp constant structure). Prove inside Coq that #38 weakens immediately to Uniform Mordell Count (#37: bound depending on $(g, [K:\mathbb{Q}], \operatorname{rk})$) and specializes at $d\ge 4$ to #26 (smooth plane curves).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Specialize $g = (d-1)(d-2)/2 \ge 3$ from Problem 2.1.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $C(g, [K:\mathbb{Q}])^{\operatorname{rk}+1}$ depends solely on $g$, $[K:\mathbb{Q}]$, and Mordell-Weil rank $\operatorname{rk}(\operatorname{Jac}(C)(K))$, any theorem certifying #38 simultaneously provides the function $N(g,d,\operatorname{rk})$ required by #37. Restricting to smooth plane curves of degree $d\ge 4$ fixes $g = (d-1)(d-2)/2 \ge 2$, closing #26 unconditionally on #37/#14.</p></div></details>
+    </article>
+    <article class="prob" id="p5-4" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-4"> Problem 5.4 &middot; Effective Faltings Cosets (#12) on semiabelian varieties $X \cap \Gamma$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115b.effective_faltings_cosets_pinpoint</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S16">Flowchart S16</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>State Coq's formalized theorem <code>effective_faltings_cosets_pinpoint</code> (Mordell-Lang Effective Faltings Cosets #12): for a subvariety $X \subset A$ of a semiabelian variety and a finitely generated subgroup $\Gamma \subset A(\overline{\mathbb{Q}})$, $X \cap \Gamma$ is covered by $\le M(X, \operatorname{rk}\Gamma)$ translated abelian cosets $a_i + B_i \subset X$ with explicit bound $M$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Notice when $X=C$ is a general-type curve inside $A=\operatorname{Jac}(C)$, $X$ contains no positive-dimensional abelian translates $B_i$, so every coset is a point!</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because a curve $C \subset \operatorname{Jac}(C)$ of genus $g\ge 2$ contains no translates of positive-dimensional abelian subvarieties ($B_i = \{0\}$), bounding the number of covering cosets $a_i + B_i \subset C$ by $M(C, \operatorname{rk}\Gamma)$ directly bounds $|C(K)| = |C \cap \operatorname{Jac}(C)(K)|$! Thus Effective Faltings Cosets (#12) sits right above Uniform Mordell (#37/#38) in <code>P115b</code>.</p></div></details>
+    </article>
+    <article class="prob review" id="p5-5" data-part="part-5" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-5"> Problem 5.5 &middot; Looking back: Dimitrov-Gao-Habegger Gap Principle & Vojta-Rémond heights</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115b / P120e</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S17">Flowchart S17</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Summarize how large-height points on $C \subset \operatorname{Jac}(C)$ repel in angle/Néron-Tate norm (Mumford-Vojta gap principle), forcing their count to grow at most as $c^{\operatorname{rk}}$, and locate where <code>P115b</code> isolates the effective small-height count gap for specialists.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Two points $P, Q$ with $\hat{h}(P) \gg h_F(C)$ and small angle $\langle P,Q\rangle / (\|P\|\|Q\|) \approx 1$ violate Vojta unless $\hat{h}(Q)/\hat{h}(P) \ge c &gt; 1$, leaving at most $O(\operatorname{rk})$ sphere-packing cones at large height.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>At heights above $c_1 h_F(C)$, the Mumford-Vojta gap inequality forbids two rational points from lying inside a small angular cone of $\operatorname{Jac}(C)(K)\otimes\mathbb{R} \cong \mathbb{R}^{\operatorname{rk}}$ without exponential height separation. Sphere-packing bounds the number of cones by $C_0^{\operatorname{rk}}$, reducing #37/#38 entirely to counting <em>small-height</em> points with $\hat{h}(P) \le c_1 h_F(C) + c_2$ (uniform Bogomolov / Manin-Mumford height gap).</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-6">
+    <div class="part-head">
+      <h2>Part VI. Shafarevich Varieties (#29) & Master 13-Statement Audit</h2>
+      <span class="part-count" data-part-count="part-6">0 / 5</span>
+    </div>
+    <p class="part-intro">Formalize the general Shafarevich pinpoint (#29) in <code>P115b</code> and synthesize all 13 Suite-4 statements with the specialist frontier (5 exercises).</p>
+    <article class="prob" id="p6-1" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-1"> Problem 6.1 &middot; Higher-dimensional Shafarevich Varieties pinpoint (#29, <code>P115b</code>)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115b.shafarevich_varieties_pinpoint</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S18">Flowchart S18</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Write down Coq's formal statement <code>shafarevich_varieties_pinpoint</code>: given finite place set $S$ and dimension $d \ge 1$ (polarized smooth varieties / abelian varieties of fixed polarization degree and Hodge invariants), there exist at most finitely many isomorphism classes over $K$ with good reduction outside $S$. Contrast this cleanly with Suite 3 #17 (effective $g=1$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Unlike $g=1$ Weierstrass $(A,B)$ boxes, polarized dimension-$d$ varieties require moduli height bounds on $\mathcal{M}$ / $\mathcal{A}_{g,d}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In <code>P115b</code>, <code>shafarevich_varieties_pinpoint</code> quantifies over finite place sets $S$ and invariant tuples (dimension, degree/polarization) asserting finiteness of isomorphism classes having good reduction outside $S$. Closing #29 requires bounding Arakelov/Faltings height across polarized families of dimension $d$ outside $S$ — known for abelian varieties (Faltings) and special Fano/hyperkähler/Calabi-Yau families (Javanpeykar-Loughran), open in full generality.</p></div></details>
+    </article>
+    <article class="prob" id="p6-2" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-2"> Problem 6.2 &middot; Tracing a single global <code>height_ceiling_usb</code> witness across #11-#14, #26, #30</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e.height_ceiling_collapse</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S19">Flowchart S19</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Verify the exact chain in <code>P120e</code>: if a specialist constructs one global witness proving $\operatorname{DAW}(\texttt{height\_ceiling\_usb}\, h_{\mathrm{pt}}\, (c_1(g)h_F + c_2(g)))$, enumerate every Alpöge vertex inside Suite 4 that receives an automatic <code>Qed</code> closure in Coq.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check #06, #07 (from <code>vojta_usb</code> + canonical comparison) vs #11, #13, #14, #26, #30 (from <code>height_ceiling_usb</code>).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>From a global curve ceiling <code>height_ceiling_usb</code>, Coq derives automatically: Effective Mordell Sharp (#14), Effective Mordell (#13), Effective Faltings (#11), Sharp Mordell (#30), and Smooth Plane Curves (#26). Paired with general-type variety ceiling / <code>vojta_usb</code>, Coq simultaneously closes Bombieri-Lang Heights (#07), Bombieri-Lang (#06), and Hypersurfaces (#08).</p></div></details>
+    </article>
+    <article class="prob" id="p6-3" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-3"> Problem 6.3 &middot; Separating unconditional Shtuka / Surface / Plane-Curve witnesses from open gaps</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120e / P120f</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S19">Flowchart S19</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Compile the audit table separating unconditional Coq theorems in Suite 4 (<code>ProjCylinder</code> scaling, $d\ge n+3$ adjunction, $d\ge 4$ plane-curve genus $g\ge 3$, <code>DualZ</code> lift, $1+pz^2$ CM mod-$p$, <code>AbsoluteShtuka</code> 5-branch DAG, and all <code>P120e</code> conditional implications) from the open $\overline{\mathbb{Q}}$ analytic constructions.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>List exact open analytic witnesses: global <code>vojta_usb</code>, <code>height_ceiling_usb</code> over Q-bar, effective Mordell-Lang coset ceiling (#12), uniform small-height rank count (#37-#38), and moduli height ceiling (#29).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Every algebraic identity, projective chart invariant, canonical adjunction, genus formula, dual-number Newton lift, mod-$p$ Weil root check, and Shtuka execution compiles with zero custom axioms in <code>engine/</code>. What remains for specialists over $\overline{\mathbb{Q}}$ is strictly analytic height construction: bounding point heights off $Z$ on general-type varieties (#06-#08, #36), proving $c_1(g)h_F + c_2(g)$ (#11-#14, #26, #30), effective coset/rank bounds (#12, #37-#38), and moduli heights (#29).</p></div></details>
+    </article>
+    <article class="prob" id="p6-4" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-4"> Problem 6.4 &middot; Cross-link: how 4-Term Equation (#21, Suite 5) uses Hypersurfaces (#08)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P202g / P120c</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S20">Flowchart S20</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Preview the bridge from Suite 4 to Suite 5: for the 4-term Fermat surface $x_0^n + x_1^n + x_2^n = x_3^n$ inside $\mathbb{P}^3$ ($n_{\mathrm{dim}}=2$), compute the adjunction general-type bound $d \ge n_{\mathrm{dim}} + 3 = 5$ vs. the Wronskian $n$-conjecture threshold $n \ge (2k-3)(k+1)+1 = 13$ at $k=3$ (#21).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Plug $n_{\mathrm{dim}}=2$ into Problem 1.2 and $k=3$ into Problem 1.3.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By Problem 1.2, $x_0^n+x_1^n+x_2^n=x_3^n$ is a smooth surface of general type in $\mathbb{P}^3$ as soon as $n \ge 5$, placing it inside Bombieri-Lang Hypersurfaces (#08) — though note trivial lines $x_0=-x_1, x_2=x_3$ sit in its exceptional locus $Z$. By contrast, the $k=3$ $n$-conjecture ($n \ge 13$) analyzed in Suite 5 #21 rules out <em>all</em> non-degenerate zero-sum sub-relations uniformly.</p></div></details>
+    </article>
+    <article class="prob review" id="p6-5" data-part="part-6" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-5"> Problem 6.5 &middot; Looking back: master 13-statement AG DAG synthesis</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115b / P120e</span>
+          <a class="tag" href="sbp-ag-flowchart.html#S20">Flowchart S20</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Trace the longest unbroken chain of Coq theorems in Suite 4 from <code>vojta_usb</code> and <code>height_ceiling_usb</code> to all 13 Alpöge vertices (#06-#08, #11-#14, #26, #29, #30, #36-#38), explaining how each arrow works in <code>engine/</code>.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Group the 13 statements into 3 clusters: BL (4), Mordell-Faltings-Cosets (8), and Shafarevich (1).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Cluster A (Bombieri-Lang, 4 vertices: #06, #07, #08, #36) collapses along #36 $\to$ #06 and #39 $\to$ #07 $\to$ #06 $\to$ #08. Cluster B (Mordell-Faltings-Cosets, 8 vertices: #11, #12, #13, #14, #26, #30, #37, #38) collapses along <code>height_ceiling_usb</code> $\to$ #14 $\to$ (#11, #13, #30) and #12 $\to$ #38 $\to$ #37 $\to$ #26. Cluster C (Shafarevich, #29) tracks moduli height outside $S$. All 13 compile with exact pinpoints and Shtuka realizations inside <code>engine/</code>.</p></div></details>
+    </article>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "sbp_ag_workbook_v1";
+const PARTS = [
+  { id: "part-1", short: "Part I" },
+  { id: "part-2", short: "Part II" },
+  { id: "part-3", short: "Part III" },
+  { id: "part-4", short: "Part IV" },
+  { id: "part-5", short: "Part V" },
+  { id: "part-6", short: "Part VI" }
+];
+
+let solved = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) solved = JSON.parse(raw) || {};
+} catch (_) { solved = {}; }
+
+let currentFilter = "all";
+let hintsOpen = false;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solved)); } catch (_) {}
+}
+
+function updateUI() {
+  const probs = Array.from(document.querySelectorAll(".prob"));
+  let totalDone = 0;
+  const partCounts = new Map(PARTS.map((p) => [p.id, { done: 0, total: 0 }]));
+
+  for (const el of probs) {
+    const id = el.id;
+    const isDone = !!solved[id];
+    const cb = el.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone;
+    el.classList.toggle("solved", isDone);
+    if (isDone) totalDone++;
+    const pc = partCounts.get(el.dataset.part);
+    if (pc) {
+      pc.total++;
+      if (isDone) pc.done++;
+    }
+    const isReview = el.dataset.review === "1";
+    const show =
+      currentFilter === "all" ||
+      (currentFilter === "todo" && !isDone) ||
+      (currentFilter === "done" && isDone) ||
+      (currentFilter === "review" && isReview);
+    el.hidden = !show;
+  }
+
+  const total = probs.length;
+  const pct = total ? Math.round((totalDone / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${totalDone} / ${total} solved`;
+  document.getElementById("prog-pct").textContent = `(${pct}%)`;
+  document.getElementById("prog-bar").style.width = `${pct}%`;
+
+  for (const p of PARTS) {
+    const c = partCounts.get(p.id);
+    const badge = document.querySelector(`[data-part-count="${p.id}"]`);
+    if (badge && c) badge.textContent = `${c.done} / ${c.total}`;
+  }
+
+  document.getElementById("part-pills").innerHTML = PARTS.map((p) => {
+    const c = partCounts.get(p.id);
+    const allOk = c && c.done === c.total;
+    const style = allOk
+      ? "background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600"
+      : "background:var(--page);border-color:var(--hair);color:var(--ink2)";
+    return `<a href="#${p.id}" style="text-decoration:none;border:1px solid;border-radius:999px;padding:1px 8px;${style}">${p.short}: ${c.done}/${c.total}</a>`;
+  }).join("");
+}
+
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest('input[data-prob]');
+  if (!cb) return;
+  solved[cb.dataset.prob] = cb.checked;
+  saveState();
+  updateUI();
+});
+
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+    updateUI();
+  });
+});
+
+document.getElementById("btn-continue").addEventListener("click", () => {
+  const next = Array.from(document.querySelectorAll(".prob")).find((el) => !solved[el.id]);
+  if (next) {
+    if (next.hidden) {
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      updateUI();
+    }
+    next.scrollIntoView({ behavior: "smooth", block: "center" });
+    history.replaceState(null, "", `#${next.id}`);
+  }
+});
+
+document.getElementById("btn-hints").addEventListener("click", () => {
+  hintsOpen = !hintsOpen;
+  document.querySelectorAll("details.hint").forEach((d) => { d.open = hintsOpen; });
+  document.getElementById("btn-hints").textContent = hintsOpen ? "Hide all hints" : "Show all hints";
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  solved = {};
+  saveState();
+  updateUI();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  updateUI();
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

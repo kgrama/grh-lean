@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBP Elliptic Curves, Serre Uniformity, Shafarevich &amp; Class Groups &middot; Deep SBP Workbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f8fafc; --page:#ffffff; --ink:#0f172a; --ink2:#475569; --muted:#64748b;
+    --line:#e2e8f0; --hair:#cbd5e1; --accent:#0f766e; --accent-bg:#f0fdfa; --accent-bd:#99f6e4;
+    --ok-bg:#dcfce7; --ok-ink:#166534; --ok-bd:#86efac;
+    --warn-bg:#fef3c7; --warn-ink:#92400e; --warn-bd:#fde68a;
+    --rev-bg:#eff6ff; --rev-ink:#1e40af; --rev-bd:#bfdbfe;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.6}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{background:var(--page);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .topbar-in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .crumb{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;text-decoration:none}
+  .pill:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .pill.pri{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+  main{max-width:980px;margin:0 auto;padding:24px 20px 64px}
+  .hero{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px;border-top:3px solid #0d9488}
+  h1{margin:0 0 8px;font-size:24px;line-height:1.25}
+  .hero-sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid var(--accent-bd);background:var(--accent-bg);color:var(--accent)}
+  .chip.slate{border-color:var(--line);background:var(--bg);color:var(--ink2);font-weight:500}
+  .attr{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+  .prog-card{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
+  .prog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .prog-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
+  .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#0d9488,#059669);transition:width .25s ease}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .filter-group{display:flex;flex-wrap:wrap;gap:6px}
+  .fbtn{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .fbtn.active{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-weight:600}
+  .part-pills{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-top:10px}
+  .math-block{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:22px}
+  .math-block h2{margin:0 0 10px;font-size:16px;color:var(--ink)}
+  .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+  .fcard{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px}
+  .fcard strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+  section.part{margin-bottom:26px}
+  .part-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+  .part-head h2{margin:0;font-size:18.5px}
+  .part-count{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--page);border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+  .part-intro{color:var(--ink2);font-size:14px;margin:0 0 14px}
+  article.prob{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:border-color .15s,background .15s}
+  article.prob.solved{border-color:var(--ok-bd);background:#f7fee7}
+  article.prob.review{border-left:3px solid #2563eb}
+  .prob-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .prob-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  label.prob-check{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+  label.prob-check input{width:17px;height:17px;accent-color:#0d9488;cursor:pointer}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink2)}
+  .tag.lookback{background:var(--rev-bg);border-color:var(--rev-bd);color:var(--rev-ink);font-weight:600}
+  .tag.coq{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+  .tag.done-pill{display:none;background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600}
+  article.prob.solved .done-pill{display:inline-block}
+  .prob-body{font-size:14.5px;color:var(--ink)}
+  .prob-body p{margin:6px 0}
+  details.fold{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+  details.fold summary{padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink2);user-select:none}
+  details.fold.hint summary{color:var(--warn-ink)}
+  details.fold.sol summary{color:var(--accent)}
+  .fold-inner{padding:8px 14px 12px;border-top:1px solid var(--line);background:var(--page);border-radius:0 0 8px 8px;font-size:14px}
+  .fold-inner p{margin:6px 0}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="crumb">
+      <a href="../index.html">GRH &amp; Alp&ouml;ge-41 Map</a>
+      <span>/</span>
+      <strong>SBP Elliptic Curves, Serre Uniformity, Shafarevich &amp; Class Groups</strong>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="pill" href="sbp-elliptic-serre-class.pdf">PDF Monograph (4 pp.)</a>
+      <a class="pill pri" href="sbp-ec-flowchart.html">Interactive Flowchart (18 nodes)</a>
+      <a class="pill" href="sbp-elliptic-serre-class.tex">LaTeX Source</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="meta-row">
+      <span class="chip">SBP Pure-Math Engine Track</span>
+      <span class="chip slate">24 Exercises &middot; 6 Parts</span>
+      <span class="chip">#17 Shafarevich</span><span class="chip">#28 Serre Unif.</span><span class="chip">#35 Torsion</span><span class="chip">#24-#25 Heights</span><span class="chip">#09 Class Groups</span>
+    </div>
+    <h1>SBP Elliptic Curves, Serre Uniformity, Shafarevich &amp; Class Groups</h1>
+    <p class="hero-sub">Scale-invariant Weierstrass cylinders (<code>EllipticCurveR</code>), Selmer torsion bounds (#35), Galois representation uniformity (#28), ABC-to-Shafarevich finiteness (#17), height polyhedra (#24-#25), and Brauer-Siegel class groups (#09).</p>
+    <div class="attr">
+      <strong>Author:</strong> KGrama &middot; <strong>Engine:</strong> Standalone pure-math Coq/Rocq 9.1.1 kernel in <code>engine/</code> (310 <code>.v</code> files, zero hardware/CNN/RTL dependencies, 67/67 kernel declarations audited axiom-free) &middot; <strong>AI Usage Disclosure:</strong> Architecture designed by the author; Coq/Rocq verification and workbook engineering assisted by AI. Progress saves locally in your browser under <code>sbp_ec_workbook_v1</code> and syncs live with <a href="sbp-ec-flowchart.html">sbp-ec-flowchart.html</a>.
+    </div>
+  </div>
+
+  <div class="prog-card">
+    <div class="prog-head">
+      <div>
+        <strong id="prog-text">0 / 24 solved</strong>
+        <span id="prog-pct" style="color:var(--muted);font-size:13px;margin-left:6px">(0%)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pill pri" id="btn-continue" type="button">Continue next unsolved</button>
+        <button class="pill" id="btn-hints" type="button">Show all hints</button>
+        <button class="pill" id="btn-reset" type="button">Reset progress</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-bar"></div></div>
+    <div class="controls">
+      <div class="filter-group">
+        <button class="fbtn active" data-filter="all" type="button">All (24)</button>
+        <button class="fbtn" data-filter="todo" type="button">Unsolved</button>
+        <button class="fbtn" data-filter="done" type="button">Solved</button>
+        <button class="fbtn" data-filter="review" type="button">Looking back</button>
+      </div>
+    </div>
+    <div class="part-pills" id="part-pills"></div>
+  </div>
+
+  <div class="math-block">
+    <h2>Core SBP Formulas &amp; Cylinder Reference</h2>
+    <p style="margin:0;font-size:13.5px;color:var(--ink2)">Core elliptic-curve, Galois, and class-number identities verified across <code>P00V</code>, <code>P111</code>, <code>P115a</code>, <code>P120c</code>, <code>P120d</code>, <code>P120f</code>, and <code>P201c</code>:</p>
+    <div class="formula-grid">
+      <div class="fcard"><strong>Weierstrass Rebase & j-Invariant</strong>$$(A,B) \mapsto (u^4 A, u^6 B),\qquad j(E) = 1728\,\frac{4A^3}{4A^3+27B^2}$$ Exact invariance under nonzero scaling $u \neq 0$.</div><div class="fcard"><strong>ABC -> Shafarevich (g=1)</strong>$$\operatorname{rad}(\Delta_E) \mid R_0 \implies |A|, |B| \le K\,(6 R_0)^2$$ Finite bad-prime ceiling in <code>P111</code> and <code>P201c</code>.</div><div class="fcard"><strong>Lang-Silverman Polyhedron</strong>$$\hat{h}(P) \ge c(K)\max\bigl(h(j(E)),\,\ln|\Delta_E|\bigr) - c_2(K)$$ Equivalent to 3 half-space inequalities in <code>P115a</code>.</div><div class="fcard"><strong>Brauer-Siegel Class Number Box</strong>$$\ln(h_K R_K) \le \left(\tfrac{1}{2}+\varepsilon\right)\ln|D_K| + C_0(\varepsilon)$$ Symmetric box $\operatorname{DAW}$ &amp; effective regulator barrier (#09).</div>
+    </div>
+  </div>
+
+  <section class="part" id="part-1">
+    <div class="part-head">
+      <h2>Part I. EllipticCurveR j-Invariance & Canonical Height Cone</h2>
+      <span class="part-count" data-part-count="part-1">0 / 4</span>
+    </div>
+    <p class="part-intro">Construct the scale-invariant Weierstrass number-line carrier and verify canonical height non-negativity in <code>P120f</code>.</p>
+    <article class="prob" id="p1-1" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-1"> Problem 1.1 &middot; Weighted scaling $(u^4 A, u^6 B)$ & exact $j$-invariance</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.ec_j_rebase_invariant</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S1">Flowchart S1</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $E_{A,B}: y^2 = x^3 + Ax + B$ have $\Delta_{A,B} = -16(4A^3 + 27B^2) \neq 0$ and $j(A,B) = 1728\,\dfrac{4A^3}{4A^3+27B^2}$. Verify that isomorphism $(x,y) \mapsto (u^2 x, u^3 y)$ ($u\neq 0$) sends $(A,B) \mapsto (u^4 A, u^6 B)$, transforms $\Delta \mapsto u^{12}\Delta$, and leaves $j(u^4 A, u^6 B) = j(A,B)$ strictly unchanged.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $(u^4 A)^3 = u^{12} A^3$ and $(u^6 B)^2 = u^{12} B^2$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Replacing $(A,B)$ by $(u^4 A, u^6 B)$ multiplies both $4A^3$ and $27B^2$ by $(u^4)^3 = (u^6)^2 = u^{12}$. Hence $\Delta_{u^4 A, u^6 B} = u^{12}\Delta_{A,B} \neq 0$, and the $u^{12}$ factors cancel cleanly between numerator and denominator in $j(u^4 A, u^6 B) = 1728\,\frac{4u^{12}A^3}{u^{12}(4A^3+27B^2)} = j(A,B)$. In Coq's <code>EllipticCurveR</code>, minimal models reduce $|A|^3,\, |B|^2$ by extracting twelfth powers of primes.</p></div></details>
+    </article>
+    <article class="prob" id="p1-2" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-2"> Problem 1.2 &middot; Affine <code>ECPoint</code> height positivity & doubling law</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.ecpoint_height_nonneg</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S1">Flowchart S1</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Define logarithmic naive height $h_x(P) = \ln\max(|u|,|v|)$ for $x(P) = u/v$ ($\gcd(u,v)=1$), and the canonical Tate limit $\hat{h}(P) = \lim_{n\to\infty} 4^{-n} h_x([2^n]P)$. Prove $\hat{h}(P) \ge 0$, $\hat{h}([m]P) = m^2 \hat{h}(P)$, and $\hat{h}(P)=0 \iff P \in E(\overline{\mathbb{Q}})_{\mathrm{tors}}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Use $|h_x([2]P) - 4 h_x(P)| \le C_E$ for a curve constant $C_E$, then telescope $\sum_{k=0}^\infty 4^{-(k+1)} C_E$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>From the explicit duplication formula $x([2]P) = \frac{(x^2-A)^2 - 8Bx}{4(x^3+Ax+B)}$, degree-4 numerator and denominator satisfy $|h_x([2]P) - 4 h_x(P)| \le C_E$ globally. Dividing by $4^{n+1}$ makes the sequence $4^{-n} h_x([2^n]P)$ Cauchy with $|\hat{h}(P) - h_x(P)| \le \frac{1}{3}C_E$. Scaling $P \mapsto [2^k]P$ multiplies the limit by $4^k$, so $[m]P$ scales by $m^2$. Since $h_x \ge 0$, $\hat{h}(P) \ge 0$, and if $\hat{h}(P)=0$, then $h_x([n]P)$ stays bounded for all $n\ge 1$, making the orbit $\{[n]P\}$ finite by Northcott's theorem ($P$ is torsion).</p></div></details>
+    </article>
+    <article class="prob" id="p1-3" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-3"> Problem 1.3 &middot; Discriminant of $E_{11}$ & minimal conductor divisibility</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.ec_e11_disc_cylinder</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S2">Flowchart S2</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Verify on $(A,B) = (1,1)$ that $4A^3+27B^2 = 31$, $\Delta = -496 = -2^4\cdot 31$, and compute $j(1,1) = \frac{1728\cdot 4}{31} = \frac{6912}{31}$. Contrast this with the classic curve $11a1$ ($y^2+y=x^3-x^2-10x-20$, $\Delta = -11^5$) to explain why conductor exponents at tame primes $p \ge 5$ drop from $v_p(\Delta)$ down to $1$ or $2$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>At multiplicative reduction $v_p(N_E)=1$; at additive reduction $v_p(N_E)=2$ (for $p\ge 5$); at good reduction $v_p(N_E)=0$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For $y^2=x^3+x+1$, $\gcd(4, 27)=1$, $j=6912/31$ has denominator $31$ cleanly showing multiplicative reduction at $p=31$ ($v_{31}(N)=1$). For $11a1$, $v_{11}(\Delta)=5$ while $v_{11}(N_{11a1})=1$, illustrating Tate's algorithm: bad reduction of multiplicative type multiplies $N_E$ only by $p^1$ regardless of how high $v_p(\Delta)$ climbs!</p></div></details>
+    </article>
+    <article class="prob review" id="p1-4" data-part="part-1" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p1-4"> Problem 1.4 &middot; Looking back: projective suppression of $j(E)$ denominators</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.j_invariant_rebase</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S2">Flowchart S2</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Apply <code>kuttaka_rebase</code> to $(P,Q) = (1728\cdot 4A^3,\, 4A^3+27B^2)$. What geometric event corresponds to $|Q| &lt; |P|$ (a chart flip) when varying $E_{A,B}$ across a family converging to a nodal singular cubic ($\Delta \to 0$)?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>As $\Delta \to 0$ with $A\neq 0$, $j(E)\to \infty$ (cusp of moduli space $X(1)$).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>When $\Delta \to 0$ at $4A^3 \neq 0$, the denominator $|Q| = |4A^3+27B^2|$ drops below $|P| = 6912|A|^3$, forcing <code>kuttaka_rebase</code> to flip charts to $-Q/P = \frac{\Delta}{16 \cdot 6912 A^3} \to 0$. Thus moduli degenerations toward multiplicative reduction ($j = \infty$) are compactified cleanly onto $|\mathcal{R}|\le 1$ without blowing up in Coq.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-2">
+    <div class="part-head">
+      <h2>Part II. ABC -> Effective Shafarevich for Genus-1 Curves (#17)</h2>
+      <span class="part-count" data-part-count="part-2">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove the conditional theorem in <code>P111_MordellShafarevich</code> and <code>P201c_IntMasterMordell</code>: global rational $ABC$ bounds all curves with bad reduction inside $S$.</p>
+    <article class="prob" id="p2-1" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-1"> Problem 2.1 &middot; Formulating <code>shafarevich_g1_pinpoint</code> & bad-prime product $R_0$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P111.shafarevich_g1_spec</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S3">Flowchart S3</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Let $S$ be a finite set of primes with $R_0 = \prod_{p\in S} p$. Suppose an integral Weierstrass equation $y^2 = x^3 + Ax + B$ ($\gcd(4A^3,27B^2)=1$ after clearing $12$-th powers) has all prime factors of $\Delta = -16(4A^3+27B^2)$ inside $S \cup \{2,3\}$. Express $\operatorname{rad}(\Delta/16)$ cleanly in terms of $R_0$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Every prime dividing $|\Delta|/16$ belongs to $S \cup \{2,3\}$, so $\operatorname{rad}(|\Delta|/16) \mid 6 R_0$ (or divides $R_0$ when $2,3\in S$).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since any prime factor of $\Delta$ lies in $S\cup\{2,3\}$ and the radical counts each prime with exponent $1$, $\operatorname{rad}(|\Delta|/16) \le \prod_{p\in S\cup\{2,3\}} p \le 6 R_0$. Notice this fixes the discriminant radical uniformly even though exponents $v_p(\Delta)$ can initially be arbitrarily large.</p></div></details>
+    </article>
+    <article class="prob" id="p2-2" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-2"> Problem 2.2 &middot; Bounding $|A|, |B| \le K (6 R_0)^2$ under rational $ABC$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P111.abc_implies_shafarevich_g1_bounded</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S4">Flowchart S4</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Apply rational $ABC_\varepsilon$ (at concrete $\varepsilon$ inside <code>P111</code> / <code>P201c</code>) to the coprime triple $(a,b,c) = (4|A|^3,\, 27 B^2,\, |\Delta|/16)$ ordered by sign so $a+b=c$ or $a-b=c$. Show carefully how the exponent $1/6$ balances $\operatorname{rad}(abc) \le 6 R_0 |AB|$ and verify Coq's explicit finiteness ceiling $|A|, |B| \le K(6R_0)^2$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Compute $M^{1 - \frac{5}{6}(1+\varepsilon)} \le K(\varepsilon)(6 R_0)^{1+\varepsilon}$ and specialize $\varepsilon$ small enough so $\frac{6(1+\varepsilon)}{1-5\varepsilon} \le 7$, while noting quadratic scaling of $A,B$ relative to $M$!</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Let $M = \max(4|A|^3, 27B^2, |\Delta|/16)$, so $|A| \le M^{1/3}$ and $|B| \le M^{1/2}$, whence $|A||B| \le M^{5/6}$. Thus $\operatorname{rad}(abc) \le 6 |A|\,|B|\,\operatorname{rad}(\Delta/16) \le (6 R_0) M^{5/6}$. Applying rational $ABC_\varepsilon$ yields $M \le K'(\varepsilon)(6 R_0 M^{5/6})^{1+\varepsilon}$, i.e. $M^{\frac{1-5\varepsilon}{6}} \le K'(\varepsilon)(6 R_0)^{1+\varepsilon}$. Since $|A| \le M^{1/3}$, taking cube roots turns the $M^{1/6}$-derived $(6 R_0)^6$ scaling cleanly into the quadratic bad-prime ceiling $|A| \le K(6 R_0)^2$ formalized in <code>P111</code> and <code>P201c</code> (alongside the matching minimal bound on $B$).</p></div></details>
+    </article>
+    <article class="prob" id="p2-3" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-3"> Problem 2.3 &middot; Constructive enumeration of finitely many integer models outside $S$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P201c.im_abc_implies_shafarevich_g1</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S4">Flowchart S4</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Given explicit integer bounds $|A| \le M_A(S)$ and $|B| \le M_B(S)$, deduce by finite integer box search in Coq (<code>P201c</code>) that only finitely many isomorphism classes of elliptic curves over $\mathbb{Q}$ can have good reduction outside $S$ (#17 for $g=1$).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>There are $(2M_A+1)(2M_B+1)$ integer pairs $(A,B)$ inside the bounding box.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Every isomorphism class over $\mathbb{Q}$ with good reduction outside $S$ admits a minimal integral Weierstrass equation with $\operatorname{rad}(\Delta) \mid 6 R_0$ (after adding $2,3$ to $S$ if needed). Once $|A|,|B|$ are explicitly bounded above by polynomials in $R_0$, there are at most $(2M_A+1)(2M_B+1)$ candidate pairs $(A,B)\in\mathbb{Z}^2$, proving decidable finiteness without appealing to non-constructive compactness.</p></div></details>
+    </article>
+    <article class="prob review" id="p2-4" data-part="part-2" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p2-4"> Problem 2.4 &middot; Looking back: $g=1$ Weierstrass Shafarevich vs. $g\ge 2$ moduli Shafarevich (#29)</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P111 / P115b</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S5">Flowchart S5</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Compare #17 Effective Shafarevich (covered here for $g=1$ via $ABC$ + $(A,B)$ boxes) with #29 Shafarevich for arbitrary higher-genus varieties/curves (in Suite 4 <code>P115b</code>). Why does the Weierstrass parametrization vanish once $g \ge 2$?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Higher-genus curves lack a universal two-parameter affine family $(A,B)$ with polynomial discriminant $\Delta(A,B)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Elliptic curves carry a basepoint $O$ and global minimal Weierstrass form $(A,B)$ whose bad primes are literally primes dividing $\Delta(A,B)=-16(4A^3+27B^2)$. For $g\ge 2$ or dimension $d\ge 2$, curves have $(3g-3)$-dimensional moduli $\mathcal{M}_g$ with no global affine coordinate $(A,B)$, so Faltings' proof passes via Kodaira-Parshin fibrations (covering $C$ by abelian varieties $A_x$) and Faltings Arakelov heights on $A_g$ (addressed via Suite 4).</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-3">
+    <div class="part-head">
+      <h2>Part III. Selmer-Cylinder Torsion & Uniform Torsion Conjecture (#35)</h2>
+      <span class="part-count" data-part-count="part-3">0 / 4</span>
+    </div>
+    <p class="part-intro">Analyze finite $m$-Selmer boxes inside <code>P00V</code>, <code>P120d</code>, and <code>P120f</code> connecting cylinder capacity $m_{\mathrm{sel}}^r$ to Merel-style degree-$d$ torsion bounds (#35).</p>
+    <article class="prob" id="p3-1" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-1"> Problem 3.1 &middot; Unconditional torsion box ceiling $m_{\mathrm{sel}}^r$ on <code>torsion_usb</code></label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.torsion_selmer_box</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S6">Flowchart S6</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>In an $r$-generator $m_{\mathrm{sel}}$-torsion Selmer cylinder over $(\mathbb{Z}/m_{\mathrm{sel}}\mathbb{Z})^r$, show that any torsion subgroup injecting into $(\mathbb{Z}/m_{\mathrm{sel}}\mathbb{Z})^r$ has cardinality $|E(K)_{\mathrm{tors}}| \le m_{\mathrm{sel}}^r$. Check how <code>torsion_usb</code> encodes $|E(K)_{\mathrm{tors}}| / m_{\mathrm{sel}}^r \le 1$ inside <code>DAW</code> unconditionally for fixed $(m_{\mathrm{sel}}, r)$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check $|(\mathbb{Z}/m\mathbb{Z})^r| = m^r$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By injection $E(K)_{\mathrm{tors}} \hookrightarrow (\mathbb{Z}/m_{\mathrm{sel}}\mathbb{Z})^r$ whenever the residual Selmer cap has rank at most $r$, cardinality obeys $|E(K)_{\mathrm{tors}}| \le m_{\mathrm{sel}}^r$. Setting $P = |E(K)_{\mathrm{tors}}|$ and $Q = m_{\mathrm{sel}}^r \ge 1$ in <code>kuttaka_rebase</code> gives $0 \le P/Q \le 1$, proving $\operatorname{DAW}(\texttt{torsion\_usb}\,m_{\mathrm{sel}}\,r)$ unconditionally in <code>P120f</code>.</p></div></details>
+    </article>
+    <article class="prob" id="p3-2" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-2"> Problem 3.2 &middot; From $\operatorname{DAW}(\texttt{torsion\_usb})$ to degree-$d$ uniformity (#35)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120d.usb_closes_torsion_pinpoint</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S7">Flowchart S7</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Write down <code>torsion_conjecture_pinpoint</code>: $\forall d \ge 1,\, \exists B(d),\, \forall [K:\mathbb{Q}]\le d,\, \forall E/K,\; |E(K)_{\mathrm{tors}}| \le B(d)$. Prove that supplying uniform degree-$d$ rank ceiling $r(d)$ (or prime order cap $P_0(d)$) closes #35 identically via <code>usb_closes_torsion_pinpoint</code>.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Note Merel's non-effective proof already exists classically; #35 asks for an <em>effective</em> / uniform explicit ceiling $B(d)$ (or formalized bound in type theory).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Whenever a function $d \mapsto (m_{\mathrm{sel}}(d), r(d))$ or explicit ceiling $B(d)$ satisfies $\operatorname{DAW}(\texttt{torsion\_usb\_deg}\,d\,B(d))$ uniformly over all $E/K$ with $[K:\mathbb{Q}]\le d$, the <code>P03e</code> ceiling extractor yields $|E(K)_{\mathrm{tors}}| \le B(d)$ directly in <code>P120d</code>, separating the combinatorics of finite Selmer boxes from the deep modular-curve gonality/cuspidal analysis needed to compute $B(d)$ effectively.</p></div></details>
+    </article>
+    <article class="prob" id="p3-3" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-3"> Problem 3.3 &middot; Mazur's torsion list over $\mathbb{Q}$ ($B(1) = 16$) & Lutz-Nagell checks</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P00V.lutz_nagell_torsion_check</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S7">Flowchart S7</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Over $K=\mathbb{Q}$ ($d=1$), Mazur's theorem limits $E(\mathbb{Q})_{\mathrm{tors}}$ to $\mathbb{Z}/N\mathbb{Z}$ ($1\le N\le 10$ or $N=12$) or $\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2M\mathbb{Z}$ ($1\le M\le 4$), so $|E(\mathbb{Q})_{\mathrm{tors}}| \le 16$. Verify on $E_{11}$ ($y^2=x^3+x+1$, $\Delta=-496$) using Lutz-Nagell ($y(P)=0$ or $y(P)^2 \mid \Delta$) that $E_{11}(\mathbb{Q})_{\mathrm{tors}}$ is trivial!</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Possible integer divisors $y^2 \mid 496 = 2^4\cdot 31$ satisfy $y\in\{0, \pm 1, \pm 2, \pm 4\}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By Lutz-Nagell, any affine integral torsion point $(x,y)$ has $y=0$ (order $2$) or $y^2 \mid \Delta = -496$, forcing $y \in \{0, \pm 1, \pm 2, \pm 4\}$. Testing $x^3+x+1 = y^2$: at $y=0$, rational candidates $\pm 1$ fail $x^3+x+1=0$; at $y^2=1$, $x^3+x=0$ gives $(0,\pm 1)$, which is immediately eliminated by doubling via the tangent slope $\frac{3x^2+1}{2y} = \frac{1}{2}$, yielding $x([2](0,1)) = (1/2)^2 - 0 = 1/4 \notin \mathbb{Z}$; at $y^2=4$, $x^3+x-3=0$ has no integer roots ($1-3 \neq 0$, $10-3 \neq 0$); at $y^2=16$, $x^3+x-15=0$ rejects $\pm 1, \pm 3, \pm 5, \pm 15$ ($x=2 \implies -5$, $x=3 \implies 15$). Thus $|E_{11}(\mathbb{Q})_{\mathrm{tors}}|=1$.</p></div></details>
+    </article>
+    <article class="prob review" id="p3-4" data-part="part-3" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p3-4"> Problem 3.4 &middot; Looking back: prime-torsion $p$-isogeny bound vs. group rank ceiling</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a / P120d</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S8">Flowchart S8</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Explain why bounding prime torsion orders $p \le P_0(d)$ together with prime-power $p^k$-isogeny bounds determines a finite $B(d)$ for #35, connecting Torsion (#35) directly to Serre Uniformity (#28).</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>By structure theorem of finite abelian groups of rank $\le 2$, $|G| \le \prod_{p \le P_0} p^{k_p}$ once both prime divisors $p$ and $p$-power exponents $p^{k_p}$ are bounded.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Over any field $K$, $E(K)_{\mathrm{tors}} \hookrightarrow E(\mathbb{C})_{\mathrm{tors}} \cong (\mathbb{Q}/\mathbb{Z})^2$ always has rank $\le 2$. A $K$-rational point of prime order $p$ induces a $K$-rational $p$-isogeny, forcing $\operatorname{im}\bar{\rho}_{E,p}$ inside a Borel subgroup! Thus Serre's uniformity question (#28) directly rules out large prime torsion $p &gt; P_0(d)$, while $p$-adic formal group / $X_0(p^k)$ gonality bounds the $p$-power part $p^{k_p}$.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-4">
+    <div class="part-head">
+      <h2>Part IV. Serre Uniformity Question (#28) & Galois Surjectivity</h2>
+      <span class="part-count" data-part-count="part-4">0 / 4</span>
+    </div>
+    <p class="part-intro">Examine Coq's Galois representation pinpoint <code>P115a_ArithmeticPinpoints.serre_uniformity_pinpoint</code> and the classification of maximal subgroups of $\mathrm{GL}_2(\mathbb{F}_p)$.</p>
+    <article class="prob" id="p4-1" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-1"> Problem 4.1 &middot; Residual Galois representation $\bar{\rho}_{E,p}: G_{\mathbb{Q}} \to \mathrm{GL}_2(\mathbb{F}_p)$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.serre_uniformity_pinpoint</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S9">Flowchart S9</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Explain the exact definition of $\bar{\rho}_{E,p}: \operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q}) \to \operatorname{Aut}(E[p]) \cong \mathrm{GL}_2(\mathbb{F}_p)$ and write down Coq's quantified statement <code>serre_uniformity_pinpoint</code>: $\exists P_0,\, \forall E/\mathbb{Q} \text{ non-CM},\, \forall p > P_0 \text{ prime},\; \bar{\rho}_{E,p} \text{ is surjective}$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Use $E[p] \cong (\mathbb{Z}/p\mathbb{Z})^2$ as a two-dimensional $\mathbb{F}_p$-vector space preserved by Galois automorphisms.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because the curve equation has coefficients in $\mathbb{Q}$, any $\sigma\in G_{\mathbb{Q}}$ sends $p$-torsion points $P\in E[p]$ to $p$-torsion points and respects the group law, giving a continuous homomorphism $\bar{\rho}_{E,p}: G_{\mathbb{Q}} \to \mathrm{GL}_2(\mathbb{F}_p)$ with cyclotomic determinant. Serre's open image theorem (1972) gives a curve-dependent $P_0(E)$; Serre's uniformity question (#28) posits a single curve-independent prime threshold $P_0$ (conjecturally $P_0 = 37$ over $\mathbb{Q}$).</p></div></details>
+    </article>
+    <article class="prob" id="p4-2" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-2"> Problem 4.2 &middot; Dickson classification: Borel, Cartan, and exceptional subgroups</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.serre_maximal_subgroups</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S10">Flowchart S10</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $\bar{\rho}_{E,p}$ is <em>not</em> surjective for an odd prime $p$. By Dickson's theorem on proper maximal subgroups of $\mathrm{GL}_2(\mathbb{F}_p)$ containing elements of $\mathbb{F}_p^\times$ determinant, list the four families of proper containers (Borel, normalizer of split Cartan, normalizer of non-split Cartan, and exceptional $A_4/S_4/A_5$ projectively) and note why rational $p$-torsion forces the Borel case.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>If $E(\mathbb{Q})$ has a point of order $p$, then $\mathbb{F}_p \cdot P$ is fixed by all of $G_{\mathbb{Q}}$, making the matrix representation upper-triangular.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Any proper subgroup of $\mathrm{GL}_2(\mathbb{F}_p)$ lies in: (1) a Borel subgroup (upper triangular matrices, corresponding to a rational $p$-isogeny — already bounded by Mazur at $p \le 163$, or $p \le 37$ for non-CM); (2) normalizer of a split Cartan subgroup (eliminated for $p > 13$ by Bilu-Parent-Rebolledo via $X_{\mathrm{split}}(p)$); (3) exceptional projective images $A_4, S_4, A_5$ (ruled out by Serre for $p > 13$ via inertia); or (4) normalizer of a <em>non-split Cartan</em> subgroup (the lone remaining frontier for general $p &gt; 37$).</p></div></details>
+    </article>
+    <article class="prob" id="p4-3" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-3"> Problem 4.3 &middot; Why CM curves fail uniform surjectivity & split off in #28</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.serre_non_cm_hypothesis</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S10">Flowchart S10</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $E/\mathbb{Q}$ has Complex Multiplication by an order in an imaginary quadratic field $K=\mathbb{Q}(\sqrt{-D})$. Prove that for every odd prime $p \nmid 2D$ splitting or remaining inert in $K$, $\operatorname{im}\bar{\rho}_{E,p}$ lies inside the normalizer of a Cartan subgroup of $\mathrm{GL}_2(\mathbb{F}_p)$, so $|\operatorname{im}\bar{\rho}_{E,p}| = O(p^2) \ll |\mathrm{GL}_2(\mathbb{F}_p)| \asymp p^4$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Galois elements in $G_K$ commute with $\operatorname{End}(E) \otimes \mathbb{F}_p \cong \mathbb{F}_p \times \mathbb{F}_p$ (split) or $\mathbb{F}_{p^2}$ (inert), while complex conjugation normalizes the Cartan torus.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Over $K$, all endomorphisms in $\mathcal{O}_K$ are defined, so $G_K$ commutes with the $2$-dimensional commutative algebra $(\mathcal{O}_K/p\mathcal{O}_K)^\times$, which is a split Cartan ($\mathbb{F}_p^\times\times\mathbb{F}_p^\times$) if $p$ splits in $K$ or non-split Cartan ($\mathbb{F}_{p^2}^\times$) if $p$ is inert. Since $[K:\mathbb{Q}]=2$, $G_{\mathbb{Q}}$ lands inside the normalizer of size at most $2(p^2-1) &lt; (p^2-1)(p^2-p)$ for $p\ge 3$. Thus non-CM is an essential hypothesis in <code>serre_uniformity_pinpoint</code>.</p></div></details>
+    </article>
+    <article class="prob review" id="p4-4" data-part="part-4" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p4-4"> Problem 4.4 &middot; Looking back: modular curve $X_{\mathrm{ns}}^+(p)$ & open prime bound $P_0 = 37$</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.serre_frontier_check</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S11">Flowchart S11</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Identify the unique modular curve family whose rational points control the remaining non-split Cartan case of #28, and state precisely what conditional vs. formalized structure <code>P115a</code> encodes compared to Suite 3's torsion cylinder.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Remember $X_{\mathrm{ns}}^+(p)$ parametrizes elliptic curves whose mod-$p$ Galois image lands in the normalizer of a non-split Cartan subgroup.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Non-CM elliptic curves $E/\mathbb{Q}$ with $\operatorname{im}\bar{\rho}_{E,p} \subset N_{\mathrm{ns}}(p)$ correspond to non-cuspidal rational points on the modular curve $X_{\mathrm{ns}}^+(p)$. Proving $X_{\mathrm{ns}}^+(p)(\mathbb{Q})$ contains only CM points for all sufficiently large $p &gt; 37$ requires deep Chabauty/Kolyvagin/Kim/quadratic-Chabauty arguments at rising genus $g(X_{\mathrm{ns}}^+(p)) \sim p^2/24$, which remains open for arbitrary $p$ beyond small primes.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-5">
+    <div class="part-head">
+      <h2>Part V. Height Conjecture (#24) & Lang-Silverman (#25)</h2>
+      <span class="part-count" data-part-count="part-5">0 / 4</span>
+    </div>
+    <p class="part-intro">Prove the 3-half-space polyhedron equivalence and <code>DAW(lang_silverman_usb)</code> closure inside <code>P115a</code> and <code>P120d</code>.</p>
+    <article class="prob" id="p5-1" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-1"> Problem 5.1 &middot; Polyhedral decomposition of canonical height lower bounds (#24, #25)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.lang_silverman_polyhedron_equiv</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S12">Flowchart S12</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Verify the exact 3-half-space equivalence formalized in <code>P115a</code>: for $\hat{h}(P) \ge 0$, show that $\hat{h}(P) \ge c\max(h(j(E)), \ln|\Delta_E|) - c_2$ holds iff all three linear inequalities hold simultaneously: (i) $\hat{h}(P) + c_2 \ge c\, h(j(E))$, (ii) $\hat{h}(P) + c_2 \ge c\ln|\Delta_E|$, and (iii) $c &gt; 0$ positivity cone.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Check $\max(X, Y) \le Z \iff (X \le Z) \land (Y \le Z)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since $\max(a,b) \le z \iff a \le z \land b \le z$, rewriting the Lang-Silverman lower bound as $c\max(h(j),\ln|\Delta|) \le \hat{h}(P)+c_2$ splits identically into the half-space intersection $\{c\,h(j) \le \hat{h}(P)+c_2\} \cap \{c\ln|\Delta| \le \hat{h}(P)+c_2\} \cap \{c &gt; 0\}$. That linear half-space shape fits <code>DAW</code> extractors directly without non-linear approximations.</p></div></details>
+    </article>
+    <article class="prob" id="p5-2" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-2"> Problem 5.2 &middot; Equivalence between Szpiro's ratio & $h(j(E))$ vs. $\ln|\Delta_E|$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.height_szpiro_comparison</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S13">Flowchart S13</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Suppose $j(E) = \frac{1728\cdot 4A^3}{\Delta'}$ where $\Delta' = -\Delta/16 = 4A^3 + 27B^2$. Show that $h(j(E)) = \max(\ln|6912 A^3|, \ln|\Delta'|) - O(1) \asymp \max(h(\Delta_E), h(A^3))$, and explain why Lang's Height Conjecture (#24: $\hat{h}(P) \ge c_1 h(j(E)) - c_2$) and Lang-Silverman (#25: $\hat{h}(P) \ge c_1 \ln|\Delta_E| - c_2$) coalesce once Szpiro/minimal scaling relates $h(j)$ and $\ln|\Delta_E|$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Bound $|A^3| \le \frac{1}{4}|\Delta'| + \frac{27}{4} B^2$ and check when $j$ is large ($|\Delta'| \ll |A|^3$).</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Over minimal models, $h(j(E)) = \ln\max(|1728 A^3|, |\Delta_E/4|) - \ln\gcd(1728 A^3, \Delta_E/4)$, so $\ln|\Delta_E| \ge c\,h(j(E)) - O(1)$ holds whenever shared prime factors are bounded. Conversely, if $|A|^3 \asymp |B|^2$ while cancellations keep $|\Delta_E|$ much smaller than $|j|$ or comparable to $|A|^3$, then $h(j(E))$ and $\ln|\Delta_{\min}|$ decouple up to bounded minimal-model multipliers. This distinction between the $j$-invariant height (#24) and the minimal discriminant height (#25) is precisely why Alpöge lists both as separate vertices unified inside Coq's polyhedron.</p></div></details>
+    </article>
+    <article class="prob" id="p5-3" data-part="part-5">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-3"> Problem 5.3 &middot; Closure of #24 and #25 from $\operatorname{DAW}(\texttt{lang\_silverman\_usb})$</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120d.usb_witness_closes_lang_silverman</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S13">Flowchart S13</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Write down Coq's witness <code>lang_silverman_usb</code> encoding numerator $P = c\max(h(j),\ln|\Delta|)$ against denominator $Q = \hat{h}(P) + c_2$ (with guard $Q &gt; 0$), and check how <code>usb_witness_closes_lang_silverman</code> extracts non-torsion lower bounds (#24, #25) for all $[K:\mathbb{Q}] \le d$.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Apply Problem 2.1 of Suite 1 (<code>daw_slope_extractor</code>) to $(P,Q)$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Since non-torsion $P$ guarantees $\hat{h}(P) &gt; 0$ and $c_2 \ge 1$ keeps $Q = \hat{h}(P)+c_2 &gt; 0$, $\operatorname{DAW}(\texttt{lang\_silverman\_usb})$ means $0 \le P/Q \le 1$, which immediately unpacks to $c\max(h(j(E)), \ln|\Delta_E|) \le \hat{h}(P) + c_2$, closing both #24 ($h(j)$ term) and #25 ($\ln|\Delta_E|$ term) in a single deduction.</p></div></details>
+    </article>
+    <article class="prob review" id="p5-4" data-part="part-5" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p5-4"> Problem 5.4 &middot; Looking back: Silvermans' theorem for integral vs. $S$-integral points & $ABC$</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P115a.abc_lang_silverman_link</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S14">Flowchart S14</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Explain Hindry-Silverman's classical proof strategy (1988): why does Szpiro's conjecture (#33/#34) imply Lang's Height Conjecture (#24) over number fields, linking Part IV of Suite 2 directly into Part V of Suite 3?</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Split Archimedean and non-Archimedean local heights $\hat{h}(P) = \sum_v \lambda_v(P)$: bad places of $E$ contribute negative/positive $\lambda_v$ proportional to $\ln|\Delta_E|$ unless bounded via conductor $N_E$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Hindry-Silverman decomposes canonical height into local Néron functions $\lambda_v(P)$ summed over $v$. At good places, $\lambda_v$ averages cleanly via Green's functions; at bad places, singular fibers contribute negative local terms bounded in magnitude by $\approx -\frac{1}{12}v(\Delta_E)$, which could erase $\ln|\Delta_E|$ unless the number of components / discriminant-to-conductor ratio $\sigma_E = \ln|\Delta_E| / \ln N_E$ is bounded! Thus Szpiro ($\sigma_E \le 6+\varepsilon$) suppresses negative bad-fiber contributions uniformly and yields $\hat{h}(P) \ge c(K)\ln|\Delta_E| - c_2(K)$.</p></div></details>
+    </article>
+  </section>
+  <section class="part" id="part-6">
+    <div class="part-head">
+      <h2>Part VI. Class Groups / Brauer-Siegel (#09) & Suite-3 Closure</h2>
+      <span class="part-count" data-part-count="part-6">0 / 4</span>
+    </div>
+    <p class="part-intro">Formalize the Brauer-Siegel polyhedron equivalence and unconditional box witness in <code>P120c</code> and <code>P120f</code>, synthesizing all 6 Suite-3 Alpöge statements.</p>
+    <article class="prob" id="p6-1" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-1"> Problem 6.1 &middot; Brauer-Siegel polyhedron equivalence in <code>P120c</code> (#09)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.brauer_siegel_polyhedron</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S15">Flowchart S15</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>For fixed degree $D=[K:\mathbb{Q}]$, class number $h_K$, regulator $R_K$, and discriminant $D_K$, verify the algebraic equivalence formalized in <code>brauer_siegel_polyhedron</code>: $|h_K R_K| \le C_0(\varepsilon)|D_K|^{1/2+\varepsilon}$ (and complementary lower ceiling) holds iff $\ln(h_K R_K) - (\frac{1}{2}+\varepsilon)\ln|D_K| \le \ln C_0(\varepsilon)$ inside Coq's log-cylinder.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Use $\ln(AB) = \ln A + \ln B$ and positivity of $h_K, R_K, |D_K| \ge 1$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Taking logarithms reduces multiplicative inequality $h_K R_K \le C_0(\varepsilon) |D_K|^{1/2+\varepsilon}$ into the linear half-space $\ln h_K + \ln R_K \le (\frac{1}{2}+\varepsilon)\ln|D_K| + \ln C_0(\varepsilon)$, accompanied by the symmetric lower Siegel slope $(\frac{1}{2}-\varepsilon)\ln|D_K| - \ln C_0'(\varepsilon) \le \ln h_K + \ln R_K$. Together they form a 2-sided linear polyhedron inside the SBP logarithmic cylinder.</p></div></details>
+    </article>
+    <article class="prob" id="p6-2" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-2"> Problem 6.2 &middot; Unconditional Brauer-Siegel box witness vs. Stark-Landau-Siegel gap</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120f.brauer_siegel_box_witness</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S16">Flowchart S16</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Check what <code>P120f</code> proves unconditionally for class-number boxes when $|D_K|$ lies inside a bounded family or regulator ratio $h_K R_K / (w_K\sqrt{|D_K|})$ sits in the Dirichlet residue box, and explain why <em>effective</em> lower bounds on $h_K R_K$ (#09) fail classically without ERH or Stark/Siegel zero exclusion.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Recall the analytic class number formula $\operatorname{Res}_{s=1}\zeta_K(s) = \frac{2^{r_1}(2\pi)^{r_2} h_K R_K}{w_K\sqrt{|D_K|}}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By the analytic class number formula, the residue $\kappa_K = \operatorname{Res}_{s=1}\zeta_K(s)$ equals $c_K \frac{h_K R_K}{\sqrt{|D_K|}}$. Upper bounds $\kappa_K = O(|D_K|^\varepsilon)$ follow elementarily from convexity, giving effective upper bounds on $h_K R_K$ (witnessed cleanly by <code>P120f</code>'s box <code>DAW</code>). However, bounding $\kappa_K \gg |D_K|^{-\varepsilon}$ from <em>below</em> constructively requires knowing that $\zeta_K(s)/\zeta(s)$ has no real Siegel zero $\beta$ extremely close to $1$! Note how this ties #09 directly back to Suite 1's Quasi-RH / Siegel gap (#20, #10).</p></div></details>
+    </article>
+    <article class="prob" id="p6-3" data-part="part-6">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-3"> Problem 6.3 &middot; Separate class number $h_K$ from regulator $R_K$ (Class Number Problem vs. #09)</label>
+          
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120c.class_group_regulator_split</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S17">Flowchart S17</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Explain why even once effective Brauer-Siegel bounds $h_K R_K \asymp |D_K|^{1/2}$ are known, bounding $h_K$ alone from below (e.g. imaginary vs. real quadratic fields) still requires lower-bounding the regulator $R_K$, identifying the exact open input in Alpöge #09.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>In imaginary quadratic fields $R_K=1$, so $h_K$ carries everything; in real quadratic fields $R_K = \ln\epsilon_K$ can absorb almost all of $\sqrt{D_K}$.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>When $[K:\mathbb{Q}]=2$ with $D_K &lt; 0$, $R_K = 1$, so Brauer-Siegel gives $h_K \to \infty$ (proved effectively by Goldfeld-Gross-Zagier via elliptic $L$-functions of rank 3). For real fields ($r_1+r_2 \ge 2$), $R_K$ can grow as $\sqrt{D_K}$ (when $h_K=1$), leaving Cohen-Lenstra heuristics and uniform effective Brauer-Siegel bounds for higher-degree non-Galois towers dependent on uniform zero-free regions (#20, #10) and regulator estimates.</p></div></details>
+    </article>
+    <article class="prob review" id="p6-4" data-part="part-6" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap">
+          <label class="prob-check"><input type="checkbox" data-prob="p6-4"> Problem 6.4 &middot; Looking back: complete 6-statement closure map of Suite 3</label>
+          <span class="tag lookback">Looking back</span>
+          <span class="tag done-pill">Solved</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tag coq">P120d / P120f</span>
+          <a class="tag" href="sbp-ec-flowchart.html#S18">Flowchart S18</a>
+        </div>
+      </div>
+      <div class="prob-body">
+        <p>Audit all six Suite-3 statements (#09, #17, #24, #25, #28, #35) against Suite 1 (#20) and Suite 2 (#02, #33-#34): draw out which open specialist hypotheses unlock each edge in <code>engine/</code>.</p>
+      </div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner"><p>Match: #02 -> #17 (g=1) and #34 -> (#24, #25); #28 -> #35; #20 / #10 -> #09.</p></div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Within <code>engine/</code>: (1) Rational $ABC$ (#02) unlocks $g=1$ Shafarevich (#17) unconditionally in <code>P111</code>/<code>P201c</code> and unlocks Sharp Szpiro (#34), which classically drives #24/#25 (also isolated cleanly via <code>lang_silverman_usb</code>); (2) Serre Uniformity (#28) controls large prime $p$-isogenies for Uniform Torsion (#35); (3) ERH / Dedekind zero-free regions (#20, #10) supply the Siegel-gap input to Brauer-Siegel (#09). Every carrier, $j$-rebase, polyhedron equivalence, and finite witness compiles axiom-free in Coq.</p></div></details>
+    </article>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "sbp_ec_workbook_v1";
+const PARTS = [
+  { id: "part-1", short: "Part I" },
+  { id: "part-2", short: "Part II" },
+  { id: "part-3", short: "Part III" },
+  { id: "part-4", short: "Part IV" },
+  { id: "part-5", short: "Part V" },
+  { id: "part-6", short: "Part VI" }
+];
+
+let solved = {};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) solved = JSON.parse(raw) || {};
+} catch (_) { solved = {}; }
+
+let currentFilter = "all";
+let hintsOpen = false;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solved)); } catch (_) {}
+}
+
+function updateUI() {
+  const probs = Array.from(document.querySelectorAll(".prob"));
+  let totalDone = 0;
+  const partCounts = new Map(PARTS.map((p) => [p.id, { done: 0, total: 0 }]));
+
+  for (const el of probs) {
+    const id = el.id;
+    const isDone = !!solved[id];
+    const cb = el.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone;
+    el.classList.toggle("solved", isDone);
+    if (isDone) totalDone++;
+    const pc = partCounts.get(el.dataset.part);
+    if (pc) {
+      pc.total++;
+      if (isDone) pc.done++;
+    }
+    const isReview = el.dataset.review === "1";
+    const show =
+      currentFilter === "all" ||
+      (currentFilter === "todo" && !isDone) ||
+      (currentFilter === "done" && isDone) ||
+      (currentFilter === "review" && isReview);
+    el.hidden = !show;
+  }
+
+  const total = probs.length;
+  const pct = total ? Math.round((totalDone / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${totalDone} / ${total} solved`;
+  document.getElementById("prog-pct").textContent = `(${pct}%)`;
+  document.getElementById("prog-bar").style.width = `${pct}%`;
+
+  for (const p of PARTS) {
+    const c = partCounts.get(p.id);
+    const badge = document.querySelector(`[data-part-count="${p.id}"]`);
+    if (badge && c) badge.textContent = `${c.done} / ${c.total}`;
+  }
+
+  document.getElementById("part-pills").innerHTML = PARTS.map((p) => {
+    const c = partCounts.get(p.id);
+    const allOk = c && c.done === c.total;
+    const style = allOk
+      ? "background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600"
+      : "background:var(--page);border-color:var(--hair);color:var(--ink2)";
+    return `<a href="#${p.id}" style="text-decoration:none;border:1px solid;border-radius:999px;padding:1px 8px;${style}">${p.short}: ${c.done}/${c.total}</a>`;
+  }).join("");
+}
+
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest('input[data-prob]');
+  if (!cb) return;
+  solved[cb.dataset.prob] = cb.checked;
+  saveState();
+  updateUI();
+});
+
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+    updateUI();
+  });
+});
+
+document.getElementById("btn-continue").addEventListener("click", () => {
+  const next = Array.from(document.querySelectorAll(".prob")).find((el) => !solved[el.id]);
+  if (next) {
+    if (next.hidden) {
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      updateUI();
+    }
+    next.scrollIntoView({ behavior: "smooth", block: "center" });
+    history.replaceState(null, "", `#${next.id}`);
+  }
+});
+
+document.getElementById("btn-hints").addEventListener("click", () => {
+  hintsOpen = !hintsOpen;
+  document.querySelectorAll("details.hint").forEach((d) => { d.open = hintsOpen; });
+  document.getElementById("btn-hints").textContent = hintsOpen ? "Hide all hints" : "Show all hints";
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  solved = {};
+  saveState();
+  updateUI();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  updateUI();
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

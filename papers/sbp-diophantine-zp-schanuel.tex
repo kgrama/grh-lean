@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=0.95in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=teal!60!black,
+    citecolor=teal!60!black,
+    urlcolor=teal!60!black
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\DAW}{\mathsf{DAW}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\trdeg}{\operatorname{tr.deg}}
+
+\title{\textbf{Diophantine Approximation, Zilber--Pink, and Kuttaka Transcendence Gaps}\\
+\large Subspace, Ridout, Roth ($\sqrt{2}$), 4-Term Equations, Polynomial Values, and Schanuel Gaps}
+\author{KGrama}
+\date{Standalone Pure-Math Coq Engine (\texttt{engine/P115a}, \texttt{P115b}, \texttt{P120c}, \texttt{P120d}, \texttt{P120e}, \texttt{P202e}, \texttt{P202n})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the Sign-Binary / Projective (\textbf{SBP}) Diophantine approximation, unlikely-intersection, and transcendence companion covering seven frontier topics: \texttt{EffectiveRidout} (\#15), \texttt{EffectiveRoth} (\#16 SBP track), \texttt{EffectiveSubspace} (\#18), \texttt{FourTermEquation} (\#21), \texttt{PolynomialValues} (\#27), \texttt{ZilberPinkConjecture} (\#40), and \texttt{ZilberPinkHeights} (\#41), together with Schanuel/Kuttaka transcendence gaps for $e$ and $\pi \pm e$. Formalized axiom-free in \texttt{engine/}, we prove unconditionally: \texttt{EffectiveRoth} for $\sqrt{2}$ (\texttt{roth\_usb}), the Kuttaka convergent gap $|p_1/q_1 - p_2/q_2| \le q_1^{-2}$ (\texttt{kuttaka\_gap\_usb}), irrationality of $\exp(1)$ and at least one of $\pi + e$ or $\pi - e$, and Arakelov $S$-smooth height balance (\texttt{P202e}). Conditionally, we verify the complete implication chains \texttt{subspace\_usb} $\to$ \texttt{EffectiveRidout}, $ABC \to \texttt{EffectiveRidout}$ for $\sqrt[n]{m}$, $ABC \to \texttt{PolynomialValues}$ for $n(n+1)$, $n$-conjecture ($k=3, n \ge 13$) 4-term Fermat uniform counts, and \texttt{ZilberPinkHeights} $\to$ \texttt{ZilberPinkConjecture} via \texttt{height\_ceiling\_usb} + Northcott finiteness.
+\end{abstract}
+
+\tableofcontents
+
+\section{Verification Scope Table}
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{4.2cm}p{3.4cm}@{}}
+\toprule
+\textbf{Statement / Mechanism} & \textbf{Coq Status} & \textbf{Unconditional Content} & \textbf{Open / Conditional Input} \\
+\midrule
+Effective Roth ($\sqrt{2}$) \& Kuttaka Gap (\texttt{P120c}) & \textbf{Unconditional} (\texttt{Qed}) & $\DAW(\texttt{roth\_usb}\,\sqrt{2})$; $|p_1/q_1-p_2/q_2|\le q_1^{-2}$; $e$ \& $\pi\pm e$ irrational & Arbitrary algebraic $\alpha$ of degree $d \ge 3$ (\#16) \\
+Subspace $\to$ Ridout (\#18 $\to$ \#15) (\texttt{P120c}, \texttt{P120e}) & \textbf{Chained Cond.} (\texttt{Qed}) & \texttt{subspace\_usb} off $ap+bq=0 \implies$ \texttt{ridout\_pinpoint}; Arakelov $S$-balance & Global $\DAW(\texttt{subspace\_usb})$ for algebraic linear forms \\
+$ABC \to$ Ridout \& Poly Values (\#15, \#27) (\texttt{P115a}, \texttt{P202e}) & \textbf{Cond. on $ABC$} (\texttt{Qed}) & $ABC \implies$ Ridout for $\sqrt[n]{m}$ \& $\rad(n(n+1)) \gg n^{1/(1+\varepsilon)}$ & Global $ABC$ $\DAW$ \& general polynomials $f \in \Z[x]$ \\
+Four-Term Equation (\#21) (\texttt{P202d}, \texttt{P202g}, \texttt{P202n}) & \textbf{Cond. ($n$-conj.)} & $k=3$ Fermat general type \& uniform count $N_{\max}$ for $n \ge 13$; $k=2 \implies$ full stack & Global $n$-conjecture cylinder bound \\
+Zilber--Pink Heights $\to$ Conj.\ (\#41 $\to$ \#40) (\texttt{P120d}, \texttt{P120e}) & \textbf{Chained Cond.} (\texttt{Qed}) & \texttt{height\_ceiling\_usb} on atypical loci + Northcott $\implies$ finite special cover & Global atypical height ceiling in Shimura varieties \\
+Schanuel Transcendence (\texttt{P120c}) & \textbf{Conditional} (\texttt{Qed}) & Linear independence $\to \trdeg$ equivalence \texttt{schanuel\_pinpoint} & Algebraic independence of $z_i, e^{z_i}$ \\
+\bottomrule
+\end{tabular}
+\caption{Verification audit of Suite S5 in \texttt{engine/} (\texttt{0 Admitted}, \texttt{0} custom axioms).}
+\label{tab:scope-s5}
+\end{table}
+
+\section{Divisor-Slope Extractors: Subspace (\#18) $\to$ Ridout (\#15) $\to$ Roth (\#16)}
+
+\subsection{\texttt{subspace\_usb} and \texttt{ridout\_usb} (\texttt{P120c}, \texttt{P120e})}
+
+For a Diophantine approximation gap $|\alpha - p/q| \ge C_0 q^{-m}$, we encode the lower bound via \texttt{usb\_affine\_witness\_div\_slope}: place $P(x) = C_0$ in the numerator and $Q_{\mathrm{den}}(x) = \texttt{pos\_guard}(D(x) \cdot \|x\|^m)$ in the denominator. Chart affinity $C_0 \le D(x) \|x\|^m$ directly yields $C_0 / \|x\|^m \le D(x)$ and half-space polyhedron feasibility in \texttt{P03e}.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Subspace $\to$ Ridout (\texttt{usb\_subspace\_to\_ridout\_chain}):} On $\Z \times \N_{\ge 1}$ with $L$-product $q|\alpha - p/q|$ and norm $q$, excluding finitely many linear subspaces $a p + b q = 0$ (whose rational slopes $p/q = -b/a$ are positively separated from irrational $\alpha$) turns $\DAW(\texttt{subspace\_usb})$ at exponent $\varepsilon$ directly into Ridout's $S$-smooth bound $|\alpha - p/q| \ge C / q^{1+\varepsilon}$.
+  \item \textbf{Roth ($\sqrt{2}$ Unconditional, \texttt{usb\_effective\_roth\_sqrt2\_witness}):} On \texttt{roth\_usb} with $Q_{\mathrm{den}} = |\alpha - p/q| q^{2+\varepsilon}$, Liouville/norm bounds construct explicit constants $C_0(\varepsilon) > 0$ proving $\DAW(\texttt{roth\_usb}\, \sqrt{2}\, C_0(\varepsilon)\, \varepsilon)$ unconditionally!
+\end{itemize}
+
+\subsection{$S$-Smooth Arakelov Balance and $ABC \to$ Ridout (\texttt{P202e})}
+
+In \texttt{engine/P202e\_SbpRidout.v}, for an $S$-smooth integer $q = \prod p_i^{e_i}$ with $\rad(q) \le R_S$, Theorem \texttt{S\_smooth\_arakelov\_balance} proves that the finite Arakelov divisor degree of $q$ cancels archimedean height exactly: $\texttt{ad\_finite\_deg}(\ln B, q) = \texttt{pc\_log\_rho}(\ln B, q)$. Applying rational $ABC$ to $|m q^n - p^n|$ (plus the Lipschitz bound $|x^n - y^n| \le n B^{n-1}|x-y|$) proves \texttt{abc\_implies\_ridout\_nth\_root}:
+\[
+  \frac{C}{q^{1+\varepsilon}} \le \Bigl|\sqrt[n]{m} - \frac{p}{q}\Bigr| \quad\Longleftrightarrow\quad \frac{C}{q^{2+\varepsilon}} \le \Bigl|\sqrt[n]{m} - \frac{p}{q}\Bigr| \cdot \frac{1}{q}.
+\]
+
+\section{Four-Term $S$-Unit Equations (\#21) and Polynomial Values (\#27)}
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Four-Term Equations (\#21) via Higher Cylinders (\texttt{P202g}, \texttt{P202n}):} Under the $k=3$ cylinder hypothesis \texttt{n\_conjecture\_cylinder}$(\ln B, 3)$, Theorem \texttt{fermat\_4term\_uniform\_count} proves that 4-term homogeneous hypersurfaces $x^n + y^n + z^n = w^n$ are of general type for all $n \ge 13 = (2\cdot 3 - 3)(3+1)+1$ and admit a uniform Northcott point count ceiling $N_{\max}$. Similarly, $k=2$ ($n$-conjecture for 3 terms, \texttt{n\_conj\_k2\_and\_rel\_abc\_Q\_collapse\_diophantine}) collapses the entire $ABC$/Ridout/Thue--Hall/Szpiro stack.
+  \item \textbf{Polynomial Values (\#27, \texttt{P115a}):} \texttt{polynomial\_values\_rad\_pinpoint}$(f, d_{\mathrm{eff}})$ requires $\rad(f(n)) \ge C_0 n^{d_{\mathrm{eff}} - \varepsilon}$. Applying rational $ABC$ to the coprime triple $(1, n, n+1)$ proves \texttt{abc\_implies\_poly\_values\_n\_Sn}:
+  \[
+    n + 1 \le K \cdot \rad\bigl(n(n+1)\bigr)^{1+\varepsilon}.
+  \]
+\end{enumerate}
+
+\section{Zilber--Pink Heights (\#41) $\to$ Conjecture (\#40)}
+
+In \texttt{engine/P115b\_HigherAGPinpoints.v}, atypical intersections $X \cap H$ in ambient dimension $N_{\mathrm{amb}}$ satisfy $\dim X + \dim H < N_{\mathrm{amb}} + \dim(X \cap H)$. Theorem \texttt{usb\_witness\_closes\_zilber\_pink\_heights\_and\_conjecture} (\texttt{P120d}, \texttt{P120e}) proves that exhibiting a height ceiling $\DAW(\texttt{height\_ceiling\_usb}\, h_{\mathrm{pt}}\, B)$ on all atypical points closes \texttt{zilber\_pink\_heights\_pinpoint} (\#41); pairing that bound with Northcott finiteness ($xs$ finitely lists all height-bounded points) and singleton special-subvariety containment closes \texttt{zilber\_pink\_pinpoint} (\#40).
+
+\section{Unconditional Kuttaka Convergent Gap and Transcendence (\texttt{P120c})}
+
+Theorem \texttt{usb\_transcendence\_schanuel\_kuttaka\_bundle} (\texttt{P120c}) proves unconditionally:
+\begin{enumerate}[leftmargin=1.8em]
+  \item For any Kuttaka chain whose consecutive convergent denominators obey $0 < q_1 \le q_2$ and unimodularity $|p_1 q_2 - p_2 q_1| = 1$,
+  \[
+    \Bigl|\frac{p_1}{q_1} - \frac{p_2}{q_2}\Bigr| = \frac{1}{q_1 q_2} \le \frac{1}{q_1^2},
+  \]
+  certifying $\DAW(\texttt{kuttaka\_gap\_usb}\, qs)$ unconditionally;
+  \item $e = \exp(1)$ is irrational, and at least one of $\pi + e$ or $\pi - e$ is irrational (from irrationality of $\pi$ and $e$, since $(\pi+e) + (\pi-e) = 2\pi$);
+  \item Conditionally on linear-independence to transcendence-degree lifting, \texttt{schanuel\_pinpoint} holds cleanly.
+\end{enumerate}
+
+\section{Remaining Specialist Frontier}
+
+While Roth for $\sqrt{2}$, Kuttaka convergent gaps, $e$ \& $\pi\pm e$ irrationalities, and every DAG arrow from Subspace/ABC/Heights to Ridout/PolyValues/Zilber--Pink compile axiom-free in \texttt{engine/}, specialists must construct global $\DAW$ witnesses for \texttt{subspace\_usb}, arbitrary degree $d \ge 3$ Roth (\#16), atypical Shimura height bounds (\#40--\#41), general polynomials $f \in \Z[x]$ (\#27), and Schanuel's transcendence degree inequality.
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The SBP Diophantine-slope, Arakelov-balance, and transcendence-gap architecture is due to the author. AI assistance was used to verify the pure-math Coq/Rocq 9.1.1 \texttt{engine/} and assist with \LaTeX{} typesetting. The author takes full responsibility for the final text.
+
+\end{document}

@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=0.95in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=teal!60!black,
+    citecolor=teal!60!black,
+    urlcolor=teal!60!black
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\DAW}{\mathsf{DAW}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{\textbf{Concrete Cylinder Carriers and Chained SBP Closures:}\\
+\large Vojta, $ABC$ (Fields / Rationals / Relative), Szpiro Sharp \& Weak, and Bogomolov--Miyaoka--Yau}
+\author{KGrama}
+\date{Standalone Pure-Math Coq Engine (\texttt{engine/P120a}, \texttt{P120d}, \texttt{P120e}, \texttt{P120f})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the Sign-Binary / Projective (\textbf{SBP}) concrete cylinder carrier and chained-closure suite for seven core arithmetic height and curvature inequalities from Alp\"oge's Lean~4 frontier: \texttt{AbcInequalityFields} (\#01), \texttt{AbcInequalityRationals} (\#02), \texttt{AbcInequalityRelative} (\#03), \texttt{BogomolovMiyaokaYau} (\#05), \texttt{SzpiroConjecture} (\#33), \texttt{SzpiroConjectureSharp} (\#34), and \texttt{VojtaConjecture} (\#39). Using concrete verified carriers in \texttt{engine/} (\texttt{QuadInt} $\Z[\sqrt{D}]$, \texttt{ArakelovDivisor}, and Weierstrass models \texttt{EllipticCurveR} with zero custom axioms), we prove unconditionally: the Pell $S^1$ height-zero orbit, the $\Z[\sqrt{2}]$ triple $(1,0)+(1,1)=(2,1)$ field $ABC$ witness, rational witnesses $(2,3,5)$ and Weierstrass $(4,27,31)$ ($\rad = 186$) versus the quality $> 1$ hit $(1,8,9)$, concrete $E_{11}$ ($\Delta = -496$, core $31$) Szpiro Sharp certification, and the algebraic BMY theorem $c_1^2(S_d) \le 3 c_2(S_d)$ for all smooth projective surfaces $S_d \subset \PP^3$ of degree $d \ge 5$. Globally, we prove the complete transitive DAG pulling back any parent \texttt{vojta\_usb} \texttt{DomainAffineWitness} through Relative, Field, and Rational $ABC$, bidirectional Effective $ABC$ Cutoff (\texttt{P109a}), asymptotic Fermat/consecutive radicals, and Weierstrass Szpiro Sharp/Weak.
+\end{abstract}
+
+\tableofcontents
+
+\section{Verification Scope Table}
+
+Table~\ref{tab:scope-s2} records the exact boundary in \texttt{engine/} between unconditional concrete cylinder theorems and conditional Vojta-driven cascades.
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{4.2cm}p{3.4cm}@{}}
+\toprule
+\textbf{Statement / Carrier} & \textbf{Coq Status} & \textbf{Unconditional Content} & \textbf{Open / Conditional Input} \\
+\midrule
+\texttt{QuadInt} Pell $S^1$ \& $\Z[\sqrt{2}]$ $ABC$ (\texttt{P120f}) & \textbf{Unconditional} (\texttt{Qed}) & Unit orbit $h=0$, $(1,0)+(1,1)=(2,1)$ ($\rad=2$), \texttt{ArakelovDivisor} cancel & Global field/relative $\DAW$ over all $K$ \\
+Rational $ABC$ Hits (\texttt{P120a}, \texttt{P202n}) & \textbf{Unconditional} (\texttt{Qed}) & $\DAW(\texttt{abc\_rationals\_usb}\,1\,1)$ on $(2,3,5)$ \& $(4,27,31)$; $q(1,8,9)>1$ & Global $\DAW$ on \texttt{abc\_rationals\_usb} for all triples \\
+Vojta $\to$ $ABC$ Rel/Fields/Q DAG (\texttt{P120d}, \texttt{P120e}) & \textbf{Chained Cond.} (\texttt{Qed}) & Full $\DAW$ pullback, tightening, and \texttt{AbsoluteShtuka} unconditional realization & Global parent $\DAW$ on \texttt{vojta\_usb} \\
+$ABC \leftrightarrow$ Effective Cutoff (\texttt{P109a}, \texttt{P120a}, \texttt{P202n}) & \textbf{Exact Equiv.} (\texttt{Qed}) & Bidirectional equivalence between $c \le K\rad^{1+\varepsilon}$ and $(1-\eta)\ln c < \ln\rad$ & Uniform cutoff function $H_{\mathrm{thresh}}(\eta)$ \\
+Weierstrass Szpiro $E_{11}$ \& $ABC \to$ Szpiro (\texttt{P120e}, \texttt{P120f}) & \textbf{Uncond.} ($E_{11}$) / \textbf{Cond.} & $E_{11}$ ($\Delta=-496$, core $31$) $\DAW$; $ABC \implies \Delta_E \le C_0 N_E^{6+\varepsilon}$ & Global $\DAW(\texttt{abc\_rationals\_usb})$ \\
+Smooth Surface BMY $d \ge 5$ (\texttt{P120a}, \texttt{P120f}) & \textbf{Unconditional} (\texttt{Qed}) & $3c_2 - c_1^2 = 2d(d-1)^2 > 0$ for all $d \ge 5$ & Arbitrary surfaces of general type \\
+\bottomrule
+\end{tabular}
+\caption{Verification audit of Suite S2 across \texttt{P120a}, \texttt{P120d}, \texttt{P120e}, \texttt{P120f}, and \texttt{P202n}.}
+\label{tab:scope-s2}
+\end{table}
+
+\section{Concrete Number-Field, Arakelov, and Rational $ABC$ Carriers}
+
+\subsection{Quadratic Integers $\Z[\sqrt{D}]$, Pell $S^1$, and Arakelov Divisors}
+
+In \texttt{engine/P120f\_ConcreteCylinderCarriers.v}, elements of $\Z[\sqrt{D}]$ are carried by pairs $u = (x, y) : \texttt{QuadInt}$ with norm $\mathrm{N}_D(x,y) = x^2 - D y^2$. Theorem \texttt{cyl\_quad\_number\_field\_pell\_and\_abc\_witness} establishes unconditionally:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Pell $S^1$ Height-Zero Orbit:} For $D = 2$ and fundamental unit $u_n = (1,1)^n$ representing $(1+\sqrt{2})^n$:
+  \[
+    \mathrm{N}_2(u_n) = (-1)^n, \qquad
+    \texttt{quad\_abs\_height}(1, 2, u_n) = 0, \qquad
+    \pi_{S^1}(u_n) = (X_n, Y_n) \implies X_n^2 + Y_n^2 = 1.
+  \]
+  Conjugation acts as $(X_n, Y_n) \mapsto (X_n, -Y_n)$, certifying \texttt{height\_ceiling\_usb} at ceiling $B = 0$.
+  \item \textbf{Concrete Field $ABC$ Witness:} Taking $a=(1,0)$, $b=(1,1)$, $c=(2,1)$ in $\Z[\sqrt{2}]$, we have $a+b=c$ with norms $\mathrm{N}_2(a) = 1$, $\mathrm{N}_2(b) = -1$, $\mathrm{N}_2(c) = 2$. Thus $\rad(|1\cdot(-1)\cdot 2|) = \rad(2) = 2$, and at $K=1, \varepsilon=1$, \texttt{abc\_fields\_usb} verifies $2 \le 1\cdot 2^{1+1} = 4$.
+  \item \textbf{Arakelov Divisor Cancellation:} Linearity $\deg(D_1 + D_2) = \deg(D_1)+\deg(D_2)$ and $\deg(-D) = -\deg(D)$ yield $\deg(D + (-D)) = 0$, certifying \texttt{height\_ceiling\_usb} at $B = 0$ across all \texttt{ArakelovDivisor}s.
+\end{enumerate}
+
+\subsection{Rational Witnesses $(2,3,5)$, $(4,27,31)$, and $(1,8,9)$}
+
+For coprime positive integers $a + b = c$, \texttt{abc\_rationals\_usb}$(K, \varepsilon)$ uses numerator $P(a,b,c) = c$ and guarded denominator $Q_{\mathrm{den}}(a,b,c) = \texttt{pos\_guard}(K\cdot \rad(abc)^{1+\varepsilon})$. Theorem \texttt{usb\_abc\_concrete\_affine\_witnesses} (\texttt{P120a}) proves:
+\begin{itemize}[leftmargin=1.6em]
+  \item For $(2,3,5)$: $\rad(2\cdot 3\cdot 5) = 30$, and using the exact identity $\texttt{Rpower } x\, (1+1) = x^2$ (\texttt{Rpower\_two\_sq}), $5 \le 1\cdot 30^2 = 900$.
+  \item For Weierstrass $(4,27,31)$ ($4\cdot 1^3 + 27\cdot 1^2 = 31$): $\rad(4\cdot 27\cdot 31) = 2\cdot 3\cdot 31 = 186$ and $31 \le 186^2$.
+  \item For $(1,8,9)$: $\rad(1\cdot 8\cdot 9) = 6 < 9$, so $\texttt{abc\_quality}(\ln B, 1, 8, 9) = \frac{\ln 9}{\ln 6} > 1$ for every $\ln B > 0$, proving unconditionally why $K > 1$ or height cutoffs are required for small-exponent global forms.
+\end{itemize}
+
+\section{The Vojta $\to ABC$ Relative / Fields / Rationals Chained DAG}
+
+\begin{theorem}[Vojta $\to$ Relative/Field $ABC$ Chain — \texttt{usb\_vojta\_to\_abc\_relative\_fields\_chain}]
+Define $\texttt{vojta\_usb}(h_{\mathrm{can}}, N_{\mathrm{ram}}, C_0, \varepsilon)$ with $P(x) = \exp(h_{\mathrm{can}}(x))$ and $Q_{\mathrm{den}}(x) = \texttt{pos\_guard}(\exp((1+\varepsilon)N_{\mathrm{ram}}(x) + C_0))$. Suppose over field triples $(K,t)$ with $H_K(t)>0, R_K(t)\ge 1, D_K\ge 1$ that for all $\varepsilon>0$ there exists $C_0$ witnessing $\DAW(\texttt{vojta\_usb}(\ln H_K, \ln(R_K D_K), C_0, \varepsilon))$. Then Coq constructs automatically:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \texttt{vojta\_pinpoint}: $h_{\mathrm{can}} \le (1+\varepsilon)N_{\mathrm{ram}} + C_0$ (\#39);
+  \item \texttt{abc\_relative\_pinpoint} and fixed-degree witnesses $\DAW(\texttt{abc\_relative\_usb}\, H_K\, R_K\, D_K\, C_0'\, \varepsilon)$ with $C_0' = e^{C_0}$ (\#03);
+  \item Per-field witnesses $\DAW(\texttt{abc\_fields\_usb}\, K\, H_K\, R_K\, C_0''\, \varepsilon)$ absorbing $D_K^{1+\varepsilon}$ into $C_0''$ (\#01).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Chart affinity of \texttt{vojta\_usb} yields $\exp(\ln H_K(t)) \le \exp((1+\varepsilon)\ln(R_K(t) D_K) + C_0)$, which simplifies via monotonicity of $\exp$ to $H_K(t) \le e^{C_0}(R_K(t) D_K)^{1+\varepsilon}$. By \texttt{daw\_of\_le}, this certifies \texttt{abc\_relative\_usb} for all $[K:\Q]=d$. Holding $K$ fixed incorporates the discriminant factor $D_K^{1+\varepsilon}$ into the per-field constant of \texttt{abc\_fields\_usb}.
+\end{proof}
+
+Furthermore, Theorem \texttt{usb\_witness\_closes\_vojta\_and\_collapses} (\texttt{P120d}) proves that specializing \texttt{vojta\_usb} to rational triples $(a,b,c)$ ($h_{\mathrm{can}}=\ln c$, $N_{\mathrm{ram}}=\ln\rad(abc)$) collapses simultaneously onto Rational $ABC$ (\#02), Roth/Ridout for $\sqrt[n]{m}$, asymptotic Fermat ($x^n+y^n=z^n$ impossible for $n \ge N_0$), and consecutive radical bounds $n+1 \le K\rad(n(n+1))^{1+\varepsilon}$.
+
+\section{Bidirectional $ABC \leftrightarrow$ Effective Cutoff and Weierstrass Szpiro}
+
+\subsection{Equivalence with Effective Large-Height Cutoff (\texttt{P109a}, \texttt{P120a}, \texttt{P202n})}
+
+\begin{theorem}[Bidirectional Cutoff Equivalence]
+Rational $ABC$ ($\forall \varepsilon > 0,\,\exists K > 0,\,\DAW(\texttt{abc\_rationals\_usb}\, K\, \varepsilon)$) is equivalent to: for every $\eta \in (0, 1/2)$ there exists $H_0 \ge 0$ such that
+\[
+  \ln c \ge H_0 \implies (1 - \eta)\ln c < \ln \rad(abc).
+\]
+\end{theorem}
+
+\begin{proof}
+(\emph{Forward}, \texttt{abc\_conjecture\_implies\_effective\_cutoff}): Given $\eta \in (0,1/2)$, set $\varepsilon := \frac{\eta}{2-\eta} > 0$, so $1 + \varepsilon = \frac{1}{1-\eta/2}$, and take $H_0 := \frac{2}{\eta}(\max(0, \ln K) + 1)$. Whenever $\ln c \ge H_0$, $\ln c \le \ln K + \frac{1}{1-\eta/2}\ln\rad(abc)$, hence $(1-\eta/2)\ln c \le (1-\eta/2)\ln K + \ln\rad(abc)$; since $(\eta/2)\ln c \ge (\eta/2)H_0 \ge \max(0,\ln K) + 1 > (1-\eta/2)\ln K$, subtracting yields $(1-\eta)\ln c < \ln\rad(abc)$.
+
+(\emph{Converse}, \texttt{usb\_effective\_abc\_cutoff\_builds\_affine\_witness}): Given $\varepsilon > 0$, put $\eta := \frac{\varepsilon}{2(1+\varepsilon)} \in (0,1/2)$ and $K := \exp(H_{\mathrm{thresh}}(\eta))$. If $\ln c < H_{\mathrm{thresh}}(\eta)$, then $c < K \le K\rad(abc)^{1+\varepsilon}$ since $\rad(abc) \ge 1$. If $\ln c \ge H_{\mathrm{thresh}}(\eta)$, the cutoff gives $(1+\varepsilon)\ln\rad(abc) > (1+\varepsilon)(1-\eta)\ln c = (1+\frac{\varepsilon}{2})\ln c > \ln c$, hence $c < \rad(abc)^{1+\varepsilon} \le K\rad(abc)^{1+\varepsilon}$.
+\end{proof}
+
+\subsection{Rational $ABC \to$ Weierstrass Szpiro Sharp (\#34) \& Weak (\#33), and $E_{11}$}
+
+For every Weierstrass curve $y^2 = x^3 + A x + B$ with $\gcd(4A^3, 27B^2) = 1$, minimal core $\Delta_E = |4A^3 + 27B^2|$, and conductor majorant $N_E = 6\rad(A)\rad(B)\rad(\Delta_E)$, applying $ABC$ to $4A^3 + 27B^2 = \pm \Delta_E$ absorbs $A^3, B^2$ into the radical exponent, lifting $1+\varepsilon$ to $6 + \varepsilon$: Theorem \texttt{usb\_abc\_witness\_chains\_to\_cutoff\_and\_weierstrass\_szpiro} (\texttt{P120e}) builds $\DAW(\texttt{szpiro\_sharp\_usb}\, \Delta\, N\, C_0\, \varepsilon)$ and proves both Szpiro Sharp ($\Delta_E \le C_0 N_E^{6+\varepsilon}$) and Weak Szpiro ($\Delta_E \le C_0 N_E^{6+\varepsilon'}$ for $\varepsilon' \ge \varepsilon$). Unconditionally on the concrete curve $E_{11}$ ($A=1,B=1$, $\Delta = -496$, core $31$), $N_{E_{11}} \ge 6 \implies 31 \le 6^7 \le N_{E_{11}}^7$, certifying \texttt{szpiro\_sharp\_usb} at $(C_0, \varepsilon) = (1, 1)$ in \texttt{P120f}.
+
+\section{Smooth Surface Bogomolov--Miyaoka--Yau ($d \ge 5$, \#05)}
+
+\begin{theorem}[\texttt{usb\_bmy\_smooth\_hypersurface\_d\_ge\_5} \& \texttt{usb\_witness\_closes\_bmy}]
+For every smooth surface $S_d \subset \PP^3$ of degree $d \ge 5$, adjunction gives $c_1^2(S_d) = d(d-4)^2$ and $c_2(S_d) = d(d^2 - 4d + 6)$. We have the exact polynomial identity
+\[
+  3 c_2(S_d) - c_1^2(S_d) = d\bigl[3(d^2 - 4d + 6) - (d - 4)^2\bigr] = 2 d (d - 1)^2 > 0,
+\]
+so $0 < c_1^2(S_d) \le 3 c_2(S_d)$ holds unconditionally for all $d \ge 5$, certifying $\DAW(\texttt{bmy\_usb}\, c_1^2\, c_2)$ on $\{d \ge 5\}$. Conditionally on a general $\DAW(\texttt{bmy\_usb})$, \texttt{usb\_witness\_closes\_bmy} yields \texttt{bmy\_pinpoint} for arbitrary surfaces of general type.
+\end{theorem}
+
+\section{Remaining Specialist Frontier}
+
+All concrete witnesses in $\Z[\sqrt{2}]$, $(2,3,5)$, $(4,27,31)$, $E_{11}$, $d \ge 5$ smooth surfaces, and the entire Vojta $\to ABC \to$ Cutoff $\to$ Szpiro DAG compile with zero custom axioms in \texttt{engine/}. Specialists remain tasked with constructing the global unconditioned \texttt{vojta\_usb} / \texttt{abc\_rationals\_usb} witness over all coprime triples/fields and extending BMY beyond smooth hypersurfaces.
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The SBP concrete-cylinder architecture and Vojta--ABC--Szpiro chained closure DAG were designed by the author. AI assistance was used to formalize and verify the standalone pure-math Coq/Rocq 9.1.1 \texttt{engine/} and assist with \LaTeX{} typesetting. The author takes full responsibility for the final text.
+
+\end{document}

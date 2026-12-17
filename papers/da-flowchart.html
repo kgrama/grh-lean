@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedekind Zeta Quotients &amp; Artin Holomorphy — Proof Flowchart</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
+  --band-1: #fdfaf3; --bd-1: #e2cfa6; --fill-1: #fff6e3; --str-1: #b7791f;
+  --band-2: #f4f8fe; --bd-2: #bfd4f2; --fill-2: #e9f2fe; --str-2: #2563eb;
+  --band-3: #f3faf6; --bd-3: #b7e2c7; --fill-3: #e4f7ec; --str-3: #1e733b;
+  --band-4: #fdf5f3; --bd-4: #ecc1b8; --fill-4: #fde8e3; --str-4: #b4432f;
+  --fill-wip: #eef1f5; --str-wip: #64748b;
+  --ok-bg: #daf5e3; --ok-ink: #14532d; --ok-bd: #22c55e;
+  --slate-bg: #ebedf0; --slate-ink: #3f4652; --slate-bd: #cbd2db;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
+    --band-1: #1d1810; --bd-1: #5c4620; --fill-1: #2a2113; --str-1: #eab308;
+    --band-2: #101928; --bd-2: #243b61; --fill-2: #17243a; --str-2: #60a5fa;
+    --band-3: #0f1f17; --bd-3: #225436; --fill-3: #163022; --str-3: #4ade80;
+    --band-4: #231312; --bd-4: #612c27; --fill-4: #341a18; --str-4: #f87171;
+    --fill-wip: #232731; --str-wip: #94a3b8;
+    --ok-bg: #143622; --ok-ink: #86efac; --ok-bd: #22c55e;
+    --slate-bg: #262a33; --slate-ink: #cbd2db; --slate-bd: #4b5362;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--hair); padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.topbar h1 { font-size: 19px; margin: 0; }
+.topbar .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.topbar a:hover { text-decoration: underline; }
+main { padding: 16px 24px 40px; max-width: 1480px; margin: 0 auto; }
+.split { display: grid; grid-template-columns: minmax(480px, 1.55fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; }
+.walk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+button.btn { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 500; }
+button.btn:hover { border-color: var(--accent); color: var(--accent); }
+.sub { color: var(--ink2); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; font-size: 12px; color: var(--ink2); }
+.swatch { display: inline-flex; align-items: center; gap: 5px; }
+.swatch i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid; }
+svg.fc { width: 100%; height: auto; display: block; }
+.fc text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+.fc .band-title { font-size: 13px; font-weight: 700; fill: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+.fc .node { cursor: pointer; } .fc .node:focus { outline: none; }
+.fc .node rect { rx: 8; ry: 8; stroke-width: 1.7; transition: stroke-width .12s, filter .12s; }
+.fc .node .nid { font-size: 11px; font-weight: 700; } .fc .node .ntitle { font-size: 13px; font-weight: 700; } .fc .node .nsub { font-size: 11.5px; fill: var(--ink2); }
+.fc .node.b1 rect { fill: var(--fill-1); stroke: var(--str-1); } .fc .node.b1 .nid { fill: var(--str-1); }
+.fc .node.b2 rect { fill: var(--fill-2); stroke: var(--str-2); } .fc .node.b2 .nid { fill: var(--str-2); }
+.fc .node.b3 rect { fill: var(--fill-3); stroke: var(--str-3); } .fc .node.b3 .nid { fill: var(--str-3); }
+.fc .node.b4 rect { fill: var(--fill-4); stroke: var(--str-4); } .fc .node.b4 .nid { fill: var(--str-4); }
+.fc .node.wip rect { fill: var(--fill-wip); stroke: var(--str-wip); stroke-dasharray: 5 3; } .fc .node.wip .nid { fill: var(--str-wip); }
+.fc .node:hover rect, .fc .node:focus rect { stroke: var(--accent); stroke-width: 2.6; }
+.fc .node.sel rect { stroke: var(--accent); stroke-width: 3.4; filter: drop-shadow(0 0 5px rgba(37,125,224,.32)); }
+.fc .node .done-dot { fill: #16a34a; opacity: 0; } .fc .node.solved .done-dot { opacity: 1; }
+.fc .e { fill: none; stroke: var(--str-wip); stroke-width: 1.5; stroke-linejoin: round; transition: opacity .15s; }
+.fc .e.main { stroke: var(--str-3); stroke-width: 1.8; } .fc .e.wip { stroke-dasharray: 5 3; }
+.fc.hl .e { opacity: 0.13; } .fc.hl .e.on { opacity: 1; stroke-width: 2.4; }
+.fc #ah-slate { fill: var(--str-wip); } .fc #ah-main { fill: var(--str-3); }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin-right: 6px; border: 1px solid; }
+.badge.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
+.badge.slate { background: var(--slate-bg); color: var(--slate-ink); border-color: var(--slate-bd); }
+.tag { display: inline-block; font-size: 12px; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+.eqbox { background: var(--page); border: 1px solid var(--hair); border-radius: 6px; padding: 8px 12px; margin: 10px 0; overflow-x: auto; font-size: 14px; }
+#panel h2 { font-size: 18px; margin: 6px 0; } #panel h3 { font-size: 13px; color: var(--ink2); margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .03em; }
+#panel ul { margin: 4px 0; padding-left: 18px; } #panel a { color: var(--accent); cursor: pointer; text-decoration: none; } #panel a:hover { text-decoration: underline; }
+.sticky-panel { position: sticky; top: 14px; } @media (max-width: 980px) { .sticky-panel { position: static; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Dedekind Zeta Quotients &amp; Artin Holomorphy &mdash; Proof Flowchart</h1>
+    <div class="sub">Author: KGrama &middot; Statements #10 + #04 &middot; Euler factors, Artin formalism, Brauer meromorphy, &amp; Aramata&ndash;Brauer</div>
+  </div>
+  <nav class="links" aria-label="Companion pages">
+    <a href="da-workbook.html">Workbook</a>
+    <a href="dedekind-artin.pdf">Paper PDF</a>
+    <a href="dedekind-artin.tex">LaTeX source</a>
+    <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/DedekindConjecture.lean" target="_blank" rel="noopener">Lean #10</a>
+    <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ArtinHolomorphy.lean" target="_blank" rel="noopener">Lean #04</a>
+    <a href="../index.html">Main Index</a>
+  </nav>
+</header>
+
+<main>
+  <div class="split">
+    <div class="card">
+      <div class="walk">
+        <button type="button" class="btn" id="prev-btn">&larr; Prev node</button>
+        <button type="button" class="btn" id="next-btn">Next node &rarr;</button>
+        <span class="sub" id="node-pos">Node 1 of 12</span>
+        <span class="sub" id="wb-status" style="margin-left:4px"></span>
+        <div class="legend">
+          <span class="swatch"><i style="background:var(--fill-1);border-color:var(--str-1)"></i> Euler Factors</span>
+          <span class="swatch"><i style="background:var(--fill-2);border-color:var(--str-2)"></i> Formalism</span>
+          <span class="swatch"><i style="background:var(--fill-3);border-color:var(--str-3)"></i> Brauer / Aramata</span>
+          <span class="swatch"><i style="background:var(--fill-wip);border-color:var(--str-wip);border-style:dashed"></i> Open Gap</span>
+        </div>
+      </div>
+
+      <svg class="fc" id="fc" viewBox="0 0 1080 900" role="group" aria-label="Dependency flowchart for Dedekind and Artin companion">
+        <defs>
+          <marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z"/></marker>
+          <marker id="ah-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L10,5 L0,9 z"/></marker>
+        </defs>
+        <rect x="14" y="14"  width="1052" height="144" rx="10" fill="var(--band-1)" stroke="var(--bd-1)"/>
+        <text class="band-title" x="30" y="36">Band I &middot; Frobenius Inertia Action &amp; Euler Convergence</text>
+        <rect x="14" y="174" width="1052" height="162" rx="10" fill="var(--band-2)" stroke="var(--bd-2)"/>
+        <text class="band-title" x="30" y="196">Band II &middot; Artin Formalism &amp; Dedekind Zeta Factorization</text>
+        <rect x="14" y="352" width="1052" height="352" rx="10" fill="var(--band-3)" stroke="var(--bd-3)"/>
+        <text class="band-title" x="30" y="374">Band III &middot; Brauer Meromorphy, Monomial Holomorphy &amp; Complete Aramata&ndash;Brauer Theorem</text>
+        <rect x="14" y="720" width="1052" height="164" rx="10" fill="var(--band-4)" stroke="var(--bd-4)"/>
+        <text class="band-title" x="30" y="742">Band IV &middot; Exact Remaining Non-Normal &amp; Non-Solvable Gaps</text>
+        <g id="fc-edges"></g>
+        <g id="fc-nodes"></g>
+      </svg>
+      <p class="sub" style="margin:10px 0 0">Green corner dot reflects solved exercises in <a href="da-workbook.html">da-workbook.html</a>.</p>
+    </div>
+    <div class="card sticky-panel" id="panel" aria-live="polite"></div>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = "da_comp_workbook_v1";
+const NODES = [
+  { id:"D1", band:"b1", x:80,  y:56,  w:420, h:76, sec:"Lem. 2.1", title:"Local Euler Factor Invariance", sub:"Independent of Q|p and Frobenius lift on V^I", eq:"$$P_\\fp(z)=\\det\\bigl(I-z\\rho(\\Frob_\\fQ)|_{V^{I(\\fQ|\\fp)}}\\bigr)$$", summary:"Transitivity of G on primes over p and normality of inertia I in D prove P_p(z) is canonical.", deps:[], next:["D2","D4"], probs:["p1-1","p1-2"] },
+  { id:"D2", band:"b1", x:580, y:56,  w:420, h:76, sec:"Prop. 2.2", title:"Absolute Euler Convergence (Re s > 1)", sub:"Unitary eigenvalues |alpha|=1 => nonvanishing holomorphic", eq:"$$\\sum_{\\fp}\\sum_j |\\alpha_{\\fp,j}|\\Nm(\\fp)^{-\\sigma} \\le d\\dim(V)\\sum n^{-\\sigma} < \\infty$$", summary:"Finite group order forces root-of-unity eigenvalues, giving uniform compact convergence on Re(s) > 1.", deps:["D1"], next:["D3"], probs:["p1-3","p1-4"] },
+
+  { id:"D3", band:"b2", x:32,  y:218, w:310, h:86, sec:"Thm. 3.1(a-c)", title:"Block Shift Determinant", sub:"det(I - z C_f(A)) = det(I - z^f A)", eq:"$$\\det(I_{f\\dim U}-z C_f(A))=\\det(I_{\\dim U}-z^f A)$$", summary:"Linear-algebraic monodromy identity converting cyclic Frobenius permutation into residue norm N(P) = N(p)^f.", deps:["D2"], next:["D4"], probs:["p2-1"] },
+  { id:"D4", band:"b2", x:385, y:218, w:310, h:86, sec:"Thm. 3.1(c)", title:"Double Coset Induction", sub:"L(s, Ind_H^G theta, L/K) = L(s, theta, L/E)", eq:"$$H\\backslash G/D \\longleftrightarrow \\{\\fP\\subset\\cO_E : \\fP\\mid\\fp\\}$$", summary:"D-orbits on H\\G decompose Ind_H^G W into local induced factors matching unramified and ramified primes alike.", deps:["D1","D3"], next:["D5","D6","D10"], probs:["p2-2"] },
+  { id:"D5", band:"b2", x:738, y:218, w:310, h:86, sec:"Cor. 3.2", title:"Dedekind Zeta Factorization", sub:"zeta_L(s) = zeta_K(s) prod L(s,chi)^{chi(1)}", eq:"$$\\zeta_E(s) = \\zeta_K(s)\\prod_{\\chi\\neq 1} L(s,\\chi)^{\\langle\\Ind_H^G\\mathbf{1}_H,\\chi\\rangle}$$", summary:"Direct decomposition of both Galois zeta functions and intermediate Dedekind quotients.", deps:["D4"], next:["D8","D9","D11"], probs:["p2-3","p2-4"] },
+
+  { id:"D6", band:"b3", x:32,  y:398, w:310, h:86, sec:"Thm. 4.1(a)", title:"Brauer Meromorphy on C", sub:"chi = sum n_i Ind(psi_i) + Hecke-Tate 1D", eq:"$$L(s,\\chi,L/K) = \\prod_{i=1}^m L(s,\\psi_i,L/L^{H_i})^{n_i}$$", summary:"Proves every Artin L-function continues meromorphically to all of C unconditionally.", deps:["D4"], next:["D7","D9"], probs:["p3-1"] },
+  { id:"D7", band:"b3", x:385, y:398, w:310, h:86, sec:"Thm. 4.1(b)", title:"Monomial / Nilpotent Holomorphy", sub:"ArtinConjecture holds for M-groups", eq:"$$\\chi=\\Ind_H^G\\psi,\\ \\psi\\neq\\mathbf{1}_H \\implies L(s,\\chi)\\text{ entire}$$", summary:"Eliminates negative Brauer signs completely for monomial representations (nilpotent & supersolvable groups).", deps:["D6"], next:["D12"], probs:["p3-2","p3-4"] },
+  { id:"D8", band:"b3", x:738, y:398, w:310, h:86, sec:"Thm. 4.1(c)", title:"Abelian Compositum Closure", sub:"(r_1 - 1) x (r_2 - 1) = sum 1D factors", eq:"$$\\frac{\\zeta_{KM}(s)\\zeta_{K\\cap M}(s)}{\\zeta_K(s)\\zeta_M(s)} = \\prod_{\\chi_1\\neq 1,\\chi_2\\neq 1} L(s,\\chi_1\\boxtimes\\chi_2)$$", summary:"Completely settles Dedekind's Compositum conjecture whenever K,M are abelian over K cap M.", deps:["D5"], next:["D11"], probs:["p3-3"] },
+
+  { id:"D9", band:"b3", x:80,  y:546, w:420, h:92, sec:"Thm. 5.1", title:"Order-of-Vanishing Class Function", sub:"ord_{s_0}(zeta_L/zeta_K) = avg_g Re(theta(1) - theta(g))", eq:"$$\\theta(g) := \\sum_{\\chi\\in\\Irr(G)} \\ord_{s=s_0} L(s,\\chi,L/K)\\,\\chi(g)$$", summary:"Translates analytic pole-order counting into finite character theory on G.", deps:["D5","D6"], next:["D10"], probs:["p4-1"] },
+  { id:"D10", band:"b3", x:580, y:546, w:420, h:92, sec:"Thm. 5.1", title:"Aramata-Brauer Theorem (PROVED)", sub:"Galois K/k => zeta_K/zeta_k entire via cyclic Res_C^G", eq:"$$\\operatorname{Re}(\\theta(1)-\\theta(g))=\\sum_{\\psi\\neq\\mathbf{1}_C} b_\\psi(1-\\operatorname{Re}\\psi(g))\\ge 0$$", summary:"UNCONDITIONAL CLOSURE FOR GALOIS QUOTIENTS: trivial-character pole b_1 cancels identically on cyclic C = <g>.", deps:["D4","D9"], next:["D11"], probs:["p4-2"] },
+
+  { id:"D11", band:"wip", x:40,  y:760, w:470, h:96, sec:"Sec. 6 Gap I", title:"Non-Normal Quotients & General Compositum", sub:"e.g., A_5/A_4 couples Quotient directly to 4D irred Artin", eq:"$$\\zeta_K/\\zeta_k = L(s, \\Ind_H^G\\mathbf{1}_H - \\mathbf{1}_G, L/k)$$", summary:"OPEN FOR SPECIALISTS: Extending Dedekind Quotient to non-normal extensions H != {1} cannot use Heilbronn's cyclic cancellation.", deps:["D5","D8","D10"], next:[], probs:["p4-3","p4-4"] },
+  { id:"D12", band:"wip", x:570, y:760, w:470, h:96, sec:"Sec. 6 Gap II", title:"Non-Solvable Artin Representations", sub:"Simple groups (A_5, PSL_2) & negative Brauer weights", eq:"$$\\chi = \\sum n_i \\Ind_{H_i}^G\\psi_i \\quad (\\text{some }n_i < 0)$$", summary:"OPEN FOR SPECIALISTS: Beyond Langlands-Tunnell (GL_2 solvable), general icosahedral & higher-rank Artin L-functions remain open.", deps:["D7","D11"], next:[], probs:["p4-4"] }
+];
+const BAND_LABEL = { b1:"I · Euler Factors", b2:"II · Artin Formalism", b3:"III · Brauer & Aramata-Brauer", wip:"Open Specialist Gap" };
+const byId = new Map(NODES.map((n) => [n.id, n]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+let solved = {}; try { solved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) {}
+function isNodeSolved(n) { return n.probs.length > 0 && n.probs.every((p) => !!solved[p]); }
+function buildSvg() {
+  const eG = document.getElementById("fc-edges"), nG = document.getElementById("fc-nodes"), ns = "http://www.w3.org/2000/svg";
+  const paths = [];
+  for (const u of NODES) for (const vid of u.next) {
+    const v = byId.get(vid); if (!v) continue;
+    const x1 = u.x + u.w/2, y1 = u.y + u.h, x2 = v.x + v.w/2, y2 = v.y, my = (y1+y2)/2;
+    const isWip = u.band === "wip" || v.band === "wip", isMain = !isWip && (u.id === "D9" || u.id === "D4" || u.id === "D6");
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("class", "e" + (isMain?" main":"") + (isWip?" wip":""));
+    p.setAttribute("d", `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+    p.setAttribute("data-u", u.id); p.setAttribute("data-v", v.id);
+    p.setAttribute("marker-end", isMain ? "url(#ah-main)" : "url(#ah-slate)");
+    paths.push(p);
+  }
+  paths.forEach((p) => eG.appendChild(p));
+  for (const n of NODES) {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", `node ${n.band}` + (isNodeSolved(n) ? " solved" : ""));
+    g.setAttribute("data-node", n.id); g.setAttribute("tabindex", "0");
+    const r = document.createElementNS(ns, "rect"); r.setAttribute("x", n.x); r.setAttribute("y", n.y); r.setAttribute("width", n.w); r.setAttribute("height", n.h); g.appendChild(r);
+    const dot = document.createElementNS(ns, "circle"); dot.setAttribute("class","done-dot"); dot.setAttribute("cx", n.x+n.w-12); dot.setAttribute("cy", n.y+12); dot.setAttribute("r","4.5"); g.appendChild(dot);
+    const mk = (cls, x, y, txt) => { const t = document.createElementNS(ns, "text"); t.setAttribute("class", cls); t.setAttribute("x", x); t.setAttribute("y", y); t.textContent = txt; return t; };
+    g.appendChild(mk("nid", n.x+12, n.y+18, `${n.id} · ${n.sec}`)); g.appendChild(mk("ntitle", n.x+12, n.y+38, n.title)); g.appendChild(mk("nsub", n.x+12, n.y+58, n.sub));
+    nG.appendChild(g);
+  }
+}
+function highlight(id) { const svg = document.getElementById("fc"); svg.classList.add("hl"); svg.querySelectorAll(".e").forEach((el) => el.classList.toggle("on", el.dataset.u === id || el.dataset.v === id)); }
+let currentId = "D1";
+function selectNode(id, updateUrl = true) {
+  const n = byId.get(id) || NODES[0]; currentId = n.id;
+  document.querySelectorAll(".fc .node").forEach((el) => el.classList.toggle("sel", el.dataset.node === n.id));
+  highlight(n.id);
+  document.getElementById("node-pos").textContent = `Node ${NODES.indexOf(n)+1} of ${NODES.length}`;
+  const linkNode = (nid) => { const m = byId.get(nid); return m ? `<li><a data-jump="${m.id}"><strong>${m.id}</strong> &middot; ${esc(m.title)}</a> <span class="sub">(${esc(m.sec)})</span></li>` : esc(nid); };
+  const sc = n.probs.filter((p) => !!solved[p]).length;
+  let badge = `<span class="badge slate">${esc(BAND_LABEL[n.band])}</span><span class="badge ${sc===n.probs.length?"ok":"slate"}">${sc}/${n.probs.length} workbook solved</span>`;
+  let h = `<div style="margin-bottom:6px">${badge}<span class="tag">${esc(n.sec)}</span></div><h2>${esc(n.id)}: ${esc(n.title)}</h2><div class="eqbox">${esc(n.eq)}</div><p>${esc(n.summary)}</p>`;
+  if (n.probs.length) h += `<h3>Workbook Exercises</h3><ul>` + n.probs.map((p) => `<li><a href="da-workbook.html#${esc(p)}">Problem ${esc(p.slice(1).replace("-","."))}</a><span class="sub">${solved[p]?" (solved)":""}</span></li>`).join("") + `</ul>`;
+  if (n.deps.length) h += `<h3>Rests on</h3><ul>${n.deps.map(linkNode).join("")}</ul>`;
+  if (n.next.length) h += `<h3>Feeds into</h3><ul>${n.next.map(linkNode).join("")}</ul>`;
+  const panel = document.getElementById("panel"); panel.innerHTML = h;
+  if (window.renderMathInElement) renderMathInElement(panel, { delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false });
+  if (updateUrl) try { history.replaceState(null, "", `#${n.id}`); } catch (_) {}
+}
+buildSvg();
+const allP = Array.from(new Set(NODES.flatMap((n) => n.probs)));
+document.getElementById("wb-status").textContent = `(Workbook: ${allP.filter((p)=>!!solved[p]).length}/${allP.length} solved)`;
+document.addEventListener("click", (e) => { const nEl = e.target.closest("[data-node]"); if (nEl) { selectNode(nEl.dataset.node); return; } const jEl = e.target.closest("[data-jump]"); if (jEl) selectNode(jEl.dataset.jump); });
+document.getElementById("fc").addEventListener("mouseover", (e) => { const nEl = e.target.closest("[data-node]"); if (nEl) highlight(nEl.dataset.node); });
+document.getElementById("fc").addEventListener("mouseleave", () => highlight(currentId));
+document.getElementById("prev-btn").addEventListener("click", () => selectNode(NODES[(NODES.findIndex((n)=>n.id===currentId)-1+NODES.length)%NODES.length].id));
+document.getElementById("next-btn").addEventListener("click", () => selectNode(NODES[(NODES.findIndex((n)=>n.id===currentId)+1)%NODES.length].id));
+window.addEventListener("DOMContentLoaded", () => { const h = location.hash.slice(1); selectNode(byId.has(h) ? h : "D1", false); });
+</script>
+</body>
+</html>

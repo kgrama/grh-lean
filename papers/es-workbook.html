@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdős–Szemerédi Sum–Product Theory via Exercises</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #c4c9d1; --hair: #e6e8ec; --accent: #257de0;
+  --ok-bg: #daf5e3; --ok-ink: #14532d; --ok-bd: #86efac;
+  --warm-bg: #fef7e8; --warm-bd: #e5c687; --warm-ink: #7c510a;
+  --prob-bg: #fbfcfe; --sol-bg: #f6f8fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #3a404c; --hair: #272c35; --accent: #4c9bf0;
+    --ok-bg: #143622; --ok-ink: #86efac; --ok-bd: #22c55e;
+    --warm-bg: #261e10; --warm-bd: #8a6423; --warm-ink: #f3cd82;
+    --prob-bg: #181c24; --sol-bg: #12151b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--hair); padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: 14px; }
+.topbar .brand { color: var(--ink2); font-weight: 600; }
+.topbar .links { display: flex; flex-wrap: wrap; gap: 14px; }
+.topbar a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.topbar a:hover { text-decoration: underline; }
+.wrap { max-width: 60em; margin: 0 auto; padding: 24px 20px 64px; }
+h1.title { font-size: 28px; line-height: 1.25; margin: 8px 0 6px; text-align: center; }
+.subtitle { text-align: center; color: var(--ink2); font-size: 15px; margin: 0 0 18px; }
+.lede, .dash, .toc { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 16px 20px; margin-bottom: 18px; }
+.dash-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.bar-outer { height: 10px; border-radius: 999px; background: var(--hair); overflow: hidden; margin: 10px 0 12px; }
+.bar-inner { height: 100%; width: 0%; background: #22a055; transition: width .2s ease; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; padding: 5px 11px; border: 0; background: var(--surface); color: var(--ink2); cursor: pointer; font-weight: 500; }
+.seg button.active { background: var(--accent); color: #fff; }
+button.btn { font: inherit; font-size: 13px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 500; }
+button.btn:hover { border-color: var(--accent); color: var(--accent); }
+.toc h2 { margin: 0 0 8px; font-size: 15px; color: var(--ink2); text-transform: uppercase; letter-spacing: .04em; }
+.toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 18px; }
+.toc a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.toc a:hover { text-decoration: underline; }
+.part { margin-top: 32px; }
+.part-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-bottom: 14px; }
+.part-head h2 { margin: 0; font-size: 21px; }
+.part-count { font-size: 13px; font-weight: 600; color: var(--ink2); background: var(--surface); border: 1px solid var(--hair); border-radius: 999px; padding: 2px 10px; }
+.part-intro { color: var(--ink2); margin: 0 0 16px; }
+.prob { background: var(--prob-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 16px 0; transition: border-color .15s; }
+.prob.solved { border-color: var(--ok-bd); }
+.prob.review { border-left: 4px solid var(--warm-bd); }
+.prob-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.prob-title-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.prob-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; font-size: 16px; }
+.prob-check input { width: 17px; height: 17px; accent-color: #1e8a47; cursor: pointer; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); background: var(--surface); text-decoration: none; }
+a.tag:hover { border-color: var(--accent); color: var(--accent); }
+.tag.lookback { background: var(--warm-bg); border-color: var(--warm-bd); color: var(--warm-ink); font-weight: 600; }
+.tag.done-pill { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); font-weight: 600; display: none; }
+.prob.solved .tag.done-pill { display: inline-block; }
+.prob-body p:first-child { margin-top: 0; }
+.prob-body p:last-child { margin-bottom: 6px; }
+details.fold { margin-top: 8px; background: var(--sol-bg); border: 1px solid var(--hair); border-radius: 6px; padding: 6px 12px; }
+details.fold summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); user-select: none; }
+details.fold .fold-inner { margin-top: 8px; font-size: 15px; }
+.box-note { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 18px; margin-top: 32px; font-size: 14px; color: var(--ink2); }
+.box-note strong { color: var(--ink); }
+.math-block { overflow-x: auto; }
+@media (max-width: 640px) { .topbar { padding: 10px 14px; } .wrap { padding: 16px 12px 48px; } h1.title { font-size: 22px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">KGrama &middot; Erd&odblac;s&ndash;Szemer&eacute;di Workbook (#19)</span>
+  <nav class="links" aria-label="Companion pages">
+    <a href="es-flowchart.html">Flowchart</a>
+    <a href="erdos-szemeredi.pdf">Paper PDF</a>
+    <a href="erdos-szemeredi.tex">LaTeX source</a>
+    <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ErdosSzemeredi.lean" target="_blank" rel="noopener">Lean Spec (#19)</a>
+    <a href="../index.html">Main Index</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 class="title">Incidence Geometry, Energy &amp; Sum&ndash;Product Dichotomies via Exercises</h1>
+  <p class="subtitle">Author: KGrama &middot; 16 self-contained problems unpacking <em>erdos-szemeredi.pdf</em></p>
+
+  <section class="lede">
+    <p>
+      This workbook reorganizes the companion manuscript (<a href="erdos-szemeredi.pdf">PDF</a> &middot; <a href="es-flowchart.html">Flowchart</a>) into four progressive sheets matching Alp&ouml;ge&rsquo;s formal problem <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ErdosSzemeredi.lean" target="_blank" rel="noopener">#19</a>. Using only counting, Cauchy&ndash;Schwarz, planar Euler graphs, and order geometry in $\mathbb{R}_{>0}^2$, you build the full classical backbone up to exponent $4/3$ and isolate the exact missing ingredient toward $2-\varepsilon$.
+    </p>
+  </section>
+
+  <section class="dash" aria-label="Workbook progress">
+    <div class="dash-row">
+      <div><strong>Progress:</strong> <span id="prog-text">0 / 16 solved</span> <span id="prog-pct" style="color:var(--ink2);font-size:13px;margin-left:6px">(0%)</span></div>
+      <div class="controls">
+        <button type="button" class="btn" id="btn-continue">Continue &rarr;</button>
+        <div class="seg" role="group" aria-label="Filter problems">
+          <button type="button" class="active" data-filter="all">All</button>
+          <button type="button" data-filter="todo">Unchecked</button>
+          <button type="button" data-filter="done">Solved</button>
+          <button type="button" data-filter="review">Looking back</button>
+        </div>
+        <button type="button" class="btn" id="btn-hints">Show all hints</button>
+        <button type="button" class="btn" id="btn-reset">Reset</button>
+      </div>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="prog-bar"></div></div>
+    <div id="part-pills" style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px"></div>
+  </section>
+
+  <nav class="toc" aria-label="Workbook parts">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#part-1">Part I. Extremal Progressions &amp; Exact Dichotomy</a> (P1.1&ndash;P1.4)</li>
+      <li><a href="#part-2">Part II. Crossing Lemma &amp; Szemer&eacute;di&ndash;Trotter</a> (P2.1&ndash;P2.4)</li>
+      <li><a href="#part-3">Part III. Three-Set Elekes &amp; Solymosi $4/3$</a> (P3.1&ndash;P3.4)</li>
+      <li><a href="#part-4">Part IV. $h$-Fold Lifting, Ruzsa &amp; Open Gap</a> (P4.1&ndash;P4.4)</li>
+    </ul>
+  </nav>
+
+  <!-- PART I -->
+  <section class="part" id="part-1">
+    <div class="part-head"><h2>Part I. Extremal Progressions &amp; Exact Dichotomy</h2><span class="part-count" data-part-count="part-1">0 / 4</span></div>
+    <p class="part-intro">Fix $E_\times(A):=|\{(a_1,a_2,b_1,b_2)\in A^4: a_1b_1=a_2b_2\}|$ for finite $A\subset\mathbb{R}\setminus\{0\}$.</p>
+
+    <article class="prob" id="p1-1" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-1"> Problem 1.1 &middot; Multiplicative energy Cauchy&ndash;Schwarz</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E1">Flowchart E1 &middot; Lem. 2.2</a>
+      </div>
+      <div class="prob-body"><p>Show that $|A\cdot A|\cdot E_\times(A)\ge |A|^4$ for every nonempty finite set $A\subset\mathbb{R}\setminus\{0\}$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Let $r(p)=|\{(a,b)\in A^2:ab=p\}|$ for $p\in A\cdot A$. Note $\sum_p r(p)=|A|^2$ and $\sum_p r(p)^2 = E_\times(A)$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By Cauchy&ndash;Schwarz, $|A|^4 = (\sum_{p\in A\cdot A} 1\cdot r(p))^2 \le |A\cdot A|\sum_{p\in A\cdot A} r(p)^2 = |A\cdot A|\,E_\times(A)$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p1-2" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-2"> Problem 1.2 &middot; Interval product lower bound via coprime factoring</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E2">Flowchart E2 &middot; Prop. 2.3</a>
+      </div>
+      <div class="prob-body"><p>For $A=\{1,\dots,N\}$, prove $E_\times(A)\le 2N^2(1+\ln N)$ without prime number theory, and deduce $|A\cdot A|\ge \frac{N^2}{2(1+\ln N)}$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Given $a_1 b_1 = a_2 b_2$, factor $g=\gcd(a_1,a_2)$, $a_1=gu$, $a_2=gv$ with $\gcd(u,v)=1$. Then $b_1=vt, b_2=ut$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>For fixed $u,v$ with $m=\max(u,v)\le N$, both $gm\le N$ and $tm\le N$, giving at most $(N/m)^2$ pairs $(g,t)$. There are fewer than $2m$ pairs $(u,v)$ with $\max(u,v)=m$, so $E_\times(A)\le \sum_{m=1}^N 2m(N/m)^2 \le 2N^2(1+\ln N)$. Apply Problem 1.1.</p></div></details>
+    </article>
+
+    <article class="prob" id="p1-3" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-3"> Problem 1.3 &middot; Geometric progression exact dichotomy</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E3">Flowchart E3 &middot; Thm. 2.4(a&ndash;b)</a>
+      </div>
+      <div class="prob-body"><p>For $A=\{ar^k : 0\le k&lt;N\}$ ($a\ge 1, r\ge 2$), prove unconditionally that $|A\cdot A|=2N-1$ and $|A+A|=\frac{N(N+1)}{2}$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Show that $(i,j)\mapsto r^i+r^j$ on $0\le i\le j&lt;N$ is strictly injective using $r^i+r^j\le 2r^j\le r^{j+1}$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Products are $a^2 r^{i+j}$ ($0\le i+j\le 2N-2$), giving $2N-1$ values. If $r^{i_1}+r^{j_1}=r^{i_2}+r^{j_2}$ with $i_1\le j_1$, $i_2\le j_2$, and $j_1&lt;j_2$, then $r^{i_1}+r^{j_1}\le 2r^{j_1}\le r^{j_1+1}\le r^{j_2}&lt;r^{i_2}+r^{j_2}$, impossible. Hence $j_1=j_2$ and $i_1=i_2$, leaving $\binom{N+1}{2}=N(N+1)/2$ sums.</p></div></details>
+    </article>
+
+    <article class="prob" id="p1-4" data-part="part-1">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p1-4"> Problem 1.4 &middot; $h$-Fold geometric growth via base-$r$ digits</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E3">Flowchart E3 &middot; Thm. 2.4(c)</a>
+      </div>
+      <div class="prob-body"><p>Prove that if $r\ge h+1$ and $A=\{ar^k:0\le k&lt;N\}$, then $|\Pi_h A|=h(N-1)+1$ while $|\Sigma_h A|=\binom{N+h-1}{h}\ge N^h/h!$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Write an $h$-term sum as $a\sum_{k=0}^{N-1} c_k r^k$ with multiplicities $0\le c_k\le h\le r-1$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because each digit $c_k\le h&lt;r$, base-$r$ expansion uniquely determines $(c_0,\dots,c_{N-1})$. Every nonnegative tuple summing to $h$ is realized, giving $\binom{N+h-1}{h}$ sums.</p></div></details>
+    </article>
+  </section>
+
+  <!-- PART II -->
+  <section class="part" id="part-2">
+    <div class="part-head"><h2>Part II. Crossing Lemma &amp; Szemer&eacute;di&ndash;Trotter</h2><span class="part-count" data-part-count="part-2">0 / 4</span></div>
+    <p class="part-intro">Purely topological and probabilistic foundations for planar point&ndash;line incidences.</p>
+
+    <article class="prob" id="p2-1" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-1"> Problem 2.1 &middot; Euler planar edge bound</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E4">Flowchart E4 &middot; Lem. 3.1</a>
+      </div>
+      <div class="prob-body"><p>For a simple graph with $v\ge 3$ vertices and $e$ edges drawn in $\mathbb{R}^2$, prove $\operatorname{cr}(G)\ge e-3v+6$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Delete one edge from each crossing pair to obtain a planar graph, then pair $v-e'+f=2$ with $3f\le 2e'$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Removing at most $\operatorname{cr}(G)$ edges gives a simple planar subgraph with $e'\ge e-\operatorname{cr}(G)$ edges, which satisfies $e'\le 3v-6$ by Euler&rsquo;s formula and $3f\le 2e'$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p2-2" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-2"> Problem 2.2 &middot; Random induced subgraph &amp; Crossing Lemma</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E5">Flowchart E5 &middot; Thm. 3.2</a>
+      </div>
+      <div class="prob-body"><p>Keep each vertex independently with probability $p\in(0,1]$ to deduce $\operatorname{cr}(G)\ge \frac{e^3}{64v^2}$ whenever $e\ge 4v$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Take expectations in $\operatorname{cr}(G_p)\ge e_p-3v_p$, giving $p^4\operatorname{cr}(G)\ge p^2 e-3pv$, and set $p=4v/e$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Dividing by $p^4$ with $p=4v/e\le 1$ yields $\operatorname{cr}(G)\ge \frac{e}{p^2}-\frac{3v}{p^3}=\frac{e^3}{16v^2}-\frac{3e^3}{64v^2}=\frac{e^3}{64v^2}$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p2-3" data-part="part-2">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-3"> Problem 2.3 &middot; Sz&eacute;kely graph &amp; Szemer&eacute;di&ndash;Trotter</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E6">Flowchart E6 &middot; Thm. 3.3</a>
+      </div>
+      <div class="prob-body"><p>Connect consecutive points of $P$ along each rich line ($\ge 2$ points) in $L$. Verify the resulting graph is simple with $\operatorname{cr}(G)&lt;|L|^2/2$ and prove $I(P,L)\le 4|P|^{2/3}|L|^{2/3}+4|P|+|L|$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Lines intersect in at most one point, so segments cannot create parallel edges. Split on $e&lt;4|P|$ vs. $e\ge 4|P|$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Each line $\ell\in L'$ adds $k_\ell-1$ edges, giving $e=I'-|L'|$. If $e\ge 4|P|$, Problem 2.2 gives $e^3/(64|P|^2)\le \operatorname{cr}(G)&lt;|L|^2/2$, so $e&lt;32^{1/3}|P|^{2/3}|L|^{2/3}&lt;4|P|^{2/3}|L|^{2/3}$. Adding back $|L\setminus L'|$ discarded lines gives the bound.</p></div></details>
+    </article>
+
+    <article class="prob review" id="p2-4" data-part="part-2" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p2-4"> Problem 2.4 &middot; Why $2/3$ is sharp for incidences</label><span class="tag lookback">Looking back</span><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E6">Flowchart E6 &middot; Sec. 7</a>
+      </div>
+      <div class="prob-body"><p>Let $P=\{1,\dots,k\}\times\{1,\dots,2k^2\}$ and $L=\{y=ax+b : 1\le a\le k,\ 1\le b\le k^2\}$. Compute $|P|$, $|L|$, and $I(P,L)$ to show $|P|^{2/3}|L|^{2/3}$ cannot be improved in Theorem 3.3.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Every line in $L$ hits a point of $P$ at each $x\in\{1,\dots,k\}$ because $ax+b\le k^2+k^2=2k^2$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>$|P|=2k^3$, $|L|=k^3$, and $I(P,L)=k\cdot|L|=k^4$, while $|P|^{2/3}|L|^{2/3}=2^{2/3}k^4$. Thus Szemer&eacute;di&ndash;Trotter&rsquo;s exponent is tight.</p></div></details>
+    </article>
+  </section>
+
+  <!-- PART III -->
+  <section class="part" id="part-3">
+    <div class="part-head"><h2>Part III. Three-Set Elekes &amp; Solymosi $4/3$</h2><span class="part-count" data-part-count="part-3">0 / 4</span></div>
+    <p class="part-intro">Turning incidence and sector geometry into polynomial sum&ndash;product growth.</p>
+
+    <article class="prob" id="p3-1" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-1"> Problem 3.1 &middot; Asymmetric 3-set point&ndash;line encoding</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E7">Flowchart E7 &middot; Thm. 4.1</a>
+      </div>
+      <div class="prob-body"><p>For finite $A,B,C\subset\mathbb{R}\setminus\{0\}$, put $P=B\times(A\cdot C)$ and $L=\{\ell_{c,s}:y=c(s-x)\mid c\in C,\,s\in A+B\}$. Prove $|L|=|C||A+B|$ and $I(P,L)\ge |A||B||C|$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">From slope $-c$ and $y$-intercept $cs$ recover $c,s$ since $c\ne 0$. Check $(b,ac)\in\ell_{c,a+b}$ determines $a=(a+b)-b$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Because $0\notin C$, distinct $(c,s)$ define distinct lines. Every $(a,b,c)\in A\times B\times C$ produces the incidence $(b,ac)\in\ell_{c,a+b}$, and from $(b,c,a+b)$ we recover $a$ uniquely.</p></div></details>
+    </article>
+
+    <article class="prob" id="p3-2" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-2"> Problem 3.2 &middot; Three-set Elekes $N^{5/4}$ deduction</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E7">Flowchart E7 &middot; Thm. 4.1</a>
+      </div>
+      <div class="prob-body"><p>Combine Problems 2.3 and 3.1 to prove $|A+B|\cdot|A\cdot C|\ge \frac{1}{128}N^{5/2}$ whenever $|A|,|B|,|C|\in[\tfrac{1}{2}N,N]$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Check separately the boundary cases $4|P|\ge \frac{1}{4}|A||B||C|$ and $4|L|\ge \frac{1}{4}|A||B||C|$, where one set alone already has size $\gg N^2$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>In the edge cases, $|A\cdot C|$ or $|A+B|\ge N^2/64$, while the other is $\ge N/2$, giving product $\ge N^3/128\ge N^{5/2}/128$. Otherwise $4(|B||C||A+B||A\cdot C|)^{2/3}\ge \frac{1}{2}|A||B||C|$, yielding $|A+B||A\cdot C|\ge N^{5/2}/128$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p3-3" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-3"> Problem 3.3 &middot; Ray-slope energy &amp; dyadic bucketing</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E8">Flowchart E8 &middot; Thm. 5.1</a>
+      </div>
+      <div class="prob-body"><p>For $A\subset(0,\infty)$ and $L_s=\{(x,y)\in A^2: y=sx\}$, prove $\sum_{s\in A/A}|L_s|^2 = E_\times(A)$ and deduce a dyadic bucket $S_j=\{s: 2^j\le |L_s|&lt;2^{j+1}\}$ satisfying $4k\,2^{2j}&gt;E_\times(A)/M$, where $k=|S_j|$ and $M=\lfloor\log_2 N\rfloor+1$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Rewrite $x_1 y_1 = x_2 y_2$ as $y_1/x_2 = y_2/x_1 = s$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Each slope $s$ has $|L_s|\in[1,N]$, so the $M$ buckets partition $A/A$. Pigeonholing gives $\sum_{s\in S_j}|L_s|^2\ge E_\times(A)/M$, while every term is $<2^{2j+2}$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p3-4" data-part="part-3">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p3-4"> Problem 3.4 &middot; Open-sector disjointness &amp; Solymosi $4/3$</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E9">Flowchart E9 &middot; Thm. 5.1</a>
+      </div>
+      <div class="prob-body"><p>Order $S_j$ as $0&lt;s_1&lt;\dots&lt;s_k$. Prove the sumsets $L_{s_i}+L_{s_{i+1}}$ ($1\le i&lt;k$) are pairwise disjoint inside $(A+A)^2$, combine with $|A+A|\ge 2^j$, and deduce $|A+A|^2|A\cdot A|\ge \frac{N^4}{8(\lfloor\log_2 N\rfloor+1)}$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Check that any $u+v\in L_{s_i}+L_{s_{i+1}}$ has slope strictly inside $(s_i,s_{i+1})$, and $(1,s_i),(1,s_{i+1})$ are independent.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Linear independence gives $|L_{s_i}+L_{s_{i+1}}|\ge 2^{2j}$, and open intervals $(s_i,s_{i+1})$ don&rsquo;t overlap, so $|A+A|^2\ge (k-1)2^{2j}$. Also $|A+A|^2\ge |A|^2\ge |L_{s_k}|^2\ge 2^{2j}$. Adding yields $2|A+A|^2\ge k\,2^{2j}>E_\times(A)/(4M)\ge N^4/(4M|A\cdot A|)$.</p></div></details>
+    </article>
+  </section>
+
+  <!-- PART IV -->
+  <section class="part" id="part-4">
+    <div class="part-head"><h2>Part IV. $h$-Fold Lifting, Ruzsa &amp; Open Gap</h2><span class="part-count" data-part-count="part-4">0 / 4</span></div>
+    <p class="part-intro">Moving from real 2-set bounds to arbitrary number fields, $h$-fold sets, and isolating the open finish line.</p>
+
+    <article class="prob" id="p4-1" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-1"> Problem 4.1 &middot; Ruzsa&rsquo;s Triangle Inequality</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E10">Flowchart E10 &middot; Lem. 6.1</a>
+      </div>
+      <div class="prob-body"><p>For finite sets $U,V,W$ in any abelian group, prove $|U|\,|V-W|\le |U-V|\,|U-W|$, and deduce $|A||A-A|\le |A+A|^2$ and $|A||A/A|\le |A\cdot A|^2$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Fix $d=v_d-w_d$ for each $d\in V-W$ and map $(u,d)\mapsto (u-v_d, u-w_d)$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Subtracting the coordinates recovers $(u-w_d)-(u-v_d)=v_d-w_d=d$, hence $v_d$ is fixed and $u=(u-v_d)+v_d$ is unique. Set $U=-A, V=W=A$ additively and $U=A^{-1}, V=W=A$ multiplicatively.</p></div></details>
+    </article>
+
+    <article class="prob" id="p4-2" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-2"> Problem 4.2 &middot; Complex embeddings &amp; real-sign restriction</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E11">Flowchart E11 &middot; Prop. 6.2(a&ndash;b)</a>
+      </div>
+      <div class="prob-body"><p>Verify that any $\sigma:F\hookrightarrow\mathbb{C}$ preserves $|\Sigma_h A|$ and $|\Pi_h A|$, and that for real $\sigma$ restricting to $\pm A\cap(0,\infty)$ keeps at least $|A|/2$ positive elements.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Field homomorphisms are injective; if $0\notin A$ then $(A\cap\mathbb{R}_{>0})\sqcup (A\cap\mathbb{R}_{<0})$ partitions $\sigma(A)$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>By injectivity of $\sigma$ and pigeonholing signs, $|\sigma(A)\cap(0,\infty)|$ or $|\sigma(A)\cap(-\infty,0)|$ is $\ge |A|/2$, allowing Problem 3.4 to apply up to factor $2$.</p></div></details>
+    </article>
+
+    <article class="prob" id="p4-3" data-part="part-4">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-3"> Problem 4.3 &middot; Monotonicity of $h$-fold sets</label><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E12">Flowchart E12 &middot; Prop. 6.2(b)</a>
+      </div>
+      <div class="prob-body"><p>Prove that for $0\notin A$ and $h\ge 2$, $|\Sigma_h A|\ge |A+A|$ and $|\Pi_h A|\ge |A\cdot A|$. Explain why Solymosi only gives $\max(|\Sigma_h A|,|\Pi_h A|)\gg N^{4/3}/(\log N)^{1/3}$, not $N^{h-\varepsilon}$.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Shift by $(h-2)a_0$ or multiply by $a_0^{h-2}$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>Both $x\mapsto x+(h-2)a_0$ and $x\mapsto x a_0^{h-2}$ are injective. Simply lifting a 2-fold bound preserves exponent $4/3$, whereas $h$-fold growth requires higher-energy additive theorems such as Bourgain&ndash;Chang.</p></div></details>
+    </article>
+
+    <article class="prob review" id="p4-4" data-part="part-4" data-review="1">
+      <div class="prob-top">
+        <div class="prob-title-wrap"><label class="prob-check"><input type="checkbox" data-prob="p4-4"> Problem 4.4 &middot; Where specialists must take over (Open Gap)</label><span class="tag lookback">Looking back</span><span class="tag done-pill">Solved</span></div>
+        <a class="tag" href="es-flowchart.html#E13">Flowchart E13&ndash;E14 &middot; Sec. 7</a>
+      </div>
+      <div class="prob-body"><p>Identify the two structural obstructions separating our proved theorems from Alp&ouml;ge&rsquo;s <a href="https://huggingface.co/datasets/nielsr/alpoge-lean-statements/blob/main/statements_only/ErdosSzemeredi.lean" target="_blank" rel="noopener"><code>Statement</code></a>: (1) why Solymosi&rsquo;s sector argument fails directly over $\mathbb{C}$ ($[F:\mathbb{Q}]&gt;1$ without real embeddings), and (2) why the $4/3$ barrier cannot reach $2-\varepsilon$ via Szemer&eacute;di&ndash;Trotter alone.</p></div>
+      <details class="fold hint"><summary>Hint</summary><div class="fold-inner">Check Problem 2.4 for sharpness of Szemer&eacute;di&ndash;Trotter, and note that $\mathbb{C}$ is not ordered by slope sectors in $\mathbb{R}^2$.</div></details>
+      <details class="fold sol"><summary>Solution</summary><div class="fold-inner"><p>(1) Non-real complex embeddings give points in $\mathbb{C}^2\cong\mathbb{R}^4$, so slopes $s\in\mathbb{C}$ lack linear angular ordering. (2) Incidence geometry is tight at $2/3$ (capping Elekes at $5/4$) and sector/energy packing stalls near $4/3 + o(1)$. Resolving <code>ThreeSets</code> and <code>ManyTerms</code> to $2-\varepsilon$ requires fundamentally new multi-fold / subspace-free structure beyond $E_\times$.</p></div></details>
+    </article>
+  </section>
+
+  <aside class="box-note">
+    <strong>Summary &amp; Attribution.</strong> All 16 exercises above unpack the exact proved results and isolated open gap of <a href="erdos-szemeredi.pdf">erdos-szemeredi.pdf</a> (author: KGrama). Your checkbox progress saves locally in your browser (<code>es_comp_workbook_v1</code>) and syncs with <a href="es-flowchart.html">es-flowchart.html</a>.
+  </aside>
+</main>
+
+<script>
+const STORAGE_KEY = "es_comp_workbook_v1";
+const PARTS = [
+  { id: "part-1", short: "I. Progressions" },
+  { id: "part-2", short: "II. Incidence" },
+  { id: "part-3", short: "III. 5/4 -> 4/3" },
+  { id: "part-4", short: "IV. Lifting & Gap" }
+];
+let solved = {};
+try { solved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) {}
+let currentFilter = "all";
+let hintsOpen = false;
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(solved)); } catch (_) {} }
+function updateUI() {
+  const probs = Array.from(document.querySelectorAll(".prob"));
+  let totalDone = 0;
+  const partCounts = new Map(PARTS.map((p) => [p.id, { done: 0, total: 0 }]));
+  for (const el of probs) {
+    const id = el.id, isDone = !!solved[id];
+    const cb = el.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone;
+    el.classList.toggle("solved", isDone);
+    if (isDone) totalDone++;
+    const pc = partCounts.get(el.dataset.part);
+    if (pc) { pc.total++; if (isDone) pc.done++; }
+    const isReview = el.dataset.review === "1";
+    const show = currentFilter === "all" || (currentFilter === "todo" && !isDone) || (currentFilter === "done" && isDone) || (currentFilter === "review" && isReview);
+    el.hidden = !show;
+  }
+  const total = probs.length, pct = total ? Math.round((totalDone / total) * 100) : 0;
+  document.getElementById("prog-text").textContent = `${totalDone} / ${total} solved`;
+  document.getElementById("prog-pct").textContent = `(${pct}%)`;
+  document.getElementById("prog-bar").style.width = `${pct}%`;
+  for (const p of PARTS) {
+    const c = partCounts.get(p.id), badge = document.querySelector(`[data-part-count="${p.id}"]`);
+    if (badge && c) badge.textContent = `${c.done} / ${c.total}`;
+  }
+  document.getElementById("part-pills").innerHTML = PARTS.map((p) => {
+    const c = partCounts.get(p.id), allOk = c && c.done === c.total;
+    const style = allOk ? "background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink);font-weight:600" : "background:var(--page);border-color:var(--hair);color:var(--ink2)";
+    return `<a href="#${p.id}" style="text-decoration:none;border:1px solid;border-radius:999px;padding:1px 8px;${style}">${p.short}: ${c.done}/${c.total}</a>`;
+  }).join("");
+}
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest('input[data-prob]');
+  if (!cb) return;
+  solved[cb.dataset.prob] = cb.checked; saveState(); updateUI();
+});
+document.querySelectorAll("[data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+    updateUI();
+  });
+});
+document.getElementById("btn-continue").addEventListener("click", () => {
+  const next = Array.from(document.querySelectorAll(".prob")).find((el) => !solved[el.id]);
+  if (next) {
+    if (next.hidden) { currentFilter = "all"; document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all")); updateUI(); }
+    next.scrollIntoView({ behavior: "smooth", block: "center" }); history.replaceState(null, "", `#${next.id}`);
+  }
+});
+document.getElementById("btn-hints").addEventListener("click", () => {
+  hintsOpen = !hintsOpen;
+  document.querySelectorAll("details.hint").forEach((d) => { d.open = hintsOpen; });
+  document.getElementById("btn-hints").textContent = hintsOpen ? "Hide all hints" : "Show all hints";
+});
+document.getElementById("btn-reset").addEventListener("click", () => { solved = {}; saveState(); updateUI(); });
+window.addEventListener("DOMContentLoaded", () => {
+  updateUI();
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+  }
+});
+</script>
+</body>
+</html>

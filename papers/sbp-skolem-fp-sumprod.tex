@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=0.95in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=teal!60!black,
+    citecolor=teal!60!black,
+    urlcolor=teal!60!black
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\DAW}{\mathsf{DAW}}
+
+\title{\textbf{Unconditional Kuttaka Skolem Positivity, Cantor Pairing,}\\
+\large Geometric Erd\H{o}s--Szemer\'edi Sum--Product Dichotomy, and Prime-Gap Witnesses}
+\author{KGrama}
+\date{Standalone Pure-Math Coq Engine (\texttt{engine/P120d}, \texttt{P120e}, \texttt{P202f}, \texttt{P202g}, \texttt{P202h}, \texttt{P202n})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the Sign-Binary / Projective (\textbf{SBP}) discrete dynamics, pairing, and additive-combinatorial companion covering five Alp\"oge frontier statements: \texttt{ErdosSzemeredi} (\#19 SBP track), \texttt{FueterPolyaConjecture} (\#22), \texttt{FueterPolyaExplicit} (\#23), \texttt{SkolemPositivity} (\#31), and \texttt{SkolemProblem} (\#32), together with unconditional prime-reciprocal divergence, factorial prime gaps, and 2-AP existence. Unlike global analytic or $\overline{\Q}$-variety conjectures whose \texttt{DomainAffineWitness} remains conditional, the discrete SBP theorems proved here inside \texttt{engine/} are \emph{predominantly unconditional}: Rank-2 Kuttaka recurrence positivity ($q \ge 0, u_0, u_1 > 0 \implies u_n \ge 1$) plus exact mod-$p$ reversibility and periodicity via pigeonhole (\texttt{P202f}), full injectivity and surjectivity of Cantor's diagonal polynomial $\frac{1}{2}(x+y)(x+y+1)+y$ (\texttt{P202g}), the geometric-progression Erd\H{o}s--Szemer\'edi dichotomy $N^2 \le 2|A +_{\mathrm{ord}} A|$ on \texttt{erdos\_szemeredi\_usb} (\texttt{P202h}, \texttt{P120d}), and the analytic prime-gap bundle (\texttt{P120e} Part F). We precisely isolate the remaining higher-rank Skolem and degree-$2$ polynomial bijection uniqueness frontiers.
+\end{abstract}
+
+\tableofcontents
+
+\section{Verification Scope Table}
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{4.2cm}p{3.4cm}@{}}
+\toprule
+\textbf{Statement / Result} & \textbf{Coq Status} & \textbf{Unconditional Content} & \textbf{Open Specialist Frontier} \\
+\midrule
+Rank-2 Skolem Positivity \& Mod-$p$ Period (\texttt{P202f}, \texttt{P120d}) & \textbf{Unconditional} (\texttt{Qed}) & $\DAW(\texttt{skolem\_pos\_usb})$; $u_n \ge 1$ forever; exact mod-$p$ period $1 \le T \le p^2$ & Decidability of zero sets for linear recurrences of order $\ge 5$ \\
+Cantor Quadratic Bijection (\texttt{P202g}, \texttt{P120d}) & \textbf{Unconditional} (\texttt{Qed}) & Injectivity \& surjectivity of $\texttt{cantor\_pair}(x,y)$ onto $\N$ & Proving these two quadratic polynomials are the \emph{only} polynomial bijections $\N^2 \to \N$ \\
+Geometric Erd\H{o}s--Szemer\'edi (\#19 SBP) (\texttt{P202h}, \texttt{P120d}) & \textbf{Unconditional} (\texttt{Qed}) & $\DAW(\texttt{erdos\_szemeredi\_usb})$ at $C_0=\frac{1}{2}$ for all $\varepsilon \in (0,2)$ & Arbitrary finite sets $A \subset \Z$ near exponent $2-\varepsilon$ \\
+Mertens, Prime Gaps \& 2-AP (\texttt{P120e} Part F) & \textbf{Unconditional} (\texttt{Qed}) & Unbounded Mertens sum, arbitrary composite gaps $S+\{0,\dots,K\}$, 2-AP theorem & Full $k$-term Erd\H{o}s AP conjecture for $k \ge 3$ \\
+\bottomrule
+\end{tabular}
+\caption{Verification audit of Suite S6 in \texttt{engine/} (\texttt{0 Admitted}, \texttt{0} custom axioms).}
+\label{tab:scope-s6}
+\end{table}
+
+\section{Rank-2 Skolem Positivity \& Mod-$p$ Periodicity (\texttt{P202f}, \texttt{P120d})}
+
+Define the rank-2 Kuttaka transition $\texttt{kuttaka\_rec\_step}(q, (a,b)) := (b, q b + a)$ and trajectory $u_n = \texttt{kuttaka\_rec}(q, u_0, u_1, n)$. Notice this agrees identically with iterating the unimodular matrix $\texttt{kuttaka\_mat}(-q)$ of determinant $-1$.
+
+\begin{theorem}[Unconditional Rank-2 Skolem Witness — \texttt{kuttaka\_skolem\_positivity} \& \texttt{usb\_unconditional\_skolem\_and\_fueter\_polya}]
+For every $q \ge 0$ and integers $u_0, u_1 > 0$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item Every term satisfies $u_n \ge 1$ ($u_n \ne 0$) for all $n \in \N$, and for $q \ge 1, u_0 \le u_1$ the sequence increases strictly;
+  \item Defining \texttt{skolem\_pos\_usb} with $P(n) = 1$ and $Q_{\mathrm{den}}(n) = \texttt{pos\_guard}(\operatorname{IZR}(u_n))$ gives $\DAW(\texttt{skolem\_pos\_usb}\, q\, u_0\, u_1)$ over all $n \in \N$ unconditionally;
+  \item Modulo any $p > 0$, $\texttt{kuttaka\_rec\_step\_mod}(p,q)$ admits an explicit integer inverse $\texttt{kuttaka\_rec\_step\_inv\_mod}(p,q)$ (zero division, using $\det = -1$), so by pigeonhole on $\{0,\dots,p-1\}^2$ the sequence modulo $p$ is purely periodic with period $1 \le T \le p^2$ (Skolem--Mahler--Lech mod $p$).
+\end{enumerate}
+\end{theorem}
+
+\section{Fueter--P\'olya Cantor Bijection (\texttt{P202g}, \texttt{P120d})}
+
+Define Cantor's quadratic pairing polynomial on $\N \times \N$:
+\[
+  P_{\mathrm{Cantor}}(x, y) := \frac{(x+y)(x+y+1)}{2} + y.
+\]
+\begin{theorem}[\texttt{cantor\_pair\_injective} \& \texttt{cantor\_pair\_surjective}]
+$P_{\mathrm{Cantor}}$ (and its coordinate swap $(x,y) \mapsto P_{\mathrm{Cantor}}(y,x)$) is a bijection $\N^2 \to \N$ unconditionally.
+\end{theorem}
+
+\begin{proof}
+Doubling clears the division cleanly: $2 P_{\mathrm{Cantor}}(x,y) = w(w+1) + 2y$ where $w = x+y$. If $w_1 < w_2$, then $w_1 + 1 \le w_2 \implies (w_1+1)(w_1+2) \le w_2(w_2+1)$, whereas $2 y_1 \le 2 w_1 < (w_1+1)(w_1+2) - w_1(w_1+1) = 2(w_1+1)$. Thus $2 P(x_1, y_1) < 2 P(x_2, y_2)$, forcing $w_1 = w_2$ and hence $y_1 = y_2$ and $x_1 = x_2$. Surjectivity follows by induction on $n \in \N$: $(0,0) \mapsto 0$, and the diagonal successor $(0, y) \mapsto (y+1, 0)$ or $(x'+1, y) \mapsto (x', y+1)$ increments $P_{\mathrm{Cantor}}$ by exactly $1$.
+\end{proof}
+
+\section{Geometric Progression Erd\H{o}s--Szemer\'edi (\#19 SBP, \texttt{P202h}, \texttt{P120d})}
+
+Consider $A = \{a r^j : 0 \le j < N\}$ with $a \ge 1, r \ge 2, N \ge 2$.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Base-$r$ Sum Injectivity:} Every ordered pair $(i, j)$ with $0 \le i < j < N$ has sum $a(r^i + r^j)$, whose base-$r$ expansion determines $(i,j)$ uniquely (since $r \ge 2$), producing $\frac{N(N+1)}{2} \ge \frac{N^2}{2}$ distinct sums!
+  \item \textbf{Direct $\DAW$ Construction (\texttt{usb\_erdos\_szemeredi\_geo\_witness}):} On \texttt{erdos\_szemeredi\_usb} with $C_0 = 1/2$ and any $\varepsilon \in (0, 2)$, we have
+  \[
+    \frac{1}{2} N^{2-\varepsilon} \le \frac{1}{2} N^2 \le |A +_{\mathrm{ord}} A| \le \max\bigl(|A +_{\mathrm{ord}} A|,\, |A \cdot A|\bigr),
+  \]
+  discharging \texttt{daw\_of\_le} and \texttt{erdos\_szemeredi\_pinpoint} unconditionally. (Contrast with the general set-$A$ Solymosi $4/3$ bound proved classically in \texttt{papers/erdos-szemeredi.pdf}.)
+\end{itemize}
+
+\section{Mertens Divergence, Arbitrary Prime Gaps, and 2-AP Existence (\texttt{P120e})}
+
+Part F of \texttt{P120e.usb\_unconditional\_master\_chained\_closure} packages three classical analytic-combinatorial theorems verified with zero axioms:
+\begin{enumerate}[leftmargin=1.8em]
+  \item For every $M \in \R$, there exists $X \ge 1$ with $\texttt{mertens\_sum}(X) > M$;
+  \item For every $K \in \N$, there exists $S \ge 2$ such that $S, S+1, \dots, S+K$ are all composite (explicit factorial construction $S = (K+2)! + 2$);
+  \item Any subset $A \subseteq \N$ with divergent reciprocal sum $\sum_{n \in A} \frac{1}{n+1} = \infty$ contains infinitely many $2$-term arithmetic progressions ($a \ge B$, $d \ge 1$, $a, a+d \in A$).
+\end{enumerate}
+
+\section{Remaining Specialist Frontier}
+
+Coq proves unconditionally rank-2 Skolem positivity, Cantor bijection, geometric sum-product at exponent $2-\varepsilon$, Mertens/prime gaps, and 2-AP existence. What remains open for specialists is: (1) decidability of Skolem's problem (\#31--\#32) for linear recurrences of order $\ge 5$ with competing dominant roots, (2) proving uniqueness of the quadratic Fueter--P\'olya polynomials (\#22--\#23) via analytic Lindemann--Weierstrass / Runge methods on $P(x,y) = z$, and (3) closing general finite-set Erd\H{o}s--Szemer\'edi (\#19) from $4/3 + c$ to $2 - \varepsilon$.
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The SBP recurrence, Cantor stratification, and geometric sum-product architectures are due to the author. AI assistance was used to verify the pure-math Coq/Rocq 9.1.1 \texttt{engine/} and assist with \LaTeX{} typesetting. The author takes full responsibility for the final text.
+
+\end{document}

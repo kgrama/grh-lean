@@ -1,0 +1,634 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!55!black
+}
+
+% ============================================================
+% Theorem environments
+% ============================================================
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% Commands
+% ============================================================
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\crnum}{\operatorname{cr}}
+\newcommand{\Emul}{E_{\times}}
+\newcommand{\Eadd}{E_{+}}
+\newcommand{\Sums}{\Sigma}
+\newcommand{\Prods}{\Pi}
+
+% ============================================================
+% Document
+% ============================================================
+
+\title{
+Incidence Geometry, Energy Bounds, and Exact Dichotomies\\
+for the Erd\H{o}s--Szemer\'edi Sum--Product Problem
+}
+
+\author{KGrama}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a short, self-contained classical development of the
+Erd\H{o}s--Szemer\'edi sum--product problem, organized to prove the core
+unconditional mechanisms and isolate the precise exponent obstruction left
+to resolve the full conjecture.
+
+First, we establish exact extremal benchmarks with fully elementary
+proofs: Cauchy--Schwarz via multiplicative energy yields
+$|A\cdot A|\geq N^2/(2(1+\ln N))$ for arithmetic progressions
+$A=\{1,\dots,N\}$, while for geometric progressions $A=\{ar^k:0\leq k<N\}$
+($r\geq 2$) we prove an unconditional dichotomy $|A\cdot A|=2N-1$ versus
+$|A+A|=N(N+1)/2$, together with its $h$-fold extension
+$|\Prods_h A|=h(N-1)+1$ versus $|\Sums_h A|=\binom{N+h-1}{h}$ for
+$r\geq h+1$.
+
+Second, we give complete proofs of the Crossing Number Inequality
+($\crnum(G)\geq e^3/(64v^2)$ for $e\geq 4v$) and the Szemer\'edi--Trotter
+incidence theorem ($I(P,L)\leq 4(|P|^{2/3}|L|^{2/3}+|P|+|L|)$), and apply
+them directly to obtain an explicit three-set asymmetric Elekes bound
+$|A+B|\cdot |A\cdot C|\gg N^{5/2}$ for nonzero finite subsets of $\R$.
+
+Third, using dyadic slope decomposition and ordered sector packing in
+$\R_{>0}^2$, we prove Solymosi's energy bound
+$|A+A|^2|A\cdot A|\geq |A|^4/(8(\lfloor\log_2|A|\rfloor+1))$, raising the
+unconditional symmetric exponent from $5/4$ to $4/3-o(1)$. Finally, via
+Ruzsa's triangle inequality and complex field embeddings $F\hookrightarrow\C$,
+we connect these bounds to multi-fold sum--product growth and identify the
+exact combinatorial--geometric gap between exponent $4/3+c$ and the
+conjectured $2-\varepsilon$ threshold.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================
+\section{Introduction and Conjectural Targets}
+% ============================================================
+
+A central theme of additive combinatorics is that no sufficiently rich
+finite subset of a ring can simultaneously be nearly closed under both
+addition and multiplication. Given nonempty finite subsets $A,B,C$ of a
+field $F$, write
+\[
+  A+B=\{a+b : a\in A,\ b\in B\},\qquad
+  A\cdot C=\{ac : a\in A,\ c\in C\},
+\]
+and for integers $h\geq 2$, define the $h$-fold sumset and product set by
+\[
+  \Sums_h A = \Bigl\{\sum_{i=1}^h a_i : a_i\in A\Bigr\},\qquad
+  \Prods_h A = \Bigl\{\prod_{i=1}^h a_i : a_i\in A\Bigr\}.
+\]
+
+\begin{conjecture}[Erd\H{o}s--Szemer\'edi Three-Set and Many-Fold Forms]
+\label{conj:es}
+For every integer $d\geq 1$ and $\varepsilon>0$, there exists an explicit
+threshold $N_0(d,\varepsilon)$ such that for every number field $F$ of
+degree $[F:\Q]\leq d$:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Three-set asymmetric form)} Whenever $A,B,C\subset F\setminus\{0\}$
+  have $1\leq |A|,|B|,|C|\leq N$ and $N\geq N_0(d,\varepsilon)$,
+  \[
+    \max\bigl(|A+B|,\ |A\cdot C|\bigr) > \frac{|A|\,\min(|B|,|C|)}{N^{\varepsilon}}.
+  \]
+  In particular, when $|A|=|B|=|C|=N$, $\max(|A+B|,|A\cdot C|)>N^{2-\varepsilon}$.
+  \item \emph{($h$-fold form)} For every integer $h\geq 2$, there exists
+  $c(h,d,\varepsilon)>0$ such that for all nonempty finite $A\subset F$,
+  \[
+    \max\bigl(|\Sums_h A|,\ |\Prods_h A|\bigr)\geq \frac{|A|^{h-\varepsilon}}{c(h,d,\varepsilon)}.
+  \]
+\end{enumerate}
+\end{conjecture}
+
+This manuscript is designed as a self-contained bridge for specialists: it
+proves the complete classical foundation---extremal dichotomies, planar
+crossing and incidence geometry, Elekes's three-set asymmetric theorem,
+Solymosi's $4/3$ theorem, and Ruzsa's inequality---and isolates the exact
+reasons why incidence and energy arguments stall near exponent $4/3$ short
+of Conjecture~\ref{conj:es}.
+
+% ============================================================
+\section{Extremal Progressions and Exact Dichotomy}
+% ============================================================
+
+We begin by verifying the two classical endpoints: additive structure
+forces near-quadratic multiplication, and multiplicative structure forces
+exact quadratic addition.
+
+\begin{definition}[Multiplicative energy]
+For finite $A\subset\R\setminus\{0\}$, the \emph{multiplicative energy} is
+\[
+  \Emul(A) := \bigl|\{(a_1,a_2,b_1,b_2)\in A^4 : a_1 b_1 = a_2 b_2\}\bigr|
+  = \sum_{p\in A\cdot A} r_{A\cdot A}(p)^2,
+\]
+where $r_{A\cdot A}(p):=|\{(a,b)\in A^2:ab=p\}|$.
+\end{definition}
+
+\begin{lemma}[Cauchy--Schwarz lower bound]
+\label{lem:cs-prod}
+For every nonempty finite set $A\subset\R\setminus\{0\}$,
+\[
+  |A\cdot A|\cdot \Emul(A) \geq |A|^4.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{p\in A\cdot A} r_{A\cdot A}(p) = |A|^2$, Cauchy--Schwarz gives
+\[
+  |A|^4 = \Bigl(\sum_{p\in A\cdot A} 1\cdot r_{A\cdot A}(p)\Bigr)^2
+  \leq |A\cdot A| \sum_{p\in A\cdot A} r_{A\cdot A}(p)^2
+  = |A\cdot A|\cdot \Emul(A). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Arithmetic progression multiplication bound]
+\label{prop:ap-mult}
+For $A=\{1,2,\dots,N\}$ ($N\geq 1$), we have $|A+A|=2N-1$, while
+\[
+  \Emul(A) \leq 2N^2(1+\ln N)
+  \qquad\text{and hence}\qquad
+  |A\cdot A| \geq \frac{N^2}{2(1+\ln N)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Clearly $A+A=\{2,3,\dots,2N\}$ has size $2N-1$. To bound $\Emul(A)$,
+consider any quadruple $(a_1,b_1,a_2,b_2)\in A^4$ with $a_1 b_1 = a_2 b_2$.
+Put $g=\gcd(a_1,a_2)$, and write $a_1=gu$, $a_2=gv$ with $\gcd(u,v)=1$.
+Then $ub_1=vb_2$. Since $\gcd(u,v)=1$, there exists a unique integer
+$t\geq 1$ such that $b_1=vt$ and $b_2=ut$.
+Conversely, each tuple $(g,t,u,v)$ uniquely reconstructs $(a_1,b_1,a_2,b_2)$.
+
+Let $m=\max(u,v)\in\{1,\dots,N\}$. Since $a_1,a_2,b_1,b_2\leq N$, we have
+$gm\leq N$ and $tm\leq N$, so there are at most $\lfloor N/m\rfloor^2$
+valid pairs $(g,t)$ for each $(u,v)$. For each $m\in\{1,\dots,N\}$, there
+are at most $2m-1<2m$ pairs $(u,v)\in\N^2$ with $\max(u,v)=m$ (namely
+$u=m, 1\leq v\leq m$ or $v=m, 1\leq u<m$). Summing over $m$ gives
+\[
+  \Emul(A) \leq \sum_{m=1}^N 2m\left(\frac{N}{m}\right)^2
+  = 2N^2 \sum_{m=1}^N \frac{1}{m}
+  \leq 2N^2(1+\ln N).
+\]
+Lemma~\ref{lem:cs-prod} yields $|A\cdot A|\geq N^4/\Emul(A)\geq N^2/(2(1+\ln N))$.
+\end{proof}
+
+\begin{theorem}[Geometric progression sum--product dichotomy]
+\label{thm:geo-dichotomy}
+Let $a\geq 1$, $r\geq 2$, and $N\geq 1$ be integers, and set
+$A=\{ar^k : 0\leq k<N\}$. Then unconditionally:
+\begin{enumerate}[label=(\alph*)]
+  \item $|A\cdot A| = 2N-1$.
+  \item $|A+A| = \dfrac{N(N+1)}{2}$.
+  \item For every integer $h\geq 2$ with $r\geq h+1$,
+  \[
+    |\Prods_h A| = h(N-1)+1 \qquad\text{and}\qquad
+    |\Sums_h A| = \binom{N+h-1}{h} \geq \frac{N^h}{h!}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Products have the form $a^2 r^{i+j}$ with $0\leq i+j\leq 2N-2$, and every
+exponent $s\in\{0,\dots,2N-2\}$ is realized; since $r\geq 2$, the powers $r^s$
+are strictly increasing and hence distinct.
+
+(b) Every element of $A+A$ is achieved by an ordered pair $(i,j)$ with
+$0\leq i\leq j<N$, of which there are $N(N+1)/2$. Suppose
+$a r^{i_1}+a r^{j_1}=a r^{i_2}+a r^{j_2}$ with $0\leq i_1\leq j_1<N$ and
+$0\leq i_2\leq j_2<N$. Dividing by $a\geq 1$ yields
+$r^{i_1}+r^{j_1}=r^{i_2}+r^{j_2}$. If $j_1<j_2$, then since $r\geq 2$,
+\[
+  r^{i_1}+r^{j_1} \leq 2r^{j_1} \leq r^{j_1+1} \leq r^{j_2} < r^{i_2}+r^{j_2},
+\]
+a contradiction. Symmetrically $j_2<j_1$ is impossible, so $j_1=j_2$,
+whence $r^{i_1}=r^{i_2}$ and $i_1=i_2$. Thus the ordered sum map is
+injective on $\{(i,j):0\leq i\leq j<N\}$.
+
+(c) For products, $\Prods_h A=\{a^h r^s : 0\leq s\leq h(N-1)\}$ has exact
+cardinality $h(N-1)+1$. For sums, any element of $\Sums_h A$ equals
+$a\sum_{k=0}^{N-1} c_k r^k$, where $c_k\in\{0,1,\dots,h\}$ counts how many
+indices equal $k$ and $\sum_{k=0}^{N-1} c_k = h$. Because $h\leq r-1$, the
+integers $c_0,c_1,\dots,c_{N-1}$ are the unique base-$r$ digits of
+$\sum_{k=0}^{N-1} c_k r^k$. Hence distinct compositions $(c_0,\dots,c_{N-1})$
+give distinct sums, and the number of compositions of $h$ into $N$
+nonnegative parts is $\binom{N+h-1}{h}\geq N^h/h!$.
+\end{proof}
+
+% ============================================================
+\section{Crossing Inequality and Szemer\'edi--Trotter}
+% ============================================================
+
+To move from specific progressions to arbitrary finite sets in $\R$, we
+establish the two geometric incidence tools from first principles.
+
+\begin{lemma}[Euler's planar edge bound]
+\label{lem:euler-planar}
+Let $G=(V,E)$ be a simple planar graph with $v=|V|\geq 3$ vertices and
+$e=|E|$ edges. Then $e\leq 3v-6$, and consequently for any simple graph
+$G$ drawn in the plane, its crossing number satisfies
+\[
+  \crnum(G) \geq e - 3v + 6.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume first that $G$ is connected and planar with $f$ faces. If $f=1$
+then $G$ is a tree and $e=v-1\leq 3v-6$ for $v\geq 3$. If $f\geq 2$,
+every face boundary walk has length at least $3$ (since $G$ is simple),
+while each edge lies on at most two face boundaries; counting half-edges
+gives $3f\leq 2e$. Combining with Euler's formula $v-e+f=2$ yields
+$3(2-v+e)\leq 2e$, i.e., $e\leq 3v-6$. For disconnected planar $G$ with $c$
+components of sizes $v_i$, components with $v_i=1,2$ have $0$ or $1$ edges,
+and adding $c-1$ bridges maintains simplicity or reduces to at most $3v-6$
+in every component union.
+
+For a general drawing of $G$ in $\R^2$ with $\crnum(G)$ edge crossings,
+deleting one edge from each crossing pair leaves a simple planar subgraph
+with at least $e-\crnum(G)$ edges on the same $v$ vertices; thus
+$e-\crnum(G)\leq 3v-6$.
+\end{proof}
+
+\begin{theorem}[Crossing Number Inequality]
+\label{thm:crossing}
+Let $G=(V,E)$ be a simple graph with $v=|V|$ vertices and $e=|E|\geq 4v$
+edges. Then
+\[
+  \crnum(G) \geq \frac{e^3}{64 v^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a drawing of $G$ with $C=\crnum(G)$ crossings, and let $p\in(0,1]$ be
+a parameter to be chosen. Form a random induced subgraph $G_p=(V_p,E_p)$
+by retaining each vertex independently with probability $p$. Let $v_p=|V_p|$,
+$e_p=|E_p|$, and let $c_p$ be the number of crossings among edges in $E_p$
+in the induced drawing. Then
+\[
+  \mathbb{E}[v_p] = pv,\qquad \mathbb{E}[e_p] = p^2 e,\qquad
+  \mathbb{E}[c_p] = p^4 C,
+\]
+because an edge survives iff its two distinct endpoints survive, and a
+crossing between two non-adjacent edges survives iff all four distinct
+endpoints survive (crossings between edges sharing an endpoint can be
+removed locally in a minimal-crossing drawing without changing $C$). By
+Lemma~\ref{lem:euler-planar}, always $\crnum(G_p)\geq e_p-3v_p$ (which holds
+for $v_p=0,1,2$ as well since $e_p\leq 1\leq 3v_p$ when $v_p\ge 1$ and $e_p=0$
+when $v_p=0$). Taking expectations gives
+\[
+  p^4 C = \mathbb{E}[c_p] \geq \mathbb{E}[\crnum(G_p)]
+  \geq \mathbb{E}[e_p] - 3\mathbb{E}[v_p] = p^2 e - 3pv.
+\]
+Setting $p = 4v/e \leq 1$ (valid since $e\geq 4v$) gives
+\[
+  C \geq \frac{p^2 e - 3pv}{p^4}
+  = \frac{e}{p^2} - \frac{3v}{p^3}
+  = \frac{e^3}{16v^2} - \frac{3e^3}{64v^2}
+  = \frac{e^3}{64v^2}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Szemer\'edi--Trotter Incidence Theorem]
+\label{thm:szemeredi-trotter}
+Let $P\subset\R^2$ be a finite set of points and $L$ a finite set of
+distinct lines in $\R^2$. Define $I(P,L):=|\{(p,\ell)\in P\times L : p\in\ell\}|$.
+Then
+\[
+  I(P,L) \leq 4\,|P|^{2/3}|L|^{2/3} + 4|P| + |L|.
+\]
+\end{theorem}
+
+\begin{proof}
+Discard any line $\ell\in L$ containing fewer than $2$ points of $P$;
+these contribute at most $|L|$ incidences, so let $L'$ be the remaining
+lines and write $I':=I(P,L')$, whence $I(P,L)\leq I'+|L|$.
+
+Form a graph $G=(P,E)$ whose vertices are $P$ and whose edges connect pairs
+of points of $P$ that are consecutive along some line $\ell\in L'$. Each
+line $\ell\in L'$ with $k_\ell:=|\ell\cap P|\geq 2$ points contributes
+$k_\ell - 1$ edges, so
+\[
+  e := |E| = \sum_{\ell\in L'} (k_\ell - 1) = I' - |L'|.
+\]
+Since two distinct lines in $\R^2$ intersect in at most one point, no pair
+of points can be consecutive along two different lines of $L'$; hence $G$ is
+a \emph{simple} graph. Moreover, the straight-line segments of $L'$ drawn in
+$\R^2$ can intersect only at intersections of distinct lines of $L'$, so
+\[
+  \crnum(G) \leq \binom{|L'|}{2} < \frac{|L'|^2}{2} \leq \frac{|L|^2}{2}.
+\]
+If instead $e\geq 4v$, Theorem~\ref{thm:crossing} yields
+\[
+  \frac{e^3}{64|P|^2} \leq \crnum(G) < \frac{|L|^2}{2}
+  \implies e < 32^{1/3}|P|^{2/3}|L|^{2/3} < 4\,|P|^{2/3}|L|^{2/3}.
+\]
+In the first case ($e<4v$), $I(P,L) \leq I' + |L\setminus L'| = (e+|L'|)+|L\setminus L'| < 4|P| + |L|$.
+In the second case ($e\geq 4v$), $I(P,L) \leq e + |L| < 4\,|P|^{2/3}|L|^{2/3} + |L|$.
+Combining both cases yields
+\[
+  I(P,L) \leq 4\,|P|^{2/3}|L|^{2/3} + 4|P| + |L|. \qedhere
+\]
+\end{proof}
+
+% ============================================================
+\section{Elekes's Theorem and Three-Set Asymmetric Bound}
+% ============================================================
+
+We now obtain the first polynomial improvement over trivial bounds, directly
+in the three-set form appearing in Conjecture~\ref{conj:es}(a).
+
+\begin{theorem}[Asymmetric Three-Set Elekes Bound]
+\label{thm:elekes-three}
+Let $A,B,C\subset\R\setminus\{0\}$ be finite nonempty sets, and set
+$N=\max(|A|,|B|,|C|)$. Then
+\[
+  |A|\,|B|\,|C| \leq 4\Bigl(\bigl(|B|\,|C|\,|A+B|\,|A\cdot C|\bigr)^{2/3}
+  + |B|\,|A\cdot C| + |C|\,|A+B|\Bigr).
+\]
+In particular, if $|A|,|B|,|C|\geq \tfrac12 N$ (and $N\geq 64$), then
+\[
+  |A+B|\cdot |A\cdot C| \geq \frac{1}{128}\,N^{5/2},
+  \qquad\text{so}\qquad
+  \max(|A+B|,\ |A\cdot C|) \geq \frac{1}{8\sqrt{2}}\,N^{5/4}.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $P := B \times (A\cdot C) \subset \R^2$, and define the line family
+\[
+  L := \bigl\{\ell_{c,s} : y = c(s - x) \ \big|\ c\in C,\ s\in A+B\bigr\}.
+\]
+Since $0\notin C$, each pair $(c,s)\in C\times(A+B)$ is uniquely recovered
+from the slope $-c$ and $y$-intercept $cs$ of $\ell_{c,s}$; hence
+$|L| = |C|\,|A+B|$ and $|P| = |B|\,|A\cdot C|$.
+
+For every triple $(a,b,c)\in A\times B\times C$, put $s=a+b\in A+B$ and
+$p=ac\in A\cdot C$. Then the point $(b,p)\in P$ lies on $\ell_{c,s}\in L$,
+because $c(s-b)=ca=p$. Moreover, the map $(a,b,c)\mapsto ((b,ac),\ell_{c,a+b})$
+is injective: from $(b,p)$ and $\ell_{c,s}$ we read off $b,c,s$, and then
+$a=s-b$. Thus $I(P,L)\geq |A||B||C|$. Applying
+Theorem~\ref{thm:szemeredi-trotter} yields the first inequality:
+\[
+  |A|\,|B|\,|C| \leq 4\bigl(|P|^{2/3}|L|^{2/3} + |P| + |L|\bigr).
+\]
+Finally, assume $|A|,|B|,|C|\geq \frac12 N$ with $N\geq 1$. First suppose
+either $4|P|\geq \frac{1}{4}|A||B||C|$ or $4|L|\geq \frac{1}{4}|A||B||C|$.
+If $4|B||A\cdot C|\geq \frac{1}{4}|A||B||C|$, then $|A\cdot C|\geq \frac{1}{16}|A||C|\geq \frac{N^2}{64}$,
+and since $|A+B|\geq |A|\geq \frac{N}{2}$, we already have
+$|A+B|\,|A\cdot C|\geq \frac{N^3}{128}\geq \frac{N^{5/2}}{128}$.
+Symmetrically, if $4|C||A+B|\geq \frac{1}{4}|A||B||C|$, then
+$|A+B|\geq \frac{1}{16}|A||B|\geq \frac{N^2}{64}$ and $|A\cdot C|\geq |A|\geq \frac{N}{2}$,
+again giving $|A+B|\,|A\cdot C|\geq \frac{N^3}{128}\geq \frac{N^{5/2}}{128}$.
+Otherwise, both $4|P|<\frac{1}{4}|A||B||C|$ and $4|L|<\frac{1}{4}|A||B||C|$,
+so the leading term satisfies
+\[
+  4\bigl(|B|\,|C|\,|A+B|\,|A\cdot C|\bigr)^{2/3} \geq \frac{1}{2}|A|\,|B|\,|C|.
+\]
+Dividing by $4$ and raising to the power $3/2$ cancels $|B||C|$ and yields
+\[
+  |A+B|\,|A\cdot C|
+  \geq \frac{|A|^{3/2}|B|^{1/2}|C|^{1/2}}{8^{3/2}}
+  \geq \frac{(N/2)^{5/2}}{16\sqrt{2}}
+  = \frac{N^{5/2}}{128}. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Symmetric Elekes $5/4$ bound]
+For every finite $A\subset\R\setminus\{0\}$ with $|A|=N\geq 64$,
+$\max(|A+A|,|A\cdot A|)\geq \frac{1}{8\sqrt{2}}N^{5/4}$.
+\end{corollary}
+
+% ============================================================
+\section{Solymosi's Multiplicative-Energy \texorpdfstring{$4/3$}{4/3} Theorem}
+% ============================================================
+
+Solymosi's sector-packing argument pushes the exponent cleanly from
+$5/4 = 1.25$ to $4/3 \approx 1.333$ using only ordering and dyadic
+pigeonholing in $\R_{>0}^2$.
+
+\begin{theorem}[Solymosi's $4/3$ Sum--Product Bound]
+\label{thm:solymosi}
+Let $A\subset(0,\infty)$ be a finite set of size $N=|A|\geq 2$, and put
+$M=\lfloor\log_2 N\rfloor+1$. Then
+\[
+  |A+A|^2 \cdot |A\cdot A| \geq \frac{N^4}{8M}
+  = \frac{N^4}{8(\lfloor\log_2 N\rfloor+1)}.
+\]
+In particular, $\max(|A+A|,|A\cdot A|)\gg N^{4/3}/(\log N)^{1/3}$.
+\end{theorem}
+
+\begin{proof}
+For each ratio $s\in A/A:=\{y/x : x,y\in A\}$, let
+\[
+  L_s := \{(x,y)\in A\times A : y = s x\}
+\]
+be the set of lattice points of $A\times A$ on the ray from the origin of
+slope $s$. Observe that $|L_s| = r_{A/A}(s)$, $\sum_{s\in A/A}|L_s|=N^2$,
+and because $x_1 y_1 = x_2 y_2 \iff y_1/x_2 = y_2/x_1$, Cauchy--Schwarz
+(Lemma~\ref{lem:cs-prod}) gives
+\[
+  \Emul(A) = \sum_{s\in A/A} |L_s|^2 \geq \frac{N^4}{|A\cdot A|}.
+\]
+Since $1\leq |L_s|\leq N$ for all $s\in A/A$, partition $A/A$ into $M:=\lfloor\log_2 N\rfloor+1$
+dyadic buckets:
+\[
+  S_j := \{s\in A/A : 2^j \leq |L_s| < 2^{j+1}\} \qquad (0\leq j\leq \lfloor\log_2 N\rfloor).
+\]
+By the pigeonhole principle, there exists $j$ such that
+\[
+  \sum_{s\in S_j} |L_s|^2 \geq \frac{\Emul(A)}{M}.
+\]
+Write $k:=|S_j|\geq 1$ and order the slopes in $S_j$ strictly increasingly
+as $0 < s_1 < s_2 < \dots < s_k$. Since $|L_s|<2^{j+1}$ for each $s\in S_j$,
+we have
+\[
+  \frac{\Emul(A)}{M} \leq \sum_{s\in S_j} |L_s|^2 < 4k\,2^{2j}.
+\]
+For each adjacent pair $(s_i,s_{i+1})$ ($1\leq i\leq k-1$), consider the
+vector sumset $L_{s_i} + L_{s_{i+1}} \subset (A+A)\times(A+A)$:
+\begin{enumerate}[label=(\arabic*)]
+  \item Because $s_i \neq s_{i+1}$, the ray directions $(1,s_i)$ and $(1,s_{i+1})$
+  are linearly independent in $\R^2$. Thus $(u,v)\mapsto u+v$ is injective on
+  $L_{s_i}\times L_{s_{i+1}}$, so
+  $|L_{s_i}+L_{s_{i+1}}| = |L_{s_i}|\,|L_{s_{i+1}}| \geq 2^{2j}$.
+  \item Because $0<s_i<s_{i+1}$, every sum $u+v$ with $u=(x_1,s_i x_1)\in L_{s_i}$
+  and $v=(x_2,s_{i+1}x_2)\in L_{s_{i+1}}$ satisfies
+  \[
+    s_i < \frac{s_i x_1 + s_{i+1} x_2}{x_1 + x_2} < s_{i+1},
+  \]
+  and therefore lies in the open angular sector of slopes $(s_i,s_{i+1})$.
+  Since these open intervals are pairwise disjoint for $1\leq i\leq k-1$,
+  the sumsets $L_{s_i}+L_{s_{i+1}}$ are pairwise disjoint subsets of $(A+A)\times(A+A)$.
+\end{enumerate}
+Summing over $1\leq i\leq k-1$ yields $|A+A|^2 \geq (k-1)2^{2j}$ (valid
+trivially for $k=1$ as well). Simultaneously, for any fixed $a_0\in A$,
+$x\mapsto x+a_0$ injects $A$ into $A+A$, while $L_{s_k}\subset A\times A$
+projects injectively onto its first coordinate in $A$, so
+$|A+A|\geq |A|\geq |L_{s_k}|\geq 2^j$ and hence $|A+A|^2 \geq 2^{2j}$.
+Adding the two inequalities gives
+\[
+  2|A+A|^2 \geq \bigl((k-1)+1\bigr)2^{2j} = k\,2^{2j}
+  > \frac{1}{4}\sum_{s\in S_j}|L_s|^2 \geq \frac{\Emul(A)}{4M},
+\]
+whence $|A+A|^2 \geq \frac{\Emul(A)}{8M} \geq \frac{N^4}{8M|A\cdot A|}$.
+Multiplying by $|A\cdot A|$ completes the proof.
+\end{proof}
+
+% ============================================================
+\section{Multi-Fold Growth, Ruzsa Inequality, and Number Fields}
+% ============================================================
+
+To bridge two-set bounds to the $h$-fold formulation \texttt{ManyTerms}
+in arbitrary number fields $F$, two elementary algebraic tools suffice.
+
+\begin{lemma}[Ruzsa's Triangle Inequality]
+\label{lem:ruzsa-tri}
+Let $U,V,W$ be finite subsets of an abelian group $(G,+)$. Then
+\[
+  |U|\cdot |V-W| \leq |U-V|\cdot |U-W|.
+\]
+\end{lemma}
+
+\begin{proof}
+Construct an injective map $\phi : U \times (V-W) \hookrightarrow (U-V)\times (U-W)$.
+For each $d\in V-W$, fix one representation $d = v_d - w_d$ with $v_d\in V$
+and $w_d\in W$. Define
+\[
+  \phi(u,d) := (u - v_d,\ u - w_d) \in (U-V)\times(U-W).
+\]
+Given $(x,y) = (u-v_d, u-w_d)$, subtracting gives $y - x = v_d - w_d = d$;
+hence $v_d$ and $w_d$ (being fixed functions of $d$) are uniquely recovered,
+and thus $u = x + v_d$ is uniquely recovered. Therefore $\phi$ is injective.
+\end{proof}
+
+\begin{proposition}[Embedding Number Fields and Monotonicity of $h$-Fold Sets]
+\label{prop:nf-embed}
+Let $F$ be a finite extension of $\Q$ and let $A\subset F$ be finite and
+nonempty.
+\begin{enumerate}[label=(\alph*)]
+  \item Choosing any field embedding $\sigma: F\hookrightarrow \C$ preserves
+  cardinalities: $|\Sums_h \sigma(A)| = |\Sums_h A|$ and
+  $|\Prods_h \sigma(A)| = |\Prods_h A|$. For real embeddings
+  $\sigma:F\hookrightarrow\R$ with $A\subset F\setminus\{0\}$, restricting to
+  $A^+ = \sigma(A)\cap(0,\infty)$ or $-(\sigma(A)\cap(-\infty,0))$ preserves
+  Theorem~\ref{thm:solymosi} up to a factor of $2$.
+  \item For $0\notin A$ and $h\geq 2$, $|\Sums_h A|\geq |A+A|$ and
+  $|\Prods_h A|\geq |A\cdot A|$.
+  \item Moreover, applying Lemma~\ref{lem:ruzsa-tri} in $(F,+)$ and
+  $(F^\times,\cdot)$ gives the sum--difference and product--ratio controls
+  \[
+    |A|\cdot|A-A|\leq |A+A|^2 \qquad\text{and}\qquad |A|\cdot|A/A|\leq |A\cdot A|^2.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Every field homomorphism $\sigma:F\to\C$ is injective, so
+$\sigma(\Sums_h A)=\Sums_h(\sigma(A))$ and $\sigma(\Prods_h A)=\Prods_h(\sigma(A))$
+with identical cardinalities. Replacing $A$ by $\sigma(A)\cap(0,\infty)$
+or $-\bigl(\sigma(A)\cap(-\infty,0)\bigr)$ retains at least $|A|/2$ positive
+elements without reducing $|A+A|$ or $|A\cdot A|$.
+
+(b) Fix $a_0\in A\setminus\{0\}$. The maps $x\mapsto x+(h-2)a_0$ and
+$x\mapsto x\cdot a_0^{h-2}$ are injective on $F$, mapping $A+A\hookrightarrow\Sums_h A$
+and $A\cdot A\hookrightarrow \Prods_h A$.
+
+(c) In $(F,+)$ take $U=-A$ and $V=W=A$; since $U-V=U-W=-(A+A)$ has size
+$|A+A|$, Lemma~\ref{lem:ruzsa-tri} yields $|A|\cdot|A-A|\leq |A+A|^2$.
+Similarly, in the multiplicative group $(F^\times,\cdot)$ taking $U=A^{-1}$
+and $V=W=A$ (with $A\subset F^\times$) yields $|A|\cdot|A/A|\leq |A\cdot A|^2$.
+\end{proof}
+
+% ============================================================
+\section{What Is Proved vs.\ What Remains Open}
+% ============================================================
+
+Table~\ref{tab:status} summarizes the exact logical gap separating the
+elementary theory proved above from Conjecture~\ref{conj:es}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.34\linewidth}p{0.30\linewidth}p{0.30\linewidth}@{}}
+\toprule
+Result / Component & Status in This Paper & Exact Gap to Conjecture~\ref{conj:es} \\
+\midrule
+Arithmetic progression $|A\cdot A|\gg N^2/\ln N$ & Proved (Prop.~\ref{prop:ap-mult}) & $A$ restricted to intervals \\
+Geometric dichotomy (2-fold and $h$-fold) & Proved (Thm.~\ref{thm:geo-dichotomy}) & $A$ restricted to $ar^k$ \\
+Crossing \& Szemer\'edi--Trotter in $\R^2$ & Proved (Thms.~\ref{thm:crossing}, \ref{thm:szemeredi-trotter}) & Incidence exponent $2/3$ is sharp \\
+3-Set asymmetric Elekes ($\max\gg N^{5/4}$) & Proved (Thm.~\ref{thm:elekes-three}) & Stalls at $5/4 < 2-\varepsilon$ \\
+Solymosi ($\max\gg N^{4/3}/(\log N)^{1/3}$) & Proved (Thm.~\ref{thm:solymosi}) & Stalls at $4/3 < 2-\varepsilon$; $\R_{>0}$ only \\
+Complex / number-field lifting & Reduced (Prop.~\ref{prop:nf-embed}) & Complex Szemer\'edi--Trotter + $\C$ sector bound \\
+\bottomrule
+\end{tabular}
+\caption{Exact boundary between proved theorems and the open exponent threshold.}
+\label{tab:status}
+\end{table}
+
+Why does incidence geometry stall around $4/3$? In
+Theorem~\ref{thm:szemeredi-trotter}, the $2/3$ incidence exponent is
+\emph{sharp} (achieved by grid examples), which locks Elekes-type bounds
+at $5/4$. In Theorem~\ref{thm:solymosi}, ordered sectors $(s_i,s_{i+1})$
+exploit the real order of $\R_{>0}$ to reach $4/3$ (and Rudnev--Stevens
+push slightly past $4/3 + 2/1167$), while over $\C$ even sector ordering
+fails and requires planar/hyperplane energy methods (or higher-energy
+additive theorems such as Bourgain--Chang for $h$-fold growth).
+
+\medskip
+
+\noindent\textbf{Note.}
+Extending the $h$-fold growth control in Section~6 via additive--multiplicative
+higher-energy decompositions (toward \texttt{ManyTerms}) and lifting Solymosi's
+ordered sector bound to complex embeddings is currently open for further work.
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The research scope, problem selection, and separation of proved classical
+components from the remaining open exponent bottleneck are due to the author.
+AI assistance was used to draft and verify the step-by-step elementary
+proofs, cross-check numerical constants in the crossing, incidence, and
+energy inequalities, and typeset the \LaTeX{} manuscript. Every proof is
+presented in full so each step can be checked directly by hand, and the
+author takes full responsibility for the final text.
+
+\end{document}
