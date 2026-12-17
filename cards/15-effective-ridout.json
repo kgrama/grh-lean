@@ -278,8 +278,9 @@
     "items": [
       "(b) Discharge the per-epsilon DomainAffineWitness premise of usb_witness_closes_ridout (P120c_UniversalWitness_BombieriLangToMordell.v:179-186).",
       "(b) Discharge the Subspace pinpoint premise of subspace_implies_ridout_effective (P202n_FrontierCrossClosures.v:248-252).",
-      "(a) Compute the constant C0_of, which is only asserted to exist (P115c_VariantPinpoints.v:118-120).",
-      "(c) Check the Ridout attribution and the n-th root form against a literature source (P202e_SbpRidout.v:83-86)."
+      "(a) Compute the constant C0_of, which is only asserted to exist (P115c_VariantPinpoints.v:118-120)."
     ]
-  }
+  },
+  "literature": "Ridout (1957, Mathematika 4:125-131) proved the $p$-adic extension of Roth's theorem; computing the constant $C_0(\\varepsilon)$ effectively remains open.",
+  "main_node": "N11"
 }

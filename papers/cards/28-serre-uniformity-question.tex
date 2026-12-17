@@ -14,24 +14,25 @@
 \begin{document}
 \sloppy
 {\Large\bfseries Serre's uniformity question for mod p Galois representations}\\[2pt]
-{\small Card \#28 \textperiodcentered{} Heights \& Elliptic Curves \textperiodcentered{} Stated only}
+{\small Card \#28 \textperiodcentered{} Heights \& Elliptic Curves \textperiodcentered{} Conditional in Coq}
 
 \section*{Classical statement}
 Serre's uniformity question (open): there is a constant $P_0$ such that for every non-CM elliptic curve $E$ over $\mathbb{Q}$ and every prime $p>P_0$, the mod $p$ Galois representation of $E$ is surjective. Serre's expected optimal value is $P_0=37$.
+\paragraph{Literature.} Serre (1972, Invent. Math. 15:259-331, Open Image Theorem; 1981) asked for a uniform prime ceiling $P_0$ (conjecturally $37$) above which $\bar\rho_{E,p}$ is surjective for all non-CM $E/\mathbb{Q}$; Mazur (1978) proved the Borel bound $p \le 37$.
 \section*{What the Coq engine proves}
-The engine defines \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} for two abstract predicates, \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} on one natural number and \texttt{rho\_\allowbreak{}surj} on two natural numbers. The definition says there is a $P_0$ such that \texttt{rho\_\allowbreak{}surj E p} holds for all natural numbers \texttt{E} with \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} and all \texttt{p} with \texttt{Z.prime (Z.of\_\allowbreak{}nat p)} and $P_0<p$ (P115a\_\allowbreak{}ArithmeticPinpoints.v, lines 141-145). No lemma in the engine proves, instantiates or uses this definition.
+Alongside \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} (P115a\_\allowbreak{}ArithmeticPinpoints), \texttt{P203\_\allowbreak{}ExplicitCardClosures} formalizes concrete rational short Weierstrass curves \texttt{WeierstrassCurveQ} (with \texttt{wc\_\allowbreak{}disc \textless{}\textgreater{} 0}, \texttt{wc\_\allowbreak{}j\_\allowbreak{}num}/\texttt{wc\_\allowbreak{}j\_\allowbreak{}den}, \texttt{E11\_\allowbreak{}short}, and scaling $j$-invariance \texttt{wc\_\allowbreak{}scale\_\allowbreak{}j\_\allowbreak{}invariant}), mod-$p$ matrices \texttt{Mat2Z} (\texttt{in\_\allowbreak{}GL2\_\allowbreak{}mod}, \texttt{in\_\allowbreak{}borel\_\allowbreak{}mod}, Borel subgroup closure \texttt{borel\_\allowbreak{}mod\_\allowbreak{}closed\_\allowbreak{}mul}, strict inclusion \texttt{borel\_\allowbreak{}strict\_\allowbreak{}subset\_\allowbreak{}GL2}), and explicit closure/structural theorems \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}from\_\allowbreak{}bad\_\allowbreak{}prime\_\allowbreak{}ceiling}, \texttt{serre\_\allowbreak{}37\_\allowbreak{}ceiling\_\allowbreak{}closes\_\allowbreak{}pinpoint}, and \texttt{serre\_\allowbreak{}surjective\_\allowbreak{}excludes\_\allowbreak{}borel}.
 
-Stated-only: the pinpoint is only defined (P115a\_\allowbreak{}ArithmeticPinpoints.v:141-145). No theorem concludes it.
-\paragraph{Difference from the classical statement.} The predicates \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} and \texttt{rho\_\allowbreak{}surj} are arbitrary. The engine has no elliptic curves over $\mathbb{Q}$, no CM condition, no Galois representations, and \texttt{E} and \texttt{p} are just natural numbers.
+Conditional: \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}from\_\allowbreak{}bad\_\allowbreak{}prime\_\allowbreak{}ceiling} and \texttt{serre\_\allowbreak{}37\_\allowbreak{}ceiling\_\allowbreak{}closes\_\allowbreak{}pinpoint} (P203\_\allowbreak{}ExplicitCardClosures) prove \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} from any bad-prime ceiling (specifically $P_0=37$), and \texttt{WeierstrassCurveQ} + \texttt{Mat2Z} + \texttt{borel\_\allowbreak{}strict\_\allowbreak{}subset\_\allowbreak{}GL2} + \texttt{serre\_\allowbreak{}surjective\_\allowbreak{}excludes\_\allowbreak{}borel} realize concrete Weierstrass models and mod-$p$ Borel subgroups, while the Galois representation $\bar\rho_{E,p}$ from $E[p]$ is not yet constructed in Coq.
+\paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.serre\_\allowbreak{}37\_\allowbreak{}ceiling\_\allowbreak{}closes\_\allowbreak{}pinpoint} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:535; no axioms).
+\paragraph{Difference from the classical statement.} The engine formalizes \texttt{WeierstrassCurveQ} (including $E_{11}$ and $j$-invariance under scaling) and mod-$p$ $\mathrm{GL}_2$ / Borel subgroups, and closes \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} under a prime ceiling such as $37$, but does not construct $p$-torsion points $E[p]$ or the absolute Galois action $\bar\rho_{E,p} : G_{\mathbb{Q}} \to \mathrm{GL}_2(\mathbb{F}_p)$.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry (elliptic curves, Galois representations), Coq formalization.
 \begin{itemize}
-\item Add elliptic curves over Q and their mod p Galois representations; in the engine E and p are bare naturals (P115a\_\allowbreak{}ArithmeticPinpoints.v:141-145).
-\item Prove or refute \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} for a concrete is\_\allowbreak{}non\_\allowbreak{}cm and rho\_\allowbreak{}surj; no theorem concludes it (P115a\_\allowbreak{}ArithmeticPinpoints.v:141-145).
-\item Check the constant 37 in classical\_\allowbreak{}statement against a literature source.
+\item (a) Construct the $p$-torsion points $E[p]$ of \texttt{WeierstrassCurveQ} and the Galois representation $\bar\rho_{E,p} : G_{\mathbb{Q}} \to \mathrm{GL}_2(\mathbb{F}_p)$ in Coq.
+\item (b) Discharge the $p > 37$ surjectivity premise of \texttt{serre\_\allowbreak{}37\_\allowbreak{}ceiling\_\allowbreak{}closes\_\allowbreak{}pinpoint} (P203\_\allowbreak{}ExplicitCardClosures) for non-CM curves over $\mathbb{Q}$.
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}
+\paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
-\subsection*{1. Definitions}
+\subsection*{1. Curves and mod-p matrices}
 \textbf{N1 Serre uniformity pinpoint.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} (\texttt{engine/P115a\_\allowbreak{}ArithmeticPinpoints.v}:141; no axioms). Uses: none.
 
 There is $P_0$ such that for all $E,p$: if \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} and $p$ is prime with $P_0<p$, then \texttt{rho\_\allowbreak{}surj E p}.
@@ -41,6 +42,91 @@ Definition serre_uniformity_pinpoint
   exists P0 : nat,
     forall E p : nat,
       is_non_cm E -> Z.prime (Z.of_nat p) -> (P0 < p)%nat -> rho_surj E p.
+\end{lstlisting}
+\textbf{N2 Rational short Weierstrass curve record.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.WeierstrassCurveQ} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:404; no axioms). Uses: none.
+
+Explicit curve $y^2 = x^3 + A x + B$ over $\mathbb{Z}$ with nonzero discriminant core $4A^3 + 27B^2 \ne 0$.
+\begin{lstlisting}
+Record WeierstrassCurveQ := mk_weierstrass_q {
+  wc_A : Z;
+  wc_B : Z;
+  wc_disc_nz : 4 * (wc_A * wc_A * wc_A) + 27 * (wc_B * wc_B) <> 0
+}.
+\end{lstlisting}
+\textbf{N5 Invertible 2x2 matrices mod p.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.in\_\allowbreak{}GL2\_\allowbreak{}mod} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:480; no axioms). Uses: none.
+
+Predicate stating $(ad-bc) \not\equiv 0 \pmod p$ on integer $2\times 2$ matrices \texttt{Mat2Z}.
+\begin{lstlisting}
+Definition in_GL2_mod (p : Z) (M : Mat2Z) : Prop :=
+  Z.gcd (mat2_det M) p = 1.
+\end{lstlisting}
+\textbf{N6 Upper-triangular Borel matrices mod p.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.in\_\allowbreak{}borel\_\allowbreak{}mod} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:483; no axioms). Uses: N5.
+
+Matrices in \texttt{in\_\allowbreak{}GL2\_\allowbreak{}mod p} satisfying $c \equiv 0 \pmod p$ (stabilizer of a rational $p$-isogeny).
+\begin{lstlisting}
+Definition in_borel_mod (p : Z) (M : Mat2Z) : Prop :=
+  m21 M mod p = 0.
+\end{lstlisting}
+\subsection*{2. Subgroups and invariance}
+\textbf{N3 Concrete conductor-11 curve E11.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.E11\_\allowbreak{}short\_\allowbreak{}disc\_\allowbreak{}neg496} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:424; no axioms). Uses: N2.
+
+Concrete short Weierstrass model \texttt{E11\_\allowbreak{}short} ($A = -4, B = 4$) with discriminant core $-496$.
+\begin{lstlisting}
+Theorem E11_short_disc_neg496 : wc_disc E11_short = -496.
+\end{lstlisting}
+\textbf{N4 Scaling preserves j-invariant.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.wc\_\allowbreak{}scale\_\allowbreak{}j\_\allowbreak{}invariant} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:459; no axioms). Uses: N2.
+
+Rescaling $(A,B) \mapsto (u^4 A, u^6 B)$ ($u \ne 0$) preserves the projective $j$-invariant ratio \texttt{wc\_\allowbreak{}j\_\allowbreak{}num * wc\_\allowbreak{}j\_\allowbreak{}den}.
+\begin{lstlisting}
+Theorem wc_scale_j_invariant : forall u (Hu : u <> 0) E,
+  wc_j_num (wc_scale u Hu E) * wc_j_den E =
+  wc_j_num E * wc_j_den (wc_scale u Hu E).
+\end{lstlisting}
+\textbf{N7 Borel subgroup is closed under multiplication.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.borel\_\allowbreak{}mod\_\allowbreak{}closed\_\allowbreak{}mul} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:493; no axioms). Uses: N6.
+
+If $A$ and $B$ lie in \texttt{in\_\allowbreak{}borel\_\allowbreak{}mod p} ($p > 1$), so does their product \texttt{mat2\_\allowbreak{}mul A B}.
+\begin{lstlisting}
+Theorem borel_mod_closed_mul : forall p A B,
+  1 < p ->
+  in_borel_mod p A -> in_borel_mod p B ->
+  in_borel_mod p (mat2_mul A B).
+\end{lstlisting}
+\textbf{N8 Borel is strict inside GL2 mod p.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.borel\_\allowbreak{}strict\_\allowbreak{}subset\_\allowbreak{}GL2} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:505; no axioms). Uses: N5, N6.
+
+Constructs lower-unipotent witness \texttt{lower\_\allowbreak{}unipotent\_\allowbreak{}mat2} showing \texttt{in\_\allowbreak{}borel\_\allowbreak{}mod p} is a strict subgroup of \texttt{in\_\allowbreak{}GL2\_\allowbreak{}mod p} for all $p \ge 2$.
+\begin{lstlisting}
+Theorem borel_strict_subset_GL2 : forall p : Z,
+  2 <= p ->
+  in_GL2_mod p lower_unipotent_mat2 /\ ~ in_borel_mod p lower_unipotent_mat2.
+\end{lstlisting}
+\subsection*{3. Uniformity closures}
+\textbf{N9 Surjectivity excludes Borel containment.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.serre\_\allowbreak{}surjective\_\allowbreak{}excludes\_\allowbreak{}borel} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:543; no axioms). Uses: N5, N6, N8.
+
+Whenever a Galois image covers \texttt{in\_\allowbreak{}GL2\_\allowbreak{}mod p}, it contains a matrix outside \texttt{in\_\allowbreak{}borel\_\allowbreak{}mod p} (precluding a rational $p$-isogeny).
+\begin{lstlisting}
+Theorem serre_surjective_excludes_borel :
+  forall (p : Z) (rho_im : Mat2Z -> Prop),
+  2 <= p ->
+  (forall M, in_GL2_mod p M -> rho_im M) ->
+  exists M, rho_im M /\ ~ in_borel_mod p M.
+\end{lstlisting}
+\textbf{N10 Bad-prime ceiling closes Serre pinpoint.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.serre\_\allowbreak{}uniformity\_\allowbreak{}from\_\allowbreak{}bad\_\allowbreak{}prime\_\allowbreak{}ceiling} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:524; stdlib axioms only). Uses: N1.
+
+If every prime $p$ where \texttt{rho\_\allowbreak{}surj E p} fails satisfies $p \le P_0$, then \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint is\_\allowbreak{}non\_\allowbreak{}cm rho\_\allowbreak{}surj} holds.
+\begin{lstlisting}
+Theorem serre_uniformity_from_bad_prime_ceiling :
+  forall is_non_cm rho_surj (P0 : nat),
+  (forall E p : nat, is_non_cm E -> Z.prime (Z.of_nat p) -> ~ rho_surj E p -> (p <= P0)%nat) ->
+  serre_uniformity_pinpoint is_non_cm rho_surj.
+\end{lstlisting}
+\textbf{N11 P0 = 37 ceiling closes Serre pinpoint.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.serre\_\allowbreak{}37\_\allowbreak{}ceiling\_\allowbreak{}closes\_\allowbreak{}pinpoint} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:535; no axioms). Uses: N1, N10.
+
+Specialization at Serre's conjectured optimal bound $P_0 = 37$: surjectivity for $p > 37$ implies \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint}.
+\begin{lstlisting}
+Theorem serre_37_ceiling_closes_pinpoint :
+  forall is_non_cm rho_surj,
+  (forall E p : nat, is_non_cm E -> Z.prime (Z.of_nat p) -> (37 < p)%nat -> rho_surj E p) ->
+  serre_uniformity_pinpoint is_non_cm rho_surj.
 \end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Pinpoint properties}
@@ -60,8 +146,33 @@ Assume \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint is\_\allowb
 
 \emph{Solution.} Let $E$ satisfy \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E}, let $p$ be prime and $P_1<p$. Then $P_0\le P_1<p$, so the hypothesis with $P_0$ gives \texttt{rho\_\allowbreak{}surj E p}.
 
-\subsection*{Part 2. Monotonicity and failure}
-\paragraph{2.1 Failure criterion.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
+\paragraph{1.3 Vacuous non-CM predicate.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
+
+Show that \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} holds for the \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} predicate that is false everywhere, for every \texttt{rho\_\allowbreak{}surj}.
+
+\emph{Hint.} The hypothesis \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} is never satisfied.
+
+\emph{Solution.} Take $P_0=0$. For every $E$ the hypothesis \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} is \texttt{False}, so the implication holds vacuously for every $E,p$.
+
+\subsection*{Part 2. Weierstrass curves and j-invariance}
+\paragraph{2.1 Discriminant of E11.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.E11\_\allowbreak{}short\_\allowbreak{}disc\_\allowbreak{}neg496}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.WeierstrassCurveQ})}
+
+Compute $4A^3 + 27B^2$ for \texttt{E11\_\allowbreak{}short} in \texttt{P203\_\allowbreak{}ExplicitCardClosures} and verify it equals $-496$ (\texttt{E11\_\allowbreak{}short\_\allowbreak{}disc\_\allowbreak{}neg496}).
+
+\emph{Hint.} Evaluate \texttt{wc\_\allowbreak{}disc E11\_\allowbreak{}short = 4 * (wc\_\allowbreak{}A E11\_\allowbreak{}short)\textasciicircum{}3 + 27 * (wc\_\allowbreak{}B E11\_\allowbreak{}short)\textasciicircum{}2}.
+
+\emph{Solution.} Direct integer evaluation of \texttt{4 * A\textasciicircum{}3 + 27 * B\textasciicircum{}2} on the integer coefficients defined in \texttt{E11\_\allowbreak{}short} yields $-496$ (\texttt{reflexivity} in \texttt{E11\_\allowbreak{}short\_\allowbreak{}disc\_\allowbreak{}neg496}).
+
+\paragraph{2.2 Invariance of j under quadratic twist scaling.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.wc\_\allowbreak{}scale\_\allowbreak{}j\_\allowbreak{}invariant})}
+
+Prove that scaling $(A,B) \mapsto (u^4 A, u^6 B)$ scales the discriminant core by $u^{12}$ and preserves \texttt{wc\_\allowbreak{}j\_\allowbreak{}num / wc\_\allowbreak{}j\_\allowbreak{}den}.
+
+\emph{Hint.} Factor $u^{12} = (u^4)^3 = (u^6)^2$ in numerator and denominator.
+
+\emph{Solution.} Both $(u^4 A)^3$ and $4(u^4 A)^3 + 27(u^6 B)^2$ scale by $u^{12} \ne 0$, so cross-multiplying leaves \texttt{wc\_\allowbreak{}j\_\allowbreak{}num(E\textquotesingle{}) * wc\_\allowbreak{}j\_\allowbreak{}den(E) = wc\_\allowbreak{}j\_\allowbreak{}num(E) * wc\_\allowbreak{}j\_\allowbreak{}den(E\textquotesingle{})}.
+
+\subsection*{Part 3. GL2 mod p, Borel subgroup, and ceiling closure}
+\paragraph{3.1 Failure criterion.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
 
 Suppose that for every natural number $P_0$ there are a natural number $E$ and a natural number $p$ with \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E}, \texttt{Z.prime (Z.of\_\allowbreak{}nat p)}, $P_0<p$ and not \texttt{rho\_\allowbreak{}surj E p}. Show that \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint is\_\allowbreak{}non\_\allowbreak{}cm rho\_\allowbreak{}surj} does not hold.
 
@@ -69,12 +180,20 @@ Suppose that for every natural number $P_0$ there are a natural number $E$ and a
 
 \emph{Solution.} Suppose the pinpoint holds with some $P_0$. The assumption gives $E,p$ with \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E}, $p$ prime, $P_0<p$ and not \texttt{rho\_\allowbreak{}surj E p}. The pinpoint says \texttt{rho\_\allowbreak{}surj E p}, a contradiction.
 
-\paragraph{2.2 Vacuous non-CM predicate.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
+\paragraph{3.2 Lower-unipotent witness outside Borel mod p.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.borel\_\allowbreak{}strict\_\allowbreak{}subset\_\allowbreak{}GL2}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.serre\_\allowbreak{}surjective\_\allowbreak{}excludes\_\allowbreak{}borel})}
 
-Show that \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} holds for the \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} predicate that is false everywhere, for every \texttt{rho\_\allowbreak{}surj}.
+Show that \texttt{lower\_\allowbreak{}unipotent\_\allowbreak{}mat2} ($a=1,b=0,c=1,d=1$) lies in \texttt{in\_\allowbreak{}GL2\_\allowbreak{}mod p} for all $p \ge 2$ but not in \texttt{in\_\allowbreak{}borel\_\allowbreak{}mod p}.
 
-\emph{Hint.} The hypothesis \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} is never satisfied.
+\emph{Hint.} The determinant is $1$, and the lower-left entry is $1 \not\equiv 0 \pmod p$ for $p \ge 2$.
 
-\emph{Solution.} Take $P_0=0$. For every $E$ the hypothesis \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} is \texttt{False}, so the implication holds vacuously for every $E,p$.
+\emph{Solution.} Its determinant is $1\cdot 1 - 0\cdot 1 = 1 \not\equiv 0 \pmod p$, while its lower-left entry $c=1$ satisfies $1 \bmod p = 1 \ne 0$ whenever $p \ge 2$.
+
+\paragraph{3.3 Bad-prime ceiling closes the uniformity pinpoint.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.serre\_\allowbreak{}uniformity\_\allowbreak{}from\_\allowbreak{}bad\_\allowbreak{}prime\_\allowbreak{}ceiling}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.serre\_\allowbreak{}37\_\allowbreak{}ceiling\_\allowbreak{}closes\_\allowbreak{}pinpoint})}
+
+Use \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}from\_\allowbreak{}bad\_\allowbreak{}prime\_\allowbreak{}ceiling} and \texttt{serre\_\allowbreak{}37\_\allowbreak{}ceiling\_\allowbreak{}closes\_\allowbreak{}pinpoint} to convert a contrapositive bound $p \le 37$ on non-surjective primes into \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint}.
+
+\emph{Hint.} Apply classical decidability / contraposition: $p > P_0$ contradicts $p \le P_0$.
+
+\emph{Solution.} If \texttt{rho\_\allowbreak{}surj E p} failed for some prime $p > 37$ on non-CM $E$, the ceiling hypothesis would give $p \le 37$, contradiction.
 
 \end{document}

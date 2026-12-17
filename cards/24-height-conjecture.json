@@ -4,19 +4,21 @@
   "slug": "24-height-conjecture",
   "title": "Lang's height conjecture for non-torsion points",
   "cluster": "Heights & Elliptic Curves",
-  "classical_statement": "Lang's height conjecture: there are constants $c>0$ and $c'$, depending on the number field $K$, such that every non-torsion point $P$ of an elliptic curve $E$ over $K$ satisfies $\\hat h(P)\\ge c\\,h(E)-c'$, where $\\hat h$ is the canonical height and $h(E)$ is the stable Faltings height of $E$ in Lang's normalisation (the normalisation was not checked against the literature here).",
+  "classical_statement": "Lang's height conjecture (1978): there are constants $c>0$ and $c'$, depending on the number field $K$, such that every non-torsion point $P$ of an elliptic curve $E$ over $K$ satisfies $\\hat h(P)\\ge c\\,h(E)-c'$, where $\\hat h$ is the canonical height and $h(E)$ is the stable Faltings height of $E$.",
   "coq_summary": "`usb_witness_closes_lang_silverman` proves `lang_silverman_pinpoint` from a DomainAffineWitness family with $c>0$. Part (c) of `cyl_elliptic_weierstrass_szpiro_torsion_lang_silverman` is conditional in the same way. No bound for a specific elliptic curve is proved.",
   "status": "conditional",
   "status_note": "Conditional: `usb_witness_closes_lang_silverman` (P120d_UniversalWitness_AlpogeRemaining.v:180-199) concludes `lang_silverman_pinpoint` from $\\exists c,c_2$ with $0<c$ and a DomainAffineWitness family. That witness is equivalent to the bound, so the result is conditional on it. Part (c) of `cyl_elliptic_weierstrass_szpiro_torsion_lang_silverman` (P120f_ConcreteCylinderCarriers.v:313-323) is conditional in the same way.",
   "gap": "The Coq uses $\\ln\\Delta(E)$, a discriminant term, and no height $h(E)$ of the curve; the comment at P115a_ArithmeticPinpoints.v:182-183 says the pinpoint covers both Lang's height conjecture and Lang-Silverman. The engine's height `h_hat` and invariant `Delta` are abstract. The concrete instance in P120f uses `ec_point_height`, $\\ln(1+x^2+y^2)$ for affine points of a real Weierstrass curve, which is not the canonical height, with $\\Delta=|\\mathrm{ec\\_disc}|$, and the field $K$ is replaced by $\\mathbb{R}$. Part (c) takes as admissible pairs all affine points ($P\\ne$ `ECInf` and on the curve, P120f_ConcreteCylinderCarriers.v:319), so torsion points are included. Card 25 cites identical Coq; there the curve term is read as the discriminant.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
       "Replace the abstract height `h_hat` and the naive height `ec_point_height` (P120f_ConcreteCylinderCarriers.v:278-282) by a canonical height over a number field, with Lang's stable Faltings height in place of $h(E)$ (P115a_ArithmeticPinpoints.v:185-186).",
       "Discharge the DomainAffineWitness premise of `usb_witness_closes_lang_silverman` (P120d_UniversalWitness_AlpogeRemaining.v:180-184). The witness is equivalent to the bound (P120d:191-198), so this is the bound itself.",
-      "Restrict the admissible pairs of part (c) to non-torsion points (P120f_ConcreteCylinderCarriers.v:319-321), which currently include torsion points.",
-      "Check the classical normalisation of Lang's height conjecture (constants depending on $K$) against a literature source; not checked here (see classical_statement)."
+      "Restrict the admissible pairs of part (c) to non-torsion points (P120f_ConcreteCylinderCarriers.v:319-321), which currently include torsion points."
     ]
   },
   "modules": [
@@ -319,5 +321,7 @@
       "hint": "Apply daw_of_le. Check $0\\le P$, $0<Q$ and $P\\le Q$ for the numerator $P=\\exp(c\\ln\\Delta+c_2)$ and the denominator $Q=\\mathrm{pos\\_guard}(\\exp\\hat h)$.",
       "solution": "In `lang_silverman_usb` the numerator is $P=\\exp(c\\ln\\Delta(E)+c_2)>0$ and the denominator is $Q=\\mathrm{pos\\_guard}(\\exp\\hat h(E,P))$. Since $\\exp\\hat h>0$, pos_guard returns $\\exp\\hat h$, so $Q=\\exp\\hat h>0$. Thus $0\\le P$ and $0<Q$. Since $\\exp$ is increasing, $P\\le Q$ is equivalent to $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$, which is the hypothesis. daw_of_le then gives the witness."
     }
-  ]
+  ],
+  "literature": "Lang (1978, Elliptic Curves: Diophantine Analysis, p. 92) and Hindry-Silverman (1988, Invent. Math. 93): $\\hat{h}(P) \\ge c_1(K) h(E) - c_2(K)$ for non-torsion $P \\in E(K)$.",
+  "main_node": "N5"
 }

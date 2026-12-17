@@ -18,16 +18,17 @@
 
 \section*{Classical statement}
 Let $g \ge 2$ and $R \ge 0$. The uniform Mordell conjecture asks for a constant $B(g,R)$ such that every smooth projective curve $C$ of genus $g$ over a number field $K$ whose Mordell-Weil rank (the rank of $J(K)$, the Jacobian) is at most $R$ satisfies $\#C(K) \le B(g,R)$. This card uses this field-free form, in which $B$ depends on $g$ and $R$ only. The proved uniform bound (Dimitrov-Gao-Habegger 2021; Kühne 2021) is $\#C(K) \le c(g,[K:\mathbb{Q}])^{1+\mathrm{rk}\,J(K)}$, whose constant also depends on the degree $[K:\mathbb{Q}]$. The field-free form is not proved in these sources.
+\paragraph{Literature.} Dimitrov-Gao-Habegger (2021, Ann. of Math. 194:237-298) and Kuhne (2021, arXiv:2101.00486) proved uniform Mordell-Lang $\#C(K) \le c(g,[K:\mathbb{Q}])^{1+\mathrm{rk}\,J(K)}$ for genus $g \ge 2$.
 \section*{What the Coq engine proves}
 The engine defines \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}pinpoint} over abstract functions \texttt{genus}, \texttt{rk} and \texttt{pt\_\allowbreak{}count} on the curve index. \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}uniform} proves it from the sharp uniform count pinpoint, which is an argument. \texttt{usb\_\allowbreak{}mordell\_\allowbreak{}uniform\_\allowbreak{}and\_\allowbreak{}zp\_\allowbreak{}chains} repeats this implication as its second conjunct.
 
 Conditional: \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}uniform} (P115c\_\allowbreak{}VariantPinpoints.v:273-282) takes the sharp uniform count pinpoint as hypothesis, and \texttt{usb\_\allowbreak{}mordell\_\allowbreak{}uniform\_\allowbreak{}and\_\allowbreak{}zp\_\allowbreak{}chains} (P120e:368-383) takes it too. No theorem concludes the uniform pinpoint without it.
+\paragraph{Deciding Coq declaration.} \texttt{P115c\_\allowbreak{}VariantPinpoints.uniform\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}uniform} (\texttt{engine/P115c\_\allowbreak{}VariantPinpoints.v}:273; stdlib axioms only).
 \paragraph{Difference from the classical statement.} The predicate is about abstract functions on the index type, with no curve, field or point set. The bound $B$ depends on $g$ and $R$ only, which is stronger than the proved Dimitrov-Gao-Habegger and Kühne bound, whose constant also depends on $[K:\mathbb{Q}]$. The sharp hypothesis is stronger than the bound it implies, and the engine does not derive it from anything.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
 \item Replace the abstract \texttt{genus}, \texttt{rk} and \texttt{pt\_\allowbreak{}count} of \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}pinpoint} (P115c\_\allowbreak{}VariantPinpoints.v:247-249) by smooth curves of genus g over number fields, with Mordell-Weil rank and rational point count.
 \item Discharge the sharp hypothesis \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint} (P115c\_\allowbreak{}VariantPinpoints.v:230-232) for a curve family. It enters only at P115c\_\allowbreak{}VariantPinpoints.v:274 and P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:381.
-\item Check the Dimitrov-Gao-Habegger and Kühne attribution and the form in classical\_\allowbreak{}statement against a literature source.
 \end{itemize}
 \paragraph{Coq modules.} \texttt{P115c\_\allowbreak{}VariantPinpoints.v}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}, \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}
 \section*{Dependency chain}

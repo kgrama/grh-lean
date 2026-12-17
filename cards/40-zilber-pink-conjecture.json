@@ -317,8 +317,9 @@
     "items": [
       "Replace the abstract `in_atypical` and `is_proper_special` of `zilber_pink_pinpoint` (P115b_HigherAGPinpoints.v:240-246) by atypical intersections and special subvarieties of a mixed Shimura variety or semiabelian variety. The dimension count `is_atypical_dim` (P115b_HigherAGPinpoints.v:234-235) is not used by the pinpoint.",
       "Discharge the witness family of `usb_witness_closes_zilber_pink_heights_and_conjecture` (P120d_UniversalWitness_AlpogeRemaining.v:382-384) for an atypical locus.",
-      "Discharge the singleton-special and Northcott hypotheses of `zilber_pink_heights_northcott_implies_finite_atypical` (P202j_Alpoge41StructuralCollapse.v:99-105) for a family with finite height balls.",
-      "Check the Zilber-Pink attribution in classical_statement against a literature source."
+      "Discharge the singleton-special and Northcott hypotheses of `zilber_pink_heights_northcott_implies_finite_atypical` (P202j_Alpoge41StructuralCollapse.v:99-105) for a family with finite height balls."
     ]
-  }
+  },
+  "literature": "Bombieri-Masser-Zannier (1999), Zilber (2002, Bull. LMS 34), and Pink (2005, preprint) formulated the Zilber-Pink conjecture on atypical intersections with special subvarieties.",
+  "main_node": "N14"
 }

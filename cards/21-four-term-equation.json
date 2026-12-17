@@ -11,11 +11,13 @@
   "gap": "The count needs the hypothesis `n_conjecture_cylinder lnB 3` and holds only for $n\\ge 13$, not for all $n\\ge 5$. The header of `P202g_FueterPolya.v` describes the Fueter-Polya relation $x^n+3y^n=u^n+3v^n$ and names `vojta_cylinder_hyp`, which is not defined in any `.v` file (it occurs only in the header comment, P202g_FueterPolya.v:11). The theorem concerns primitive Fermat solutions, and `im_fueter_polya_4term` (P202g:99) is defined but used nowhere in the `.v` files.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
       "Formalize the canonical class of a Fermat surface of degree n in P^3 instead of the integer slope $d-k-1$ (P00S_ProjCylinder.v:212-216 defines is_general_type_hypersurface only through canonical_slope).",
-      "Discharge the premise n_conjecture_cylinder lnB 3 (P202d_HigherCylinderVojta.v:121-128) that fermat_4term_uniform_count takes (P202g_FueterPolya.v:106-109).",
-      "Check the Browkin-Brzezinski attribution and the exponent 2k-3 against the 1994 source (P202d_HigherCylinderVojta.v:119-120); not checked here."
+      "Discharge the premise n_conjecture_cylinder lnB 3 (P202d_HigherCylinderVojta.v:121-128) that fermat_4term_uniform_count takes (P202g_FueterPolya.v:106-109)."
     ]
   },
   "modules": [
@@ -300,5 +302,7 @@
       "hint": "Unfold the definition and read off the three conjuncts of the primitive sum relation.",
       "solution": "By definition, `is_primitive_fermat_hyp` $d$ $\\mathrm{lhs}$ $\\mathrm{rhs}$ is the conjunction of $1\\le\\mathrm{im\\_n}(\\mathrm{rhs})$, the statement that every $\\mathrm{im\\_n}(m)$ with $m$ in $\\mathrm{lhs}$ is at least $1$, and `is_primitive_sum_rel` applied to the list of $d$-th powers with sum $\\mathrm{im\\_n}(\\mathrm{rhs})^d$. The first conjunct gives (a). The second gives (b). The sum relation has the form (length at least $2$) and (all entries at least $1$) and (sum equal to the right side) and (gcd equal to $1$). Its third conjunct is the equation in (c)."
     }
-  ]
+  ],
+  "literature": "Browkin and Brzezinski (1994, Math. Comp. 62(206):931-939) conjectured the $n$-term bound with exponent $2n-5$ on $a_1+\\dots+a_n=0$ (written $2k-3$ under $(k+1)$-indexing); the Fermat four-term surface in $\\mathbb{P}^3$ is general type for $n \\ge 5$.",
+  "main_node": "N15"
 }

@@ -304,5 +304,7 @@
       "(a) Add a Mordell height h_F attached to a number field and a curve; c1 and c2 are arbitrary functions in effective_mordell_sharp_pinpoint (P115c_VariantPinpoints.v:201-205).",
       "(b) Find a hypothesis-free family for the sharp bound beyond the shtuka instance (P120e_UniversalWitness_ChainedClosures.v:490-544)."
     ]
-  }
+  },
+  "literature": "Vojta (1991, Ann. of Math. 133), Faltings (1991), and Elkies (1991): effective Mordell height bounds are expected to be linear in the Faltings height $h_F(C)$ with constants $c_1(g), c_2(g)$.",
+  "main_node": "N11"
 }

@@ -14,22 +14,23 @@
 \begin{document}
 \sloppy
 {\Large\bfseries Radical growth of polynomial values}\\[2pt]
-{\small Card \#27 \textperiodcentered{} Diophantine Approximation \textperiodcentered{} Stated only}
+{\small Card \#27 \textperiodcentered{} Diophantine Approximation \textperiodcentered{} Conditional in Coq}
 
 \section*{Classical statement}
 Granville (1998) and Langevin: for an integer polynomial $f$ with at least two distinct roots, the abc conjecture implies that there is a real exponent $\theta(f)$, defined in the literature, such that $\mathrm{rad}(f(n))\ge c_\varepsilon\,n^{\theta(f)-\varepsilon}$ for every $\varepsilon>0$ and all $n$ with $f(n)\ne0$. For $f(n)=n(n+1)$ the abc conjecture gives exponent $1$.
+\paragraph{Literature.} Granville (1998, IMRN 1998(19):991-1009) and Langevin (1993) showed $abc$ implies $\mathrm{rad}(f(n)) \gg_\varepsilon n^{\theta(f)-\varepsilon}$ for squarefree $f \in \mathbb{Z}[x]$ with at least two distinct roots.
 \section*{What the Coq engine proves}
-The engine defines the pinpoint \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} for an arbitrary function $f$ and a free real exponent \texttt{deg\_\allowbreak{}eff}. It is not proved for any $f$. \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn} proves from \texttt{abc\_\allowbreak{}conjecture} only the case $f(n)=n(n+1)$, in the form $n+1\le K\,\mathrm{rad}(n(n+1))^{1+\varepsilon}$.
+Assuming \texttt{abc\_\allowbreak{}conjecture}, \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn} (P115a\_\allowbreak{}ArithmeticPinpoints) bounds $n+1$, and \texttt{P203\_\allowbreak{}ExplicitCardClosures} upgrades this to direct proofs of \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} for two concrete polynomials: \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn} ($f(n) = n(n+1)$ with \texttt{deg\_\allowbreak{}eff = 1}) and \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}cubic} ($f(n) = n(n^2-1)$ with \texttt{deg\_\allowbreak{}eff = 2}).
 
-Stated-only: no theorem concludes \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} (defined P115a\_\allowbreak{}ArithmeticPinpoints.v:246-250). \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn} (P115a:255-271) takes \texttt{abc\_\allowbreak{}conjecture} and concludes a bound for $f(n)=n(n+1)$ only.
-\paragraph{Difference from the classical statement.} The pinpoint takes \texttt{deg\_\allowbreak{}eff} as an unrelated free real parameter, not tied to the degree of $f$. The proved inequality bounds $n+1$ by a power of $\mathrm{rad}(n(n+1))$, which is an ABC-type inequality rather than a lower bound $C_0 n^{\mathrm{deg}-\varepsilon}$ for $\mathrm{rad}(f(n))$. No other polynomial is treated.
-\paragraph{Scope for specialist expansion.} Areas: analytic number theory, Coq formalization.
+Conditional: assuming \texttt{abc\_\allowbreak{}conjecture}, \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn} and \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}cubic} (P203\_\allowbreak{}ExplicitCardClosures) formally conclude \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} for $f(n)=n(n+1)$ (\texttt{deg\_\allowbreak{}eff = 1}) and $f(n)=n(n^2-1)$ (\texttt{deg\_\allowbreak{}eff = 2}), turning the earlier Exercise 4.7 argument into machine-checked Coq theorems.
+\paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:62; stdlib axioms only).
+\paragraph{Difference from the classical statement.} Both closures remain conditional on \texttt{abc\_\allowbreak{}conjecture}, and only the families $n(n+1)$ and $n(n^2-1)$ are closed rather than an arbitrary squarefree polynomial $f \in \mathbb{Z}[x]$ with at least two distinct roots.
+\paragraph{Scope for specialist expansion.} Areas: analytic number theory (ABC conjecture), Coq formalization.
 \begin{itemize}
-\item Prove \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} from abc for an integer polynomial with at least two distinct roots (P115a\_\allowbreak{}ArithmeticPinpoints.v:246-250); no theorem concludes it for any f.
-\item Turn exercise 4.7 (pinpoint for n(n+1) with deg\_\allowbreak{}eff 1, from abc) into a Coq theorem next to P115a\_\allowbreak{}ArithmeticPinpoints.v:255-271; it is currently a written argument only.
-\item Check the Granville (1998) and Langevin attributions and the exponent theta(f) in classical\_\allowbreak{}statement against a literature source.
+\item (a) Generalize \texttt{P203\_\allowbreak{}ExplicitCardClosures} from $n(n+1)$ and $n(n^2-1)$ to arbitrary squarefree $f \in \mathbb{Z}[x]$ with at least two distinct roots.
+\item (b) Discharge the \texttt{abc\_\allowbreak{}conjecture} premise of \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn} and \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}cubic}.
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P109\_\allowbreak{}ABC.v}, \texttt{N16\_\allowbreak{}RadicalLine.v}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}
+\paragraph{Coq modules.} \texttt{P109\_\allowbreak{}ABC.v}, \texttt{N16\_\allowbreak{}RadicalLine.v}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Polynomial-values radical pinpoint.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint} (\texttt{engine/P115a\_\allowbreak{}ArithmeticPinpoints.v}:246; stdlib axioms only). Uses: N5.
@@ -99,6 +100,22 @@ Theorem abc_implies_poly_values_n_Sn :
       forall n : nat, (1 <= n)%nat ->
         INR (n + 1) <= K * Rpower (INR (rad (n * (n + 1))%nat)) (1 + eps).
 \end{lstlisting}
+\textbf{N9 Pinpoint for n(n+1) from ABC (deg\_\allowbreak{}eff = 1).} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:62; stdlib axioms only). Uses: N1, N2, N3, N6.
+
+Assuming \texttt{abc\_\allowbreak{}conjecture}, proves \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint (fun n =\textgreater{} n * (n + 1)) 1}, realizing Granville-Langevin exponent $1$.
+\begin{lstlisting}
+Theorem abc_implies_poly_values_pinpoint_n_Sn :
+  abc_conjecture ->
+  polynomial_values_rad_pinpoint (fun n => (n * (n + 1))%nat) 1.
+\end{lstlisting}
+\textbf{N10 Pinpoint for n(n\textasciicircum{}2-1) from ABC (deg\_\allowbreak{}eff = 2).} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}cubic} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:142; stdlib axioms only). Uses: N1, N3, N4, N8.
+
+Assuming \texttt{abc\_\allowbreak{}conjecture}, proves \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak{}pinpoint (fun n =\textgreater{} n * (n * n - 1)) 2} via the triple $(1, n^2-1, n^2)$ and $\mathrm{rad}(n^2)=\mathrm{rad}(n)$.
+\begin{lstlisting}
+Theorem abc_implies_poly_values_pinpoint_cubic :
+  abc_conjecture ->
+  polynomial_values_rad_pinpoint (fun n => (n * (n * n - 1))%nat) 2.
+\end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. ABC applied to the triple (1, n, n+1)}
 \paragraph{4.1 The triple (1, n, n+1) is an ABC triple.} {\small (Coq: \texttt{P109\_\allowbreak{}ABC.abc\_\allowbreak{}triple}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn})}
@@ -166,5 +183,21 @@ Show that \texttt{polynomial\_\allowbreak{}values\_\allowbreak{}rad\_\allowbreak
 \emph{Hint.} Take $C_0=1$ and use $\mathrm{rad}\ge1$.
 
 \emph{Solution.} Let $\varepsilon>0$ and take $C_0=1$. For $n\ge2$, $\ln n\ge0$, so $n^{0-\varepsilon}=\exp(-\varepsilon\ln n)\le1$. By \texttt{rad\_\allowbreak{}pos}, $\mathrm{rad}(f(n))\ge1$. Hence $C_0\,n^{0-\varepsilon}\le1\le\mathrm{rad}(f(n))$.
+
+\paragraph{4.9 From n(n+1) ABC inequality to the pinpoint.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}n\_\allowbreak{}Sn})}
+
+Show how \texttt{abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}n\_\allowbreak{}Sn} converts $n+1 \le K\,\mathrm{rad}(n(n+1))^{1+\delta}$ into $C_0\,n^{1-\varepsilon} \le \mathrm{rad}(n(n+1))$.
+
+\emph{Hint.} Choose $\delta = \varepsilon / (1 - \varepsilon)$ for $0 < \varepsilon < 1$, raise both sides to $1/(1+\delta) = 1-\varepsilon$, and handle $\varepsilon \ge 1$ by \texttt{rad \textgreater{}= 1}.
+
+\emph{Solution.} For $0 < \varepsilon < 1$, set $\delta = \varepsilon/(1-\varepsilon) > 0$. Raising $(n+1)/K \le R^{1+\delta}$ to $1-\varepsilon = 1/(1+\delta)$ gives $K^{\varepsilon-1} n^{1-\varepsilon} \le R$. For $\varepsilon \ge 1$, $n^{1-\varepsilon} \le 1 \le R$.
+
+\paragraph{4.10 Cubic family n(n\textasciicircum{}2-1) via ABC.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}poly\_\allowbreak{}values\_\allowbreak{}pinpoint\_\allowbreak{}cubic})}
+
+Why does applying \texttt{abc\_\allowbreak{}conjecture} to the triple $(1, n^2-1, n^2)$ give effective exponent $\theta = 2$ for the degree-$3$ polynomial $f(n) = n(n^2-1)$?
+
+\emph{Hint.} Compare $c = n^2$ with $\mathrm{rad}(1 \cdot (n^2-1) \cdot n^2) = \mathrm{rad}(n(n^2-1))$.
+
+\emph{Solution.} Since $n^2$ and $n$ share the same prime factors (\texttt{rad\_\allowbreak{}sq\_\allowbreak{}eq}), $\mathrm{rad}(1\cdot(n^2-1)\cdot n^2) = \mathrm{rad}(n(n^2-1))$. Thus ABC gives $n^2 \le K\,\mathrm{rad}(f(n))^{1+\delta}$, yielding exponent $2/(1+\delta) = 2 - \varepsilon$.
 
 \end{document}

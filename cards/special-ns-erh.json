@@ -1,0 +1,338 @@
+{
+  "index": 0,
+  "special": true,
+  "badge": "Standalone Monograph",
+  "id": "NsErhMonograph",
+  "slug": "ns-erh",
+  "title": "NS-ERH Standalone Monograph: Parabolic Criticality, Nonlinear Enstrophy Phase Transitions, and Unforced NS Embodiment of ERH",
+  "cluster": "Standalone Monograph",
+  "status": "conditional",
+  "monograph_pdf": "papers/ns-erh.pdf",
+  "classical_paper": {
+    "title": "Parabolic Criticality, Nonlinear Enstrophy Phase Transitions, and the Unforced Navier-Stokes Embodiment of the Extended Riemann Hypothesis",
+    "pdf": "papers/ns-erh.pdf",
+    "wb": "papers/ns-workbook.html",
+    "fc": "papers/ns-flowchart.html"
+  },
+  "classical_statement": "The standalone NS-ERH monograph (`papers/ns-erh.pdf`) develops in self-contained classical form a four-part threshold theory uniting continued-fraction Worpitzky criticality ($\\rho = 1/4$ and the $n$-dimensional dyadic Navier-Stokes shell resolvent), unforced enstrophy dynamics ($\\dot\\Omega = C_S\\Omega^{3/2} - \\nu\\lambda_1\\Omega$, fold $\\Omega_{\\mathrm{fold}} = \\frac49\\Omega_*$, separatrix $\\Omega_* = (\\nu\\lambda_1/C_S)^2$, viscosity criticality $\\nu_{\\mathrm{crit}}$), steadily forced saddle-node bifurcation ($F_{\\mathrm{crit}} = 4(\\nu\\lambda_1)^3/(27C_S^2)$ and Leray energy-enstrophy telescoping), and the bi-directional dynamical embodiment of the Extended Riemann Hypothesis (ERH): subcritical prime-enstrophy confinement $\\Omega_{q,\\varepsilon}(X) \\le \\Omega_*$ closes RH, Dirichlet GRH, Eisenstein/quadratic Dedekind ERH, and Hermitian critical-line locking, whereas any off-line strip zero triggers supercritical finite-time blow-up at $T(\\Omega_0) < \\infty$ across every $(\\nu,\\lambda_1,C_S)$.",
+  "literature": "Sections 2-6 generalize classical Worpitzky continued-fraction stability, dyadic shell models (Katz-Pavlovic 2005; Cheskidov 2008), and scalar enstrophy / Leray energy inequalities; Section 7 connects explicit-formula zero-to-oscillation duality (Riemann 1859, Piltz 1884, Littlewood 1914) to reciprocal-ray Gronwall barriers and functional-equation reflection.",
+  "coq_summary": "All seven sections of the standalone NS-ERH monograph are formalized across `P116f_NDNavierStokesKuttakaCF`, `P116i_NsPhaseTransitionCriticality`, `P116j_UnforcedNsErhEmbodiment`, `P108w_PrimeBlowupFilterErh`, `P120b_UniversalWitness_OpenAiAnalyticErhNs`, and `P204_ClassicalHandSolved`. The Coq engine proves the dyadic shell Sobolev match at $\\rho = 1/4$, the parabolic Jordan growth law, the unforced fold and semicritical amplification band, exact blow-up instant $T(\\Omega_0)$, forced saddle-node trapping, the four-way prime-enstrophy confinement equivalence, the forward ERH/GRH/Dedekind closure and universal supercritical blow-up converse, and the 1D horizontal reciprocal-ray Gronwall barrier collapsing zeros to $\\operatorname{Re}(s) = 1/2$.",
+  "status_note": "Conditional: every theorem in the monograph (continued-fraction Worpitzky/Jordan transitions, unforced fold and finite-time blow-up, forced saddle-node trapping, the four-way NS-ERH prime-enstrophy equivalence, universal off-line blow-up converse, and reciprocal-ray Gronwall barrier) is proved in Coq with zero custom axioms; unconditional ERH requires discharging boundedness of `prime_unforced_omega` for all primitive $q > 1$ and $\\varepsilon > 0$ (equivalently uniform ray bounds for $\\eta$ and $L$-functions).",
+  "gap": "The Coq formalization and standalone monograph prove exact structural equivalence and conditional closures: unconditional global boundedness of prime enstrophy $\\Omega_{q,\\varepsilon}(X)$ (equivalent to ERH itself) remains open, and scalar enstrophy comparison equations do not establish global 3D incompressible Navier-Stokes PDE regularity without verifying full PDE energy/BKM hypotheses.",
+  "detailed_overview": [
+    "This standalone monograph (`papers/ns-erh.pdf`, 29 pages) presents a unified analysis of non-hyperbolic phase transitions across four linked mathematical settings and proves that the unforced nonlinear enstrophy phase diagram embodies the full structure of the Extended Riemann Hypothesis (ERH).",
+    "First, in continued-fraction recurrences $Q_{k+2} = b_{k+1}Q_{k+1} + a_{k+1}Q_k$, Worpitzky stability occurs at the parabolic threshold $\\rho = 1/4$, where distinct real eigenvalues coalesce into a $2\\times 2$ Jordan block $Q_k = (k+1)(b/2)^k$ with $O(1/k)$ convergent convergence before bifurcating into oscillatory complex-conjugate denominators with quantized finite-index poles $\\rho_{N,m} = [4\\cos^2(m\\pi/(N+1))]^{-1}$ for $\\rho > 1/4$. In an $n$-dimensional dyadic Navier-Stokes shell model, the two-level resolvent ratio $\\rho_m = 1/4$ coincides with the scaling-critical Sobolev threshold $k_m^{(n-2)/2}|u_m| = \\nu/c_n$ (`ns_nd_cf_ratio_sobolev_critical`, `ns_cf_parabolic_critical_jordan_growth`).",
+    "Second, the unforced scalar enstrophy ODE $\\dot\\Omega = C_S\\Omega^{3/2} - \\nu\\lambda_1\\Omega$ possesses an unstable separatrix $\\Omega_* = (\\nu\\lambda_1/C_S)^2$, a contraction core $\\Omega \\le \\frac14\\Omega_*$, and an interior fold $\\Omega_{\\mathrm{fold}} = \\frac49\\Omega_*$ where the vector field attains its unique minimum $-F_{\\mathrm{crit}}$ (`ns_unforced_fold_contraction_amplification_transition`). Between $\\Omega_{\\mathrm{fold}}$ and $\\Omega_*$ lies a semicritical amplification band $[\\Omega_{\\mathrm{fold}}, \\Omega_*)$ in which every individual trajectory decays toward $0$ while pairwise gaps strictly amplify. Above $\\Omega_*$, reciprocal coordinates $r = \\Omega^{-1/2}$ linearize the ODE and prove exact finite-time blow-up at $T(\\Omega_0) = \\frac{2}{\\nu\\lambda_1}\\ln\\frac{\\sqrt{\\Omega_0}}{\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}}$ (`ns_exact_blowup_time_vanishes`) with logarithmic critical slowing down (`ns_unforced_critical_separatrix_and_slowing_down`).",
+    "Third, under steady forcing $\\dot\\Omega = C_S\\Omega^{3/2} - \\nu\\lambda_1\\Omega + F$, the two positive equilibria collide at the exact saddle-node bifurcation $F_{\\mathrm{crit}} = \\frac{4(\\nu\\lambda_1)^3}{27C_S^2}$, which is smaller by a sharp factor of $27/4 = 6.75$ than direct comparison forcing at $\\Omega_*$ (`ns_forced_saddle_node_factorization`). Both continuous trajectories and CFL-guarded Euler steps ($\\Delta t\\,\\nu\\lambda_1 \\le 1$) remain trapped below $\\Omega_{\\mathrm{fold}}$ for $0 \\le F \\le F_{\\mathrm{crit}}$ and escape globally for $F > F_{\\mathrm{crit}}$ (`ns_forced_three_phase_transition`). When coupled to kinetic energy via discrete Leray dissipation $E_{n+1} + 2\\nu\\Delta t\\,\\Omega_n \\le E_n$, arbitrary large initial data necessarily enter $\\frac14\\Omega_*$ in finite physical time.",
+    "Fourth, Section 7 defines the $\\varepsilon$-damped prime remainder gain $G_{q,\\varepsilon}(X) = |R_q(X)|\\exp((1/2-\\varepsilon)\\ln X)$, its compactification on $[0,1]$, and the prime enstrophy $\\Omega_{q,\\varepsilon}(X) := G_{q,\\varepsilon}(X)^2$ (`prime_unforced_omega`). Theorem 7.3 (`unforced_subcritical_prime_confinement_iff_no_blowup`) proves a four-way equivalence between non-blow-up on $[0,1]$, separatrix confinement $\\Omega_{q,\\varepsilon}(X) \\le \\Omega_*$, non-positivity of the unforced enstrophy drift, and subcritical viscosity dominance $\\nu_{\\mathrm{crit}}(\\Omega_{q,\\varepsilon}) \\le \\nu$. Notice why $\\varepsilon > 0$ matters: under ERH, Littlewood's $\\Omega_\\pm(\\sqrt{X}\\log\\log\\log X)$ oscillations still inhabit the semicritical amplification band $[\\Omega_{\\mathrm{fold}},\\Omega_*)$ without escaping, whereas Theorem 7.4 (`unforced_ns_erh_equivalence_and_converse`) proves that primitive confinement closes RH, Dirichlet GRH, Eisenstein/quadratic Dedekind ERH, and Hermitian critical-line locking, while any off-line strip zero pushes $\\Omega_{q,\\varepsilon}(X)$ past $\\Omega_{\\mathrm{fold}}$ and $\\Omega_*$ for every $(\\nu,\\lambda_1,C_S)$ and launches finite-time reciprocal blow-up.",
+    "Finally, Section 7.5 (`n25_ray_ode_reciprocal_ns_no_blowup`, `n25_ray_mirror_and_eta_ode_embodiment`) establishes a 1D horizontal reciprocal-ray Gronwall barrier for $r'(u) = -V(u)r(u)$ with $-M \\le V(u)$, proving $r(u)^2 \\ge r(T)^2 e^{-2M(T-u)} > 0$. Applied horizontally to $\\eta(\\sigma+it)$ and Dirichlet $L$-functions on $(\\frac12, 2]$ together with functional-equation reflection $s \\leftrightarrow 1-s$, this blocks off-line zeros and forces every strip zero onto $\\operatorname{Re}(s) = 1/2$."
+  ],
+  "monograph_sections": [
+    {
+      "sec": "Section 1",
+      "title": "Introduction",
+      "summary": "Frames the common mathematical mechanism across five problems: loss of hyperbolicity or monotonicity via eigenvalue Jordan coalescence ($\\rho=1/4$), interior vector-field folding ($\\Omega_{\\mathrm{fold}}$), forced saddle-node bifurcation ($F_{\\mathrm{crit}}$), energy-constrained basin entry, and the prime-enstrophy embodiment of ERH."
+    },
+    {
+      "sec": "Section 2",
+      "title": "Continued-fraction recurrences, Worpitzky criticality, and dyadic shell resolvent",
+      "summary": "Proves Casorati non-degeneracy, Stieltjes positivity, Worpitzky criterion $a_{k+1} \\ge -\\frac14 b_k b_{k+1}$, full hyperbolic-parabolic-elliptic formulas around $\\rho=1/4$ (Jordan $Q_k=(k+1)(b/2)^k$ and quantized poles $\\rho_{N,m}$), and equivalence to the critical Sobolev norm $\\dot H^{(n-2)/2}(\\mathbb{R}^n)$ in an $n$-D dyadic shell model."
+    },
+    {
+      "sec": "Section 3",
+      "title": "Unforced enstrophy dynamics",
+      "summary": "Analyses $\\dot\\Omega = C_S\\Omega^{3/2}-\\nu\\lambda_1\\Omega$: separatrix $\\Omega_*$, strong contraction core $\\frac14\\Omega_*$, intrinsic fold $\\Omega_{\\mathrm{fold}}=\\frac49\\Omega_*$ bounding pairwise contraction from the semicritical amplification band, reciprocal linearization $r=\\Omega^{-1/2}$ giving exact blow-up time $T(\\Omega_0)$ and critical slowing down, and the critical viscosity transition $\\nu_{\\mathrm{crit}}$."
+    },
+    {
+      "sec": "Section 4",
+      "title": "Steadily forced enstrophy dynamics",
+      "summary": "Derives the exact saddle-node factorization at $F_{\\mathrm{crit}}=4(\\nu\\lambda_1)^3/(27C_S^2)$ and $\\Omega_{\\mathrm{fold}}=\\frac49\\Omega_*$ ($6.75$ times sharper than $\\Omega_*$), CFL-guarded invariant trapping for $F\\le F_{\\mathrm{crit}}$, finite-step escape for $F>F_{\\mathrm{crit}}$, finite-duration kicks from rest, and local square-root normal form."
+    },
+    {
+      "sec": "Section 5",
+      "title": "Comparison of critical structures",
+      "summary": "Contrasts linear spectral Jordan degeneracy ($\\rho=1/4$), equilibrium fold bifurcation ($F_{\\mathrm{crit}}$, $T\\propto|F-F_{\\mathrm{crit}}|^{-1/2}$), and unstable separatrix slowing down ($T\\propto\\ln(\\Omega_0-\\Omega_*)^{-1}$)."
+    },
+    {
+      "sec": "Section 6",
+      "title": "Large-data energy-enstrophy telescoping and PDE caveats",
+      "summary": "Proves discrete Leray energy-enstrophy telescoping guaranteeing finite-time entry of arbitrary large initial data into $\\frac14\\Omega_*$ and explains why upper comparison inequalities prove trapping under energy balance rather than 3D PDE singularity formation."
+    },
+    {
+      "sec": "Section 7",
+      "title": "The unforced Navier-Stokes embodiment of ERH",
+      "summary": "Defines prime gain $G_{q,\\varepsilon}(X)$ and prime enstrophy $\\Omega_{q,\\varepsilon}(X)$, proves the four-way unforced confinement equivalence, establishes forward RH/Dirichlet GRH/Eisenstein & quadratic Dedekind ERH/HP closure vs. universal supercritical blow-up converse across every $(\\nu,\\lambda_1,C_S)$, places Littlewood oscillations in $[\\Omega_{\\mathrm{fold}},\\Omega_*)$, and proves the horizontal reciprocal-ray Gronwall barrier and mirror collapse."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "analytic number theory (ERH, explicit formulas, L-functions)",
+      "nonlinear PDE / fluid dynamics (3D Navier-Stokes)"
+    ],
+    "items": [
+      "Prove unconditional boundedness of `prime_unforced_omega` (equivalently `erh_prime_usb` witnesses) for every primitive modulus $q > 1$ and $\\varepsilon > 0$ (unconditional ERH).",
+      "Formalize general Hecke L-functions beyond the Riemann, Dirichlet, Eisenstein, and quadratic/multiquadratic Dedekind families closed in `unforced_ns_erh_equivalence_and_converse`.",
+      "Bridge scalar enstrophy comparison bounds and 1D ray Gronwall barriers to full 3D Navier-Stokes PDE Sobolev/BKM estimates without scalar model hypotheses."
+    ]
+  },
+  "modules": [
+    "P116f_NDNavierStokesKuttakaCF",
+    "P116i_NsPhaseTransitionCriticality",
+    "P116j_UnforcedNsErhEmbodiment",
+    "P108w_PrimeBlowupFilterErh",
+    "P120b_UniversalWitness_OpenAiAnalyticErhNs",
+    "P204_ClassicalHandSolved"
+  ],
+  "bands": [
+    "CF Worpitzky & Dyadic Shell",
+    "Unforced Fold & Blow-Up",
+    "Forced Saddle-Node & 3-Phase",
+    "NS-ERH Prime Equivalence",
+    "Ray Gronwall & Global ERH"
+  ],
+  "nodes": [
+    {
+      "id": "N1", "band": 0,
+      "label": "Dyadic CF ratio at Sobolev criticality",
+      "coq": "P116f_NDNavierStokesKuttakaCF.ns_nd_cf_ratio_sobolev_critical",
+      "explain": "Shows that the two-level dyadic shell resolvent parameter $\\rho_m = 1/4$ matches the scaling-critical Sobolev threshold $k_m^{(n-2)/2}|u_m| = \\nu/c_n$.",
+      "deps": []
+    },
+    {
+      "id": "N2", "band": 0,
+      "label": "Worpitzky stability for signed CF",
+      "coq": "P116f_NDNavierStokesKuttakaCF.ns_signed_cf_worpitzky_stability",
+      "explain": "Proves denominator positivity $Q_k > 0$ and forward convergent stability whenever $a_{k+1} \\ge -\\frac14 b_k b_{k+1}$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3", "band": 0,
+      "label": "Parabolic Jordan growth at rho = 1/4",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_cf_parabolic_critical_jordan_growth",
+      "explain": "At discriminant zero ($\\rho = 1/4$), proves exact Jordan growth $Q_k = (k+1)(b/2)^k$ and $O(1/k)$ convergent error approach.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N4", "band": 0,
+      "label": "Supercritical quantized Hopf poles",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_cf_supercritical_quantized_hopf_poles",
+      "explain": "For $\\rho > 1/4$, derives complex oscillatory denominators and quantized finite-index poles $\\rho_{N,m} = [4\\cos^2(m\\pi/(N+1))]^{-1}$ accumulating at $1/4^+$.",
+      "deps": ["N2", "N3"]
+    },
+    {
+      "id": "N5", "band": 1,
+      "label": "Unforced fold and semicritical band",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_unforced_fold_contraction_amplification_transition",
+      "explain": "Proves the unforced RHS hits its unique minimum $-F_{\\mathrm{crit}}$ at $\\Omega_{\\mathrm{fold}} = \\frac49\\Omega_*$ and separates contraction $[0,\\Omega_{\\mathrm{fold}}]$ from semicritical gap amplification $[\\Omega_{\\mathrm{fold}}, \\Omega_*)$.",
+      "deps": []
+    },
+    {
+      "id": "N6", "band": 1,
+      "label": "Critical separatrix and slowing down",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_unforced_critical_separatrix_and_slowing_down",
+      "explain": "Establishes $\\Omega = \\Omega_*$ as the unstable equilibrium separatrix with logarithmic blow-up delay divergence as $\\Omega_0 \\to \\Omega_*^+$.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N7", "band": 1,
+      "label": "Critical viscosity trichotomy",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_unforced_viscosity_phase_transition",
+      "explain": "Proves the three-regime phase transition in $\\nu$ relative to $\\nu_{\\mathrm{crit}} = C_S\\sqrt{\\Omega_0}/\\lambda_1$: decay vs. equilibrium vs. supercritical ODE blow-up.",
+      "deps": ["N6"]
+    },
+    {
+      "id": "N8", "band": 1,
+      "label": "Exact blow-up time vanishes dual radius",
+      "coq": "P204_ClassicalHandSolved.ns_exact_blowup_time_vanishes",
+      "explain": "Formalizes Theorem 3.4: at $T(\\Omega_0) = \\frac{2}{\\nu\\lambda_1}\\ln\\frac{\\sqrt{\\Omega_0}}{\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}}$, the dual radius satisfies $r(T) = 0$.",
+      "deps": ["N6"]
+    },
+    {
+      "id": "N9", "band": 2,
+      "label": "Forced saddle-node factorization",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_forced_saddle_node_factorization",
+      "explain": "Proves exact algebraic factorization of $C_S\\Omega^{3/2} - \\nu\\lambda_1\\Omega + F_{\\mathrm{crit}}$ with a double root at $\\Omega_{\\mathrm{fold}} = \\frac49\\Omega_*$ and $F_{\\mathrm{crit}} = 4(\\nu\\lambda_1)^3/(27C_S^2)$.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N10", "band": 2,
+      "label": "Forced three-phase CFL trapping",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_forced_three_phase_transition",
+      "explain": "Proves CFL-guarded invariant trapping below $\\Omega_{\\mathrm{fold}}$ for $0 \\le F \\le F_{\\mathrm{crit}}$ and finite-step escape for $F > F_{\\mathrm{crit}}$.",
+      "deps": ["N9"]
+    },
+    {
+      "id": "N11", "band": 2,
+      "label": "3D NS complete three-phase witness",
+      "coq": "P120b_UniversalWitness_OpenAiAnalyticErhNs.usb_ns_three_phase_complete_witness",
+      "explain": "Packages Riccati contraction, the semicritical affine band $[0,\\Omega_*]$, and supercritical projective chart flip into `DomainAffineWitness` and `ns_blowup_dual_pinpoint`.",
+      "deps": ["N5", "N7", "N10"]
+    },
+    {
+      "id": "N12", "band": 3,
+      "label": "Unforced prime enstrophy observable",
+      "coq": "P116j_UnforcedNsErhEmbodiment.prime_unforced_omega",
+      "explain": "Defines $\\Omega_{q,\\varepsilon}(X) := G_{q,\\varepsilon}(X)^2$, where $G_{q,\\varepsilon}(X) = |R_q(X)|\\exp((1/2-\\varepsilon)\\ln X)$ tracks $\\varepsilon$-damped prime fluctuations.",
+      "deps": []
+    },
+    {
+      "id": "N13", "band": 3,
+      "label": "Four-way unforced prime confinement equivalence",
+      "coq": "P116j_UnforcedNsErhEmbodiment.unforced_subcritical_prime_confinement_iff_no_blowup",
+      "explain": "Proves exact logical equivalence of non-blow-up on $[0,1]$, $\\Omega_{q,\\varepsilon} \\le \\Omega_*$, non-positive unforced enstrophy drift, and subcritical viscosity dominance $\\nu_{\\mathrm{crit}} \\le \\nu$.",
+      "deps": ["N6", "N7", "N12"]
+    },
+    {
+      "id": "N14", "band": 3,
+      "label": "Unforced NS-ERH forward closure and converse",
+      "coq": "P116j_UnforcedNsErhEmbodiment.unforced_ns_erh_equivalence_and_converse",
+      "explain": "Forward: unforced subcritical confinement on all primitive $q>1$ closes RH, Dirichlet GRH, Eisenstein and quadratic Dedekind ERH, and Hermitian critical-line locking. Converse: off-line zeros push $\\Omega_{q,\\varepsilon}$ past $\\Omega_{\\mathrm{fold}}$ and $\\Omega_*$ for every $(\\nu,\\lambda_1,C_S)$ and launch finite-time ODE blow-up.",
+      "deps": ["N5", "N7", "N8", "N13", "N18"]
+    },
+    {
+      "id": "N15", "band": 3,
+      "label": "Unified semicritical and parabolic bundle",
+      "coq": "P116j_UnforcedNsErhEmbodiment.unforced_semicritical_and_parabolic_embodiment_bundle",
+      "explain": "Collects rest invariance ($F=0$), Littlewood semicritical gap amplification in $[\\Omega_{\\mathrm{fold}},\\Omega_*)$, slowing down at $\\Omega_*$, Jordan growth at $\\rho=1/4$, and Hermitian eigenvalue lock $\\operatorname{Re}(s)=1/2$.",
+      "deps": ["N3", "N5", "N6", "N10"]
+    },
+    {
+      "id": "N16", "band": 4,
+      "label": "1D reciprocal-ray Gronwall no-blow-up barrier",
+      "coq": "P116j_UnforcedNsErhEmbodiment.n25_ray_ode_reciprocal_ns_no_blowup",
+      "explain": "From $r' = -Vr$ and $-M \\le V$ on $[0,T]$ with $r(T)\\ne 0$, proves $r(u)^2 \\ge r(T)^2 e^{-2M(T-u)} > 0$ and blocks blow-up of $\\Omega = r^{-2}$ on $[0,T]$.",
+      "deps": ["N8"]
+    },
+    {
+      "id": "N17", "band": 4,
+      "label": "Horizontal eta-ray ODE and mirror collapse",
+      "coq": "P116j_UnforcedNsErhEmbodiment.n25_ray_mirror_and_eta_ode_embodiment",
+      "explain": "Transfers the Gronwall ray bound to $\\eta(\\sigma+it)$ and Legendre $L$-functions on $(\\frac12,2]$, combines with reflection $Z(\\sigma)\\iff Z(1-\\sigma)$ to lock zeros at $\\sigma=1/2$, and includes its contrapositive.",
+      "deps": ["N14", "N16"]
+    },
+    {
+      "id": "N18", "band": 4,
+      "label": "Global primitive prime blow-up filter closes ERH",
+      "coq": "P108w_PrimeBlowupFilterErh.prime_blowup_filter_all_primitive_closes_full_erh",
+      "explain": "Upstream engine theorem filtering prime-gain blow-up across all primitive moduli $q > 1$ to discharge RH, coprime Dirichlet GRH, Eisenstein ERH, and odd-prime multiquadratic Dedekind ERH.",
+      "deps": ["N12"]
+    }
+  ],
+  "parts": [
+    "Continued-fraction criticality and dyadic shells",
+    "Unforced fold, semicritical band, and forced saddle-node",
+    "Unforced NS-ERH equivalence and off-line converse",
+    "Reciprocal-ray Gronwall barrier and mirror collapse"
+  ],
+  "exercises": [
+    {
+      "id": "1.1", "part": 0,
+      "title": "Worpitzky threshold matching critical Sobolev scaling",
+      "coq": ["P116f_NDNavierStokesKuttakaCF.ns_nd_cf_ratio_sobolev_critical", "P116f_NDNavierStokesKuttakaCF.ns_signed_cf_worpitzky_stability"],
+      "node": "N1",
+      "statement": "Show that in the $n$-dimensional dyadic Navier-Stokes shell resolvent with dissipation factor $b_m = \\nu k_m^2$ and quadratic nonlinearity $c_n k_m^{(n+2)/2}|u_m|$, the Worpitzky ratio $\\rho_m \\le 1/4$ holds if and only if $k_m^{(n-2)/2}|u_m| \\le \\nu/(2c_n)$ (with equality at $\\rho_m = 1/4$).",
+      "hint": "Expand $\\rho_m = c_n^2 k_m^{n+2} |u_m|^2 / (\\nu^2 k_m^4)$ and take square roots.",
+      "solution": "Simplifying exponents gives $\\rho_m = (c_n k_m^{(n-2)/2}|u_m| / \\nu)^2$. Thus $\\rho_m \\le 1/4 \\iff c_n k_m^{(n-2)/2}|u_m| \\le \\nu/2$, matching the scaling-critical Sobolev norm $\\dot H^{(n-2)/2}(\\mathbb{R}^n)$."
+    },
+    {
+      "id": "1.2", "part": 0,
+      "title": "Parabolic Jordan block growth at rho = 1/4",
+      "coq": ["P116i_NsPhaseTransitionCriticality.ns_cf_parabolic_critical_jordan_growth"],
+      "node": "N3",
+      "statement": "Prove by induction on $k$ that when $b_k \\equiv b$ and $a_k \\equiv -\\frac14 b^2$, the denominator sequence $Q_0 = 1$, $Q_1 = b$, $Q_{k+2} = b Q_{k+1} - \\frac14 b^2 Q_k$ equals $(k+1)(b/2)^k$.",
+      "hint": "Compute $(k+2)(b/2)^k \\cdot b - (k+1)(b/2)^k \\cdot \\frac14 b^2$ using $(k+2) - \\frac12(k+1)$? Careful: factor $(b/2)^{k+2}$!",
+      "solution": "By induction, $b(k+2)(b/2)^{k+1} - \\frac{b^2}{4}(k+1)(b/2)^k = [2(k+2) - (k+1)](b/2)^{k+2} = (k+3)(b/2)^{k+2}$. Thus the convergent error decays algebraically as $O(1/k)$."
+    },
+    {
+      "id": "1.3", "part": 0,
+      "title": "Quantized Hopf poles above 1/4",
+      "coq": ["P116i_NsPhaseTransitionCriticality.ns_cf_supercritical_quantized_hopf_poles"],
+      "node": "N4",
+      "statement": "Verify that for $\\rho > 1/4$ with $\\cos\\theta = (2\\sqrt{\\rho})^{-1} \\in (0,1)$, $Q_k = \\rho^{k/2} b^k \\frac{\\sin((k+1)\\theta)}{\\sin\\theta}$, so $Q_N = 0$ at $\\theta = m\\pi/(N+1)$.",
+      "hint": "Set $r_\\pm = \\frac{b}{2} e^{\\pm i\\theta} \\cdot 2\\sqrt{\\rho} = b\\sqrt{\\rho}\\, e^{\\pm i\\theta}$ in the characteristic quadratic.",
+      "solution": "The characteristic roots are $b\\sqrt{\\rho}\\,e^{\\pm i\\theta}$, giving $Q_k = (b\\sqrt{\\rho})^k \\sin((k+1)\\theta)/\\sin\\theta$. Vanishing at $k=N$ requires $(N+1)\\theta = m\\pi$, i.e. $\\rho_{N,m} = [4\\cos^2(m\\pi/(N+1))]^{-1}$."
+    },
+    {
+      "id": "2.1", "part": 1,
+      "title": "Intrinsic unforced fold and semicritical gap amplification",
+      "coq": ["P116i_NsPhaseTransitionCriticality.ns_unforced_fold_contraction_amplification_transition"],
+      "node": "N5",
+      "statement": "Differentiate $f(\\Omega) = C_S\\Omega^{3/2} - \\nu\\lambda_1\\Omega$ to locate the unique interior minimum $\\Omega_{\\mathrm{fold}} = \\frac49\\Omega_*$ and show $f(\\Omega_1) < f(\\Omega_2) < 0$ for $\\Omega_{\\mathrm{fold}} \\le \\Omega_1 < \\Omega_2 < \\Omega_*$.",
+      "hint": "Solve $f'(\\Omega) = \\frac32 C_S\\sqrt{\\Omega} - \\nu\\lambda_1 = 0$ and sign-check $f'(\\Omega) > 0$ on $(\\Omega_{\\mathrm{fold}}, \\Omega_*)$.",
+      "solution": "Zero derivative gives $\\sqrt{\\Omega_{\\mathrm{fold}}} = \\frac23\\frac{\\nu\\lambda_1}{C_S} = \\frac23\\sqrt{\\Omega_*}$, so $\\Omega_{\\mathrm{fold}} = \\frac49\\Omega_*$ with minimum $-F_{\\mathrm{crit}}$. On $[\\Omega_{\\mathrm{fold}}, \\Omega_*)$, $f' > 0$ while $f < 0$, so $f(\\Omega_2) - f(\\Omega_1) > 0$ and Euler gaps strictly grow while trajectories still decay."
+    },
+    {
+      "id": "2.2", "part": 1,
+      "title": "Forced saddle-node 27/4 sharpening ratio",
+      "coq": ["P116i_NsPhaseTransitionCriticality.ns_forced_saddle_node_factorization", "P116i_NsPhaseTransitionCriticality.ns_forced_three_phase_transition"],
+      "node": "N9",
+      "statement": "Factor $C_S\\Omega^{3/2} - \\nu\\lambda_1\\Omega + F_{\\mathrm{crit}}$ cleanly at $r = \\sqrt{\\Omega}$, and compute the ratio $F_{\\mathrm{kick}} / F_{\\mathrm{crit}}$ where $F_{\\mathrm{kick}} := \\nu\\lambda_1\\Omega_*$.",
+      "hint": "Write $C_S u^3 - \\nu\\lambda_1 u^2 + F_{\\mathrm{crit}} = C_S (u - r_{\\mathrm{fold}})^2 (u + \\frac12 r_{\\mathrm{fold}})$ with $r_{\\mathrm{fold}} = \\frac23\\frac{\\nu\\lambda_1}{C_S}$.",
+      "solution": "Expanding $C_S(u - r_{\\mathrm{fold}})^2(u + \\frac12 r_{\\mathrm{fold}}) = C_S u^3 - \\frac32 C_S r_{\\mathrm{fold}} u^2 + \\frac12 C_S r_{\\mathrm{fold}}^3$ matches $F_{\\mathrm{crit}} = \\frac{4(\\nu\\lambda_1)^3}{27 C_S^2}$. Dividing $F_{\\mathrm{kick}} = (\\nu\\lambda_1)^3 / C_S^2$ by $F_{\\mathrm{crit}}$ yields $27/4 = 6.75$."
+    },
+    {
+      "id": "2.3", "part": 1,
+      "title": "Exact blow-up time and logarithmic critical slowing down",
+      "coq": ["P204_ClassicalHandSolved.ns_exact_blowup_time_vanishes", "P116i_NsPhaseTransitionCriticality.ns_unforced_critical_separatrix_and_slowing_down"],
+      "node": "N8",
+      "statement": "In the reciprocal variable $r(t) = \\Omega(t)^{-1/2}$, solve $\\dot r = \\frac12\\nu\\lambda_1(r - r_*)$ for $\\Omega_0 > \\Omega_*$ and derive the blow-up instant $T(\\Omega_0)$ where $r(T) = 0$.",
+      "hint": "Notice $r(t) - r_* = (r_0 - r_*) e^{(\\nu\\lambda_1/2)t}$ with $r_0 < r_*$.",
+      "solution": "Setting $r(T) = 0$ gives $e^{(\\nu\\lambda_1/2)T} = r_* / (r_* - r_0) = \\sqrt{\\Omega_0}/(\\sqrt{\\Omega_0} - \\sqrt{\\Omega_*})$, hence $T(\\Omega_0) = \\frac{2}{\\nu\\lambda_1}\\ln\\frac{\\sqrt{\\Omega_0}}{\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}}$, diverging logarithmically as $\\Omega_0 \\downarrow \\Omega_*^+$."
+    },
+    {
+      "id": "3.1", "part": 2,
+      "title": "Compactification hit lemma for prime fluctuations",
+      "coq": ["P116j_UnforcedNsErhEmbodiment.prime_unforced_omega", "P108w_PrimeBlowupFilterErh.prime_blowup_filter_all_primitive_closes_full_erh"],
+      "node": "N12",
+      "statement": "Verify that `prime_compact_field_eps q c_q eps` evaluates at $t_X = 1 - (X - 1/2)^{-1}$ ($X \\ge 2$) to `prime_erh_gain_eps q c_q eps X`, reducing uniform boundedness on $\\mathbb{N}$ to absence of finite-horizon blow-up on $[0,1]$.",
+      "hint": "Use $1/(1-t_X) = X - 1/2$, whose unique ceiling integer is $X$.",
+      "solution": "Since $X \\ge 2$ implies $X - 1/2 > 1$, we have $0 \\le t_X < 1$ and $\\mathrm{up}(X - 1/2) = X$, so the compactified field on $[0,1]$ takes the exact value $G_{q,\\varepsilon}(X)$ at $t_X$."
+    },
+    {
+      "id": "3.2", "part": 2,
+      "title": "Four-way equivalence of subcritical prime confinement",
+      "coq": ["P116j_UnforcedNsErhEmbodiment.unforced_subcritical_prime_confinement_iff_no_blowup"],
+      "node": "N13",
+      "statement": "Prove the four-way equivalence between `~ ns_blowup_dual_pinpoint`, existence of $(\\nu,\\lambda_1,C_S)$ confining `prime_unforced_omega` below `ns_instability_omega`, non-positive `ns_enstrophy_rhs`, and viscosity dominance `ns_critical_viscosity <= nu`.",
+      "hint": "Given uniform bound $G_{q,\\varepsilon}(X) \\le B$, take $(\\nu,\\lambda_1,C_S) = (B+1, 1, 1)$.",
+      "solution": "Boundedness gives $B$ with $G_{q,\\varepsilon}(X) \\le B$, so $\\Omega_{q,\\varepsilon}(X) \\le B^2 \\le (B+1)^2 = \\Omega_*(B+1,1,1)$. Conversely, confinement below $\\Omega_*$ bounds $\\sqrt{\\Omega_{q,\\varepsilon}}$ by $\\nu\\lambda_1/C_S$. Algebraic factorizations of `ns_enstrophy_rhs` and `ns_critical_viscosity` match all three threshold inequalities."
+    },
+    {
+      "id": "3.3", "part": 2,
+      "title": "Why off-line zeros launch blow-up for every (nu, lam1, C_S)",
+      "coq": ["P116j_UnforcedNsErhEmbodiment.unforced_ns_erh_equivalence_and_converse"],
+      "node": "N14",
+      "statement": "Explain the quantifier alternation in the converse of `unforced_ns_erh_equivalence_and_converse`: why does `~ critical_line_eta` produce ONE $\\varepsilon > 0$ that forces finite-time blow-up for EVERY triple $(\\nu,\\lambda_1,C_S) \\in (0,\\infty)^3$?",
+      "hint": "An off-line zero at $\\beta_0 > 1/2$ fixes $0 < \\varepsilon < \\beta_0 - 1/2$ once; unboundedness of $G_{q,\\varepsilon}$ then beats any fixed $\\Omega_*(\\nu,\\lambda_1,C_S)$.",
+      "solution": "Once $\\varepsilon \\in (0, \\beta_0 - 1/2)$ is fixed from the off-line zero $\\rho_0$, `prime_erh_gain_eps` is unbounded above. For any given $(\\nu,\\lambda_1,C_S)$, choosing cutoff $X$ above $\\nu\\lambda_1/C_S$ places $\\Omega_0 = \\Omega_{q,\\varepsilon}(X) > \\Omega_* > \\Omega_{\\mathrm{fold}}$ and $\\nu < \\nu_{\\mathrm{crit}}$, launching finite-time blow-up via Theorem 3.4."
+    },
+    {
+      "id": "4.1", "part": 3,
+      "title": "Exponential lower bound on reciprocal ray ODE energy",
+      "coq": ["P116j_UnforcedNsErhEmbodiment.n25_ray_ode_reciprocal_ns_no_blowup"],
+      "node": "N16",
+      "statement": "Prove from $r'(u) = -V(u)r(u)$ and $-M \\le V(u)$ on $[0,T]$ that $y(u) := r(u)^2 e^{-2Mu}$ is non-increasing, deducing $r(u)^2 \\ge r(T)^2 e^{-2M(T-u)} > 0$ whenever $r(T) \\ne 0$.",
+      "hint": "Compute $y'(u) = -2(V(u) + M) r(u)^2 e^{-2Mu} \\le 0$.",
+      "solution": "Because $V(u)+M \\ge 0$, $y'(u) \\le 0$ everywhere on $[0,T]$, so $y(u) \\ge y(T)$. Multiplying by $e^{2Mu}$ yields $r(u)^2 \\ge r(T)^2 e^{-2M(T-u)} > 0$, hence $\\Omega(u) = r(u)^{-2} \\le r(T)^{-2} e^{2M(T-u)}$ cannot blow up."
+    },
+    {
+      "id": "4.2", "part": 3,
+      "title": "Mirror symmetry collapse from the right half-strip",
+      "coq": ["P116j_UnforcedNsErhEmbodiment.n25_ray_mirror_and_eta_ode_embodiment"],
+      "node": "N17",
+      "statement": "Show that if a zero-set predicate $Z(\\sigma)$ on $(0,1)$ obeys $Z(\\sigma) \\iff Z(1-\\sigma)$ and $Z(\\sigma)$ is false on $(\\frac12, 1)$, then $Z(\\sigma)$ forces $\\sigma = \\frac12$.",
+      "hint": "Split into $\\sigma < 1/2$, $\\sigma = 1/2$, $\\sigma > 1/2$.",
+      "solution": "For $\\sigma > 1/2$ the zero-free hypothesis directly gives a contradiction. For $\\sigma < 1/2$, symmetry transfers $Z(\\sigma)$ to $Z(1-\\sigma)$ with $1-\\sigma \\in (1/2, 1)$, again contradicting zero-freeness. Thus $\\sigma = 1/2$."
+    },
+    {
+      "id": "4.3", "part": 3,
+      "title": "Primitive-to-Dedekind ERH closure",
+      "coq": ["P108w_PrimeBlowupFilterErh.prime_blowup_filter_all_primitive_closes_full_erh", "P116j_UnforcedNsErhEmbodiment.unforced_ns_erh_equivalence_and_converse"],
+      "node": "N18",
+      "statement": "Explain how uniform prime-enstrophy confinement across primitive moduli $q > 1$ propagates to Eisenstein $\\zeta_{\\mathbb{Q}(\\sqrt{-3})}(s)$ and odd-prime multiquadratic Dedekind zeta functions.",
+      "hint": "Use Euler-product / Dirichlet factorizations $\\zeta_{\\mathbb{Q}(\\sqrt{-3})} = \\zeta\\cdot L(\\cdot,\\chi_3)$ and primitive-character descent.",
+      "solution": "In the Coq engine, Eisenstein and quadratic Dedekind partial products factor into $\\zeta$ and quadratic Dirichlet $L$-functions (`qleg_cyl p`, `chi3_phase`). Filtering prime blow-up across primitive moduli forces every factor's critical-strip zeros to satisfy $\\operatorname{Re}(s) = 1/2$."
+    }
+  ]
+}

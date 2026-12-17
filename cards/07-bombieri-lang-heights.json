@@ -11,12 +11,14 @@
   "gap": "The height `h_pt` is an arbitrary function and the bound $B$ is existential, so no height on a variety is formalized. On `height_ceiling_usb` the affine witness $|\\exp h| \\le |\\exp B|$ is exactly $h(P) \\le B$ on admissible points (`usb_affine_witness_height_ceiling`), so the witness hypothesis restates the heights inequality.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
       "(a) Add a height on X(K) for a variety over a number field; h_pt in usb_witness_closes_bombieri_lang_heights_and_conjecture (P120c_UniversalWitness_BombieriLangToMordell.v:41-42) is an arbitrary real function.",
       "(b) Discharge the per-X DomainAffineWitness hypothesis of usb_witness_closes_bombieri_lang_heights_and_conjecture (P120c_UniversalWitness_BombieriLangToMordell.v:43-46).",
-      "(b) Discharge the Vojta witness premise of usb_vojta_to_bombieri_lang_and_faltings_chain (P120e_UniversalWitness_ChainedClosures.v:258-263).",
-      "(c) Check the height form of Bombieri-Lang and the Northcott finiteness step against a literature source (AUDIT 07 Unverified)."
+      "(b) Discharge the Vojta witness premise of usb_vojta_to_bombieri_lang_and_faltings_chain (P120e_UniversalWitness_ChainedClosures.v:258-263)."
     ]
   },
   "modules": [
@@ -273,5 +275,7 @@
       "hint": "Chain three inequalities, using the constant from exercise 3.1.",
       "solution": "Let $C_0$ be the constant from exercise 3.1 for $N_{ram}(X)$. For $P$ outside `Zsub`, $h(P) \\le h_{can}(P) + D_X \\le 2N_{ram}(P) + C_0 + D_X \\le 2B_X + C_0 + D_X$, using $N_{ram}(P) \\le B_X$. Put $B = 2B_X + C_0 + D_X$. Then $h(P) \\le B$, so the polyhedron is feasible by `height_ceiling_polyhedron_feasible_iff`. Thus `Zsub` and $B$ witness the heights pinpoint for $X$."
     }
-  ]
+  ],
+  "literature": "Lang (1986), Vojta (1987), and Northcott (1950): bounding a canonical/ample height on $X(K)\\setminus Z$ combines with Northcott finiteness to yield finitely many points outside $Z$.",
+  "main_node": "N9"
 }

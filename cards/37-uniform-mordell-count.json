@@ -256,8 +256,9 @@
     ],
     "items": [
       "Replace the abstract `genus`, `rk` and `pt_count` of `uniform_mordell_count_pinpoint` (P115c_VariantPinpoints.v:247-249) by smooth curves of genus g over number fields, with Mordell-Weil rank and rational point count.",
-      "Discharge the sharp hypothesis `uniform_mordell_count_sharp_pinpoint` (P115c_VariantPinpoints.v:230-232) for a curve family. It enters only at P115c_VariantPinpoints.v:274 and P120e_UniversalWitness_ChainedClosures.v:381.",
-      "Check the Dimitrov-Gao-Habegger and Kühne attribution and the form in classical_statement against a literature source."
+      "Discharge the sharp hypothesis `uniform_mordell_count_sharp_pinpoint` (P115c_VariantPinpoints.v:230-232) for a curve family. It enters only at P115c_VariantPinpoints.v:274 and P120e_UniversalWitness_ChainedClosures.v:381."
     ]
-  }
+  },
+  "literature": "Dimitrov-Gao-Habegger (2021, Ann. of Math. 194:237-298) and Kuhne (2021, arXiv:2101.00486) proved uniform Mordell-Lang $\\#C(K) \\le c(g,[K:\\mathbb{Q}])^{1+\\mathrm{rk}\\,J(K)}$ for genus $g \\ge 2$.",
+  "main_node": "N10"
 }

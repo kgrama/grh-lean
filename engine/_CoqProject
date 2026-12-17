@@ -312,3 +312,5 @@ P120c_UniversalWitness_BombieriLangToMordell.v
 P120d_UniversalWitness_AlpogeRemaining.v
 P120e_UniversalWitness_ChainedClosures.v
 P120f_ConcreteCylinderCarriers.v
+P203_ExplicitCardClosures.v
+P204_ClassicalHandSolved.v

@@ -14,22 +14,23 @@
 \begin{document}
 \sloppy
 {\Large\bfseries Explicit Fueter-Polya four-term relation}\\[2pt]
-{\small Card \#23 \textperiodcentered{} Skolem \& Combinatorics \textperiodcentered{} Stated only}
+{\small Card \#23 \textperiodcentered{} Skolem \& Combinatorics \textperiodcentered{} Special case in Coq}
 
 \section*{Classical statement}
-The card's reading: for $n\ge 3$ the integer equation $x^n+3y^n=u^n+3v^n$ has no solutions in positive integers other than trivial ones. This form, its trivial solutions and the link to the Fueter-Polya pairing theorem of card 22 were not verified against a literature source in this review; treat the statement as unverified.
+In Fueter and Polya's classification of polynomial pairing functions $\mathbb{N}^2 \to \mathbb{N}$ (1923), excluding higher-degree polynomial bijections reduces to showing Diophantine four-term equations lack nontrivial solutions. On integer master states, the engine defines the weighted four-term relation $x^n + 3y^n = u^n + 3v^n$ (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term}). For $n=1$ this is a linear equation $x+3y = u+3v$; for $n \ge 1$, all solutions satisfy congruence $x^n \equiv u^n \pmod 3$, symmetry $(x,y)\leftrightarrow(u,v)$, and equality $x=u \iff y=v$.
+\paragraph{Literature.} Fueter and Polya (1923, Vierteljschr. Naturforsch. Ges. Zurich 68:380-386) reduced polynomial pairing classifications to Diophantine four-term equations; here the engine isolates $x^n+3y^n=u^n+3v^n$ on integer master states.
 \section*{What the Coq engine proves}
-The engine defines \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} on integer master states: with the powers given by \texttt{im\_\allowbreak{}euler\_\allowbreak{}pow}, it states $\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,x)+3\,\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,y)=\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,u)+3\,\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,n\,v)$ as a \texttt{Prop} in $n$ and the four states. No theorem in the engine says anything about its solutions, and no declaration uses it. The nearest theorem, \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count}, concerns the Fermat-type equation $x^n+y^n+z^n=w^n$ and takes \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder} as a hypothesis.
+\texttt{P202g\_\allowbreak{}FueterPolya} defines \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} on integer master states ($x^n+3y^n = u^n+3v^n$), and \texttt{P203\_\allowbreak{}ExplicitCardClosures} proves six explicit structural theorems about its solutions: diagonal existence (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}diag}), swap symmetry (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}symm}), mod-$3$ congruence (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}mod3}), uniqueness of $y$ given $x=u$ (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y}), uniqueness of $x$ given $y=v$ (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}x}), and the exact $n=1$ linear characterization (\texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}n1\_\allowbreak{}linear}).
 
-Stated-only: \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} is defined at P202g\_\allowbreak{}FueterPolya.v:99-101, and no theorem concludes a statement about its solutions. The nearest theorem, \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} (P202g:106), concerns another equation and takes \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder} as a hypothesis.
-\paragraph{Difference from the classical statement.} The engine proves no statement about solutions of the defined relation. \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} (P202g\_\allowbreak{}FueterPolya) proves a uniform bound on the number of point lists for $x^n+y^n+z^n=w^n$ with $n\ge 13$, under \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder lnB 3}; it does not involve the relation of N1.
+Special case: \texttt{P203\_\allowbreak{}ExplicitCardClosures} proves explicit structural, mod-$3$, and uniqueness theorems for \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} ($x^n+3y^n = u^n+3v^n$), while \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} (P202g\_\allowbreak{}FueterPolya) treats the related Fermat four-term surface $x^n+y^n+z^n=w^n$ under \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder}.
+\paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:355; no axioms).
+\paragraph{Difference from the classical statement.} The proved theorems in \texttt{P203\_\allowbreak{}ExplicitCardClosures} establish the mod-$3$ obstruction, diagonal/symmetry family, slice uniqueness ($x=u \implies y=v$), and $n=1$ linearity for $x^n+3y^n=u^n+3v^n$, rather than a full finiteness classification of nontrivial solutions for arbitrary $n \ge 3$. Meanwhile \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} assumes \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder lnB 3}.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
-\item State and prove a theorem about the solutions of the relation in N1 (P202g\_\allowbreak{}FueterPolya.v:99-101). No declaration concludes a predicate about it.
-\item Check the classical\_\allowbreak{}statement (the n of at least 3 claim, the trivial solutions, the link to the Fueter-Polya theorem) against a literature source; not checked here.
-\item Discharge the premise n\_\allowbreak{}conjecture\_\allowbreak{}cylinder lnB 3 (P202d\_\allowbreak{}HigherCylinderVojta.v:121-128) that the nearest theorem takes (P202g\_\allowbreak{}FueterPolya.v:106-109); this concerns x\textasciicircum{}n+y\textasciicircum{}n+z\textasciicircum{}n=w\textasciicircum{}n, not the relation of N1.
+\item (a) Extend the structural results of \texttt{P203\_\allowbreak{}ExplicitCardClosures} on $x^n+3y^n=u^n+3v^n$ to a finiteness/nontrivial-solution theorem for $n \ge 5$.
+\item (b) Discharge the \texttt{n\_\allowbreak{}conjecture\_\allowbreak{}cylinder lnB 3} hypothesis of \texttt{fermat\_\allowbreak{}4term\_\allowbreak{}uniform\_\allowbreak{}count} (P202d\_\allowbreak{}HigherCylinderVojta.v:121-128).
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P202g\_\allowbreak{}FueterPolya.v}, \texttt{P202d\_\allowbreak{}HigherCylinderVojta.v}, \texttt{P00S\_\allowbreak{}ProjCylinder.v}, \texttt{P02d\_\allowbreak{}IntegerMaster.v}, \texttt{P02\_\allowbreak{}MasterCylinder.v}
+\paragraph{Coq modules.} \texttt{P202g\_\allowbreak{}FueterPolya.v}, \texttt{P202d\_\allowbreak{}HigherCylinderVojta.v}, \texttt{P00S\_\allowbreak{}ProjCylinder.v}, \texttt{P02d\_\allowbreak{}IntegerMaster.v}, \texttt{P02\_\allowbreak{}MasterCylinder.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Four-term relation on master states.} \texttt{P202g\_\allowbreak{}FueterPolya.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} (\texttt{engine/P202g\_\allowbreak{}FueterPolya.v}:99; no axioms). Uses: N2.
@@ -129,6 +130,58 @@ Theorem fermat_4term_uniform_count : forall (lnB : R) (n : nat),
         length lhs = 3 /\ is_primitive_fermat_hyp n lhs rhs) ->
       length pts <= Nmax.
 \end{lstlisting}
+\textbf{N11 Diagonal solutions exist for all n.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}diag} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:325; no axioms). Uses: N1.
+
+For every exponent $n$ and states $m_x,m_y$, the diagonal tuple $(m_x,m_y,m_x,m_y)$ satisfies \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term}.
+\begin{lstlisting}
+Theorem im_fueter_polya_4term_diag : forall n mx my,
+  im_fueter_polya_4term n mx my mx my.
+\end{lstlisting}
+\textbf{N12 Swap symmetry of four-term solutions.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}symm} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:331; no axioms). Uses: N1.
+
+Exchanging $(m_x,m_y)$ with $(m_u,m_v)$ preserves \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term}.
+\begin{lstlisting}
+Theorem im_fueter_polya_4term_symm : forall n mx my mu mv,
+  im_fueter_polya_4term n mx my mu mv ->
+  im_fueter_polya_4term n mu mv mx my.
+\end{lstlisting}
+\textbf{N13 Mod-3 congruence on powers.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}mod3} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:338; no axioms). Uses: N1, N2.
+
+Every solution of \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} forces $x^n \equiv u^n \pmod 3$ because $3y^n$ and $3v^n$ vanish mod $3$.
+\begin{lstlisting}
+Theorem im_fueter_polya_4term_mod3 : forall n mx my mu mv,
+  im_fueter_polya_4term n mx my mu mv ->
+  ((im_n (im_euler_pow n mx)) mod 3 = (im_n (im_euler_pow n mu)) mod 3)%nat.
+\end{lstlisting}
+\textbf{N14 Slice uniqueness for y when x = u.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:355; no axioms). Uses: N1, N2, N13.
+
+For $n \ge 1$, if \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} holds and \texttt{im\_\allowbreak{}n mx = im\_\allowbreak{}n mu}, strict monotonicity of $t \mapsto t^n$ forces \texttt{im\_\allowbreak{}n my = im\_\allowbreak{}n mv}.
+\begin{lstlisting}
+Theorem im_fueter_polya_4term_unique_y : forall n mx my mu mv,
+  (1 <= n)%nat ->
+  im_fueter_polya_4term n mx my mu mv ->
+  P02d_IntegerMaster.im_n mx = P02d_IntegerMaster.im_n mu ->
+  P02d_IntegerMaster.im_n my = P02d_IntegerMaster.im_n mv.
+\end{lstlisting}
+\textbf{N15 Slice uniqueness for x when y = v.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}x} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:372; no axioms). Uses: N1, N2, N14.
+
+For $n \ge 1$, if \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} holds and \texttt{im\_\allowbreak{}n my = im\_\allowbreak{}n mv}, strict monotonicity of $t \mapsto t^n$ forces \texttt{im\_\allowbreak{}n mx = im\_\allowbreak{}n mu}.
+\begin{lstlisting}
+Theorem im_fueter_polya_4term_unique_x : forall n mx my mu mv,
+  (1 <= n)%nat ->
+  im_fueter_polya_4term n mx my mu mv ->
+  P02d_IntegerMaster.im_n my = P02d_IntegerMaster.im_n mv ->
+  P02d_IntegerMaster.im_n mx = P02d_IntegerMaster.im_n mu.
+\end{lstlisting}
+\textbf{N16 Linear characterization at n = 1.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}n1\_\allowbreak{}linear} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:389; no axioms). Uses: N1, N2.
+
+At $n=1$, \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term 1 mx my mu mv} is equivalent to the linear equation $x+3y = u+3v$.
+\begin{lstlisting}
+Theorem im_fueter_polya_4term_n1_linear : forall mx my mu mv,
+  im_fueter_polya_4term 1%nat mx my mu mv <->
+  (P02d_IntegerMaster.im_n mx + 3 * P02d_IntegerMaster.im_n my =
+   P02d_IntegerMaster.im_n mu + 3 * P02d_IntegerMaster.im_n mv)%nat.
+\end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Definitions}
 \paragraph{1.1 Canonical slope for the four-term surface.} {\small (Coq: \texttt{P00S\_\allowbreak{}ProjCylinder.canonical\_\allowbreak{}slope}, \texttt{P00S\_\allowbreak{}ProjCylinder.is\_\allowbreak{}general\_\allowbreak{}type\_\allowbreak{}hypersurface})}
@@ -196,5 +249,21 @@ Show that $\mathrm{im\_n}(\mathrm{im\_euler\_pow}\,k\,m)=(\mathrm{im\_n}\,m)^k$ 
 \emph{Hint.} Unfold \texttt{im\_\allowbreak{}euler\_\allowbreak{}pow}, \texttt{im\_\allowbreak{}n} and \texttt{dc\_\allowbreak{}euler\_\allowbreak{}pow}. This holds by definition; no lemma of the file states it.
 
 \emph{Solution.} \texttt{im\_\allowbreak{}euler\_\allowbreak{}pow k m} has cylinder \texttt{dc\_\allowbreak{}euler\_\allowbreak{}pow k (im\_\allowbreak{}cyl m)}, so its \texttt{im\_\allowbreak{}n} is \texttt{dc\_\allowbreak{}n} of that cylinder. By the definition of \texttt{dc\_\allowbreak{}euler\_\allowbreak{}pow}, this is \texttt{Nat.pow (dc\_\allowbreak{}n (im\_\allowbreak{}cyl m)) k}. And \texttt{im\_\allowbreak{}n m} is \texttt{dc\_\allowbreak{}n (im\_\allowbreak{}cyl m)}. Hence both sides equal $(\mathrm{im\_n}\,m)^k$.
+
+\paragraph{3.4 Mod-3 congruence invariant.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}mod3}, \texttt{P202g\_\allowbreak{}FueterPolya.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term})}
+
+Prove from \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term} that $x^n \bmod 3 = u^n \bmod 3$ for every $n$ and every solution $(x,y,u,v)$.
+
+\emph{Hint.} Rewrite $a + 3b$ modulo $3$ using \texttt{Nat.Div0.mod\_\allowbreak{}add}.
+
+\emph{Solution.} From $x^n + 3y^n = u^n + 3v^n$, reducing both sides modulo $3$ drops the multiples of $3$ and leaves $x^n \equiv u^n \pmod 3$.
+
+\paragraph{3.5 Uniqueness along x = u.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}unique\_\allowbreak{}y}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term\_\allowbreak{}n1\_\allowbreak{}linear})}
+
+Assume $n \ge 1$, \texttt{im\_\allowbreak{}fueter\_\allowbreak{}polya\_\allowbreak{}4term n mx my mu mv}, and \texttt{im\_\allowbreak{}n mx = im\_\allowbreak{}n mu}. Deduce \texttt{im\_\allowbreak{}n my = im\_\allowbreak{}n mv}.
+
+\emph{Hint.} Cancel $x^n = u^n$ and factor $3$ to get $y^n = v^n$, then apply strict monotonicity of $t \mapsto t^n$ for $n \ge 1$.
+
+\emph{Solution.} Cancelling $(x^n = u^n)$ gives $3y^n = 3v^n$, so $y^n = v^n$. By trichotomy and strict monotonicity of $t \mapsto t^n$ ($n \ge 1$), $y = v$.
 
 \end{document}

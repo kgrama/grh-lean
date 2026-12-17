@@ -286,8 +286,9 @@
     "items": [
       "Replace the abstract `deg`, `rk`, `pt_count` of `mordell_plane_curves_pinpoint` (P115c_VariantPinpoints.v:262-263) by smooth plane curves over a number field.",
       "Discharge the hypothesis `uniform_mordell_count_pinpoint` of `uniform_mordell_implies_plane_curves` (P115c_VariantPinpoints.v:284-288) for genus $g \\ge 2$ with a rank bound; the proved uniform bound is not in the engine.",
-      "Prove the genus identity hypothesis for smooth plane curves (P115c_VariantPinpoints.v:284-286); `plane_curve_genus` (P115c_VariantPinpoints.v:258) is only a formula.",
-      "Check the Dimitrov-Gao-Habegger and Kuhne statements in classical_statement against the literature."
+      "Prove the genus identity hypothesis for smooth plane curves (P115c_VariantPinpoints.v:284-286); `plane_curve_genus` (P115c_VariantPinpoints.v:258) is only a formula."
     ]
-  }
+  },
+  "literature": "Caporaso-Harris-Mazur (1997, J. AMS 10), Dimitrov-Gao-Habegger (2021, Ann. of Math. 194), and Kuhne (2021, arXiv:2101.00486): uniform bound $\\#C(K) \\le c(g,[K:\\mathbb{Q}])^{1+\\mathrm{rk}\\,J(K)}$ for smooth curves of genus $g \\ge 2$.",
+  "main_node": "N11"
 }

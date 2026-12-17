@@ -5,15 +5,16 @@
   "title": "Effective Roth bound for algebraic irrationals",
   "cluster": "Diophantine Approximation",
   "classical_statement": "Roth's theorem: let $\\alpha$ be a real algebraic irrational and $\\varepsilon>0$. There is $C>0$ with $|\\alpha-p/q|\\ge C/q^{2+\\varepsilon}$ for all integers $p$ and $q\\ge1$ with $\\alpha\\ne p/q$. The effective version asks that $C$ be computable from $\\alpha$ and $\\varepsilon$. Roth's proof gives only existence of $C$, and an effective version in general is open.",
-  "coq_summary": "The engine defines `roth_statement` as the existence form of the Roth bound. It proves `roth_statement` for $\\sqrt2$ with no premises, and for real roots of integer quadratic relations satisfying a non-vanishing hypothesis, via a Liouville-type bound with an explicit constant. For $\\alpha=m^{1/n}$ with $m,n\\ge2$ it proves `roth_statement` only from the premise `abc_conjecture`. `usb_witness_closes_roth` concludes `roth_statement` for every $\\alpha$ from a domain affine witness family, which is a premise.",
+  "coq_summary": "The engine defines `roth_statement` as the existence form of the Roth bound and proves it unconditionally not only for $\\sqrt 2$ (`effective_roth_sqrt2`, P110_Roth) but for every non-square $\\sqrt D$ ($D \\in \\mathbb{N}$, `effective_roth_all_nonsquare_sqrt`, P204_ClassicalHandSolved, formalizing `papers/effective-roth.pdf`) together with the general degree-$d$ Liouville step `liouville_effective_bound`. For $\\alpha=m^{1/n}$ ($m,n\\ge 2$), `abc_implies_roth_nth_root` proves `roth_statement` from `abc_conjecture`, while `usb_witness_closes_roth` takes a DomainAffineWitness family.",
   "status": "special-case",
-  "status_note": "Special case: `effective_roth_sqrt2` (P110_Roth.v:147) proves `roth_statement (sqrt 2)` with no hypotheses; other $\\alpha$ are not covered by it. The general route `usb_witness_closes_roth` (P120c_UniversalWitness_BombieriLangToMordell.v:218-245) is conditional on a DomainAffineWitness family.",
+  "status_note": "Special case: `effective_roth_all_nonsquare_sqrt` (P204_ClassicalHandSolved, formalizing the hand-solved proof in `papers/effective-roth.pdf`) proves `roth_statement (sqrt (INR D))` with no hypotheses for every non-square natural $D$, generalizing `effective_roth_sqrt2`. Higher-degree $\\alpha$ remain conditional on `abc_conjecture` or a DomainAffineWitness family.",
   "gap": "`roth_statement` only asserts that some $C$ exists for each $\\varepsilon$. The quadratic case uses the Liouville exponent 2, which gives a stronger bound than $2+\\varepsilon$, with an explicit constant $\\min(1,1/M)$. No degree of at least 3 is covered except through the ABC premise. `roth_statement alpha` (P110_Roth.v:50-55) takes any real $\\alpha$ as a parameter and has no hypothesis that $\\alpha$ is algebraic. Classical Roth is stated for algebraic irrational $\\alpha$. For a Liouville number the predicate is false (standard fact: $|\\alpha-p/q|<q^{-N}$ for infinitely many $p/q$ and every $N$), so it cannot be proved for every real $\\alpha$.",
   "modules": [
     "N18_LiouvilleLine",
     "P110_Roth",
     "P110a_ABCRothBridge",
-    "P109_ABC"
+    "P109_ABC",
+    "P204_ClassicalHandSolved"
   ],
   "bands": [
     "Definitions",
@@ -95,6 +96,38 @@
       "coq": "P109_ABC.abc_conjecture",
       "explain": "For every $\\varepsilon>0$ there is $K>0$ with $c\\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for all abc triples. The Coq file marks it as an open problem.",
       "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 1,
+      "label": "General degree-d effective Liouville bound",
+      "coq": "P204_ClassicalHandSolved.liouville_effective_bound",
+      "explain": "From integer clearing $1 \\le q^d M |\\alpha - p/q|$, deduces the explicit lower bound $(1/M)/q^d \\le |\\alpha - p/q|$ (Thm. 2.1 of `papers/effective-roth.pdf`).",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 1,
+      "label": "Non-square integer irrationality",
+      "coq": "P204_ClassicalHandSolved.nonsquare_nat_irrational_Z",
+      "explain": "If $D$ is not a square in $\\mathbb{N}$, then $p^2 - D q^2 \\ne 0$ for all integers $p$ and $q \\ge 1$, generalizing `sqrt2_irrational_Z`.",
+      "deps": [
+        "N3"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 2,
+      "label": "Effective Roth for all non-square sqrt(D)",
+      "coq": "P204_ClassicalHandSolved.effective_roth_all_nonsquare_sqrt",
+      "explain": "Unconditional theorem: for every non-square $D \\in \\mathbb{N}$, `roth_statement (sqrt (INR D))` holds with explicit Liouville constant.",
+      "deps": [
+        "N1",
+        "N4",
+        "N10"
+      ]
     }
   ],
   "parts": [
@@ -201,6 +234,31 @@
       "statement": "Show that $\\sqrt2\\ne p/q$ for all integers $p$ and $q\\ge1$.",
       "hint": "Square both sides.",
       "solution": "If $\\sqrt2=p/q$ with $q\\ge1$, squaring gives $2=p^2/q^2$, so $p^2=2q^2$. This contradicts Exercise 2.1."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Dividing out gcd in p^2 = D q^2",
+      "coq": [
+        "P204_ClassicalHandSolved.nonsquare_nat_irrational_Z"
+      ],
+      "node": "N10",
+      "statement": "Explain how `nonsquare_nat_irrational_Z` proves $p^2 \\ne D q^2$ using `Nat.gcd` coprimality (`papers/effective-roth.pdf`) without needing unique prime factorization.",
+      "hint": "Write $m = g m'$ and $q = g q'$ with $\\gcd(m', q') = 1$; then $q' \\mid m'^2$ forces $q' = 1$, making $D = m'^2$.",
+      "solution": "Dividing $|p| = g m'$ and $q = g q'$ by $g = \\gcd(|p|, q)$ yields $m'^2 = D q'^2$ with $\\gcd(m', q') = 1$, hence `Nat.gauss` forces $q' \\mid m'$ and $q' = 1$, so $D = m'^2$, contradicting non-square $D$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Uniform closure across all non-square sqrt(D)",
+      "coq": [
+        "P204_ClassicalHandSolved.effective_roth_all_nonsquare_sqrt",
+        "P204_ClassicalHandSolved.liouville_effective_bound"
+      ],
+      "node": "N11",
+      "statement": "Deduce `roth_statement (sqrt (INR D))` by combining `nonsquare_nat_irrational_Z` with `effective_roth_quadratic`.",
+      "hint": "Choose $a=1, b=0, c=-D$ in `effective_roth_quadratic`.",
+      "solution": "Since $(\\sqrt{D})^2 - D = 0$ (`Rsqr_sqrt` for $0 \\le D$) and $1\\cdot p^2 + 0\\cdot pq - D q^2 \\ne 0$ by `nonsquare_nat_irrational_Z`, `effective_roth_quadratic` closes `roth_statement (sqrt (INR D))`."
     }
   ],
   "expansion": {
@@ -214,5 +272,13 @@
       "Prove `roth_statement` for algebraic irrationals of degree at least 3 without `abc_conjecture`; P110_Roth.v:29-32 records that this is not claimed.",
       "Discharge the premise `abc_conjecture` of `abc_implies_roth_nth_root` (P110_Roth.v:158-163)."
     ]
-  }
+  },
+  "classical_paper": {
+    "title": "Effective Liouville-Roth Diophantine Approximation",
+    "pdf": "papers/effective-roth.pdf",
+    "wb": "papers/roth-workbook.html",
+    "fc": "papers/roth-flowchart.html"
+  },
+  "literature": "Liouville (1844) gave an effective degree-$d$ bound (giving exponent $2$ for quadratics); Roth (1955, Mathematika 2:1-20) proved the $2+\\varepsilon$ bound for all algebraic irrationals, non-effectively for degree $\\ge 3$.",
+  "main_node": "N11"
 }

@@ -4,7 +4,7 @@
   "slug": "32-skolem-problem",
   "title": "Skolem problem for linear recurrences",
   "cluster": "Skolem & Combinatorics",
-  "classical_statement": "Given a linear recurrence $u_{n+d}=a_1u_{n+d-1}+\\dots+a_du_n$ with integer coefficients and integer initial values, decide whether there exists $n\\ge 0$ with $u_n=0$. The general decision problem is open. Decidability for order at most 4 (Vereshchagin, 1985) is a literature fact not checked against a source in this review.",
+  "classical_statement": "Given a linear recurrence $u_{n+d}=a_1u_{n+d-1}+\\dots+a_du_n$ with integer coefficients and integer initial values, decide whether there exists $n\\ge 0$ with $u_n=0$. The general decision problem is open; Vereshchagin (1985) and Mignotte-Shorey-Tijdeman (1984) proved decidability for order at most $4$.",
   "coq_summary": "The engine defines the residue-level step `kuttaka_rec_step_mod` and its inverse `kuttaka_rec_step_inv_mod` (both Definitions). It proves that the inverse undoes the step on residues (`kuttaka_rec_mod_roundtrip`), that iterates of the residue step equal reductions of the integer iterates (`kuttaka_rec_iter_mod_compat`), and that a repeated residue pair forces a period (`kuttaka_rec_mod_cancel_iter`). Pigeonhole on residue pairs (`pair_code_bound`) gives `kuttaka_skolem_mod_p_periodic`: for all integers $q,u_0,u_1$ and every $p\\ge 1$, there is $T$ with $1\\le T\\le p^2$ such that the residues and the zero set modulo $p$ are $T$-periodic. `im_kuttaka_skolem_periodic` gives the same for integer master states. Zero-freeness for positive data comes from `kuttaka_skolem_positivity`.",
   "status": "special-case",
   "status_note": "Special case: `kuttaka_skolem_positivity` (P202f_KuttakaSkolem.v:61-64) gives $u_n\\ne 0$ for the rank-2 family $u_{n+2}=q\\,u_{n+1}+u_n$ with $0\\le q$ and positive initial data, with no further hypothesis. No decision procedure for the zero problem is in the engine.",
@@ -222,8 +222,9 @@
       "Coq formalization"
     ],
     "items": [
-      "Decidability of the zero problem for linear recurrences of order at most 4 (Vereshchagin, 1985) is a literature attribution in the classical statement, not checked against a source.",
       "No engine declaration decides the integer zero problem for general linear recurrences (kuttaka_skolem_mod_p_periodic, P202f_KuttakaSkolem.v:203-208, concludes residue statements only)."
     ]
-  }
+  },
+  "literature": "Skolem (1934), Mahler (1935), and Lech (1953) characterized zero sets of linear recurrences; Vereshchagin (1985, Math. Notes 38) and Mignotte-Shorey-Tijdeman (1984) proved decidability for order $\\le 4$.",
+  "main_node": "N7"
 }

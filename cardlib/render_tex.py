@@ -43,6 +43,14 @@ def _listing(src):
     return "\\begin{lstlisting}\n" + src.replace("\\end{lstlisting}", "") + "\n\\end{lstlisting}\n"
 
 
+def _main_node(card):
+    mid = card.get("main_node")
+    for n in card["nodes"]:
+        if n["id"] == mid:
+            return n
+    return card["nodes"][-1]
+
+
 def document(card, facts):
     """Return LaTeX source for the card PDF."""
     o = [PREAMBLE.replace("%LITERATE%", _literate()), "\\begin{document}\n\\sloppy\n"]
@@ -50,8 +58,18 @@ def document(card, facts):
     o.append("{\\small Card \\#%02d \\textperiodcentered{} %s \\textperiodcentered{} %s}\n\n"
              % (card["index"], tex_escape(card["cluster"]), STATUS_LABEL.get(card["status"], card["status"])))
     o.append("\\section*{Classical statement}\n%s\n" % to_tex(card["classical_statement"]))
+    if card.get("literature"):
+        o.append("\\paragraph{Literature.} %s\n" % to_tex(card["literature"]))
     o.append("\\section*{What the Coq engine proves}\n%s\n\n%s\n" % (to_tex(card["coq_summary"]),
                                                                  to_tex(card["status_note"])))
+    mn = _main_node(card)
+    mf = facts[mn["coq"]]
+    o.append("\\paragraph{Deciding Coq declaration.} \\texttt{%s} (\\texttt{%s}:%s; %s).\n"
+             % (tex_escape(mn["coq"]), tex_escape(mf["file"]), mf["line"], AX_LABEL[mf["ax"]]))
+    cp = card.get("classical_paper")
+    if cp:
+        o.append("\\paragraph{Hand-solved classical companion.} %s (\\texttt{%s}).\n"
+                 % (to_tex(cp["title"]), tex_escape(cp["pdf"])))
     if card.get("gap"):
         o.append("\\paragraph{Difference from the classical statement.} %s\n" % to_tex(card["gap"]))
     ex = card.get("expansion")

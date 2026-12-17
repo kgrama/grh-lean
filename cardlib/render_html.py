@@ -23,10 +23,12 @@ def _head(title):
 
 def _topbar(card, here):
     s = card["slug"]
+    pdf_url = f'../../{card["monograph_pdf"]}' if card.get("monograph_pdf") else f"{s}.pdf"
     links = [("../../index.html", "Map"), (f"{s}-workbook.html", "Workbook"),
-             (f"{s}-flowchart.html", "Flowchart"), (f"{s}.pdf", "PDF")]
+             (f"{s}-flowchart.html", "Flowchart"), (pdf_url, "Monograph PDF" if card.get("special") else "PDF")]
     items = " · ".join(f"<strong>{t}</strong>" if t == here else f'<a href="{u}">{t}</a>' for u, t in links)
-    return (f'<div class="top"><div class="top-in"><span>#{card["index"]:02d} '
+    tag = html.escape(card.get("badge", "Special Monograph")) if card.get("special") else f'#{card["index"]:02d}'
+    return (f'<div class="top"><div class="top-in"><span>{tag} · '
             f'{html.escape(card["title"])}</span><span class="sp"></span>{items}</div></div>\n')
 
 
@@ -54,11 +56,76 @@ def _expansion_block(card):
             f'<p>Areas: {html.escape(", ".join(ex["areas"]))}</p><ul>{items}</ul>')
 
 
-def _summary_box(card):
+def _main_node(card):
+    mid = card.get("main_node")
+    for n in card["nodes"]:
+        if n["id"] == mid:
+            return n
+    return card["nodes"][-1]
+
+
+def _main_decl_block(card, facts):
+    if not facts:
+        return ""
+    mn = _main_node(card)
+    f = facts.get(mn["coq"])
+    if not f:
+        return ""
+    s = card["slug"]
+    ax_cls = f"ax-{f['ax']}"
+    return (f'<div class="lbl">Explicit Coq theorem</div>'
+            f'<div class="coq-decl-bar">'
+            f'<a href="{s}-flowchart.html#{html.escape(mn["id"])}"><code>{html.escape(mn["coq"])}</code></a>'
+            f' · <a href="../../{html.escape(f["file"])}"><code>{html.escape(f["file"])}:{f["line"]}</code></a>'
+            f' <span class="chip {ax_cls}">{AX_LABEL.get(f["ax"], f["ax"])}</span>'
+            f'</div>'
+            f'<pre class="coq-src">{html.escape(f["src"])}</pre>')
+
+
+def _classical_block(card):
+    cp = card.get("classical_paper")
+    if not cp:
+        return ""
+    return (f'<div class="lbl">Hand-solved classical companion <span class="chip chip-classical">Hand-solved PDF</span></div>'
+            f'<p>{html.escape(cp["title"])} — '
+            f'<a href="../../{html.escape(cp["pdf"])}">PDF</a> · '
+            f'<a href="../../{html.escape(cp["wb"])}">Workbook</a> · '
+            f'<a href="../../{html.escape(cp["fc"])}">Flowchart</a></p>')
+
+
+def _detailed_overview_block(card):
+    paras = card.get("detailed_overview")
+    secs = card.get("monograph_sections")
+    if not paras and not secs:
+        return ""
+    out = ['<div class="lbl">Full detailed explanation (standalone monograph)</div>']
+    for p in paras or []:
+        out.append(f"<p>{to_html(p)}</p>")
+    if secs:
+        rows = "".join(
+            f'<tr><td><strong>{html.escape(s["sec"])}</strong></td>'
+            f'<td>{to_html(s["title"])}</td><td>{to_html(s["summary"])}</td></tr>'
+            for s in secs
+        )
+        out.append(f'<details class="mono-sections" open><summary>Monograph section-by-section roadmap ({len(secs)} sections)</summary>'
+                   f'<table><thead><tr><th>Section</th><th>Topic</th><th>Summary</th></tr></thead><tbody>{rows}</tbody></table></details>')
+    return "".join(out)
+
+
+def _summary_box(card, facts=None):
+    cp = card.get("classical_paper")
+    sp_chip = f'<span class="chip chip-monograph">{html.escape(card.get("badge", "Standalone Monograph"))}</span> ' if card.get("special") else ""
+    cp_chip = ' <span class="chip chip-classical">Hand-solved PDF</span>' if cp else ""
+    lit_blk = (f'<div class="lbl">Literature</div><p>{to_html(card["literature"])}</p>'
+               if card.get("literature") else "")
     return (f'<div class="box">'
             f'<div class="lbl">Classical statement</div><p>{to_html(card["classical_statement"])}</p>'
-            f'<div class="lbl">In Coq {status_chip(card)} {expansion_chip(card)}</div><p>{to_html(card["coq_summary"])}</p>'
+            f'{lit_blk}'
+            f'<div class="lbl">In Coq {sp_chip}{status_chip(card)} {expansion_chip(card)}{cp_chip}</div><p>{to_html(card["coq_summary"])}</p>'
             f'<p>{to_html(card["status_note"])}</p>'
+            + _detailed_overview_block(card)
+            + _main_decl_block(card, facts)
+            + _classical_block(card)
             + (f'<div class="lbl">Difference from the classical statement</div><p>{to_html(card["gap"])}</p>'
                if card.get("gap") else "")
             + _expansion_block(card)
@@ -70,11 +137,11 @@ def _data_script(obj):
     return "<script>const DATA = " + json.dumps(obj).replace("</", "<\\/") + ";</script>\n"
 
 
-def workbook(card, nodes_by_ref):
+def workbook(card, nodes_by_ref, facts=None):
     """Return the workbook HTML for one card."""
     s = card["slug"]
     out = [_head(f'{card["title"]} · Workbook'), _topbar(card, "Workbook"), "<main>\n",
-           f'<h1>{html.escape(card["title"])}</h1>\n', _summary_box(card)]
+           f'<h1>{html.escape(card["title"])}</h1>\n', _summary_box(card, facts)]
     n = len(card["exercises"])
     out.append(f'<div class="box prog"><strong id="prog-text">0 / {n} solved</strong>'
                f'<div class="bar"><div id="prog-bar"></div></div>'
@@ -87,7 +154,11 @@ def workbook(card, nodes_by_ref):
             for r in ex["coq"]:
                 nd = nodes_by_ref.get(r)
                 href = f'{s}-flowchart.html#{nd["id"]}' if nd else "#"
-                refs.append(f'<a href="{href}"><code>{html.escape(r)}</code></a>')
+                ax_tag = ""
+                if facts and r in facts:
+                    ax = facts[r]["ax"]
+                    ax_tag = f' <span class="chip ax-{ax}">{AX_LABEL.get(ax, ax)}</span>'
+                refs.append(f'<a href="{href}"><code>{html.escape(r)}</code></a>{ax_tag}')
             out.append(
                 f'<article class="ex" id="ex-{ex["id"]}" data-id="{ex["id"]}">'
                 f'<div class="ex-head"><label><input type="checkbox"> {ex["id"]} · {to_html(ex["title"])}</label></div>'

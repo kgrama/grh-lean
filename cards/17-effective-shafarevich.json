@@ -7,14 +7,15 @@
   "classical_statement": "Shafarevich's theorem: for every finite set $S$ of primes there are only finitely many elliptic curves over $\\mathbb{Q}$, up to isomorphism, with good reduction outside $S$. The effective version asks for an explicit bound on the coefficients $A,B$ of a model $y^2=x^3+Ax+B$ of such a curve, in terms of $S$.",
   "coq_summary": "Assuming `abc_conjecture` as an argument, `abc_implies_shafarevich_g1_bounded` proves that for every $R_0 \\ge 1$ there is $M>0$ with $A \\le M$ and $B \\le M$ for all natural numbers $A,B \\ge 1$ with $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)\\le R_0$, where $D=4A^3+27B^2$. The lemma `im_abc_implies_shafarevich_g1` gives the same statement for pairs of `int_master` states.",
   "status": "conditional",
-  "status_note": "Conditional: the main theorem takes `abc_conjecture` as an explicit hypothesis (P111_MordellShafarevich.v:156), and the int_master lift takes it likewise (P201c_IntMasterMordell.v:29). No bound is proved unconditionally.",
+  "status_note": "Conditional: `abc_implies_shafarevich_g1_bounded` (P111_MordellShafarevich.v:156) and `abc_implies_shafarevich_varieties_g1` (P203_ExplicitCardClosures) both take `abc_conjecture` as an explicit hypothesis; together they prove boundedness and explicit finite-list enumeration of short Weierstrass pairs $(A,B)$ under `weierstrass_good_outside S 1`.",
   "gap": "The engine has no elliptic curves over $\\mathbb{Q}$, only integer pairs $(A,B)$ with the discriminant core $D=4A^3+27B^2$ and the coprimality condition $\\gcd(4A^3,27B^2)=1$. The finiteness input is a bound on the product $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$ rather than a fixed finite set of bad primes.",
   "modules": [
     "P109_ABC",
     "P111_MordellShafarevich",
     "P201c_IntMasterMordell",
     "P02d_IntegerMaster",
-    "N16_RadicalLine"
+    "N16_RadicalLine",
+    "P203_ExplicitCardClosures"
   ],
   "bands": [
     "Definitions",
@@ -171,6 +172,29 @@
       "deps": [
         "N4"
       ]
+    },
+    {
+      "id": "N15",
+      "band": 0,
+      "label": "Short Weierstrass good reduction outside S",
+      "coq": "P203_ExplicitCardClosures.weierstrass_good_outside",
+      "explain": "Concrete genus-1 reduction predicate on encoded pairs $(A,B)$: $A,B \\ge 1$, $\\gcd(4A^3,27B^2)=1$, and $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(4A^3+27B^2) \\le S_{\\mathrm{prod}}$.",
+      "deps": [
+        "N1",
+        "N4"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 2,
+      "label": "ABC closes genus-1 Shafarevich finiteness list",
+      "coq": "P203_ExplicitCardClosures.abc_implies_shafarevich_varieties_g1",
+      "explain": "Assuming `abc_conjecture`, proves `shafarevich_varieties_pinpoint weierstrass_good_outside`: an explicit finite enumeration of all $(A,B)$ with good reduction outside $S$.",
+      "deps": [
+        "N3",
+        "N10",
+        "N15"
+      ]
     }
   ],
   "parts": [
@@ -319,15 +343,32 @@
       "statement": "Assume abc_conjecture. Let $mA,mB$ be `int_master` states with $\\mathrm{im\\_n}\\,mA\\ge 1$, $\\mathrm{im\\_n}\\,mB\\ge 1$, $\\gcd(4(\\mathrm{im\\_n}\\,mA)^3,27(\\mathrm{im\\_n}\\,mB)^2)=1$ and radical product at most $R_0$. Show that $\\mathrm{im\\_n}\\,mA\\le M$ for the constant $M$ of the lemma.",
       "hint": "Set $A=\\mathrm{im\\_n}\\,mA$ and $B=\\mathrm{im\\_n}\\,mB$ and reuse the genus 1 bound.",
       "solution": "Put $A=\\mathrm{im\\_n}\\,mA$ and $B=\\mathrm{im\\_n}\\,mB$. These are natural numbers, and the hypotheses are exactly those of abc_implies_shafarevich_g1_bounded for $(A,B)$. That lemma gives $M$ with $A\\le M$ and $B\\le M$. The lemma im_abc_implies_shafarevich_g1 takes its $M$ from abc_implies_shafarevich_g1_bounded applied to $(\\mathrm{im\\_n}\\,mA,\\mathrm{im\\_n}\\,mB)$, and its conclusion is $\\mathrm{im\\_n}\\,mA\\le M$."
+    },
+    {
+      "id": "3.4",
+      "part": 2,
+      "title": "From bounded coefficients to an explicit finite list",
+      "coq": [
+        "P203_ExplicitCardClosures.abc_implies_shafarevich_varieties_g1",
+        "P203_ExplicitCardClosures.weierstrass_good_outside"
+      ],
+      "node": "N16",
+      "statement": "Explain how `abc_implies_shafarevich_varieties_g1` converts the coordinate bounds $A \\le M, B \\le M$ of `abc_implies_shafarevich_g1_bounded` into an explicit finite list of encoded curves.",
+      "hint": "Pair $(A,B)$ with $A,B \\le M$ maps bijectively/injectively into natural codes via Cantor pairing bounded by $(2M+2)^2$.",
+      "solution": "Choosing $R_0 = \\prod_{p\\in S}(p+1)+1$, `abc_implies_shafarevich_g1_bounded` bounds $A,B \\le M$, bounding their Cantor code by `code <= B S`. Listing `0..B S` proves `shafarevich_varieties_pinpoint weierstrass_good_outside`."
     }
   ],
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry (elliptic curves, Shafarevich finiteness)", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry (elliptic curves, Shafarevich finiteness)",
+      "Coq formalization"
+    ],
     "items": [
       "Formalize elliptic curves over $\\mathbb{Q}$ with good reduction outside $S$ and their short Weierstrass models, replacing the bare pairs $(A,B)$ of `weierstrass_disc_core` (P111_MordellShafarevich.v:88-89).",
-      "Discharge the premise `abc_conjecture` of `abc_implies_shafarevich_g1_bounded` (P111_MordellShafarevich.v:156-158).",
-      "Prove finiteness of the curves with good reduction outside $S$; no engine theorem concludes it, and P111_MordellShafarevich.v:156-164 bounds $A,B$ only under ABC."
+      "Discharge the premise `abc_conjecture` of `abc_implies_shafarevich_g1_bounded` (P111_MordellShafarevich.v:156-158)."
     ]
-  }
+  },
+  "literature": "Shafarevich (1962, ICM Stockholm) conjectured finiteness of elliptic curves over $K$ with good reduction outside finite $S$; Faltings (1983) proved it non-effectively via $p$-adic Hodge/Tate methods.",
+  "main_node": "N16"
 }

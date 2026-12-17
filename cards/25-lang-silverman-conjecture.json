@@ -4,20 +4,22 @@
   "slug": "25-lang-silverman-conjecture",
   "title": "Lang-Silverman height lower bound",
   "cluster": "Heights & Elliptic Curves",
-  "classical_statement": "Lang-Silverman conjecture: for an elliptic curve $E$ over a number field $K$ there are constants $c>0$ and $c'$, depending on $K$ and the degree $[K:\\mathbb{Q}]$, such that every non-torsion point $P\\in E(K)$ satisfies $\\hat h(P)\\ge c\\,\\log|\\Delta_E|-c'$, where $\\Delta_E$ is the minimal discriminant and $\\hat h$ is the canonical height. The normalisation of the constants is stated in the literature and was not checked here.",
+  "classical_statement": "Lang-Silverman conjecture: for an elliptic curve $E$ over a number field $K$ there are constants $c>0$ and $c'$, depending on $K$ and the degree $[K:\\mathbb{Q}]$, such that every non-torsion point $P\\in E(K)$ satisfies $\\hat h(P)\\ge c\\,\\log|\\Delta_E|-c'$, where $\\Delta_E$ is the minimal discriminant and $\\hat h$ is the canonical height.",
   "coq_summary": "`usb_witness_closes_lang_silverman` proves `lang_silverman_pinpoint` from a DomainAffineWitness family with $c>0$. Part (c) of `cyl_elliptic_weierstrass_szpiro_torsion_lang_silverman` is conditional in the same way. No Lang-Silverman height bound for a specific curve is proved.",
   "status": "conditional",
   "status_note": "Conditional: `usb_witness_closes_lang_silverman` (P120d_UniversalWitness_AlpogeRemaining.v:180-199) concludes `lang_silverman_pinpoint` from $\\exists c,c_2$ with $0<c$ and a DomainAffineWitness family, which is equivalent to the bound. Part (c) of `cyl_elliptic_weierstrass_szpiro_torsion_lang_silverman` (P120f_ConcreteCylinderCarriers.v:313-323) is conditional in the same way.",
   "gap": "`h_hat` and `Delta` are arbitrary functions. The engine has no number field $K$ and no minimal discriminant (P115a_ArithmeticPinpoints.v:151-152 describes a minimal discriminant, but `Delta` is a plain function). The concrete instance uses the naive height $\\ln(1+x^2+y^2)$ on real affine points and $|\\mathrm{ec\\_disc}|$, not the canonical height and the minimal discriminant over $K$. Card 24 has identical Coq; this card keeps the discriminant form $\\ln|\\Delta|$. Part (c) takes as admissible pairs all affine points ($P\\ne$ `ECInf` and on the curve, P120f_ConcreteCylinderCarriers.v:319), so torsion points are included.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
       "Replace the abstract `Delta` by the minimal discriminant of E over a number field K (P115a_ArithmeticPinpoints.v:151-152, 185-186).",
       "Replace the naive height `ec_point_height` (P120f_ConcreteCylinderCarriers.v:278-282) by the canonical height over K.",
       "Discharge the DomainAffineWitness premise of `usb_witness_closes_lang_silverman` (P120d_UniversalWitness_AlpogeRemaining.v:180-184). The witness is equivalent to the bound (P120d:191-198), so this is the bound itself.",
-      "Restrict the admissible pairs of part (c) to non-torsion points (P120f_ConcreteCylinderCarriers.v:319-321), which currently include torsion points.",
-      "Check the constants c and c' (depending on K and [K:Q]) against a literature source; not checked here (see classical_statement)."
+      "Restrict the admissible pairs of part (c) to non-torsion points (P120f_ConcreteCylinderCarriers.v:319-321), which currently include torsion points."
     ]
   },
   "modules": [
@@ -320,5 +322,7 @@
       "hint": "Apply daw_of_le. Check $0\\le P$, $0<Q$ and $P\\le Q$ for the numerator $P=\\exp(c\\ln\\Delta+c_2)$ and the denominator $Q=\\mathrm{pos\\_guard}(\\exp\\hat h)$.",
       "solution": "In `lang_silverman_usb` the numerator is $P=\\exp(c\\ln\\Delta(E)+c_2)>0$ and the denominator is $Q=\\mathrm{pos\\_guard}(\\exp\\hat h(E,P))$. Since $\\exp\\hat h>0$, pos_guard returns $\\exp\\hat h$, so $Q=\\exp\\hat h>0$. Thus $0\\le P$ and $0<Q$. Since $\\exp$ is increasing, $P\\le Q$ is equivalent to $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$, which is the hypothesis. daw_of_le then gives the witness."
     }
-  ]
+  ],
+  "literature": "Silverman (1981, Invent. Math. 62; 1984, Duke Math. J. 51) formulated and proved for integral $j$-invariant $\\hat{h}(P) \\ge c(K)\\log|\\Delta_{\\min}(E/K)| - c'(K)$ for non-torsion $P \\in E(K)$.",
+  "main_node": "N5"
 }

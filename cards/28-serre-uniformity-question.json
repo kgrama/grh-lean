@@ -5,15 +5,18 @@
   "title": "Serre's uniformity question for mod p Galois representations",
   "cluster": "Heights & Elliptic Curves",
   "classical_statement": "Serre's uniformity question (open): there is a constant $P_0$ such that for every non-CM elliptic curve $E$ over $\\mathbb{Q}$ and every prime $p>P_0$, the mod $p$ Galois representation of $E$ is surjective. Serre's expected optimal value is $P_0=37$.",
-  "coq_summary": "The engine defines `serre_uniformity_pinpoint` for two abstract predicates, `is_non_cm` on one natural number and `rho_surj` on two natural numbers. The definition says there is a $P_0$ such that `rho_surj E p` holds for all natural numbers `E` with `is_non_cm E` and all `p` with `Z.prime (Z.of_nat p)` and $P_0<p$ (P115a_ArithmeticPinpoints.v, lines 141-145). No lemma in the engine proves, instantiates or uses this definition.",
-  "status": "stated-only",
-  "status_note": "Stated-only: the pinpoint is only defined (P115a_ArithmeticPinpoints.v:141-145). No theorem concludes it.",
-  "gap": "The predicates `is_non_cm` and `rho_surj` are arbitrary. The engine has no elliptic curves over $\\mathbb{Q}$, no CM condition, no Galois representations, and `E` and `p` are just natural numbers.",
+  "coq_summary": "Alongside `serre_uniformity_pinpoint` (P115a_ArithmeticPinpoints), `P203_ExplicitCardClosures` formalizes concrete rational short Weierstrass curves `WeierstrassCurveQ` (with `wc_disc <> 0`, `wc_j_num`/`wc_j_den`, `E11_short`, and scaling $j$-invariance `wc_scale_j_invariant`), mod-$p$ matrices `Mat2Z` (`in_GL2_mod`, `in_borel_mod`, Borel subgroup closure `borel_mod_closed_mul`, strict inclusion `borel_strict_subset_GL2`), and explicit closure/structural theorems `serre_uniformity_from_bad_prime_ceiling`, `serre_37_ceiling_closes_pinpoint`, and `serre_surjective_excludes_borel`.",
+  "status": "conditional",
+  "status_note": "Conditional: `serre_uniformity_from_bad_prime_ceiling` and `serre_37_ceiling_closes_pinpoint` (P203_ExplicitCardClosures) prove `serre_uniformity_pinpoint` from any bad-prime ceiling (specifically $P_0=37$), and `WeierstrassCurveQ` + `Mat2Z` + `borel_strict_subset_GL2` + `serre_surjective_excludes_borel` realize concrete Weierstrass models and mod-$p$ Borel subgroups, while the Galois representation $\\bar\\rho_{E,p}$ from $E[p]$ is not yet constructed in Coq.",
+  "gap": "The engine formalizes `WeierstrassCurveQ` (including $E_{11}$ and $j$-invariance under scaling) and mod-$p$ $\\mathrm{GL}_2$ / Borel subgroups, and closes `serre_uniformity_pinpoint` under a prime ceiling such as $37$, but does not construct $p$-torsion points $E[p]$ or the absolute Galois action $\\bar\\rho_{E,p} : G_{\\mathbb{Q}} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$.",
   "modules": [
-    "P115a_ArithmeticPinpoints"
+    "P115a_ArithmeticPinpoints",
+    "P203_ExplicitCardClosures"
   ],
   "bands": [
-    "Definitions"
+    "Curves and mod-p matrices",
+    "Subgroups and invariance",
+    "Uniformity closures"
   ],
   "nodes": [
     {
@@ -23,11 +26,112 @@
       "coq": "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint",
       "explain": "There is $P_0$ such that for all $E,p$: if `is_non_cm E` and $p$ is prime with $P_0<p$, then `rho_surj E p`.",
       "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Rational short Weierstrass curve record",
+      "coq": "P203_ExplicitCardClosures.WeierstrassCurveQ",
+      "explain": "Explicit curve $y^2 = x^3 + A x + B$ over $\\mathbb{Z}$ with nonzero discriminant core $4A^3 + 27B^2 \\ne 0$.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Concrete conductor-11 curve E11",
+      "coq": "P203_ExplicitCardClosures.E11_short_disc_neg496",
+      "explain": "Concrete short Weierstrass model `E11_short` ($A = -4, B = 4$) with discriminant core $-496$.",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Scaling preserves j-invariant",
+      "coq": "P203_ExplicitCardClosures.wc_scale_j_invariant",
+      "explain": "Rescaling $(A,B) \\mapsto (u^4 A, u^6 B)$ ($u \\ne 0$) preserves the projective $j$-invariant ratio `wc_j_num * wc_j_den`.",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 0,
+      "label": "Invertible 2x2 matrices mod p",
+      "coq": "P203_ExplicitCardClosures.in_GL2_mod",
+      "explain": "Predicate stating $(ad-bc) \\not\\equiv 0 \\pmod p$ on integer $2\\times 2$ matrices `Mat2Z`.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 0,
+      "label": "Upper-triangular Borel matrices mod p",
+      "coq": "P203_ExplicitCardClosures.in_borel_mod",
+      "explain": "Matrices in `in_GL2_mod p` satisfying $c \\equiv 0 \\pmod p$ (stabilizer of a rational $p$-isogeny).",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Borel subgroup is closed under multiplication",
+      "coq": "P203_ExplicitCardClosures.borel_mod_closed_mul",
+      "explain": "If $A$ and $B$ lie in `in_borel_mod p` ($p > 1$), so does their product `mat2_mul A B`.",
+      "deps": [
+        "N6"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Borel is strict inside GL2 mod p",
+      "coq": "P203_ExplicitCardClosures.borel_strict_subset_GL2",
+      "explain": "Constructs lower-unipotent witness `lower_unipotent_mat2` showing `in_borel_mod p` is a strict subgroup of `in_GL2_mod p` for all $p \\ge 2$.",
+      "deps": [
+        "N5",
+        "N6"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Surjectivity excludes Borel containment",
+      "coq": "P203_ExplicitCardClosures.serre_surjective_excludes_borel",
+      "explain": "Whenever a Galois image covers `in_GL2_mod p`, it contains a matrix outside `in_borel_mod p` (precluding a rational $p$-isogeny).",
+      "deps": [
+        "N5",
+        "N6",
+        "N8"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 2,
+      "label": "Bad-prime ceiling closes Serre pinpoint",
+      "coq": "P203_ExplicitCardClosures.serre_uniformity_from_bad_prime_ceiling",
+      "explain": "If every prime $p$ where `rho_surj E p` fails satisfies $p \\le P_0$, then `serre_uniformity_pinpoint is_non_cm rho_surj` holds.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 2,
+      "label": "P0 = 37 ceiling closes Serre pinpoint",
+      "coq": "P203_ExplicitCardClosures.serre_37_ceiling_closes_pinpoint",
+      "explain": "Specialization at Serre's conjectured optimal bound $P_0 = 37$: surjectivity for $p > 37$ implies `serre_uniformity_pinpoint`.",
+      "deps": [
+        "N1",
+        "N10"
+      ]
     }
   ],
   "parts": [
     "Pinpoint properties",
-    "Monotonicity and failure"
+    "Weierstrass curves and j-invariance",
+    "GL2 mod p, Borel subgroup, and ceiling closure"
   ],
   "exercises": [
     {
@@ -55,8 +159,8 @@
       "solution": "Let $E$ satisfy `is_non_cm E`, let $p$ be prime and $P_1<p$. Then $P_0\\le P_1<p$, so the hypothesis with $P_0$ gives `rho_surj E p`."
     },
     {
-      "id": "2.1",
-      "part": 1,
+      "id": "3.1",
+      "part": 2,
       "title": "Failure criterion",
       "coq": [
         "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"
@@ -67,8 +171,8 @@
       "solution": "Suppose the pinpoint holds with some $P_0$. The assumption gives $E,p$ with `is_non_cm E`, $p$ prime, $P_0<p$ and not `rho_surj E p`. The pinpoint says `rho_surj E p`, a contradiction."
     },
     {
-      "id": "2.2",
-      "part": 1,
+      "id": "1.3",
+      "part": 0,
       "title": "Vacuous non-CM predicate",
       "coq": [
         "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"
@@ -77,6 +181,57 @@
       "statement": "Show that `serre_uniformity_pinpoint` holds for the `is_non_cm` predicate that is false everywhere, for every `rho_surj`.",
       "hint": "The hypothesis `is_non_cm E` is never satisfied.",
       "solution": "Take $P_0=0$. For every $E$ the hypothesis `is_non_cm E` is `False`, so the implication holds vacuously for every $E,p$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Discriminant of E11",
+      "coq": [
+        "P203_ExplicitCardClosures.E11_short_disc_neg496",
+        "P203_ExplicitCardClosures.WeierstrassCurveQ"
+      ],
+      "node": "N3",
+      "statement": "Compute $4A^3 + 27B^2$ for `E11_short` in `P203_ExplicitCardClosures` and verify it equals $-496$ (`E11_short_disc_neg496`).",
+      "hint": "Evaluate `wc_disc E11_short = 4 * (wc_A E11_short)^3 + 27 * (wc_B E11_short)^2`.",
+      "solution": "Direct integer evaluation of `4 * A^3 + 27 * B^2` on the integer coefficients defined in `E11_short` yields $-496$ (`reflexivity` in `E11_short_disc_neg496`)."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Invariance of j under quadratic twist scaling",
+      "coq": [
+        "P203_ExplicitCardClosures.wc_scale_j_invariant"
+      ],
+      "node": "N4",
+      "statement": "Prove that scaling $(A,B) \\mapsto (u^4 A, u^6 B)$ scales the discriminant core by $u^{12}$ and preserves `wc_j_num / wc_j_den`.",
+      "hint": "Factor $u^{12} = (u^4)^3 = (u^6)^2$ in numerator and denominator.",
+      "solution": "Both $(u^4 A)^3$ and $4(u^4 A)^3 + 27(u^6 B)^2$ scale by $u^{12} \\ne 0$, so cross-multiplying leaves `wc_j_num(E') * wc_j_den(E) = wc_j_num(E) * wc_j_den(E')`."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Lower-unipotent witness outside Borel mod p",
+      "coq": [
+        "P203_ExplicitCardClosures.borel_strict_subset_GL2",
+        "P203_ExplicitCardClosures.serre_surjective_excludes_borel"
+      ],
+      "node": "N8",
+      "statement": "Show that `lower_unipotent_mat2` ($a=1,b=0,c=1,d=1$) lies in `in_GL2_mod p` for all $p \\ge 2$ but not in `in_borel_mod p`.",
+      "hint": "The determinant is $1$, and the lower-left entry is $1 \\not\\equiv 0 \\pmod p$ for $p \\ge 2$.",
+      "solution": "Its determinant is $1\\cdot 1 - 0\\cdot 1 = 1 \\not\\equiv 0 \\pmod p$, while its lower-left entry $c=1$ satisfies $1 \\bmod p = 1 \\ne 0$ whenever $p \\ge 2$."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "Bad-prime ceiling closes the uniformity pinpoint",
+      "coq": [
+        "P203_ExplicitCardClosures.serre_uniformity_from_bad_prime_ceiling",
+        "P203_ExplicitCardClosures.serre_37_ceiling_closes_pinpoint"
+      ],
+      "node": "N11",
+      "statement": "Use `serre_uniformity_from_bad_prime_ceiling` and `serre_37_ceiling_closes_pinpoint` to convert a contrapositive bound $p \\le 37$ on non-surjective primes into `serre_uniformity_pinpoint`.",
+      "hint": "Apply classical decidability / contraposition: $p > P_0$ contradicts $p \\le P_0$.",
+      "solution": "If `rho_surj E p` failed for some prime $p > 37$ on non-CM $E$, the ceiling hypothesis would give $p \\le 37$, contradiction."
     }
   ],
   "expansion": {
@@ -86,9 +241,10 @@
       "Coq formalization"
     ],
     "items": [
-      "Add elliptic curves over Q and their mod p Galois representations; in the engine E and p are bare naturals (P115a_ArithmeticPinpoints.v:141-145).",
-      "Prove or refute `serre_uniformity_pinpoint` for a concrete is_non_cm and rho_surj; no theorem concludes it (P115a_ArithmeticPinpoints.v:141-145).",
-      "Check the constant 37 in classical_statement against a literature source."
+      "(a) Construct the $p$-torsion points $E[p]$ of `WeierstrassCurveQ` and the Galois representation $\\bar\\rho_{E,p} : G_{\\mathbb{Q}} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$ in Coq.",
+      "(b) Discharge the $p > 37$ surjectivity premise of `serre_37_ceiling_closes_pinpoint` (P203_ExplicitCardClosures) for non-CM curves over $\\mathbb{Q}$."
     ]
-  }
+  },
+  "literature": "Serre (1972, Invent. Math. 15:259-331, Open Image Theorem; 1981) asked for a uniform prime ceiling $P_0$ (conjecturally $37$) above which $\\bar\\rho_{E,p}$ is surjective for all non-CM $E/\\mathbb{Q}$; Mazur (1978) proved the Borel bound $p \\le 37$.",
+  "main_node": "N11"
 }

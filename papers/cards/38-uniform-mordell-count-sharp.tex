@@ -14,22 +14,23 @@
 \begin{document}
 \sloppy
 {\Large\bfseries Sharp uniform Mordell count: exponential bound in the rank}\\[2pt]
-{\small Card \#38 \textperiodcentered{} Mordell \& Faltings \textperiodcentered{} Stated only}
+{\small Card \#38 \textperiodcentered{} Mordell \& Faltings \textperiodcentered{} Conditional in Coq}
 
 \section*{Classical statement}
 Let $g \ge 2$. The sharp uniform form of the Mordell count asks for a constant $c(g) \ge 1$ such that every smooth projective curve $C$ of genus $g$ over a number field $K$ with at least one $K$-point satisfies $\#C(K) \le c(g)^{\,1 + \mathrm{rk}\,C}$, where $\mathrm{rk}\,C$ is the Mordell-Weil rank. The bound is exponential in the rank. This is the field-free form: $c(g)$ depends on $g$ alone. The proved uniform bounds (Dimitrov-Gao-Habegger 2021; Kühne 2021) have the shape $c(g,[K:\mathbb{Q}])^{1+\mathrm{rk}\,J(K)}$, whose constant also depends on $[K:\mathbb{Q}]$, so this sharp form is not among the proved results.
+\paragraph{Literature.} Dimitrov-Gao-Habegger (2021) and Kuhne (2021) proved uniform bounds depending on $g$ and $[K:\mathbb{Q}]$; the field-free sharp bound $c(g)^{1+\mathrm{rk}\,J(K)}$ independent of $[K:\mathbb{Q}]$ remains open.
 \section*{What the Coq engine proves}
-The engine defines \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint} over abstract functions \texttt{genus}, \texttt{rk} and \texttt{pt\_\allowbreak{}count}. \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint\_\allowbreak{}iff} turns it into the exponential inequality. \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}uniform} shows that the sharp predicate implies the uniform count predicate. No theorem in the engine concludes the sharp predicate itself.
+\texttt{P115c\_\allowbreak{}VariantPinpoints} equates \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint} with the exponential bound $\mathrm{pt\_count}(C) \le c_{\mathrm{base}}^{1+\mathrm{rk}(C)}$ and derives the non-sharp uniform count (\texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}sharp\_\allowbreak{}implies\_\allowbreak{}uniform}). \texttt{P203\_\allowbreak{}ExplicitCardClosures} proves \texttt{cone\_\allowbreak{}packing\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}mordell\_\allowbreak{}sharp}, closing \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint} from small/large cone-packing bounds $c_1^{1+r} + c_2^{1+r}$ with $c_{\mathrm{base}} = 2\max(c_1, c_2)$.
 
-Stated-only: the sharp pinpoint is defined at P115c\_\allowbreak{}VariantPinpoints.v:230-232. It appears only as a hypothesis (P115c:274, P120e:381). No theorem concludes it for any curve or model.
+Conditional: \texttt{cone\_\allowbreak{}packing\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}mordell\_\allowbreak{}sharp} (P203\_\allowbreak{}ExplicitCardClosures) closes \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint} from exponential small-point and large-point bounds (Vojta/Dimitrov-Gao-Habegger cone packing), while those exponential height-splitting inputs remain premises.
+\paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.cone\_\allowbreak{}packing\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}mordell\_\allowbreak{}sharp} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:660; stdlib axioms only).
 \paragraph{Difference from the classical statement.} The predicate is about abstract functions on the curve index, with no field, curve or point set. Its exponent $1 + \mathrm{rk}\,C$ is a natural-number rank, given as a function. Nothing in the engine links \texttt{pt\_\allowbreak{}count} to rational points.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
-\item Replace the abstract \texttt{genus}, \texttt{rk} and \texttt{pt\_\allowbreak{}count} of \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint} (P115c\_\allowbreak{}VariantPinpoints.v:230-232) by smooth curves over number fields, with rank and rational point count.
-\item Prove the sharp bound $\#C(K)\le c(g)^{1+\mathrm{rk}\,C}$ for a family of curves of genus g. The hypothesis enters only at P115c\_\allowbreak{}VariantPinpoints.v:274 and P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v:381.
-\item Check the attribution of the $c(g,[K:\mathbb{Q}])^{1+\mathrm{rk}\,J(K)}$ bound to Dimitrov-Gao-Habegger 2021 and Kühne 2021, and the claim that the field-free form is not proved, against a literature source.
+\item (a) Replace the abstract functions \texttt{genus}, \texttt{rk}, and \texttt{pt\_\allowbreak{}count} by smooth projective curves over number fields and Mordell-Weil ranks.
+\item (b) Discharge the field-free small-point and large-point exponential cone-packing bounds in \texttt{cone\_\allowbreak{}packing\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}mordell\_\allowbreak{}sharp} (P203\_\allowbreak{}ExplicitCardClosures).
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P115c\_\allowbreak{}VariantPinpoints.v}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}, \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}
+\paragraph{Coq modules.} \texttt{P115c\_\allowbreak{}VariantPinpoints.v}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}, \texttt{P120e\_\allowbreak{}UniversalWitness\_\allowbreak{}ChainedClosures.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Half-space polyhedron membership.} \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.in\_\allowbreak{}polyhedron} (\texttt{engine/P03e\_\allowbreak{}HalfSpacePolyhedron.v}:64; stdlib axioms only). Uses: none.
@@ -134,6 +135,21 @@ Theorem usb_mordell_uniform_and_zp_chains :
       (forall B : R, exists xs : list Pt, forall P : Pt, h_pt P <= B -> In P xs) ->
       zilber_pink_pinpoint in_atypical is_proper_special)).
 \end{lstlisting}
+\textbf{N12 Cone packing closes sharp uniform Mordell pinpoint.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.cone\_\allowbreak{}packing\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}mordell\_\allowbreak{}sharp} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:660; stdlib axioms only). Uses: N6, N7, N8.
+
+Given $\mathrm{pt\_count}(C) \le \mathrm{small}(C) + \mathrm{large}(C)$ and bounds $c_1^{1+r}, c_2^{1+r}$, concludes \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint} with $c_{\mathrm{base}} = 2\max(c_1,c_2)$.
+\begin{lstlisting}
+Theorem cone_packing_implies_uniform_mordell_sharp :
+  forall (genus rk pt_count small_pts large_pts : nat -> nat),
+  (forall C, (2 <= genus C)%nat -> (pt_count C <= small_pts C + large_pts C)%nat) ->
+  (forall g : nat, (2 <= g)%nat ->
+     exists c1 c2 : R, 1 <= c1 /\ 1 <= c2 /\
+       forall C : nat, genus C = g ->
+         INR (small_pts C) <= Rpower c1 (1 + INR (rk C)) /\
+         INR (large_pts C) <= Rpower c2 (1 + INR (rk C))) ->
+  uniform_mordell_count_sharp_pinpoint genus rk pt_count /\
+  uniform_mordell_count_pinpoint genus rk pt_count.
+\end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Polyhedron and feasibility}
 \paragraph{1.1 Feasibility of the sharp polyhedron.} {\small (Coq: \texttt{P115c\_\allowbreak{}VariantPinpoints.uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}polyhedron}, \texttt{P115c\_\allowbreak{}VariantPinpoints.slope\_\allowbreak{}polyhedron\_\allowbreak{}2\_\allowbreak{}feasible\_\allowbreak{}iff}, \texttt{P115c\_\allowbreak{}VariantPinpoints.ln\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}ge\_\allowbreak{}1})}
@@ -201,5 +217,13 @@ Assume the sharp uniform count pinpoint and the genus identity $\mathrm{genus}(C
 \emph{Hint.} Use exercise 1.7 to get the uniform count pinpoint, then apply the plane-curve implication.
 
 \emph{Solution.} Exercise 1.7 gives \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}pinpoint genus rk pt\_\allowbreak{}count}. The second conjunct of \texttt{usb\_\allowbreak{}mordell\_\allowbreak{}uniform\_\allowbreak{}and\_\allowbreak{}zp\_\allowbreak{}chains} applies \texttt{uniform\_\allowbreak{}mordell\_\allowbreak{}implies\_\allowbreak{}plane\_\allowbreak{}curves} to this and to the genus identity, which gives \texttt{mordell\_\allowbreak{}plane\_\allowbreak{}curves\_\allowbreak{}pinpoint deg rk pt\_\allowbreak{}count}. The sharp hypothesis appears only as an argument of the theorem, so the conclusion is conditional on it.
+
+\paragraph{3.1 Combining small-point and large-point cone bounds.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.cone\_\allowbreak{}packing\_\allowbreak{}implies\_\allowbreak{}uniform\_\allowbreak{}mordell\_\allowbreak{}sharp}, \texttt{P115c\_\allowbreak{}VariantPinpoints.uniform\_\allowbreak{}mordell\_\allowbreak{}count\_\allowbreak{}sharp\_\allowbreak{}pinpoint\_\allowbreak{}iff})}
+
+Verify that if $\mathrm{small}(C) \le c_1^{1+r}$ and $\mathrm{large}(C) \le c_2^{1+r}$ with $c_1,c_2 \ge 1$, then setting $c_{\mathrm{base}} = 2\max(c_1,c_2)$ gives $\mathrm{small}(C) + \mathrm{large}(C) \le c_{\mathrm{base}}^{1+r}$.
+
+\emph{Hint.} Use $c_{\mathrm{base}} \ge 2 \ge 1$ and $(2M)^{1+r} = 2^{1+r} M^{1+r} \ge 2 M^{1+r}$ since $1+r \ge 1$.
+
+\emph{Solution.} Let $M = \max(c_1,c_2) \ge 1$. Then $\mathrm{small} + \mathrm{large} \le 2 M^{1+r} \le 2^{1+r} M^{1+r} = (2M)^{1+r} = c_{\mathrm{base}}^{1+r}$.
 
 \end{document}

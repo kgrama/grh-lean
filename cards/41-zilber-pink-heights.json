@@ -317,8 +317,9 @@
     ],
     "items": [
       "Replace the constant predicate `fun _ _ => True` in part 5 of `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:538-540) by the atypical locus of a mixed Shimura variety, and the shtuka loss `h_loss 0` by a height of that variety (gap).",
-      "Prove a heights pinpoint with an exceptional set. `zilber_pink_heights_pinpoint` (P115b_HigherAGPinpoints.v:250-255) has no proper locus, though its docstring (lines 248-249) describes one, and no theorem in the engine has such a set.",
-      "Check the height form in classical_statement (points outside finitely many special subvarieties, height bounded by a constant depending on X) against a literature source."
+      "Prove a heights pinpoint with an exceptional set. `zilber_pink_heights_pinpoint` (P115b_HigherAGPinpoints.v:250-255) has no proper locus, though its docstring (lines 248-249) describes one, and no theorem in the engine has such a set."
     ]
-  }
+  },
+  "literature": "Bombieri-Masser-Zannier (1999, IMRN), Habegger (2009), Zilber (2002), and Pink (2005): height boundedness on atypical intersections outside finitely many special subvarieties.",
+  "main_node": "N16"
 }

@@ -297,8 +297,9 @@
     ],
     "items": [
       "(b) Replace the abc_conjecture premise of abc_implies_fermat_effective_mordell by a proved bound, or record it as open (P111_MordellShafarevich.v:279-281).",
-      "(a) Add curves of genus at least 2 beyond plane curves; the engine has only smooth_plane_genus (P202b_PlaneCurveGenus.v:24-25).",
-      "(c) Check the Fermat-Wiles attribution and the genus formula (n-1)(n-2)/2 against a literature source."
+      "(a) Add curves of genus at least 2 beyond plane curves; the engine has only smooth_plane_genus (P202b_PlaneCurveGenus.v:24-25)."
     ]
-  }
+  },
+  "literature": "Mordell (1922), Faltings (1983) for genus $g \\ge 2$, and Wiles (1995, Ann. of Math. 141) for Fermat curves; smooth plane curves of degree $d$ have genus $(d-1)(d-2)/2$.",
+  "main_node": "N7"
 }

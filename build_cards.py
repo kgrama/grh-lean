@@ -26,6 +26,17 @@ def load_cards():
     return sorted(cards, key=lambda c: c.get("index", 0))
 
 
+def load_special_cards():
+    """Load all special standalone monograph card JSON files."""
+    cards = []
+    for p in sorted(CARDS.glob("special-*.json")):
+        try:
+            cards.append(json.loads(p.read_text(encoding="utf-8")))
+        except json.JSONDecodeError as e:
+            print(f"ERROR {p.name}: invalid JSON: {e}")
+    return sorted(cards, key=lambda c: (c.get("index", 0), c.get("slug", "")))
+
+
 def check_card(c, facts):
     """Return a list of problems for one card."""
     errs = []
@@ -54,8 +65,25 @@ def check_card(c, facts):
             errs += [f"exercise {e['id']} {k}: {p}" for p in lint(e[k])]
     for k in PROSE:
         errs += [f"{k}: {p}" for p in lint(c[k])]
+    if c.get("main_node") and c["main_node"] not in ids:
+        errs.append(f"main_node {c['main_node']} unknown")
+    if c.get("literature"):
+        errs += [f"literature: {p}" for p in lint(c["literature"])]
+    for i, para in enumerate(c.get("detailed_overview", [])):
+        errs += [f"detailed_overview[{i}]: {p}" for p in lint(para)]
+    for sec in c.get("monograph_sections", []):
+        errs += [f"monograph_section {sec.get('sec', '')}: {p}" for p in lint(sec.get("summary", ""))]
     errs += check_expansion(c.get("expansion"))
     return errs
+
+
+def _main_node(c):
+    """Return the deciding node for a card (`main_node`, falling back to last node)."""
+    mid = c.get("main_node")
+    for n in c["nodes"]:
+        if n["id"] == mid:
+            return n
+    return c["nodes"][-1]
 
 
 def check_expansion(ex):
@@ -105,17 +133,44 @@ def build_pdfs(slugs):
     return fails
 
 
+def _card_summary(c, facts):
+    mn = _main_node(c)
+    mf = facts[mn["coq"]]
+    entry = {
+        "index": c["index"], "id": c["id"], "slug": c["slug"], "title": c["title"],
+        "cluster": c["cluster"], "status": c["status"], "status_note": c["status_note"],
+        "coq_summary": c["coq_summary"], "gap": c["gap"], "literature": c.get("literature"),
+        "classical_paper": c.get("classical_paper"),
+        "main_decl": {"id": mn["id"], "coq": mn["coq"], "file": mf["file"], "line": mf["line"],
+                      "ax": mf["ax"], "src": mf["src"]},
+        "modules": c["modules"], "expansion": c.get("expansion"),
+        "n_nodes": len(c["nodes"]), "n_ex": len(c["exercises"]),
+        "decls": [{"id": n["id"], "coq": n["coq"], "file": facts[n["coq"]]["file"],
+                   "line": facts[n["coq"]]["line"], "ax": facts[n["coq"]]["ax"]} for n in c["nodes"]],
+    }
+    if c.get("special"):
+        entry["special"] = True
+        entry["badge"] = c.get("badge", "Standalone Monograph")
+        entry["monograph_pdf"] = c.get("monograph_pdf")
+        entry["detailed_overview"] = c.get("detailed_overview", [])
+        entry["monograph_sections"] = c.get("monograph_sections", [])
+    return entry
+
+
 def main():
-    """Validate, render and compile all cards; write cards/index.json for the map."""
+    """Validate, render and compile all cards; write cards/index.json and cards/special.json."""
     cards = load_cards()
+    special = load_special_cards()
     only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")]
     if only:
         keep = set(only[0].split(","))
         cards = [c for c in cards if c.get("slug") in keep or f"{c.get('index', 0):02d}" in keep]
-    facts = mech_facts(cards)
+        special = [c for c in special if c.get("slug") in keep]
+    all_cards = cards + special
+    facts = mech_facts(all_cards)
     OUT.mkdir(parents=True, exist_ok=True)
     bad = 0
-    for c in cards:
+    for c in all_cards:
         errs = check_card(c, facts)
         for e in errs:
             print(f"ERROR {c.get('slug')}: {e}")
@@ -123,25 +178,23 @@ def main():
     if bad and "--force" not in sys.argv:
         print(f"{bad} card(s) with errors; nothing rendered (use --force to render anyway)")
         return 1
-    for c in cards:
+    for c in all_cards:
         nodes_by_ref = {n["coq"]: n for n in c["nodes"]}
-        (OUT / f"{c['slug']}-workbook.html").write_text(render_html.workbook(c, nodes_by_ref), encoding="utf-8")
+        (OUT / f"{c['slug']}-workbook.html").write_text(render_html.workbook(c, nodes_by_ref, facts), encoding="utf-8")
         (OUT / f"{c['slug']}-flowchart.html").write_text(render_html.flowchart(c, facts), encoding="utf-8")
-        (OUT / f"{c['slug']}.tex").write_text(render_tex.document(c, facts), encoding="utf-8")
-    fails = build_pdfs([c["slug"] for c in cards]) if "--no-pdf" not in sys.argv else []
+        if not c.get("special"):
+            (OUT / f"{c['slug']}.tex").write_text(render_tex.document(c, facts), encoding="utf-8")
+    fails = build_pdfs([c["slug"] for c in cards]) if cards and "--no-pdf" not in sys.argv else []
     for s in fails:
         print(f"ERROR {s}: pdflatex failed, see papers/cards/{s}.log")
-    summary = [{"index": c["index"], "id": c["id"], "slug": c["slug"], "title": c["title"],
-                "cluster": c["cluster"], "status": c["status"], "status_note": c["status_note"],
-                "coq_summary": c["coq_summary"], "modules": c["modules"], "expansion": c.get("expansion"),
-                "n_nodes": len(c["nodes"]), "n_ex": len(c["exercises"]),
-                "decls": [{"coq": n["coq"], "file": facts[n["coq"]]["file"], "line": facts[n["coq"]]["line"],
-                           "ax": facts[n["coq"]]["ax"]} for n in c["nodes"]]} for c in cards]
+    summary = [_card_summary(c, facts) for c in cards]
+    special_summary = [_card_summary(c, facts) for c in special]
     if only:
-        print(f"rendered {len(cards)} cards (--only: index.json not updated)")
+        print(f"rendered {len(cards)} cards + {len(special)} special (--only: index.json not updated)")
         return 1 if fails else 0
     (CARDS / "index.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    print(f"rendered {len(cards)} cards, {len(fails)} PDF failure(s)")
+    (CARDS / "special.json").write_text(json.dumps(special_summary, indent=1), encoding="utf-8")
+    print(f"rendered {len(cards)} cards + {len(special)} special, {len(fails)} PDF failure(s)")
     return 1 if fails else 0
 
 

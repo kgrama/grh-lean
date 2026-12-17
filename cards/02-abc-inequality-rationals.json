@@ -11,10 +11,12 @@
   "gap": "`abc_conjecture` (P109_ABC.v:503-507) matches the Masser-Oesterlé statement except for one point. It uses a non-strict $\\le$ where the usual form has $<$; the two are equivalent because $K$ can be replaced by $2K$. The witness condition $c \\le K\\,\\mathrm{rad}^{1+\\varepsilon}$ is the ABC inequality itself, so the witness closure restates it.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
-      "(b) Discharge the DomainAffineWitness family hypothesis of usb_witness_closes_abc_rationals_and_cascades (P120a_UniversalWitness_AbcAndArtin.v:83-85).",
-      "(c) Check the Masser-Oesterle statement and the non-strict form of abc_conjecture (P109_ABC.v:503-507) against a literature source (AUDIT 02 Unverified)."
+      "(b) Discharge the DomainAffineWitness family hypothesis of usb_witness_closes_abc_rationals_and_cascades (P120a_UniversalWitness_AbcAndArtin.v:83-85)."
     ]
   },
   "modules": [
@@ -307,5 +309,7 @@
       "hint": "Unfold the definition.",
       "solution": "The definition of abc_quality is pp_rho lnB c divided by pp_rho lnB (rad (a*b*c)). Writing $\\mathrm{rad}(abc)$ for rad (a*b*c) gives exactly the stated expression, so the equality holds by unfolding."
     }
-  ]
+  ],
+  "literature": "Masser (1985) and Oesterle (1988): for every $\\varepsilon>0$ there is $K_\\varepsilon>0$ with $c \\le K_\\varepsilon\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ (equivalent up to constant rescaling to the strict $< $ form).",
+  "main_node": "N9"
 }

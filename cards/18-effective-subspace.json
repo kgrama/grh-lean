@@ -222,11 +222,16 @@
   ],
   "expansion": {
     "scope": true,
-    "areas": ["Diophantine approximation", "Coq formalization"],
+    "areas": [
+      "Diophantine approximation",
+      "Coq formalization"
+    ],
     "items": [
       "Instantiate `prod_L` and `norm_v` with linear forms with algebraic coefficients on $\\mathbb{Z}^n$; `subspace_pinpoint` takes them as arguments (P115c_VariantPinpoints.v:134-138).",
       "Discharge the DomainAffineWitness premise of `usb_witness_closes_subspace` (P120c_UniversalWitness_BombieriLangToMordell.v:287-296).",
       "Prove an effective bound on the exceptional subspaces $M(\\varepsilon)$ and constants $C_0(\\varepsilon)$; the engine gives them only as existentials (P120c_UniversalWitness_BombieriLangToMordell.v:290-293)."
     ]
-  }
+  },
+  "literature": "Schmidt (1972, Ann. of Math. 96:526-551) proved the Subspace Theorem and Schlickewei (1977) gave the $p$-adic form; effective bounds on exceptional subspaces and constants remain open.",
+  "main_node": "N7"
 }

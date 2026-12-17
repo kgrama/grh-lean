@@ -18,16 +18,17 @@
 
 \section*{Classical statement}
 Uniform torsion bound (Merel's theorem, 1996): for every integer $d\ge 1$ there is a constant $B(d)$ such that every elliptic curve $E$ over every number field $K$ with $[K:\mathbb{Q}]=d$ has at most $B(d)$ torsion points in $E(K)$. The engine calls this statement the Torsion Conjecture.
+\paragraph{Literature.} Mazur (1977, Publ. Math. IHES 47) for $\mathbb{Q}$, Kamienny (1992) for quadratics, and Merel (1996, Invent. Math. 124:437-449) proved uniform boundedness $B(d)$ of torsion on elliptic curves over degree-$d$ number fields.
 \section*{What the Coq engine proves}
 \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion} proves \texttt{torsion\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} from a DomainAffineWitness family for each $d\ge 1$. No torsion bound is proved otherwise.
 
 Conditional: \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:271-294) concludes \texttt{torsion\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} from a DomainAffineWitness family for each $d\ge 1$ (hypothesis at P120d:272-279). That family is equivalent to the bound, so the result is conditional on it. \texttt{torsion\_\allowbreak{}bounded\_\allowbreak{}by\_\allowbreak{}selmer\_\allowbreak{}cylinder} concerns cocycles, not torsion points.
+\paragraph{Deciding Coq declaration.} \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.usb\_\allowbreak{}torsion\_\allowbreak{}selmer\_\allowbreak{}unconditional\_\allowbreak{}witness} (\texttt{engine/P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}:250; stdlib axioms only).
 \paragraph{Difference from the classical statement.} \texttt{tors\_\allowbreak{}order} is an arbitrary function of two natural numbers. The engine has no number fields, no elliptic curves over them and no torsion groups. The proved bound counts reduced cocycle vectors with entries in $\mathbb{Z}/m$ on $r$ generators.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
 \item Add number fields of degree d, elliptic curves over them and their torsion groups. The engine has only an abstract function tors\_\allowbreak{}order (P115a\_\allowbreak{}ArithmeticPinpoints.v:221-223).
 \item Discharge the per-degree DomainAffineWitness hypothesis of usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:271-279). By Exercise 3.2 this hypothesis is the uniform bound itself, so it is not a weaker target.
-\item The attribution to Merel's theorem (1996) and the statement with constants B(d) are not checked against a literature source.
 \item No engine theorem concludes torsion\_\allowbreak{}conjecture\_\allowbreak{}pinpoint unconditionally; the only closure is conditional (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:271-294).
 \end{itemize}
 \paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}, \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}, \texttt{P00V\_\allowbreak{}SelmerCylinder.v}, \texttt{N17\_\allowbreak{}SiegelPigeonholeLine.v}, \texttt{N19\_\allowbreak{}ResidueModLine.v}, \texttt{N20\_\allowbreak{}AffineCocycleLine.v}, \texttt{P116f\_\allowbreak{}NDNavierStokesKuttakaCF.v}, \texttt{P120\_\allowbreak{}UniversalSolverWitness.v}

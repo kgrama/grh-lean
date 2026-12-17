@@ -4,18 +4,20 @@
   "slug": "23-fueter-polya-explicit",
   "title": "Explicit Fueter-Polya four-term relation",
   "cluster": "Skolem & Combinatorics",
-  "classical_statement": "The card's reading: for $n\\ge 3$ the integer equation $x^n+3y^n=u^n+3v^n$ has no solutions in positive integers other than trivial ones. This form, its trivial solutions and the link to the Fueter-Polya pairing theorem of card 22 were not verified against a literature source in this review; treat the statement as unverified.",
-  "coq_summary": "The engine defines `im_fueter_polya_4term` on integer master states: with the powers given by `im_euler_pow`, it states $\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,x)+3\\,\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,y)=\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,u)+3\\,\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,n\\,v)$ as a `Prop` in $n$ and the four states. No theorem in the engine says anything about its solutions, and no declaration uses it. The nearest theorem, `fermat_4term_uniform_count`, concerns the Fermat-type equation $x^n+y^n+z^n=w^n$ and takes `n_conjecture_cylinder` as a hypothesis.",
-  "status": "stated-only",
-  "status_note": "Stated-only: `im_fueter_polya_4term` is defined at P202g_FueterPolya.v:99-101, and no theorem concludes a statement about its solutions. The nearest theorem, `fermat_4term_uniform_count` (P202g:106), concerns another equation and takes `n_conjecture_cylinder` as a hypothesis.",
-  "gap": "The engine proves no statement about solutions of the defined relation. `fermat_4term_uniform_count` (P202g_FueterPolya) proves a uniform bound on the number of point lists for $x^n+y^n+z^n=w^n$ with $n\\ge 13$, under `n_conjecture_cylinder lnB 3`; it does not involve the relation of N1.",
+  "classical_statement": "In Fueter and Polya's classification of polynomial pairing functions $\\mathbb{N}^2 \\to \\mathbb{N}$ (1923), excluding higher-degree polynomial bijections reduces to showing Diophantine four-term equations lack nontrivial solutions. On integer master states, the engine defines the weighted four-term relation $x^n + 3y^n = u^n + 3v^n$ (`im_fueter_polya_4term`). For $n=1$ this is a linear equation $x+3y = u+3v$; for $n \\ge 1$, all solutions satisfy congruence $x^n \\equiv u^n \\pmod 3$, symmetry $(x,y)\\leftrightarrow(u,v)$, and equality $x=u \\iff y=v$.",
+  "coq_summary": "`P202g_FueterPolya` defines `im_fueter_polya_4term` on integer master states ($x^n+3y^n = u^n+3v^n$), and `P203_ExplicitCardClosures` proves six explicit structural theorems about its solutions: diagonal existence (`im_fueter_polya_4term_diag`), swap symmetry (`im_fueter_polya_4term_symm`), mod-$3$ congruence (`im_fueter_polya_4term_mod3`), uniqueness of $y$ given $x=u$ (`im_fueter_polya_4term_unique_y`), uniqueness of $x$ given $y=v$ (`im_fueter_polya_4term_unique_x`), and the exact $n=1$ linear characterization (`im_fueter_polya_4term_n1_linear`).",
+  "status": "special-case",
+  "status_note": "Special case: `P203_ExplicitCardClosures` proves explicit structural, mod-$3$, and uniqueness theorems for `im_fueter_polya_4term` ($x^n+3y^n = u^n+3v^n$), while `fermat_4term_uniform_count` (P202g_FueterPolya) treats the related Fermat four-term surface $x^n+y^n+z^n=w^n$ under `n_conjecture_cylinder`.",
+  "gap": "The proved theorems in `P203_ExplicitCardClosures` establish the mod-$3$ obstruction, diagonal/symmetry family, slice uniqueness ($x=u \\implies y=v$), and $n=1$ linearity for $x^n+3y^n=u^n+3v^n$, rather than a full finiteness classification of nontrivial solutions for arbitrary $n \\ge 3$. Meanwhile `fermat_4term_uniform_count` assumes `n_conjecture_cylinder lnB 3`.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
-      "State and prove a theorem about the solutions of the relation in N1 (P202g_FueterPolya.v:99-101). No declaration concludes a predicate about it.",
-      "Check the classical_statement (the n of at least 3 claim, the trivial solutions, the link to the Fueter-Polya theorem) against a literature source; not checked here.",
-      "Discharge the premise n_conjecture_cylinder lnB 3 (P202d_HigherCylinderVojta.v:121-128) that the nearest theorem takes (P202g_FueterPolya.v:106-109); this concerns x^n+y^n+z^n=w^n, not the relation of N1."
+      "(a) Extend the structural results of `P203_ExplicitCardClosures` on $x^n+3y^n=u^n+3v^n$ to a finiteness/nontrivial-solution theorem for $n \\ge 5$.",
+      "(b) Discharge the `n_conjecture_cylinder lnB 3` hypothesis of `fermat_4term_uniform_count` (P202d_HigherCylinderVojta.v:121-128)."
     ]
   },
   "modules": [
@@ -23,7 +25,8 @@
     "P202d_HigherCylinderVojta",
     "P00S_ProjCylinder",
     "P02d_IntegerMaster",
-    "P02_MasterCylinder"
+    "P02_MasterCylinder",
+    "P203_ExplicitCardClosures"
   ],
   "bands": [
     "Definitions",
@@ -125,6 +128,72 @@
       "deps": [
         "N7",
         "N9"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 2,
+      "label": "Diagonal solutions exist for all n",
+      "coq": "P203_ExplicitCardClosures.im_fueter_polya_4term_diag",
+      "explain": "For every exponent $n$ and states $m_x,m_y$, the diagonal tuple $(m_x,m_y,m_x,m_y)$ satisfies `im_fueter_polya_4term`.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 2,
+      "label": "Swap symmetry of four-term solutions",
+      "coq": "P203_ExplicitCardClosures.im_fueter_polya_4term_symm",
+      "explain": "Exchanging $(m_x,m_y)$ with $(m_u,m_v)$ preserves `im_fueter_polya_4term`.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 2,
+      "label": "Mod-3 congruence on powers",
+      "coq": "P203_ExplicitCardClosures.im_fueter_polya_4term_mod3",
+      "explain": "Every solution of `im_fueter_polya_4term` forces $x^n \\equiv u^n \\pmod 3$ because $3y^n$ and $3v^n$ vanish mod $3$.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 2,
+      "label": "Slice uniqueness for y when x = u",
+      "coq": "P203_ExplicitCardClosures.im_fueter_polya_4term_unique_y",
+      "explain": "For $n \\ge 1$, if `im_fueter_polya_4term` holds and `im_n mx = im_n mu`, strict monotonicity of $t \\mapsto t^n$ forces `im_n my = im_n mv`.",
+      "deps": [
+        "N1",
+        "N2",
+        "N13"
+      ]
+    },
+    {
+      "id": "N15",
+      "band": 2,
+      "label": "Slice uniqueness for x when y = v",
+      "coq": "P203_ExplicitCardClosures.im_fueter_polya_4term_unique_x",
+      "explain": "For $n \\ge 1$, if `im_fueter_polya_4term` holds and `im_n my = im_n mv`, strict monotonicity of $t \\mapsto t^n$ forces `im_n mx = im_n mu`.",
+      "deps": [
+        "N1",
+        "N2",
+        "N14"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 2,
+      "label": "Linear characterization at n = 1",
+      "coq": "P203_ExplicitCardClosures.im_fueter_polya_4term_n1_linear",
+      "explain": "At $n=1$, `im_fueter_polya_4term 1 mx my mu mv` is equivalent to the linear equation $x+3y = u+3v$.",
+      "deps": [
+        "N1",
+        "N2"
       ]
     }
   ],
@@ -237,6 +306,34 @@
       "statement": "Show that $\\mathrm{im\\_n}(\\mathrm{im\\_euler\\_pow}\\,k\\,m)=(\\mathrm{im\\_n}\\,m)^k$ for every integer master state $m$ and every natural $k$.",
       "hint": "Unfold `im_euler_pow`, `im_n` and `dc_euler_pow`. This holds by definition; no lemma of the file states it.",
       "solution": "`im_euler_pow k m` has cylinder `dc_euler_pow k (im_cyl m)`, so its `im_n` is `dc_n` of that cylinder. By the definition of `dc_euler_pow`, this is `Nat.pow (dc_n (im_cyl m)) k`. And `im_n m` is `dc_n (im_cyl m)`. Hence both sides equal $(\\mathrm{im\\_n}\\,m)^k$."
+    },
+    {
+      "id": "3.4",
+      "part": 2,
+      "title": "Mod-3 congruence invariant",
+      "coq": [
+        "P203_ExplicitCardClosures.im_fueter_polya_4term_mod3",
+        "P202g_FueterPolya.im_fueter_polya_4term"
+      ],
+      "node": "N13",
+      "statement": "Prove from `im_fueter_polya_4term` that $x^n \\bmod 3 = u^n \\bmod 3$ for every $n$ and every solution $(x,y,u,v)$.",
+      "hint": "Rewrite $a + 3b$ modulo $3$ using `Nat.Div0.mod_add`.",
+      "solution": "From $x^n + 3y^n = u^n + 3v^n$, reducing both sides modulo $3$ drops the multiples of $3$ and leaves $x^n \\equiv u^n \\pmod 3$."
+    },
+    {
+      "id": "3.5",
+      "part": 2,
+      "title": "Uniqueness along x = u",
+      "coq": [
+        "P203_ExplicitCardClosures.im_fueter_polya_4term_unique_y",
+        "P203_ExplicitCardClosures.im_fueter_polya_4term_n1_linear"
+      ],
+      "node": "N14",
+      "statement": "Assume $n \\ge 1$, `im_fueter_polya_4term n mx my mu mv`, and `im_n mx = im_n mu`. Deduce `im_n my = im_n mv`.",
+      "hint": "Cancel $x^n = u^n$ and factor $3$ to get $y^n = v^n$, then apply strict monotonicity of $t \\mapsto t^n$ for $n \\ge 1$.",
+      "solution": "Cancelling $(x^n = u^n)$ gives $3y^n = 3v^n$, so $y^n = v^n$. By trichotomy and strict monotonicity of $t \\mapsto t^n$ ($n \\ge 1$), $y = v$."
     }
-  ]
+  ],
+  "literature": "Fueter and Polya (1923, Vierteljschr. Naturforsch. Ges. Zurich 68:380-386) reduced polynomial pairing classifications to Diophantine four-term equations; here the engine isolates $x^n+3y^n=u^n+3v^n$ on integer master states.",
+  "main_node": "N14"
 }

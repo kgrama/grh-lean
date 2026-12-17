@@ -11,11 +11,13 @@
   "gap": "The data $H_K$, $R_K$, $D_K$, the predicate is_triple and the degree function are arbitrary functions and predicates on natural numbers. The Coq contains no number fields, heights or discriminants. The witness condition $H \\le C_0 (RD)^{1+\\varepsilon}$ is the pinpoint inequality itself, so the closure restates it. The degree-one collapse instantiates is_triple as the constant True and $D$ as the constant 1.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
       "(a) Add number fields with degree d, absolute discriminant D_K and the norm of the radical, so that usb_witness_closes_abc_relative_and_fields (P120a_UniversalWitness_AbcAndArtin.v:217-223) is no longer over abstract deg, is_triple and D_K.",
-      "(b) Discharge the per-degree DomainAffineWitness family hypothesis of usb_witness_closes_abc_relative_and_fields (P120a_UniversalWitness_AbcAndArtin.v:220-223).",
-      "(c) Check the relative ABC statement, the dependence of C(d, eps) on d, and the attribution against a literature source (AUDIT 03 Unverified)."
+      "(b) Discharge the per-degree DomainAffineWitness family hypothesis of usb_witness_closes_abc_relative_and_fields (P120a_UniversalWitness_AbcAndArtin.v:220-223)."
     ]
   },
   "modules": [
@@ -300,5 +302,7 @@
       "hint": "Substitute $D = 1$ into exercise 3.1 and use $\\ln 1 = 0$.",
       "solution": "Exercise 3.1 with $D = 1$ gives the criterion $\\ln H \\le (1+\\varepsilon)(\\ln R + \\ln 1) + \\ln C_0$. Since $\\ln 1 = 0$, this is $\\ln H \\le (1+\\varepsilon)\\ln R + \\ln C_0$."
     }
-  ]
+  ],
+  "literature": "Vojta (1987, Lecture Notes in Math. 1239; 1998) relative/uniform $abc$ conjecture over number fields of degree $d$, scaling the radical term by $|D_K|^{1+\\varepsilon}$.",
+  "main_node": "N11"
 }

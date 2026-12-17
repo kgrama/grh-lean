@@ -11,11 +11,13 @@
   "gap": "The Coq quantities are real-valued functions of `nat` with an arbitrary predicate `is_gt`; surfaces, minimality and Chern numbers are not defined. The hypothesis-free theorem is for the real formulas $c_1^2(d)=d(d-4)^2$ and $c_2(d)=d(d^2-4d+6)$ with `is_gt` $:= (5\\le d)$, and the classical inequality for all minimal surfaces of general type is not proved in the engine. Instantiation: $c_1^2=d(d-4)^2$, $c_2=d(d^2-4d+6)$ and $d\\ge 5$.",
   "expansion": {
     "scope": true,
-    "areas": ["arithmetic geometry", "Coq formalization"],
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
     "items": [
       "(a) Add minimal complex surfaces of general type with K_S^2 and c_2 as Chern numbers; bmy_chern_polyhedron (P115b_HigherAGPinpoints.v:31) takes real c1_sq and c2 as parameters.",
-      "(b) Discharge the DomainAffineWitness hypothesis of usb_witness_closes_bmy (P120a_UniversalWitness_AbcAndArtin.v:299-302).",
-      "(c) Check the Miyaoka 1977 and Yau 1977 attributions and the form $c_1^2 \\le 3c_2$ against a literature source (AUDIT 05 Unverified)."
+      "(b) Discharge the DomainAffineWitness hypothesis of usb_witness_closes_bmy (P120a_UniversalWitness_AbcAndArtin.v:299-302)."
     ]
   },
   "modules": [
@@ -299,5 +301,7 @@
       "hint": "Use $d^2-4d+6=(d-2)^2+2$ for positivity and exercise 2.2 for the last condition.",
       "solution": "(i) $c_1=d(d-4)^2\\ge 0$ because $d\\ge 0$ and squares are nonnegative. (ii) $c_2=d((d-2)^2+2)>0$ because $d>0$. So $Q=$ `pos_guard` $(3c_2)=3c_2>0$ by `pos_guard_eq`. (iii) $c_1\\le 3c_2$ by exercise 2.2. These are the three hypotheses of `daw_of_le`, which then gives `DomainAffineWitness`."
     }
-  ]
+  ],
+  "literature": "Bogomolov (1978), Miyaoka (1977, Invent. Math. 42:225-237), and Yau (1977, PNAS 74; 1978, Comm. Pure Appl. Math. 31) proved $c_1^2 \\le 3c_2$ for minimal compact complex surfaces of general type.",
+  "main_node": "N7"
 }

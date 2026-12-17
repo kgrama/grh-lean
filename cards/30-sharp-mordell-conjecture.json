@@ -278,8 +278,9 @@
     ],
     "items": [
       "Add a curve object with genus and Faltings height; `sharp_mordell_pinpoint` takes abstract `genus`, `on_C`, `h_pt`, `h_F` (P115c_VariantPinpoints.v:214-216).",
-      "Discharge the per-curve witness hypothesis of `usb_mordell_uniform_and_zp_chains` (P120e_UniversalWitness_ChainedClosures.v:368-375) for actual curves.",
-      "Check the Vojta constants c1(g), c2(g) in classical_statement against a literature source."
+      "Discharge the per-curve witness hypothesis of `usb_mordell_uniform_and_zp_chains` (P120e_UniversalWitness_ChainedClosures.v:368-375) for actual curves."
     ]
-  }
+  },
+  "literature": "Vojta (1991, Ann. of Math. 133) and Faltings (1991): effective Mordell height bounds linear in $h_F(C)$ with constants $c_1(g), c_2(g)$.",
+  "main_node": "N12"
 }

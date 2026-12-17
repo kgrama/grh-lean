@@ -325,8 +325,9 @@
     "items": [
       "Replace the abstract `on_X`, `in_Z`, `h_can` and `N_ram` of `vojta_pinpoint` (P115c_VariantPinpoints.v:295-296) by a variety, an ample divisor $A$ and the ramification divisor, and add the $\\varepsilon h_A$ term (gap).",
       "Discharge the DomainAffineWitness family for `vojta_usb` (P120d_UniversalWitness_AlpogeRemaining.v:310-313) for a family of varieties.",
-      "Discharge the Vojta pinpoint hypothesis of `vojta_implies_bombieri_lang` (P202n_FrontierCrossClosures.v:127-129) for each general-type $X$.",
-      "Check the Vojta form with the $\\varepsilon h_A$ term and the attribution in classical_statement against a literature source."
+      "Discharge the Vojta pinpoint hypothesis of `vojta_implies_bombieri_lang` (P202n_FrontierCrossClosures.v:127-129) for each general-type $X$."
     ]
-  }
+  },
+  "literature": "Vojta (1987, Lecture Notes in Math. 1239; 1998) formulated the Main Conjecture comparing canonical and ramification heights up to $\\varepsilon h_A$ outside a proper closed subset $Z$.",
+  "main_node": "N12"
 }

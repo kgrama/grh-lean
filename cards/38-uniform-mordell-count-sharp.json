@@ -5,15 +5,16 @@
   "title": "Sharp uniform Mordell count: exponential bound in the rank",
   "cluster": "Mordell & Faltings",
   "classical_statement": "Let $g \\ge 2$. The sharp uniform form of the Mordell count asks for a constant $c(g) \\ge 1$ such that every smooth projective curve $C$ of genus $g$ over a number field $K$ with at least one $K$-point satisfies $\\#C(K) \\le c(g)^{\\,1 + \\mathrm{rk}\\,C}$, where $\\mathrm{rk}\\,C$ is the Mordell-Weil rank. The bound is exponential in the rank. This is the field-free form: $c(g)$ depends on $g$ alone. The proved uniform bounds (Dimitrov-Gao-Habegger 2021; Kühne 2021) have the shape $c(g,[K:\\mathbb{Q}])^{1+\\mathrm{rk}\\,J(K)}$, whose constant also depends on $[K:\\mathbb{Q}]$, so this sharp form is not among the proved results.",
-  "coq_summary": "The engine defines `uniform_mordell_count_sharp_pinpoint` over abstract functions `genus`, `rk` and `pt_count`. `uniform_mordell_count_sharp_pinpoint_iff` turns it into the exponential inequality. `uniform_mordell_sharp_implies_uniform` shows that the sharp predicate implies the uniform count predicate. No theorem in the engine concludes the sharp predicate itself.",
-  "status": "stated-only",
-  "status_note": "Stated-only: the sharp pinpoint is defined at P115c_VariantPinpoints.v:230-232. It appears only as a hypothesis (P115c:274, P120e:381). No theorem concludes it for any curve or model.",
+  "coq_summary": "`P115c_VariantPinpoints` equates `uniform_mordell_count_sharp_pinpoint` with the exponential bound $\\mathrm{pt\\_count}(C) \\le c_{\\mathrm{base}}^{1+\\mathrm{rk}(C)}$ and derives the non-sharp uniform count (`uniform_mordell_sharp_implies_uniform`). `P203_ExplicitCardClosures` proves `cone_packing_implies_uniform_mordell_sharp`, closing `uniform_mordell_count_sharp_pinpoint` from small/large cone-packing bounds $c_1^{1+r} + c_2^{1+r}$ with $c_{\\mathrm{base}} = 2\\max(c_1, c_2)$.",
+  "status": "conditional",
+  "status_note": "Conditional: `cone_packing_implies_uniform_mordell_sharp` (P203_ExplicitCardClosures) closes `uniform_mordell_count_sharp_pinpoint` from exponential small-point and large-point bounds (Vojta/Dimitrov-Gao-Habegger cone packing), while those exponential height-splitting inputs remain premises.",
   "gap": "The predicate is about abstract functions on the curve index, with no field, curve or point set. Its exponent $1 + \\mathrm{rk}\\,C$ is a natural-number rank, given as a function. Nothing in the engine links `pt_count` to rational points.",
   "modules": [
     "P115c_VariantPinpoints",
     "P115b_HigherAGPinpoints",
     "P03e_HalfSpacePolyhedron",
-    "P120e_UniversalWitness_ChainedClosures"
+    "P120e_UniversalWitness_ChainedClosures",
+    "P203_ExplicitCardClosures"
   ],
   "bands": [
     "Definitions",
@@ -129,6 +130,18 @@
         "N8",
         "N10"
       ]
+    },
+    {
+      "id": "N12",
+      "band": 2,
+      "label": "Cone packing closes sharp uniform Mordell pinpoint",
+      "coq": "P203_ExplicitCardClosures.cone_packing_implies_uniform_mordell_sharp",
+      "explain": "Given $\\mathrm{pt\\_count}(C) \\le \\mathrm{small}(C) + \\mathrm{large}(C)$ and bounds $c_1^{1+r}, c_2^{1+r}$, concludes `uniform_mordell_count_sharp_pinpoint` with $c_{\\mathrm{base}} = 2\\max(c_1,c_2)$.",
+      "deps": [
+        "N6",
+        "N7",
+        "N8"
+      ]
     }
   ],
   "parts": [
@@ -235,6 +248,19 @@
       "statement": "Assume the sharp uniform count pinpoint and the genus identity $\\mathrm{genus}(C) = \\mathrm{plane\\_curve\\_genus}(\\deg C)$ for $\\deg C \\ge 4$. Show that `mordell_plane_curves_pinpoint deg rk pt_count` holds.",
       "hint": "Use exercise 1.7 to get the uniform count pinpoint, then apply the plane-curve implication.",
       "solution": "Exercise 1.7 gives `uniform_mordell_count_pinpoint genus rk pt_count`. The second conjunct of `usb_mordell_uniform_and_zp_chains` applies `uniform_mordell_implies_plane_curves` to this and to the genus identity, which gives `mordell_plane_curves_pinpoint deg rk pt_count`. The sharp hypothesis appears only as an argument of the theorem, so the conclusion is conditional on it."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Combining small-point and large-point cone bounds",
+      "coq": [
+        "P203_ExplicitCardClosures.cone_packing_implies_uniform_mordell_sharp",
+        "P115c_VariantPinpoints.uniform_mordell_count_sharp_pinpoint_iff"
+      ],
+      "node": "N12",
+      "statement": "Verify that if $\\mathrm{small}(C) \\le c_1^{1+r}$ and $\\mathrm{large}(C) \\le c_2^{1+r}$ with $c_1,c_2 \\ge 1$, then setting $c_{\\mathrm{base}} = 2\\max(c_1,c_2)$ gives $\\mathrm{small}(C) + \\mathrm{large}(C) \\le c_{\\mathrm{base}}^{1+r}$.",
+      "hint": "Use $c_{\\mathrm{base}} \\ge 2 \\ge 1$ and $(2M)^{1+r} = 2^{1+r} M^{1+r} \\ge 2 M^{1+r}$ since $1+r \\ge 1$.",
+      "solution": "Let $M = \\max(c_1,c_2) \\ge 1$. Then $\\mathrm{small} + \\mathrm{large} \\le 2 M^{1+r} \\le 2^{1+r} M^{1+r} = (2M)^{1+r} = c_{\\mathrm{base}}^{1+r}$."
     }
   ],
   "expansion": {
@@ -244,9 +270,10 @@
       "Coq formalization"
     ],
     "items": [
-      "Replace the abstract `genus`, `rk` and `pt_count` of `uniform_mordell_count_sharp_pinpoint` (P115c_VariantPinpoints.v:230-232) by smooth curves over number fields, with rank and rational point count.",
-      "Prove the sharp bound $\\#C(K)\\le c(g)^{1+\\mathrm{rk}\\,C}$ for a family of curves of genus g. The hypothesis enters only at P115c_VariantPinpoints.v:274 and P120e_UniversalWitness_ChainedClosures.v:381.",
-      "Check the attribution of the $c(g,[K:\\mathbb{Q}])^{1+\\mathrm{rk}\\,J(K)}$ bound to Dimitrov-Gao-Habegger 2021 and Kühne 2021, and the claim that the field-free form is not proved, against a literature source."
+      "(a) Replace the abstract functions `genus`, `rk`, and `pt_count` by smooth projective curves over number fields and Mordell-Weil ranks.",
+      "(b) Discharge the field-free small-point and large-point exponential cone-packing bounds in `cone_packing_implies_uniform_mordell_sharp` (P203_ExplicitCardClosures)."
     ]
-  }
+  },
+  "literature": "Dimitrov-Gao-Habegger (2021) and Kuhne (2021) proved uniform bounds depending on $g$ and $[K:\\mathbb{Q}]$; the field-free sharp bound $c(g)^{1+\\mathrm{rk}\\,J(K)}$ independent of $[K:\\mathbb{Q}]$ remains open.",
+  "main_node": "N12"
 }

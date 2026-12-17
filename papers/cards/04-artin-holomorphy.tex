@@ -18,18 +18,20 @@
 
 \section*{Classical statement}
 Let $K/\mathbb{Q}$ be a finite Galois extension with Galois group $G$, and let $\rho$ be a nontrivial irreducible representation of $G$. The Artin L-function $L(s,\rho)$ extends to an entire function of $s$. This is Artin's conjecture, open in general.
+\paragraph{Literature.} Artin (1923, Abh. Math. Sem. Univ. Hamburg 3; 1930) conjectured entireness of $L(s,\rho)$ for nontrivial irreducible Galois representations; Brauer (1947, Ann. of Math. 48) proved meromorphic continuation via induced 1D characters.
 \section*{What the Coq engine proves}
-\texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} proves \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint} with no hypothesis, but only for the pole-order map that is constantly 0 (\texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord}). The general pinpoint is reached only from a DomainAffineWitness family for \texttt{artin\_\allowbreak{}usb} (\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind}).
+\texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} proves \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint} with no hypothesis, but only for the pole-order map that is constantly 0 (\texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord}). The general pinpoint is reached only from a DomainAffineWitness family for \texttt{artin\_\allowbreak{}usb} (\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind}). In addition, \texttt{brauer\_\allowbreak{}monomial\_\allowbreak{}holomorphy} (P204\_\allowbreak{}ClassicalHandSolved, formalizing the conic step in \texttt{papers/dedekind-artin.pdf}) proves that any nonnegative integer linear combination of holomorphic factors satisfies \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint}.
 
 Special case: \texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (P120f\_\allowbreak{}ConcreteCylinderCarriers.v:545-552, part (a)) gives \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint} with no hypothesis, but only for the pole-order map \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord} that is constantly 0 (P120f:542-543). The general pinpoint is conditional on the DomainAffineWitness for \texttt{artin\_\allowbreak{}usb} in \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:267-285).
+\paragraph{Deciding Coq declaration.} \texttt{P120f\_\allowbreak{}ConcreteCylinderCarriers.cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (\texttt{engine/P120f\_\allowbreak{}ConcreteCylinderCarriers.v}:545; stdlib axioms only).
+\paragraph{Hand-solved classical companion.} Dedekind-Artin Zeta and L-Function Holomorphy (Aramata-Brauer) (\texttt{papers/dedekind-artin.pdf}).
 \paragraph{Difference from the classical statement.} No Artin representation, Galois group, Frobenius element or L-function appears in the Coq. The pinpoint concerns an arbitrary map from $\mathbb{R}\times\mathbb{R}$ to $\mathbb{N}$. The only concrete instance, \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord}, is identically $0$, so the pinpoint it satisfies says nothing about any L-function. Instantiation: pole order constantly 0 for every $s$.
 \paragraph{Scope for specialist expansion.} Areas: analytic number theory, Coq formalization.
 \begin{itemize}
 \item (a) Define Artin representations of a finite Galois extension of Q and their L-functions, so that artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint (P115a\_\allowbreak{}ArithmeticPinpoints.v:31-32) is stated for an L-function instead of an arbitrary map pole\_\allowbreak{}ord.
 \item (b) Discharge the DomainAffineWitness hypothesis for artin\_\allowbreak{}usb in usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:267-273) for a pole-order map that is not identically 0 (the only concrete instance, dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord, is 0 at P120f\_\allowbreak{}ConcreteCylinderCarriers.v:542-543).
-\item (c) Check the Artin entireness statement against a literature source (AUDIT 04 Unverified).
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}, \texttt{P120\_\allowbreak{}UniversalSolverWitness.v}, \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}, \texttt{P120f\_\allowbreak{}ConcreteCylinderCarriers.v}
+\paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}, \texttt{P120\_\allowbreak{}UniversalSolverWitness.v}, \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}, \texttt{P120f\_\allowbreak{}ConcreteCylinderCarriers.v}, \texttt{P204\_\allowbreak{}ClassicalHandSolved.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Domain affine witness record.} \texttt{P120\_\allowbreak{}UniversalSolverWitness.DomainAffineWitness} (\texttt{engine/P120\_\allowbreak{}UniversalSolverWitness.v}:87; stdlib axioms only). Uses: none.
@@ -162,6 +164,15 @@ Theorem cyl_dirichlet_artin_concrete_l_witness :
          (forall s L, in_critical_strip s ->
   (* ... truncated ... *)
 \end{lstlisting}
+\textbf{N11 Brauer conic holomorphy (hand-solved paper).} \texttt{P204\_\allowbreak{}ClassicalHandSolved.brauer\_\allowbreak{}monomial\_\allowbreak{}holomorphy} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:309; stdlib axioms only). Uses: N4.
+
+Formalizes the conic combination step from \texttt{papers/dedekind-artin.pdf}: any nonnegative weighted sum of holomorphic 1D/induced factors satisfies \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint}.
+\begin{lstlisting}
+Theorem brauer_monomial_holomorphy :
+  forall ws : list (nat * ((R * R) -> nat)),
+  Forall (fun wf => artin_holomorphy_pinpoint (snd wf)) ws ->
+  artin_holomorphy_pinpoint (sum_weighted_nat ws).
+\end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Pinpoint and definitions}
 \paragraph{1.1 Pinpoint on two test functions.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint})}
@@ -229,5 +240,13 @@ Show that for every \texttt{pole\_\allowbreak{}ord} the base \texttt{artin\_\all
 \emph{Hint.} Look at the denominator $Q(s)$.
 
 \emph{Solution.} In \texttt{artin\_\allowbreak{}usb} the denominator is the constant $1/2$. So $Q(s)=1/2\ne0$ for every $s$, and the conjunction $P(s)=0 \wedge Q(s)=0$ is false. This is the required field.
+
+\paragraph{3.4 Conic positivity of Brauer virtual characters.} {\small (Coq: \texttt{P204\_\allowbreak{}ClassicalHandSolved.brauer\_\allowbreak{}monomial\_\allowbreak{}holomorphy}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint})}
+
+Explain why \texttt{brauer\_\allowbreak{}monomial\_\allowbreak{}holomorphy} requires nonnegative weights in \texttt{sum\_\allowbreak{}weighted\_\allowbreak{}nat} whereas Brauer's general induction theorem uses integer (signed) virtual combinations.
+
+\emph{Hint.} A negative coefficient could cancel a pole order map at some $s \ne (1,0)$ or reverse sign.
+
+\emph{Solution.} On positive-cone combinations (\texttt{nat} weights), each term $\ge 0$ forces the sum $0$ iff every summand is $0$. Extending this closure from monomial/conic combinations to signed Brauer virtual characters is the open core of Artin's conjecture.
 
 \end{document}

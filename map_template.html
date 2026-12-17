@@ -57,6 +57,7 @@ footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--i
     <select id="cl"></select>
     <input type="search" id="q" placeholder="Filter by name or Coq module" aria-label="Filter statements">
   </div>
+  <div id="special-cards"></div>
   <div id="cards"></div>
 </section>
 <section id="decls" hidden>
@@ -79,6 +80,8 @@ const STATUS = { "proved": "Proved in Coq", "conditional": "Conditional in Coq",
 const AX = { "closed": "no axioms", "std-axioms": "stdlib axioms only", "section-vars": "section hypotheses",
   "extra-axioms": "extra axioms", "missing": "not found" };
 const CARDS = DATA.cards;
+const SPECIAL = DATA.special || [];
+const ALL_CARDS = [...SPECIAL, ...CARDS];
 const MODS = new Map(DATA.modules.map((m) => [m.name, m]));
 const USED = new Map(DATA.modules.map((m) => [m.name, []]));
 DATA.modules.forEach((m) => m.imports.forEach((i) => USED.get(i) && USED.get(i).push(m.name)));
@@ -88,19 +91,67 @@ const math = (el) => window.renderMathInElement && renderMathInElement(el, { del
 const page = (c, kind) => `papers/cards/${c.slug}${kind}`;
 const modLink = (n) => MODS.has(n) ? `<a href="#" data-mod="${esc(n)}"><code>${esc(n)}</code></a>` : `<code>${esc(n)}</code>`;
 
+function renderSpecial(q) {
+  const host = $("#special-cards");
+  if (!host) return;
+  const hit = SPECIAL.filter((c) => !q || `${c.id} ${c.title} ${c.cluster} ${c.coq_summary} ${c.modules.join(" ")} ${c.decls.map((d) => d.coq).join(" ")}`.toLowerCase().includes(q));
+  if (!hit.length) { host.innerHTML = ""; return; }
+  const sec = (c) => {
+    const md = c.main_decl, cp = c.classical_paper;
+    const overview = (c.detailed_overview || []).map((p) => `<p>${prose(p)}</p>`).join("");
+    const secRows = (c.monograph_sections || []).map((s) =>
+      `<tr><td><strong>${esc(s.sec)}</strong></td><td>${prose(s.title)}</td><td>${prose(s.summary)}</td></tr>`).join("");
+    return `<div class="special-card">` +
+      `<div class="num">${esc(c.badge || "Standalone Monograph")} · ${c.n_nodes} Coq declarations · ${c.n_ex} exercises</div>` +
+      `<h3><a href="${esc(c.monograph_pdf || (cp && cp.pdf) || page(c, "-workbook.html"))}">${esc(c.title)}</a></h3>` +
+      `<div><span class="chip chip-monograph">${esc(c.badge || "Standalone Monograph")}</span> ` +
+      `<span class="chip st-${c.status}">${STATUS[c.status]}</span>` +
+      (c.expansion && c.expansion.scope ? ` <span class="chip xp-yes" title="${esc(c.expansion.areas.join(", "))}">Specialist expansion: open</span>` : "") + `</div>` +
+      `<p><strong>Status:</strong> ${prose(c.status_note)}</p>` +
+      (overview ? `<div class="lbl">Full Detailed Explanation</div><div class="mono-overview">${overview}</div>` : "") +
+      (secRows ? `<details class="mono-sections"><summary>Monograph sections (${c.monograph_sections.length} sections — full chapter guide)</summary>` +
+        `<table><thead><tr><th>Section</th><th>Topic</th><th>Summary</th></tr></thead><tbody>${secRows}</tbody></table></details>` : "") +
+      (md ? `<div class="coq-decl-bar"><a href="${page(c, "-flowchart.html")}#${esc(md.id)}"><code>${esc(md.coq)}</code></a>` +
+        ` · <a href="${esc(md.file)}"><code>${esc(md.file)}:${md.line}</code></a>` +
+        ` <span class="chip ax-${md.ax}">${AX[md.ax]}</span></div>` +
+        `<details class="coq-peek"><summary>Explicit Coq statement</summary><pre>${esc(md.src)}</pre></details>` : "") +
+      `<p>${c.modules.map(modLink).join(" ")}</p>` +
+      `<div class="acts">` +
+      `<a href="${esc(c.monograph_pdf || cp.pdf)}">NS-ERH Monograph PDF</a>` +
+      `<a href="${page(c, "-workbook.html")}">Detailed Coq Workbook</a>` +
+      `<a href="${page(c, "-flowchart.html")}">Coq Flowchart</a>` +
+      (cp && cp.wb ? `<a href="${esc(cp.wb)}">Classical NS Workbook</a>` : "") +
+      (cp && cp.fc ? `<a href="${esc(cp.fc)}">Classical NS Flowchart</a>` : "") +
+      `</div></div>`;
+  };
+  host.innerHTML = `<h2>Standalone Monograph</h2>` + hit.map(sec).join("");
+  math(host);
+}
+
 function renderCards() {
   const q = $("#q").value.trim().toLowerCase(), cl = $("#cl").value;
+  renderSpecial(q);
   const items = CARDS.filter((c) => (stFilter === "all" || c.status === stFilter) && (cl === "all" || c.cluster === cl) &&
     (!q || `${c.id} ${c.title} ${c.cluster} ${c.modules.join(" ")} ${c.decls.map((d) => d.coq).join(" ")}`.toLowerCase().includes(q)));
-  const card = (c) => `<div class="card"><div class="num">#${String(c.index).padStart(2, "0")} · ${esc(c.cluster)}</div>` +
-    `<h3><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></h3>` +
-    `<div><span class="chip st-${c.status}">${STATUS[c.status]}</span>` +
-    (c.expansion ? (c.expansion.scope ? ` <span class="chip xp-yes" title="${esc(c.expansion.areas.join(", "))}">Specialist expansion: open</span>`
-      : ` <span class="chip xp-no">Specialist expansion: none identified</span>`) : "") + `</div>` +
-    `<p>${prose(c.status_note)}</p>` +
-    `<p>${c.n_nodes} Coq declarations · ${c.n_ex} exercises · ${c.modules.map(modLink).join(" ")}</p>` +
-    `<div class="acts"><a href="${page(c, "-workbook.html")}">Workbook</a><a href="${page(c, "-flowchart.html")}">Flowchart</a>` +
-    `<a href="${page(c, ".pdf")}">PDF</a></div></div>`;
+  const card = (c) => {
+    const md = c.main_decl, cp = c.classical_paper;
+    return `<div class="card"><div class="num">#${String(c.index).padStart(2, "0")} · ${esc(c.cluster)}</div>` +
+      `<h3><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></h3>` +
+      `<div><span class="chip st-${c.status}">${STATUS[c.status]}</span>` +
+      (cp ? ` <span class="chip chip-classical">Hand-solved PDF</span>` : "") +
+      (c.expansion ? (c.expansion.scope ? ` <span class="chip xp-yes" title="${esc(c.expansion.areas.join(", "))}">Specialist expansion: open</span>`
+        : ` <span class="chip xp-no">Specialist expansion: none identified</span>`) : "") + `</div>` +
+      `<p>${prose(c.status_note)}</p>` +
+      (md ? `<div class="coq-decl-bar"><a href="${page(c, "-flowchart.html")}#${esc(md.id)}"><code>${esc(md.coq)}</code></a>` +
+        ` · <a href="${esc(md.file)}"><code>${esc(md.file)}:${md.line}</code></a>` +
+        ` <span class="chip ax-${md.ax}">${AX[md.ax]}</span></div>` +
+        `<details class="coq-peek"><summary>Explicit Coq statement</summary><pre>${esc(md.src)}</pre></details>` : "") +
+      `<p>${c.n_nodes} Coq declarations · ${c.n_ex} exercises · ${c.modules.map(modLink).join(" ")}</p>` +
+      `<div class="acts"><a href="${page(c, "-workbook.html")}">Workbook</a><a href="${page(c, "-flowchart.html")}">Flowchart</a>` +
+      `<a href="${page(c, ".pdf")}">PDF</a>` +
+      (cp ? `<a href="${esc(cp.pdf)}">Classical PDF</a><a href="${esc(cp.wb)}">Classical WB</a>` : "") +
+      `</div></div>`;
+  };
   const groups = [...new Set(items.map((c) => c.cluster))];
   $("#cards").innerHTML = groups.map((g) => `<h2>${esc(g)}</h2><div class="grid">${items.filter((c) => c.cluster === g).map(card).join("")}</div>`).join("")
     || `<p class="legend">No statement matches.</p>`;
@@ -110,12 +161,12 @@ function renderCards() {
 function renderDecls() {
   const q = $("#dq").value.trim().toLowerCase();
   let h = `<table><thead><tr><th>#</th><th>Statement</th><th>Status</th><th>Coq declaration</th><th>Source</th><th>Assumptions</th></tr></thead><tbody>`;
-  for (const c of CARDS) for (const d of c.decls) {
+  for (const c of ALL_CARDS) for (const d of c.decls) {
     if (q && !`${c.title} ${d.coq} ${d.file}`.toLowerCase().includes(q)) continue;
     const node = c.decls.indexOf(d);
-    h += `<tr><td>${c.index}</td><td><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></td>` +
+    h += `<tr><td>${c.special ? "★" : c.index}</td><td><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></td>` +
       `<td><span class="chip st-${c.status}">${STATUS[c.status]}</span></td>` +
-      `<td><a href="${page(c, "-flowchart.html")}"><code>${esc(d.coq)}</code></a></td>` +
+      `<td><a href="${page(c, "-flowchart.html")}${d.id ? "#" + esc(d.id) : ""}"><code>${esc(d.coq)}</code></a></td>` +
       `<td><code>${esc(d.file)}:${d.line}</code></td><td><span class="chip ax-${d.ax}">${AX[d.ax]}</span></td></tr>`;
   }
   $("#dtable").innerHTML = h + `</tbody></table>`;
@@ -131,7 +182,7 @@ function listMods() {
 
 function showMod(n) {
   const m = MODS.get(n); if (!m) return;
-  const cards = CARDS.filter((c) => c.modules.includes(n) || c.decls.some((d) => d.coq.startsWith(n + ".")));
+  const cards = ALL_CARDS.filter((c) => c.modules.includes(n) || c.decls.some((d) => d.coq.startsWith(n + ".")));
   const by = USED.get(n);
   $("#mdetail").innerHTML = `<h2 style="margin-top:0"><code>${esc(n)}.v</code></h2><p>${esc(m.title)}</p>` +
     `<p class="legend">${m.lines} lines · engine/${esc(n)}.v</p>` +
@@ -164,10 +215,14 @@ $("#st-filters").innerHTML = `<button class="fbtn active" data-st="all">All (${C
   Object.keys(STATUS).filter((s) => counts[s]).map((s) => `<button class="fbtn" data-st="${s}">${STATUS[s]} (${counts[s]})</button>`).join(" ");
 const clusters = [...new Set(CARDS.map((c) => c.cluster))];
 $("#cl").innerHTML = `<option value="all">All clusters</option>` + clusters.map((c) => `<option>${esc(c)}</option>`).join("");
-const nDecl = new Set(CARDS.flatMap((c) => c.decls.map((d) => d.coq))).size;
+const nDecl = new Set(ALL_CARDS.flatMap((c) => c.decls.map((d) => d.coq))).size;
 $("#lede").innerHTML = `Each card states a classical problem, then what the Coq/Rocq 9.1.1 engine in <code>engine/</code> proves about it: ` +
-  `${nDecl} declarations, each checked with <code>Print Assumptions</code>.`;
+  `${nDecl} declarations across ${ALL_CARDS.length} cards, each checked with <code>Print Assumptions</code>.`;
 $("#ext").innerHTML = (DATA.solver_pdf ? `<a href="papers/universal-solver.pdf">Universal solver (PDF)</a>` : "") +
+  `<a href="papers/ns-erh.pdf">NS-ERH Monograph (PDF)</a>` +
+  `<a href="papers/erdos-szemeredi.pdf">ES (PDF)</a>` +
+  `<a href="papers/effective-roth.pdf">Roth (PDF)</a>` +
+  `<a href="papers/dedekind-artin.pdf">Dedekind-Artin (PDF)</a>` +
   `<a href="engine/README.md">Engine README</a>`;
 $("#foot").innerHTML = `Coq sources: <code>engine/</code> (${DATA.modules.length} modules)` + (DATA.commit ? `, commit <code>${esc(DATA.commit)}</code>` : "") +
   `. Build: <code>cd engine && make</code>, then <code>python3 build_cards.py && python3 build_index.py</code>.`;

@@ -18,18 +18,21 @@
 
 \section*{Classical statement}
 For every $\varepsilon>0$ there is $C_\varepsilon>0$ such that every finite set $A$ of integers with $|A|\ge 2$ satisfies $\max(|A+A|,\,|A\cdot A|)\ge C_\varepsilon\,|A|^{2-\varepsilon}$. In words, a finite set of integers cannot have both a small sumset and a small product set. The conjecture is open.
+\paragraph{Literature.} Erdos and Szemeredi (1983, Studies in Pure Math., pp. 213-218) conjectured $\max(|A+A|,|A\cdot A|) \gg_\varepsilon |A|^{2-\varepsilon}$; Elekes (1997, Acta Arith. 81) proved exponent $5/4$ via Szemeredi-Trotter (1983); Solymosi (2009) reached $4/3$.
 \section*{What the Coq engine proves}
-\texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}pinpoint} (P115c\_\allowbreak{}VariantPinpoints) is a definition over arbitrary size functions \texttt{sum\_\allowbreak{}sz}, \texttt{prod\_\allowbreak{}sz}, \texttt{card\_\allowbreak{}A} on an arbitrary type of sets. \texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}geo\_\allowbreak{}unconditional} (P202n\_\allowbreak{}FrontierCrossClosures) proves it for geometric progressions $a r^k$ with $a\ge 1$, $r\ge 2$ and $N\ge 2$ terms, with $C_0=1/2$, where the three size functions are the list lengths of \texttt{geo\_\allowbreak{}ordered\_\allowbreak{}sums}, \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover} and \texttt{geo\_\allowbreak{}prog}. \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}erdos\_\allowbreak{}szemeredi} (P120d:43-49) derives the pinpoint from a \texttt{DomainAffineWitness} for each $\varepsilon$; that witness inequality is the pinpoint inequality itself, so this route is conditional.
+\texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}pinpoint} (P115c\_\allowbreak{}VariantPinpoints) is a definition over arbitrary size functions \texttt{sum\_\allowbreak{}sz}, \texttt{prod\_\allowbreak{}sz}, \texttt{card\_\allowbreak{}A} on an arbitrary type of sets. \texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}geo\_\allowbreak{}unconditional} (P202n\_\allowbreak{}FrontierCrossClosures) proves it for geometric progressions $a r^k$ with $a\ge 1$, $r\ge 2$ and $N\ge 2$ terms, with $C_0=1/2$, where the three size functions are the list lengths of \texttt{geo\_\allowbreak{}ordered\_\allowbreak{}sums}, \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover} and \texttt{geo\_\allowbreak{}prog}. \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}erdos\_\allowbreak{}szemeredi} (P120d:43-49) derives the pinpoint from a \texttt{DomainAffineWitness} for each $\varepsilon$; that witness inequality is the pinpoint inequality itself, so this route is conditional. Moreover, \texttt{P204\_\allowbreak{}ClassicalHandSolved} formalizes the exact cardinality (\texttt{NoDup} + membership equivalence) theorems \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}NoDup}, \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}exact\_\allowbreak{}mem}, and \texttt{ap\_\allowbreak{}sumset\_\allowbreak{}exact\_\allowbreak{}NoDup}, together with the Cauchy-Schwarz lemma \texttt{cauchy\_\allowbreak{}schwarz\_\allowbreak{}list} and Elekes' $5/4$ sum-product inequality deduction \texttt{elekes\_\allowbreak{}five\_\allowbreak{}fourths\_\allowbreak{}from\_\allowbreak{}st} from \texttt{papers/erdos-szemeredi.pdf}.
 
-Special case: \texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}geo\_\allowbreak{}unconditional} (P202n\_\allowbreak{}FrontierCrossClosures.v:351) gives \texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}pinpoint} with no hypotheses, but only for geometric progressions with $a\ge 1$ and $r\ge 2$. The general pinpoint is conditional on the witness family of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}erdos\_\allowbreak{}szemeredi} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:43-49).
-\paragraph{Difference from the classical statement.} The engine proves the bound for one family, and its size functions are list lengths, not cardinalities. For progressions the sum list has $N(N+1)/2$ distinct entries, which equals $|A+A|$; the product cover has $2N-1$ entries, an upper bound for $|A\cdot A|$ that the engine does not prove to be an equality. The sum side alone gives the bound, so the product side plays no role. The Coq pinpoint takes arbitrary size functions on arbitrary sets and restricts $\varepsilon$ to $(0,2)$; for $\varepsilon\ge 2$ the classical bound is trivial, so the restriction loses nothing. Instantiation: geometric progressions with $a\ge 1$ and $r\ge 2$.
+Special case: \texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}geo\_\allowbreak{}unconditional} (P202n\_\allowbreak{}FrontierCrossClosures.v:351) gives \texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}pinpoint} with no hypotheses, but only for geometric progressions with $a\ge 1$ and $r\ge 2$. The general pinpoint is conditional on the witness family of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}erdos\_\allowbreak{}szemeredi} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:43-49). \texttt{P204\_\allowbreak{}ClassicalHandSolved} additionally proves \texttt{NoDup} product-set/sumset exactness for geometric and arithmetic progressions and Elekes' $5/4$ implication \texttt{elekes\_\allowbreak{}five\_\allowbreak{}fourths\_\allowbreak{}from\_\allowbreak{}st} from the hand-solved paper.
+\paragraph{Deciding Coq declaration.} \texttt{P202n\_\allowbreak{}FrontierCrossClosures.erdos\_\allowbreak{}szemeredi\_\allowbreak{}geo\_\allowbreak{}unconditional} (\texttt{engine/P202n\_\allowbreak{}FrontierCrossClosures.v}:351; stdlib axioms only).
+\paragraph{Hand-solved classical companion.} Erdos-Szemeredi Sum-Product Phenomenon (Elekes 5/4 \& Progressions) (\texttt{papers/erdos-szemeredi.pdf}).
+\paragraph{Difference from the classical statement.} The engine proves the sum-product pinpoint unconditionally for geometric progressions (\texttt{a \textgreater{}= 1, r \textgreater{}= 2}), where \texttt{P204\_\allowbreak{}ClassicalHandSolved} upgrades the product cover \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover} from a length upper bound to an exact \texttt{NoDup} enumeration of $A\cdot A$ (\texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}NoDup}, \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}exact\_\allowbreak{}mem}), alongside the AP sumset \texttt{NoDup} proof (\texttt{ap\_\allowbreak{}sumset\_\allowbreak{}exact\_\allowbreak{}NoDup}) and the real-inequality step of Elekes' $5/4$ bound \texttt{elekes\_\allowbreak{}five\_\allowbreak{}fourths\_\allowbreak{}from\_\allowbreak{}st}. The Szemeredi-Trotter incidence theorem itself is an assumption of \texttt{elekes\_\allowbreak{}five\_\allowbreak{}fourths\_\allowbreak{}from\_\allowbreak{}st}, and general finite sets remain open. Instantiation: geometric progressions ($a \ge 1, r \ge 2$) and AP sumsets.
 \paragraph{Scope for specialist expansion.} Areas: additive combinatorics, Coq formalization.
 \begin{itemize}
 \item Prove the sum-product pinpoint for arbitrary finite sets of integers; P202n\_\allowbreak{}FrontierCrossClosures.v:351-356 covers geometric progressions only.
 \item Discharge the DomainAffineWitness premise of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}erdos\_\allowbreak{}szemeredi} (P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v:43-49).
-\item Replace list lengths by cardinalities in the size functions of \texttt{erdos\_\allowbreak{}szemeredi\_\allowbreak{}geo\_\allowbreak{}unconditional} (P202n\_\allowbreak{}FrontierCrossClosures.v:351-356), so that $|A+A|$ and $|A\cdot A|$ are measured directly.
+\item (a) Formalize the point-line incidence theorem of Szemeredi-Trotter in Coq to discharge the incidence premise of \texttt{elekes\_\allowbreak{}five\_\allowbreak{}fourths\_\allowbreak{}from\_\allowbreak{}st} (P204\_\allowbreak{}ClassicalHandSolved).
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P115c\_\allowbreak{}VariantPinpoints.v}, \texttt{P202h\_\allowbreak{}ErdosSzemeredi.v}, \texttt{P202n\_\allowbreak{}FrontierCrossClosures.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}, \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}
+\paragraph{Coq modules.} \texttt{P115c\_\allowbreak{}VariantPinpoints.v}, \texttt{P202h\_\allowbreak{}ErdosSzemeredi.v}, \texttt{P202n\_\allowbreak{}FrontierCrossClosures.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}, \texttt{P120d\_\allowbreak{}UniversalWitness\_\allowbreak{}AlpogeRemaining.v}, \texttt{P204\_\allowbreak{}ClassicalHandSolved.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Geometric progression.} \texttt{P202h\_\allowbreak{}ErdosSzemeredi.geo\_\allowbreak{}prog} (\texttt{engine/P202h\_\allowbreak{}ErdosSzemeredi.v}:24; no axioms). Uses: none.
@@ -106,6 +109,34 @@ The list \texttt{tri\_\allowbreak{}pairs N} satisfies $2\cdot\mathrm{length}=N(N
 Lemma tri_pairs_length : forall N,
   2 * length (tri_pairs N) = N * (N + 1).
 \end{lstlisting}
+\textbf{N17 Product cover has NoDup and exact membership.} \texttt{P204\_\allowbreak{}ClassicalHandSolved.geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}NoDup} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:51; no axioms). Uses: N2, N5.
+
+All $2N-1$ elements $a^2 r^s$ of \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover} are pairwise distinct (\texttt{NoDup}), so length equals exact cardinality $|A \cdot A|$.
+\begin{lstlisting}
+Theorem geo_prod_cover_NoDup : forall a r N,
+  1 <= a -> 2 <= r ->
+  NoDup (geo_prod_cover a r N).
+\end{lstlisting}
+\textbf{N18 Exact membership characterization of geo\_\allowbreak{}prod\_\allowbreak{}cover.} \texttt{P204\_\allowbreak{}ClassicalHandSolved.geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}exact\_\allowbreak{}mem} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:70; no axioms). Uses: N1, N2, N6, N17.
+
+Every element of \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover} is literally a product $x y$ of two elements $x,y \in A$ of \texttt{geo\_\allowbreak{}prog}, closing the cardinality equality.
+\begin{lstlisting}
+Theorem geo_prod_cover_exact_mem : forall a r N z,
+  In z (geo_prod_cover a r N) ->
+  exists x y, In x (geo_prog a r N) /\ In y (geo_prog a r N) /\ z = x * y.
+\end{lstlisting}
+\textbf{N19 AP sumset exact NoDup enumeration.} \texttt{P204\_\allowbreak{}ClassicalHandSolved.ap\_\allowbreak{}sumset\_\allowbreak{}exact\_\allowbreak{}NoDup} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:96; no axioms). Uses: none.
+
+For arithmetic progressions $a + k\delta$ ($\delta \ge 1$), \texttt{ap\_\allowbreak{}sum\_\allowbreak{}cover} has length $2N-1$, \texttt{NoDup}, and matches $A+A$ element-for-element.
+\begin{lstlisting}
+Theorem ap_sumset_exact_NoDup : forall a d N,
+  1 <= d ->
+  NoDup (ap_sum_cover a d N) /\
+  length (ap_sum_cover a d N) = 2 * N - 1 /\
+  (forall x y, In x (ap_prog a d N) -> In y (ap_prog a d N) -> In (x + y) (ap_sum_cover a d N)) /\
+  (forall z, In z (ap_sum_cover a d N) ->
+     exists x y, In x (ap_prog a d N) /\ In y (ap_prog a d N) /\ z = x + y).
+\end{lstlisting}
 \subsection*{3. Main results}
 \textbf{N10 Sum-product dichotomy for progressions.} \texttt{P202h\_\allowbreak{}ErdosSzemeredi.sbp\_\allowbreak{}sum\_\allowbreak{}product\_\allowbreak{}dichotomy\_\allowbreak{}geo} (\texttt{engine/P202h\_\allowbreak{}ErdosSzemeredi.v}:162; no axioms). Uses: N1, N2, N3, N5, N8, N9.
 
@@ -129,6 +160,22 @@ Theorem erdos_szemeredi_geo_unconditional :
     (fun '(a, r, N) => length (geo_prod_cover a r N))
     (fun '(a, r, N) =>
        if Nat.leb 1 a && Nat.leb 2 r && Nat.leb 2 N then length (geo_prog a r N) else 0%nat).
+\end{lstlisting}
+\textbf{N20 Cauchy-Schwarz on finite real lists.} \texttt{P204\_\allowbreak{}ClassicalHandSolved.cauchy\_\allowbreak{}schwarz\_\allowbreak{}list} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:27; stdlib axioms only). Uses: none.
+
+$(\sum x_i)^2 \le n \sum x_i^2$ proved inductively over real lists (used in incidence-counting energy steps).
+\begin{lstlisting}
+Theorem cauchy_schwarz_list : forall xs : list R,
+  Rsum_l xs * Rsum_l xs <= INR (length xs) * Rsum_l (map (fun x => x * x) xs).
+\end{lstlisting}
+\textbf{N21 Elekes 5/4 exponent from Szemeredi-Trotter.} \texttt{P204\_\allowbreak{}ClassicalHandSolved.elekes\_\allowbreak{}five\_\allowbreak{}fourths\_\allowbreak{}from\_\allowbreak{}st} (\texttt{engine/P204\_\allowbreak{}ClassicalHandSolved.v}:142; stdlib axioms only). Uses: none.
+
+From the Szemeredi-Trotter incidence bound $|A|^3 \le C (|A+A|\,|A\cdot A|\,|A|^2)^{2/3}$, deduces $C^{-3/4} |A|^{5/4} \le \max(|A+A|, |A\cdot A|)$.
+\begin{lstlisting}
+Theorem elekes_five_fourths_from_st : forall A S P C : R,
+  0 < A -> 0 < S -> 0 < P -> 0 < C ->
+  A ^ 3 <= C * Rpower (S * P * (A * A)) (2 / 3) ->
+  Rpower C (- (3 / 4)) * Rpower A (5 / 4) <= Rmax S P.
 \end{lstlisting}
 \subsection*{4. Pinpoint and polyhedron}
 \textbf{N12 Pinpoint for sum and product sizes.} \texttt{P115c\_\allowbreak{}VariantPinpoints.erdos\_\allowbreak{}szemeredi\_\allowbreak{}pinpoint} (\texttt{engine/P115c\_\allowbreak{}VariantPinpoints.v}:160; stdlib axioms only). Uses: N14, N16.
@@ -238,5 +285,21 @@ Let $N>0$, $C_0>0$, $0\le\varepsilon\le 2$, and $S,P>0$ real. Show that there ar
 \emph{Hint.} For the forward direction use $u_N\ge\ln N$. For the backward direction take $u_N=\ln N$ and $u_M=\ln\max(S,P)$.
 
 \emph{Solution.} Forward: since $2-\varepsilon\ge 0$ and $u_N\ge\ln N$, we get $(2-\varepsilon)\ln N\le(2-\varepsilon)u_N\le u_M-\ln C_0\le\ln\max(S,P)-\ln C_0$. Backward: take $u_N=\ln N$ and $u_M=\ln\max(S,P)$. The first inequality becomes $(2-\varepsilon)\ln N-\ln\max(S,P)\le-\ln C_0$, which is the hypothesis. The second holds with equality and the third with equality. The Coq lemma has the same two directions.
+
+\paragraph{4.3 Exact cardinality of the geometric product set.} {\small (Coq: \texttt{P204\_\allowbreak{}ClassicalHandSolved.geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}NoDup}, \texttt{P204\_\allowbreak{}ClassicalHandSolved.geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}exact\_\allowbreak{}mem})}
+
+Explain how \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}NoDup} and \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}exact\_\allowbreak{}mem} close the gap between list length $2N-1$ and the set cardinality $|A \cdot A|$ for geometric progressions.
+
+\emph{Hint.} Pair bidirectional set inclusion ($z \in A\cdot A \iff z \in \mathrm{cover}$) with strict monotonicity of $a^2 r^s$.
+
+\emph{Solution.} Because \texttt{geo\_\allowbreak{}prog\_\allowbreak{}prod\_\allowbreak{}covered} gives $A\cdot A \subseteq \mathrm{cover}$, \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}exact\_\allowbreak{}mem} gives $\mathrm{cover} \subseteq A\cdot A$, and \texttt{geo\_\allowbreak{}prod\_\allowbreak{}cover\_\allowbreak{}NoDup} gives distinctness, the exact set cardinality is $2N-1$.
+
+\paragraph{4.4 Elekes 5/4 exponent extraction.} {\small (Coq: \texttt{P204\_\allowbreak{}ClassicalHandSolved.elekes\_\allowbreak{}five\_\allowbreak{}fourths\_\allowbreak{}from\_\allowbreak{}st})}
+
+Derive $C^{-3/4} A^{5/4} \le \max(S,P)$ from $A^3 \le C (S\,P\,A^2)^{2/3}$ (\texttt{papers/erdos-szemeredi.pdf}, Thm. 3.1).
+
+\emph{Hint.} Divide by $A^{4/3}$ to get $A^{5/3} \le C (SP)^{2/3} \le C (\max(S,P))^{4/3}$, then take the $3/4$ power.
+
+\emph{Solution.} Using $SP \le M^2$ with $M = \max(S,P)$ gives $A^3 \le C M^{4/3} A^{4/3}$, hence $C^{-1} A^{5/3} \le M^{4/3}$. Taking logarithms/powers with exponent $3/4$ yields $C^{-3/4} A^{5/4} \le M$.
 
 \end{document}

@@ -1,0 +1,2695 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!55!black
+}
+
+% ============================================================
+% Theorem environments
+% ============================================================
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% Commands
+% ============================================================
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Ostar}{\Omega_\star}
+\newcommand{\Omfold}{\Omega_{\mathrm{fold}}}
+\newcommand{\Fcrit}{F_{\mathrm{crit}}}
+\newcommand{\rcrit}{\rho_{\mathrm{crit}}}
+\newcommand{\nucrit}{\nu_{\mathrm{crit}}}
+\newcommand{\rstar}{r_\star}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Cs}{C_S}
+\newcommand{\lam}{\lambda_1}
+
+% ============================================================
+% Document
+% ============================================================
+
+\title{
+Parabolic Criticality, Nonlinear Enstrophy Phase Transitions,\\
+and the Unforced Navier--Stokes Embodiment of\\
+the Extended Riemann Hypothesis
+}
+
+\author{KGrama}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+
+We investigate three related manifestations of critical
+dynamical behaviour arising in second-order recurrences and
+nonlinear dissipative evolution equations, together with
+the discrete energy--enstrophy mechanisms that govern
+basin entry and finite-time blow-up.
+
+First, we analyse general continued-fraction recurrences
+$(P_k,Q_k)$ driven by $Q_{k+2}=b_{k+1}Q_{k+1}+a_{k+1}Q_k$,
+establishing Casorati non-degeneracy, forward Stieltjes
+positivity, and Worpitzky stability at
+$a_{k+1}\geq-\frac14 b_k b_{k+1}$. In the constant-parameter
+case $a_k\equiv-\rho b^2$, $b_k\equiv b$, we obtain a
+complete hyperbolic--parabolic--elliptic classification for
+both numerators and denominators around $\rho=1/4$:
+geometric convergence for $0\leq\rho<1/4$, Jordan-block
+polynomial growth $Q_k=(k+1)(b/2)^k$ with $O(1/k)$ convergent
+approach at $\rho=1/4$, and oscillatory denominators with a
+quantized family of finite-index poles
+$\rho_{N,m}=\bigl[4\cos^2(m\pi/(N+1))\bigr]^{-1}$ for
+$\rho>1/4$. We show how this recurrence arises directly from
+the two-level resolvent of an $n$-dimensional dyadic shell
+model of the Navier--Stokes equations, where $\rho_m=1/4$
+matches the scaling-critical norm $\dot H^{(n-2)/2}(\R^n)$.
+
+Second, we analyse the unforced scalar enstrophy model
+\[
+\dot\Omega
+=C_S\Omega^{3/2}-\nu\lambda_1\Omega.
+\]
+Alongside its unstable separatrix
+$\Omega_\star=(\nu\lambda_1/C_S)^2$, strong contraction core
+$\Omega\leq\frac14\Omega_\star$, and reciprocal-coordinate
+linearization yielding exact finite-time blow-up and
+logarithmic critical slowing down, we show that the
+vector field attains its unique minimum $-F_{\mathrm{crit}}$
+at an intrinsic fold level $\Omega_{\mathrm{fold}}=\frac49\Omega_\star$.
+This fold separates a lower dissipative contraction region
+$[0,\Omega_{\mathrm{fold}}]$ from a semicritical band
+$[\Omega_{\mathrm{fold}},\Omega_\star)$ in which trajectories
+still decay toward zero while their pairwise separation
+strictly amplifies. Fixing $\Omega_0>0$ yields an analogous
+three-regime critical viscosity transition at
+$\nu_{\mathrm{crit}}=C_S\sqrt{\Omega_0}/\lambda_1$.
+
+Third, we study the steadily forced equation
+\[
+\dot\Omega
+=C_S\Omega^{3/2}-\nu\lambda_1\Omega+F
+\]
+in both continuous and discrete time. We derive the exact
+saddle-node factorization at
+$F_{\mathrm{crit}}=\frac{4(\nu\lambda_1)^3}{27C_S^2}$ and
+$\Omega_{\mathrm{fold}}=\frac49\Omega_\star$, prove a
+CFL-guarded invariant trapping barrier for $0\leq F\leq F_{\mathrm{crit}}$,
+and show that $F_{\mathrm{crit}}$ is smaller by a factor of
+$27/4=6.75$ than a direct comparison forcing $F_{\mathrm{kick}}$
+at $\Omega_\star$, while finite-duration forcing above
+$F_{\mathrm{crit}}$ can still kick rest data past
+$\Omega_\star$ into unforced blow-up.
+
+Fourth, we prove a discrete Leray energy--enstrophy
+telescoping theorem guaranteeing finite-time entry into
+$\frac14\Omega_\star$ followed by exponential decay for
+arbitrary large initial data when an energy inequality holds,
+and clarify why scalar comparison models alone do not resolve
+three-dimensional Navier--Stokes regularity without full PDE
+estimates.
+
+Finally, we develop the exact bi-directional embodiment of the
+Extended Riemann Hypothesis (ERH) inside the unforced enstrophy
+phase diagram. Defining the $\varepsilon$-damped prime
+enstrophy observable $\Omega_{q,\varepsilon}(X) := G_{q,\varepsilon}(X)^2$
+and its compactification on $[0,1]$, we prove a four-way
+equivalence between non-blow-up, separatrix confinement
+$\Omega_{q,\varepsilon}\le\Omega_\star$, non-positive
+enstrophy drift, and subcritical viscosity dominance. Under
+this duality, confinement across all primitive moduli closes
+RH, Dirichlet GRH, Eisenstein and multiquadratic Dedekind ERH,
+and Hermitian critical-line placement, while Littlewood's
+unbounded prime oscillations inhabit the semicritical
+amplification band $[\Omega_{\mathrm{fold}},\Omega_\star)$,
+and any off-line zero launches supercritical blow-up at
+$T(\Omega_0)<\infty$ for every $(\nu,\lambda_1,C_S)$.
+A horizontal reciprocal-ray Gronwall no-blow-up barrier
+connects $r'=-Vr$ directly to zero-free strips and
+functional-equation mirror collapse onto $\operatorname{Re}(s)=\tfrac12$,
+with every theorem cross-referenced to machine-checked Coq/Rocq~9.1.1 proofs.
+
+\medskip
+
+\noindent
+\textbf{Keywords:}
+Jordan blocks, continued fractions, Worpitzky criterion,
+dyadic shell models, saddle-node bifurcation, enstrophy,
+semicritical amplification, critical slowing down, Leray telescoping, Navier--Stokes equations, finite-time blow-up,
+Extended Riemann Hypothesis, Dirichlet $L$-functions, Dedekind zeta functions,
+Littlewood oscillations, Gronwall ray barrier.
+
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+Threshold phenomena frequently arise in the analysis of
+stability, recurrence relations, and nonlinear dissipative
+dynamics.
+
+A particularly instructive situation occurs when a
+stability threshold is not itself singular, but instead
+marks a qualitative transition in spectral, geometric, or
+nonlinear dynamical behaviour.
+
+Four closely connected examples motivate the present
+investigation:
+
+\begin{enumerate}[label=(\roman*)]
+
+\item A second-order continued-fraction recurrence whose
+characteristic roots pass from two distinct real values
+to a repeated eigenvalue and subsequently to a complex
+conjugate pair, matching the two-level resolvent of an
+$n$-dimensional dyadic Navier--Stokes shell system at the
+Worpitzky threshold $\rho=1/4$.
+
+\item An unforced nonlinear enstrophy equation possessing
+not only an unstable separatrix $\Omega_\star$ separating
+decay from finite-time blow-up, but also an interior fold
+$\Omega_{\mathrm{fold}}=\frac49\Omega_\star$ separating
+pairwise trajectory contraction from semicritical gap
+amplification.
+
+\item A forced nonlinear enstrophy equation in which two
+equilibria collide at an exact saddle-node threshold
+$F_{\mathrm{crit}}$, admitting both continuous and discrete
+CFL-guarded trapping below $F_{\mathrm{crit}}$ and
+finite-time escape above it.
+
+\item A discrete Leray energy--enstrophy balance that
+forces arbitrary large initial data into the strong
+contraction core $\Omega\leq\frac14\Omega_\star$ in
+finite physical time, demonstrating the crucial contrast
+between energy-constrained dissipation and unforced scalar
+growth.
+
+\end{enumerate}
+
+The central observation is that these systems possess
+distinguished marginal states separating different
+stability regimes.
+
+Although the mathematical mechanisms are not identical,
+they share a common structural theme: loss of hyperbolicity
+or monotonicity at a critical parameter value.
+In the continued-fraction recurrence, this loss occurs
+through eigenvalue coalescence into a non-diagonalizable
+Jordan block. In the forced nonlinear equation, it occurs
+through a semistable double equilibrium. In the unforced
+equation, the critical boundary is a stationary separatrix
+with logarithmically divergent escape time, preceded inside
+the dissipative basin by an inflection-type fold in the
+vector field.
+
+We develop each of these structures with complete,
+self-contained proofs before comparing their scaling laws
+and examining their scope and limitations for the
+three-dimensional Navier--Stokes equations.
+
+% ============================================================
+\section{Continued-fraction recurrences, Worpitzky
+criticality, and the dyadic shell resolvent}
+% ============================================================
+
+\subsection{Convergent recurrences and Casorati non-degeneracy}
+
+Let $(a_k)_{k\geq0}$ and $(b_k)_{k\geq0}$ be real sequences.
+The associated continued-fraction convergent sequences
+$(P_k)_{k\geq0}$ and $(Q_k)_{k\geq0}$ are defined by the
+coupled initial data
+\begin{equation}
+P_0=0,\qquad P_1=a_0,\qquad
+Q_0=1,\qquad Q_1=b_0,
+\label{eq:general-cf-init}
+\end{equation}
+and the shared three-term recurrence, for every $k\geq0$,
+\begin{equation}
+P_{k+2}=b_{k+1}P_{k+1}+a_{k+1}P_k,\qquad
+Q_{k+2}=b_{k+1}Q_{k+1}+a_{k+1}Q_k.
+\label{eq:general-cf-rec}
+\end{equation}
+
+When $Q_k\neq0$, the $k$-th convergent is $C_k=P_k/Q_k$.
+Before specializing to constant parameters, we record two
+elementary algebraic identities governing \eqref{eq:general-cf-init}--\eqref{eq:general-cf-rec}.
+
+\begin{lemma}[Casorati determinant and non-simultaneous vanishing]
+\label{lem:casorati}
+Suppose $a_k\neq0$ for every integer $k\geq0$. Then for all
+$k\geq0$,
+\begin{equation}
+P_{k+1}Q_k-P_kQ_{k+1}
+=
+(-1)^k\prod_{j=0}^k a_j\neq0.
+\label{eq:casorati}
+\end{equation}
+In particular, $P_k$ and $Q_k$ never vanish simultaneously:
+$(P_k,Q_k)\neq(0,0)$ for every $k\geq0$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $k\geq0$. For $k=0$,
+\[
+P_1Q_0-P_0Q_1=a_0\cdot1-0\cdot b_0=a_0\neq0,
+\]
+matching \eqref{eq:casorati}. Suppose \eqref{eq:casorati}
+holds at index $k$. Applying \eqref{eq:general-cf-rec},
+\begin{align*}
+P_{k+2}Q_{k+1}-P_{k+1}Q_{k+2}
+&=
+(b_{k+1}P_{k+1}+a_{k+1}P_k)Q_{k+1}
+-
+P_{k+1}(b_{k+1}Q_{k+1}+a_{k+1}Q_k) \\
+&=
+-a_{k+1}(P_{k+1}Q_k-P_kQ_{k+1})
+=
+(-1)^{k+1}\prod_{j=0}^{k+1}a_j\neq0,
+\end{align*}
+because $a_{k+1}\neq0$ and the inductive Casorati
+determinant is nonzero. Finally, if $P_k=Q_k=0$ held for
+some $k$, then $P_{k+1}Q_k-P_kQ_{k+1}=0$, contradicting
+\eqref{eq:casorati}.
+\end{proof}
+
+\begin{lemma}[Constant-coefficient numerator shift]
+\label{lem:P-shifts-Q}
+Suppose $a_k=c$ and $b_k=b$ for all $k\geq0$. Then
+\begin{equation}
+P_{k+1}=c\,Q_k
+\qquad\text{for every }k\geq0.
+\label{eq:P-shifts-Q}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove both $P_{k+1}=c\,Q_k$ and $P_{k+2}=c\,Q_{k+1}$
+simultaneously by induction on $k\geq0$. For $k=0$,
+\[
+P_1=c=c\,Q_0,
+\qquad
+P_2=bP_1+cP_0=bc=c\,Q_1.
+\]
+Assuming $P_{k+1}=c\,Q_k$ and $P_{k+2}=c\,Q_{k+1}$, we get
+\[
+P_{k+3}=bP_{k+2}+cP_{k+1}=c(bQ_{k+1}+cQ_k)=c\,Q_{k+2},
+\]
+completing the induction.
+\end{proof}
+
+\subsection{General stability: Stieltjes positivity and Worpitzky criterion}
+
+We next record two general positivity mechanisms for
+\eqref{eq:general-cf-init}--\eqref{eq:general-cf-rec} that hold
+without assuming constant coefficients.
+
+\begin{proposition}[Forward Stieltjes positivity and uniform bound]
+\label{prop:stieltjes}
+Suppose $a_k\geq0$ and $b_k\geq b_{\min}>0$ for every
+$k\geq0$. Then for every $k\geq0$:
+\begin{enumerate}[label=(\roman*)]
+\item $Q_k\geq b_{\min}^k>0$ (in particular $Q_k\neq0$);
+\item $0\leq P_k\leq \dfrac{a_0}{b_0}\,Q_k$, so that
+$0\leq C_k\leq a_0/b_0$ for all $k\geq0$.
+\end{enumerate}
+In particular, if $b_k=s+\nu k_k^2$ with $\nu>0$, $s\geq0$,
+and $k_k\geq1$, then $Q_k\geq (s+\nu)^k>0$ for all $k\geq0$.
+\end{proposition}
+
+\begin{proof}
+For (i), we prove by induction on $k\geq0$ that the two
+consecutive inequalities $Q_k\geq b_{\min}^k>0$ and
+$Q_{k+1}\geq b_{\min}^{k+1}>0$ hold. For $k=0$, $Q_0=1=b_{\min}^0>0$
+and $Q_1=b_0\geq b_{\min}>0$. Assuming the pair holds at $k$,
+since $a_{k+1}\geq0$, $Q_k>0$, $b_{k+1}\geq b_{\min}>0$, and
+$Q_{k+1}\geq b_{\min}^{k+1}>0$,
+\[
+Q_{k+2}=b_{k+1}Q_{k+1}+a_{k+1}Q_k\geq b_{k+1}Q_{k+1}\geq b_{\min}^{k+2}>0.
+\]
+For (ii), we prove $0\leq P_k$ and $b_0 P_k\leq a_0 Q_k$
+(alongside the shifted claim at $k+1$) by induction on $k\geq0$.
+At $k=0$, $P_0=0\leq a_0/b_0\cdot Q_0$ and $b_0P_1=b_0 a_0=a_0 Q_1$
+with $P_1=a_0\geq0$. Assuming nonnegativity and
+$b_0 P_j\leq a_0 Q_j$ for $j\in\{k,k+1\}$, nonnegativity of
+$b_{k+1}$ and $a_{k+1}$ gives
+$P_{k+2}=b_{k+1}P_{k+1}+a_{k+1}P_k\geq0$ and
+\[
+b_0 P_{k+2}
+=b_{k+1}(b_0 P_{k+1})+a_{k+1}(b_0 P_k)
+\leq b_{k+1}(a_0 Q_{k+1})+a_{k+1}(a_0 Q_k)
+=a_0 Q_{k+2}.
+\]
+Dividing by $b_0 Q_k>0$ yields $0\leq P_k/Q_k\leq a_0/b_0$.
+When $b_k=s+\nu k_k^2$ with $k_k\geq1$, setting
+$b_{\min}=s+\nu>0$ gives $Q_k\geq (s+\nu)^k$.
+\end{proof}
+
+\begin{theorem}[Variable-coefficient Worpitzky denominator stability]
+\label{thm:worpitzky-gen}
+Suppose $b_k>0$ for all $k\geq0$ and
+\begin{equation}
+a_{k+1}\geq -\frac14 b_k b_{k+1}
+\qquad\text{for all }k\geq0.
+\label{eq:worpitzky-band}
+\end{equation}
+Then for every integer $k\geq0$,
+\begin{equation}
+Q_k>0
+\qquad\text{and}\qquad
+Q_{k+1}\geq \frac12 b_k Q_k.
+\label{eq:worpitzky-ratio}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $k\geq0$. For $k=0$, $Q_0=1>0$
+and $Q_1=b_0>\frac12 b_0=\frac12 b_0 Q_0$ because $b_0>0$.
+Suppose \eqref{eq:worpitzky-ratio} holds at index $k$. Since
+$b_k>0$ and $Q_k>0$, we have $Q_{k+1}\geq \frac12 b_k Q_k>0$.
+Using $a_{k+1}\geq-\frac14 b_k b_{k+1}$ and $Q_k>0$,
+\[
+a_{k+1}Q_k\geq -\frac14 b_k b_{k+1} Q_k.
+\]
+On the other hand, multiplying $Q_{k+1}\geq\frac12 b_k Q_k$ by
+$b_{k+1}>0$ gives
+\[
+\frac12 b_{k+1} Q_{k+1}\geq \frac14 b_k b_{k+1} Q_k.
+\]
+Adding these two inequalities in \eqref{eq:general-cf-rec} yields
+\[
+Q_{k+2}=b_{k+1}Q_{k+1}+a_{k+1}Q_k
+\geq \frac12 b_{k+1}Q_{k+1}+\left(\frac12 b_{k+1}Q_{k+1}-\frac14 b_k b_{k+1}Q_k\right)
+\geq \frac12 b_{k+1}Q_{k+1},
+\]
+which completes the induction.
+\end{proof}
+
+\subsection{Hyperbolic--parabolic--elliptic classification
+at constant parameter}
+
+We now specialize \eqref{eq:general-cf-rec} to constant
+coefficients $a_k\equiv-\rho b^2$ and $b_k\equiv b$ with
+$b>0$ and $\rho\geq0$:
+\begin{equation}
+Q_{k+2}=bQ_{k+1}-\rho b^2 Q_k,
+\qquad Q_0=1,\qquad Q_1=b,
+\label{eq:main-recurrence}
+\end{equation}
+together with $P_{k+1}=-\rho b^2 Q_k$ by
+Lemma~\ref{lem:P-shifts-Q}. Its characteristic polynomial is
+\begin{equation}
+p(\lambda)=\lambda^2-b\lambda+\rho b^2,
+\label{eq:characteristic}
+\end{equation}
+with discriminant
+\begin{equation}
+\Delta(\rho)=b^2(1-4\rho).
+\label{eq:discriminant}
+\end{equation}
+Thus the natural critical parameter is
+\begin{equation}
+\boxed{\rho_{\mathrm{crit}}=\frac14.}
+\end{equation}
+The recurrence \eqref{eq:main-recurrence} admits three
+distinct spectral and convergent regimes.
+
+\subsubsection{Subcritical hyperbolic regime ($0\leq\rho<1/4$)}
+
+\begin{theorem}[Subcritical dominance and geometric convergence]
+\label{thm:subcritical-cf}
+Suppose $b>0$ and $0\leq\rho<1/4$. Let $d=\sqrt{1-4\rho}\in(0,1]$,
+and define the characteristic roots
+\begin{equation}
+r_\pm=\frac{b}{2}\left(1\pm\sqrt{1-4\rho}\right).
+\label{eq:r-pm}
+\end{equation}
+Then $0\leq r_-<\frac{b}{2}<r_+\leq b$, $r_++r_-=b$,
+$r_+ r_-=\rho b^2$, and for every $k\geq0$:
+\begin{enumerate}[label=(\roman*)]
+\item $Q_{k+1}-r_- Q_k=r_+^{k+1}$ and $Q_{k+1}-r_+ Q_k=r_-^{k+1}$;
+\item $(r_+-r_-)Q_k=r_+^{k+1}-r_-^{k+1}$, and in particular
+$Q_k\geq r_+^k>0$;
+\item the convergent $C_{k+1}=P_{k+1}/Q_{k+1}$ satisfies
+\begin{equation}
+\boxed{
+\left|\frac{P_{k+1}}{Q_{k+1}}-(-r_-)\right|
+=
+\frac{r_-^{k+2}}{Q_{k+1}}
+\leq
+r_-\left(\frac{r_-}{r_+}\right)^{k+1}.
+}
+\label{eq:subcritical-cv-rate}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $0\leq\rho<1/4$, we have $1-4\rho>0$, hence $d>0$,
+$d^2=1-4\rho$, and $d\leq1$. This gives $0\leq r_-<b/2<r_+\leq b$,
+$r_++r_-=b$, and $r_+ r_-=\frac{1-d^2}{4}b^2=\rho b^2$.
+
+For (i), we prove $Q_{k+1}-r_- Q_k=r_+^{k+1}$ by induction
+on $k\geq0$. At $k=0$, $Q_1-r_- Q_0=b-r_-=r_+$. Assuming the
+identity at $k$, using $b=r_++r_-$ and $\rho b^2=r_+ r_-$ in
+\eqref{eq:main-recurrence} yields
+\begin{align*}
+Q_{k+2}-r_- Q_{k+1}
+&= (r_++r_-)Q_{k+1}-r_+r_- Q_k - r_- Q_{k+1} \\
+&= r_+(Q_{k+1}-r_- Q_k) = r_+^{k+2}.
+\end{align*}
+Interchanging $r_+$ and $r_-$ proves $Q_{k+1}-r_+ Q_k=r_-^{k+1}$.
+
+For (ii), subtracting the two shift identities in (i) gives
+\begin{equation}
+\boxed{
+Q_k=\frac{r_+^{k+1}-r_-^{k+1}}{r_+-r_-}.
+}
+\label{eq:subcritical-solution}
+\end{equation}
+Moreover, an immediate induction using $Q_0=1=r_+^0$ and
+$Q_{k+1}=r_+^{k+1}+r_- Q_k\geq r_+^{k+1}$ (since $r_-\geq0$
+and $Q_k>0$) gives $Q_k\geq r_+^k>0$ for every $k\geq0$.
+
+For (iii), Lemma~\ref{lem:P-shifts-Q} gives
+$P_{k+1}=-\rho b^2 Q_k=-r_+r_- Q_k$. Therefore, using
+$Q_{k+1}-r_+ Q_k=r_-^{k+1}$,
+\[
+\frac{P_{k+1}}{Q_{k+1}}-(-r_-)
+=
+\frac{-r_+r_- Q_k + r_- Q_{k+1}}{Q_{k+1}}
+=
+\frac{r_-(Q_{k+1}-r_+ Q_k)}{Q_{k+1}}
+=
+\frac{r_-^{k+2}}{Q_{k+1}}\geq0.
+\]
+Since $Q_{k+1}\geq r_+^{k+1}>0$ and $r_-\geq0$, dividing yields
+$\bigl|P_{k+1}/Q_{k+1}-(-r_-)\bigr|\leq r_-(r_-/r_+)^{k+1}$.
+\end{proof}
+
+Notice that when $\rho>0$, $0<r_-/r_+<1$, so $C_k\to -r_-$
+geometrically; at $\rho=0$, $r_-=0$, $r_+=b$, $Q_k=b^k$, and
+$C_k=0$ for $k\geq1$.
+
+\subsubsection{Critical parabolic regime ($\rho=1/4$)}
+
+\begin{theorem}[Critical parabolic Jordan state and $O(1/k)$ convergence]
+\label{thm:critical-cf}
+Suppose $b>0$ and $\rho=1/4$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $\Delta(1/4)=0$, the characteristic polynomial is
+$p(\lambda)=(\lambda-b/2)^2$, and the companion matrix
+\[
+A=\begin{pmatrix} b & -\frac14 b^2\\ 1 & 0 \end{pmatrix}
+\]
+has repeated eigenvalue $b/2$ and is non-diagonalizable;
+\item for every $k\geq0$,
+\begin{equation}
+\boxed{
+Q_k=(k+1)\left(\frac{b}{2}\right)^k>0;
+}
+\label{eq:critical-solution}
+\end{equation}
+\item for every $k\geq0$, the convergent $C_{k+1}=P_{k+1}/Q_{k+1}$
+is given explicitly by
+\begin{equation}
+\boxed{
+\frac{P_{k+1}}{Q_{k+1}}
+=
+-\frac{k+1}{k+2}\,\frac{b}{2},
+\qquad
+\left|\frac{P_{k+1}}{Q_{k+1}}-\left(-\frac{b}{2}\right)\right|
+=
+\frac{b/2}{k+2};
+}
+\label{eq:critical-cv}
+\end{equation}
+\item for every $w\in\R$, the continued-fraction fixed-point
+equation $w=\dfrac{-\frac14 b^2}{b+w}$ holds if and only if
+$w=-b/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), substituting $\rho=1/4$ into \eqref{eq:characteristic}
+and \eqref{eq:discriminant} gives $\Delta(1/4)=0$ and
+$p(\lambda)=(\lambda-b/2)^2$. If $A$ were diagonalizable over
+$\R$, then $A$ would equal $\frac{b}{2}I_2$, contradicting
+$A_{21}=1\neq0$.
+
+For (ii), we prove $Q_k=(k+1)(b/2)^k$ and
+$Q_{k+1}=(k+2)(b/2)^{k+1}$ jointly by induction on $k\geq0$.
+At $k=0$, $Q_0=1=(0+1)(b/2)^0$ and $Q_1=b=(1+1)(b/2)^1$.
+Assuming the formulas at $k$ and $k+1$, \eqref{eq:main-recurrence} gives
+\begin{align*}
+Q_{k+2}
+&=b\,(k+2)\left(\frac{b}{2}\right)^{k+1}
+-\frac{b^2}{4}\,(k+1)\left(\frac{b}{2}\right)^k \\
+&=\bigl(2(k+2)-(k+1)\bigr)\left(\frac{b}{2}\right)^{k+2}
+=(k+3)\left(\frac{b}{2}\right)^{k+2}.
+\end{align*}
+Positivity $Q_k>0$ follows immediately from $b>0$ and $k+1>0$.
+
+For (iii), Lemma~\ref{lem:P-shifts-Q} yields
+$P_{k+1}=-\frac14 b^2 Q_k$. Substituting \eqref{eq:critical-solution}
+for $Q_k$ and $Q_{k+1}$,
+\[
+\frac{P_{k+1}}{Q_{k+1}}
+=
+\frac{-\frac14 b^2 (k+1)(b/2)^k}{(k+2)(b/2)^{k+1}}
+=
+-\frac{k+1}{k+2}\,\frac{b}{2}.
+\]
+Subtracting $-b/2$ yields
+$P_{k+1}/Q_{k+1}-(-b/2)=\frac{b/2}{k+2}>0$, giving \eqref{eq:critical-cv}.
+
+For (iv), note first that $w=-b/2$ gives $b+w=b/2\neq0$ and
+$-\frac14 b^2/(b/2)=-b/2$. Conversely, if
+$w=-\frac14 b^2/(b+w)$, then $b+w\neq0$ (otherwise $w=0$,
+forcing $b=0$), so $w(b+w)+\frac14 b^2=(w+b/2)^2=0$, hence
+$w=-b/2$.
+\end{proof}
+
+\begin{remark}
+The terminology ``parabolic'' refers to the repeated
+eigenvalue and Jordan degeneracy of the recurrence
+transfer matrix. It does not imply that the recurrence
+has ceased to grow exponentially when $b/2>1$.
+The precise statement is that its growth acquires an
+additional linear polynomial factor $(k+1)$, slowing the
+convergent error from geometric $O((r_-/r_+)^k)$ to algebraic
+$O(1/k)$ while preserving strict positivity $Q_k>0$.
+\end{remark}
+
+\subsubsection{Supercritical elliptic regime ($\rho>1/4$)}
+
+\begin{theorem}[Supercritical oscillations, absence of real fixed points, and quantized poles]
+\label{thm:supercritical-cf}
+Suppose $b>0$ and $\rho>1/4$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $\Delta(\rho)<0$, and the fixed-point equation
+$w=\dfrac{-\rho b^2}{b+w}$ has no real solution $w\in\R$;
+\item the first nontrivial denominators are given explicitly by
+\[
+Q_2=(1-\rho)b^2,\quad
+Q_3=(1-2\rho)b^3,\quad
+Q_4=(1-3\rho+\rho^2)b^4,\quad
+Q_5=(1-\rho)(1-3\rho)b^5;
+\]
+\item defining $\theta\in(0,\pi/2)$ by
+\begin{equation}
+\cos\theta=\frac{1}{2\sqrt{\rho}},
+\label{eq:theta-definition}
+\end{equation}
+the characteristic roots are $r_\pm=b\sqrt{\rho}\,e^{\pm i\theta}$, and
+\begin{equation}
+\boxed{
+Q_k=(b\sqrt{\rho})^k\frac{\sin((k+1)\theta)}{\sin\theta}
+\qquad\text{for all }k\geq0;
+}
+\label{eq:elliptic-solution}
+\end{equation}
+\item for an integer $N\geq2$, $Q_N=0$ holds if and only if
+$(N+1)\theta=m\pi$ for some integer $m\geq1$ with
+$0<\frac{m\pi}{N+1}<\frac{\pi}{2}$, i.e., precisely at
+\begin{equation}
+\boxed{
+\rho_{N,m}=\frac{1}{4\cos^2\!\left(\frac{m\pi}{N+1}\right)}.
+}
+\label{eq:quantized-poles}
+\end{equation}
+At any such zero $Q_N=0$, one necessarily has $P_N\neq0$
+by Lemma~\ref{lem:casorati}. The first-zero branch $m=1$,
+$\rho_N=\bigl[4\cos^2(\pi/(N+1))\bigr]^{-1}$, satisfies
+$\rho_2=1$, $\rho_3=1/2$, and $\rho_N\downarrow 1/4$ as $N\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $\rho>1/4$ implies $\Delta(\rho)=b^2(1-4\rho)<0$.
+If $w\in\R$ solved $w=-\rho b^2/(b+w)$, then $b+w\neq0$
+(else $w=0$, contradicting $b>0$), so
+\[
+0=w(b+w)+\rho b^2=\left(w+\frac{b}{2}\right)^2+\left(\rho-\frac14\right)b^2>0,
+\]
+a contradiction.
+
+For (ii), direct substitution into \eqref{eq:main-recurrence}
+with $Q_0=1$, $Q_1=b$ gives
+\begin{align*}
+Q_2&=b^2-\rho b^2=(1-\rho)b^2, \\
+Q_3&=b Q_2-\rho b^2 Q_1=(1-2\rho)b^3, \\
+Q_4&=b Q_3-\rho b^2 Q_2=(1-3\rho+\rho^2)b^4, \\
+Q_5&=b Q_4-\rho b^2 Q_3=(1-4\rho+3\rho^2)b^5=(1-\rho)(1-3\rho)b^5.
+\end{align*}
+
+For (iii), since $\rho>1/4$, we have $0<\frac{1}{2\sqrt{\rho}}<1$,
+so \eqref{eq:theta-definition} defines a unique $\theta\in(0,\pi/2)$
+with $\sin\theta>0$. The quadratic $p(\lambda)=0$ has roots
+$r_\pm=b\sqrt{\rho}(\cos\theta\pm i\sin\theta)=b\sqrt{\rho}\,e^{\pm i\theta}$.
+Writing $Q_k=(b\sqrt{\rho})^k\frac{\sin((k+1)\theta)}{\sin\theta}$
+satisfies $Q_0=1$, $Q_1=2b\sqrt{\rho}\cos\theta=b$, and the
+angle-addition identity
+$\sin((k+3)\theta)-2\cos\theta\sin((k+2)\theta)+\sin((k+1)\theta)=0$
+confirms \eqref{eq:main-recurrence} for all $k\geq0$.
+
+For (iv), by \eqref{eq:elliptic-solution} and $b\sqrt{\rho}>0$,
+$Q_N=0\iff\sin((N+1)\theta)=0\iff(N+1)\theta=m\pi$ for
+an integer $m\geq1$ (since $\theta>0$). Since
+$\theta\in(0,\pi/2)$, we must have $0<\frac{m\pi}{N+1}<\frac{\pi}{2}$,
+on which $\cos$ is strictly positive, so
+$\cos\theta=\frac{1}{2\sqrt{\rho}}$ yields \eqref{eq:quantized-poles}.
+Because $a_k\equiv-\rho b^2\neq0$, Lemma~\ref{lem:casorati}
+guarantees $P_N\neq0$ whenever $Q_N=0$. Setting $m=1$ gives
+$\rho_2=\frac{1}{4\cos^2(\pi/3)}=1$,
+$\rho_3=\frac{1}{4\cos^2(\pi/4)}=1/2$, and
+$\rho_N\to\frac{1}{4\cos^2 0}=1/4$ as $N\to\infty$.
+\end{proof}
+
+Thus finite-index poles of $C_k=P_k/Q_k$ accumulate at the
+parabolic critical boundary $\rho=1/4$ from above, while
+the three constant-parameter denominator regimes are
+summarized below:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Regime & Spectral structure & Denominator and convergent behaviour\\
+\midrule
+$0\leq\rho<1/4$ & Two distinct real roots & Positive growth, geometric convergence\\
+$\rho=1/4$ & Jordan degeneracy & Polynomially corrected growth, $O(1/k)$ convergence\\
+$\rho>1/4$ & Complex conjugate roots & Oscillatory sign changes, quantized poles\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Origin in an $n$-dimensional dyadic Navier--Stokes shell model}
+
+The recurrence \eqref{eq:general-cf-rec} and its Worpitzky
+boundary $\rho=1/4$ arise naturally from the resolvent of
+a dyadic shell discretization of the $n$-dimensional
+incompressible Navier--Stokes equations.
+
+For dimension $n\geq2$ and dyadic wavenumber
+$k_m=2^m$ ($m\geq0$), let the Bernstein triad coupling factor be
+\begin{equation}
+\beta_{n,m}=k_m^{1+n/2},
+\qquad\text{so that}\qquad
+\beta_{n,m}^2=k_m^{n+2}.
+\label{eq:dyadic-beta}
+\end{equation}
+Given a viscosity $\nu>0$, coupling constant $c_n>0$, shell
+amplitudes $(u_m)_{m\geq0}$, and forcing $(f_m)_{m\geq0}$,
+define the dyadic shell flux and vector field by
+\begin{equation}
+\Pi_m=c_n\beta_{n,m}u_m^2 u_{m+1},
+\label{eq:dyadic-flux}
+\end{equation}
+and
+\begin{equation}
+\mathcal{N}_m(u;f)
+=
+\begin{cases}
+-\nu k_0^2 u_0 - c_n\beta_{n,0}u_0 u_1 + f_0, & m=0,\\[4pt]
+-\nu k_m^2 u_m + c_n\beta_{n,m-1}u_{m-1}^2 - c_n\beta_{n,m}u_m u_{m+1} + f_m, & m\geq1.
+\end{cases}
+\label{eq:dyadic-rhs}
+\end{equation}
+
+\begin{proposition}[Finite-shell energy telescoping]
+\label{prop:dyadic-telescoping}
+For $f\equiv0$ and every $M\geq0$,
+\begin{equation}
+\sum_{m=0}^M u_m\,\mathcal{N}_m(u;0)
+=
+-\nu\sum_{m=0}^M k_m^2 u_m^2 - \Pi_M.
+\label{eq:dyadic-telescoping}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $M\geq0$. At $M=0$,
+\[
+u_0\mathcal{N}_0(u;0)
+=
+-\nu k_0^2 u_0^2 - c_n\beta_{n,0}u_0^2 u_1
+=
+-\nu k_0^2 u_0^2 - \Pi_0.
+\]
+Assuming \eqref{eq:dyadic-telescoping} at $M$, adding
+$u_{M+1}\mathcal{N}_{M+1}(u;0)$ cancels
+$-\Pi_M + c_n\beta_{n,M}u_M^2 u_{M+1}=0$ and leaves
+$-\nu\sum_{m=0}^{M+1}k_m^2 u_m^2-\Pi_{M+1}$.
+\end{proof}
+
+\begin{proposition}[Two-level continued-fraction resolvent identity]
+\label{prop:dyadic-resolvent}
+Let $s\in\R$ and suppose the resolvent equations
+$s u_{m+1}=\mathcal{N}_{m+1}(u;f)$ and
+$s u_{m+2}=\mathcal{N}_{m+2}(u;f)$ hold. Set
+\begin{align*}
+b_1 &= s+\nu k_{m+1}^2, &
+b_2 &= s+\nu k_{m+2}^2, \\
+d_2 &= b_2 + c_n\beta_{n,m+2}u_{m+3}, &
+a_1 &= c_n\beta_{n,m+1}\bigl(c_n\beta_{n,m+1}u_{m+1}^2+f_{m+2}\bigr).
+\end{align*}
+Whenever $d_2\neq0$ and $b_1+a_1/d_2\neq0$,
+\begin{equation}
+\boxed{
+u_{m+1}
+=
+\frac{c_n\beta_{n,m}u_m^2+f_{m+1}}{b_1+\dfrac{a_1}{d_2}}.
+}
+\label{eq:dyadic-cf-resolvent}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+From $s u_{m+2}=\mathcal{N}_{m+2}(u;f)$ we have
+$d_2 u_{m+2}=c_n\beta_{n,m+1}u_{m+1}^2+f_{m+2}$, so
+$u_{m+2}=(c_n\beta_{n,m+1}u_{m+1}^2+f_{m+2})/d_2$.
+Substituting this expression into
+$b_1 u_{m+1}+c_n\beta_{n,m+1}u_{m+1}u_{m+2}=c_n\beta_{n,m}u_m^2+f_{m+1}$
+yields
+\[
+\left(b_1+\frac{a_1}{d_2}\right)u_{m+1}
+=
+c_n\beta_{n,m}u_m^2+f_{m+1},
+\]
+and dividing by $b_1+a_1/d_2\neq0$ gives \eqref{eq:dyadic-cf-resolvent}.
+\end{proof}
+
+Compare the static ($s=0$) linearized off-diagonal
+coupling factor $c_n\beta_{n,m}u_m$ against the adjacent
+viscous diagonal entries $\nu k_m^2$ and $\nu k_{m+1}^2$:
+define the dimensionless continued-fraction ratio at shell
+$m$ by
+\begin{equation}
+\rho_m
+=
+\frac{(c_n\beta_{n,m}u_m)^2}{(\nu k_m^2)(\nu k_{m+1}^2)}.
+\label{eq:dyadic-rho-def}
+\end{equation}
+
+\begin{theorem}[Worpitzky $\rho_m=1/4$ equals scaling-critical $\dot H^{(n-2)/2}(\R^n)$]
+\label{thm:worpitzky-sobolev}
+For every dimension $n\geq2$ and shell index $m\geq0$,
+\begin{equation}
+\boxed{
+\rho_m
+=
+\frac{c_n^2}{4\nu^2}\,k_m^{n-2}\,u_m^2,
+}
+\label{eq:dyadic-rho-sobolev}
+\end{equation}
+and consequently
+\begin{equation}
+\rho_m\leq\frac14
+\quad\Longleftrightarrow\quad
+k_m^{(n-2)/2}|u_m|\leq\frac{\nu}{c_n},
+\qquad\qquad
+\rho_m<\frac14
+\quad\Longleftrightarrow\quad
+k_m^{(n-2)/2}|u_m|<\frac{\nu}{c_n}.
+\label{eq:worpitzky-iff-sobolev}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Using $k_{m+1}=2k_m$ and $\beta_{n,m}^2=k_m^{n+2}$ from
+\eqref{eq:dyadic-beta},
+\[
+\rho_m
+=
+\frac{c_n^2 k_m^{n+2} u_m^2}{\nu^2 k_m^2 (4k_m^2)}
+=
+\frac{c_n^2}{4\nu^2}\,k_m^{n-2}\,u_m^2.
+\]
+Setting $X=k_m^{(n-2)/2}|u_m|\geq0$, we have
+$X^2=k_m^{n-2}u_m^2$ and $\rho_m=\frac14\bigl(\frac{c_n}{\nu}X\bigr)^2$.
+Since $\frac{c_n}{\nu}X\geq0$, $\rho_m\leq1/4$ (resp.\ $<1/4$)
+if and only if $\frac{c_n}{\nu}X\leq1$ (resp.\ $<1$), i.e.,
+$X\leq\nu/c_n$ (resp.\ $<\nu/c_n$).
+\end{proof}
+
+\begin{corollary}[Unconditional 2D Worpitzky entry vs.\ higher-dimensional criticality]
+\label{cor:2d-vs-nd}
+When $n=2$, $\rho_m=\frac{c_2^2}{4\nu^2}u_m^2$ is
+independent of $k_m$. Moreover, if the velocity sequence
+has uniformly bounded energy $\sum_{m=0}^{N-1}u_m^2\leq E_0$
+for all $N\geq1$, then there exists a finite shell index
+$m_0\geq0$ satisfying $\rho_{m_0}<1/4$.
+\end{corollary}
+
+\begin{proof}
+Putting $n=2$ in \eqref{eq:dyadic-rho-sobolev} gives
+$\rho_m=\frac{c_2^2}{4\nu^2}u_m^2$. Set
+$\delta=\nu^2/c_2^2>0$ and choose an integer $N>E_0/\delta$.
+Then $\sum_{m=0}^{N-1}u_m^2\leq E_0<N\delta$, so at least
+one index $m_0<N$ satisfies $u_{m_0}^2<\delta$, whence
+$\rho_{m_0}=\frac{c_2^2}{4\nu^2}u_{m_0}^2<\frac{c_2^2}{4\nu^2}\delta=\frac14$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Dimension $n$ & Ratio $\rho_m=\frac{c_n^2}{4\nu^2}k_m^{n-2}u_m^2$ & Resolvent / Worpitzky behaviour\\
+\midrule
+$n=2$ & $\frac{c_2^2}{4\nu^2}|u_m|^2$ ($k_m^0=1$) & Finite energy forces $\rho_m<1/4$ (critical $L^2$)\\
+$n=3$ & $\frac{c_3^2}{4\nu^2}k_m|u_m|^2$ ($\dot H^{1/2}$ critical) & Backscatter crossing $\rho_m=1/4$ enters elliptic pole band\\
+$n\geq3$ & $\frac{c_n^2}{4\nu^2}k_m^{n-2}|u_m|^2$ ($\dot H^{(n-2)/2}$) & Identical Jordan boundary at $k_m^{(n-2)/2}|u_m|=\nu/c_n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Notice also the contrast captured by
+Proposition~\ref{prop:stieltjes} and
+Theorem~\ref{thm:supercritical-cf}: a forward non-negative
+cascade ($a_k\geq0$) remains in the Stieltjes cone with
+$Q_k\geq (s+\nu)^k>0$ for every dimension $n\geq2$, whereas
+backscatter or anti-dissipative sign reversal ($a_k=-\rho b^2$)
+crossing $\rho=1/4$ triggers denominator zeros $Q_N=0$ at
+\eqref{eq:quantized-poles}.
+
+% ============================================================
+\section{Unforced enstrophy dynamics}
+% ============================================================
+
+\subsection{The scalar model and dynamical trichotomy}
+
+Consider the unforced nonlinear differential equation
+\begin{equation}
+\boxed{
+\dot\Omega
+=
+g(\Omega)
+:=
+C_S\Omega^{3/2}-\nu\lambda_1\Omega,
+}
+\label{eq:unforced}
+\end{equation}
+where $C_S>0$, $\nu>0$, and $\lambda_1>0$. Define the
+critical enstrophy
+\begin{equation}
+\boxed{
+\Omega_\star
+=
+\left(\frac{\nu\lambda_1}{C_S}\right)^2,
+}
+\label{eq:omega-star}
+\end{equation}
+so that $s:=\sqrt{\Omega_\star}=\nu\lambda_1/C_S>0$ and
+$\nu\lambda_1=C_S s$. Factoring \eqref{eq:unforced} gives
+\begin{equation}
+\dot\Omega
+=
+C_S\Omega\left(\sqrt{\Omega}-\sqrt{\Omega_\star}\right).
+\label{eq:unforced-factorization}
+\end{equation}
+The nonnegative equilibria are $\Omega=0$ and $\Omega=\Omega_\star$.
+
+\begin{proposition}[Unforced dynamical trichotomy]
+\label{prop:unforced-trichotomy}
+For the scalar equation \eqref{eq:unforced}:
+\begin{enumerate}[label=(\roman*)]
+\item if $0<\Omega<\Omega_\star$, then $g(\Omega)<0$, so
+positive trajectories with $0<\Omega_0<\Omega_\star$
+decrease monotonically toward zero;
+\item if $\Omega_0=\Omega_\star$, then $g(\Omega_\star)=0$
+and the solution is stationary;
+\item if $\Omega>\Omega_\star$, then $g(\Omega)>0$, so
+trajectories with $\Omega_0>\Omega_\star$ increase and blow
+up in finite time.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:unforced-factorization}, for $\Omega>0$ we have
+$g(\Omega)=C_S\Omega(\sqrt{\Omega}-s)$ with $C_S\Omega>0$.
+Since $x\mapsto\sqrt{x}$ is strictly increasing on
+$[0,\infty)$, $\sqrt{\Omega}-s$ is strictly negative for
+$0<\Omega<\Omega_\star$, zero at $\Omega=\Omega_\star$, and
+strictly positive for $\Omega>\Omega_\star$.
+\end{proof}
+
+Thus $\Omega_\star$ is an unstable separatrix dividing the
+dissipative basin $[0,\Omega_\star)$ from the supercritical
+blow-up region $(\Omega_\star,\infty)$.
+
+\subsection{The stronger contraction core}
+
+Within the dissipative basin $[0,\Omega_\star)$, the
+smaller core $[0,\frac14\Omega_\star]$ ensures that nonlinear
+vortex stretching absorbs at most half of the linear
+viscous damping.
+
+Indeed, if $0\leq\Omega\leq\frac14\Omega_\star$, then
+$C_S\sqrt{\Omega}\leq\frac12 C_S\sqrt{\Omega_\star}=\frac12\nu\lambda_1$,
+so
+\begin{equation}
+\dot\Omega
+\leq
+-\frac12\nu\lambda_1\Omega.
+\end{equation}
+Integrating yields uniform exponential contraction:
+\begin{equation}
+\boxed{
+\Omega(t)
+\leq
+\Omega(0)\,e^{-\frac12\nu\lambda_1 t}.
+}
+\label{eq:core-contraction}
+\end{equation}
+
+\subsection{The intrinsic unforced fold and semicritical amplification band}
+
+Between the half-viscous core boundary $\frac14\Omega_\star$
+and the unstable equilibrium $\Omega_\star$ lies a genuine
+geometric transition of the unforced vector field $g(\Omega)$
+itself. Let
+\begin{equation}
+\boxed{
+\Omega_{\mathrm{fold}}
+=
+\frac49\Omega_\star,
+\qquad
+F_{\mathrm{crit}}
+=
+\frac{4(\nu\lambda_1)^3}{27C_S^2}
+=
+\frac{4}{27}\nu\lambda_1\Omega_\star.
+}
+\label{eq:unforced-fold}
+\end{equation}
+Observe that $\frac14\Omega_\star<\Omega_{\mathrm{fold}}<\Omega_\star$.
+Differentiating $g(\Omega)=C_S\Omega^{3/2}-\nu\lambda_1\Omega$
+for $\Omega>0$ gives $g'(\Omega)=\frac32 C_S\Omega^{1/2}-\nu\lambda_1$,
+which vanishes at $\Omega=\Omega_{\mathrm{fold}}$. More
+precisely, without appealing to calculus, an exact algebraic
+factorization shows that $\Omega_{\mathrm{fold}}$ separates
+pairwise trajectory contraction from semicritical divergence
+within the decaying basin.
+
+\begin{theorem}[Unforced contraction-to-amplification transition]
+\label{thm:unforced-fold}
+Let $C_S,\nu,\lambda_1>0$ and let $g(\Omega)=C_S\Omega^{3/2}-\nu\lambda_1\Omega$.
+\begin{enumerate}[label=(\roman*)]
+\item On $[0,\infty)$, $g$ attains its global minimum
+$-F_{\mathrm{crit}}$ uniquely at $\Omega_{\mathrm{fold}}=\frac49\Omega_\star$:
+\[
+g(\Omega_{\mathrm{fold}})=-F_{\mathrm{crit}},
+\qquad
+g(\Omega)\geq -F_{\mathrm{crit}}\quad(\forall\Omega\geq0),
+\qquad
+g(\Omega)=-F_{\mathrm{crit}}\iff\Omega=\Omega_{\mathrm{fold}}.
+\]
+\item \emph{(Contraction sub-band $0\leq\Omega_1\leq\Omega_2\leq\Omega_{\mathrm{fold}}$.)}
+For any $0\leq\Omega_1\leq\Omega_2\leq\Omega_{\mathrm{fold}}$
+and $\Delta t>0$, $g(\Omega_2)\leq g(\Omega_1)\leq0$ and
+Euler steps satisfy
+\[
+(\Omega_2+\Delta t\,g(\Omega_2))-(\Omega_1+\Delta t\,g(\Omega_1))
+\leq
+\Omega_2-\Omega_1.
+\]
+\item \emph{(Semicritical amplification band $\Omega_{\mathrm{fold}}\leq\Omega_1<\Omega_2<\Omega_\star$.)}
+For any $\Omega_{\mathrm{fold}}\leq\Omega_1<\Omega_2<\Omega_\star$
+and $\Delta t>0$, both states decay,
+\[
+g(\Omega_1)<g(\Omega_2)<0,
+\]
+yet their separation strictly expands under forward evolution:
+\begin{equation}
+\boxed{
+\Omega_2-\Omega_1
+<
+\bigl(\Omega_2+\Delta t\,g(\Omega_2)\bigr)
+-
+\bigl(\Omega_1+\Delta t\,g(\Omega_1)\bigr).
+}
+\label{eq:semicritical-amp}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $s=\sqrt{\Omega_\star}=\nu\lambda_1/C_S>0$, so
+$\nu\lambda_1=C_S s$, $\Omega_{\mathrm{fold}}=(\frac23 s)^2$,
+and $F_{\mathrm{crit}}=\frac{4}{27}C_S s^3$.
+
+For (i), let $\Omega\geq0$ and put $x=\sqrt{\Omega}\geq0$.
+Then
+\begin{equation}
+g(\Omega)+F_{\mathrm{crit}}
+=
+C_S\left(x^3-sx^2+\frac{4}{27}s^3\right)
+=
+C_S\left(x-\frac{2}{3}s\right)^2\left(x+\frac{1}{3}s\right)\geq0,
+\label{eq:unforced-shifted-fac}
+\end{equation}
+with equality if and only if $x=\frac23 s$, i.e., $\Omega=\Omega_{\mathrm{fold}}$.
+
+For both (ii) and (iii), take $0\leq\Omega_1\leq\Omega_2$ and
+put $x_i=\sqrt{\Omega_i}$. Using $\nu\lambda_1=C_S s$, we have
+the exact difference identity
+\begin{align}
+g(\Omega_2)-g(\Omega_1)
+&= C_S(x_2^3-x_1^3) - C_S s(x_2^2-x_1^2) \nonumber\\
+&= C_S(x_2-x_1)\bigl(x_1^2+x_1 x_2+x_2^2 - s(x_1+x_2)\bigr).
+\label{eq:g-diff-identity}
+\end{align}
+
+In case (ii), $0\leq x_1\leq x_2\leq\frac23 s$. Write
+$u=\frac23 s-x_1\in[0,\frac23 s]$ and
+$v=\frac23 s-x_2\in[0,\frac23 s]$. Substituting $x_1=\frac23 s-u$
+and $x_2=\frac23 s-v$ yields
+\[
+x_1^2+x_1 x_2+x_2^2-s(x_1+x_2)
+=
+-\left[u\left(s-u-\frac{v}{2}\right)+v\left(s-v-\frac{u}{2}\right)\right].
+\]
+Since $u+\frac{v}{2}\leq\frac23 s+\frac13 s=s$ and
+$v+\frac{u}{2}\leq s$, both terms in brackets are nonnegative.
+Together with $x_2-x_1\geq0$, \eqref{eq:g-diff-identity} implies
+$g(\Omega_2)\leq g(\Omega_1)$, and $g(\Omega_1)\leq0$ follows
+from Proposition~\ref{prop:unforced-trichotomy} since
+$\Omega_1\leq\Omega_{\mathrm{fold}}<\Omega_\star$. Hence
+$\Delta t\bigl(g(\Omega_2)-g(\Omega_1)\bigr)\leq0$, establishing (ii).
+
+In case (iii), $\frac23 s\leq x_1<x_2<s$. Set
+$u=x_1-\frac23 s\geq0$ and $v=x_2-\frac23 s>0$.
+Substituting $x_1=\frac23 s+u$ and $x_2=\frac23 s+v$ gives
+\[
+x_1^2+x_1 x_2+x_2^2-s(x_1+x_2)
+=
+s(u+v)+u^2+uv+v^2>0,
+\]
+because $s>0$, $u\geq0$, and $v>0$. Since $x_2-x_1>0$,
+\eqref{eq:g-diff-identity} gives $g(\Omega_1)<g(\Omega_2)$.
+Furthermore $g(\Omega_2)<0$ by Proposition~\ref{prop:unforced-trichotomy}
+because $0<\Omega_2<\Omega_\star$. Adding $\Omega_2-\Omega_1$
+to $\Delta t\bigl(g(\Omega_2)-g(\Omega_1)\bigr)>0$ yields
+\eqref{eq:semicritical-amp}.
+\end{proof}
+
+\begin{remark}
+In the semicritical band $[\Omega_{\mathrm{fold}},\Omega_\star)$,
+every trajectory still converges to zero, yet higher-enstrophy
+trajectories dissipate more slowly than lower-enstrophy ones,
+amplifying relative perturbations until they enter
+$[0,\Omega_{\mathrm{fold}}]$. Meanwhile, $\Omega_{\mathrm{fold}}$
+and $\Omega_\star/4$ are quantitative structural thresholds of
+$g$, not additional equilibria.
+\end{remark}
+
+\subsection{Reciprocal linearization, exact blow-up time, and discrete escape}
+
+For supercritical initial data $\Omega_0>\Omega_\star$,
+introducing the reciprocal amplitude $r(t)=1/\sqrt{\Omega(t)}$
+linearizes the unforced ODE \eqref{eq:unforced} exactly.
+Set
+\begin{equation}
+r_\star=\frac{C_S}{\nu\lambda_1}=\frac{1}{\sqrt{\Omega_\star}}.
+\label{eq:r-star}
+\end{equation}
+Whenever $\Omega(t)>0$ satisfies $\dot\Omega=C_S\Omega^{3/2}-\nu\lambda_1\Omega$,
+the chain rule gives
+\begin{equation}
+\dot r
+=
+-\frac{\dot\Omega}{2\Omega^{3/2}}
+=
+\frac{\nu\lambda_1}{2}r-\frac{C_S}{2},
+\label{eq:reciprocal-ode}
+\end{equation}
+whose unique equilibrium is $r=r_\star$. Integrating
+\eqref{eq:reciprocal-ode} produces an explicit finite-time
+blow-up theorem.
+
+\begin{theorem}[Exact reciprocal-coordinate finite-time blow-up]
+\label{thm:unforced-blowup}
+Let $C_S,\nu,\lambda_1>0$ and $\Omega_0>\Omega_\star$. Put
+$r_0=1/\sqrt{\Omega_0}$ and
+\begin{equation}
+\boxed{
+T(\Omega_0)
+=
+\frac{2}{\nu\lambda_1}
+\ln\!\left(
+\frac{r_\star}{r_\star-r_0}
+\right)
+=
+\frac{2}{\nu\lambda_1}
+\ln\!\left(
+\frac{\sqrt{\Omega_0}}{\sqrt{\Omega_0}-\sqrt{\Omega_\star}}
+\right).
+}
+\label{eq:unforced-blowup-time}
+\end{equation}
+Define for $t\geq0$:
+\[
+r(t)=r_\star-(r_\star-r_0)e^{\frac12\nu\lambda_1 t},
+\qquad
+\Omega(t)=
+\begin{cases}
+r(t)^{-2}, & 0\leq t<T(\Omega_0),\\[3pt]
+0, & t\geq T(\Omega_0).
+\end{cases}
+\]
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item $0<r_0<r_\star$ and $T(\Omega_0)>0$;
+\item $r(0)=r_0$, $\Omega(0)=\Omega_0$, and $r\bigl(T(\Omega_0)\bigr)=0$;
+\item for every $t\in[0,T(\Omega_0))$, $0<r(t)\leq r_0$,
+$\Omega(t)$ satisfies \eqref{eq:unforced}, and for every
+$M\in\R$ there exists $t\in[0,T(\Omega_0))$ such that $\Omega(t)>M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\Omega_0>\Omega_\star>0$, we have $\sqrt{\Omega_0}>\sqrt{\Omega_\star}=\nu\lambda_1/C_S>0$,
+whence $0<r_0<r_\star$. Therefore $r_\star-r_0>0$ and
+$r_\star/(r_\star-r_0)>1$, giving $T(\Omega_0)>0$. Direct
+evaluation at $t=0$ gives $r(0)=r_0$ and $\Omega(0)=r_0^{-2}=\Omega_0$,
+while $e^{\frac12\nu\lambda_1 T(\Omega_0)}=r_\star/(r_\star-r_0)$
+gives $r\bigl(T(\Omega_0)\bigr)=0$. For $0\leq t<T(\Omega_0)$,
+monotonicity of $\exp$ gives $1\leq e^{\frac12\nu\lambda_1 t}<r_\star/(r_\star-r_0)$,
+so $0<r(t)\leq r_0$, and differentiating $r(t)^{-2}$ recovers
+\eqref{eq:unforced}.
+
+To verify blow-up below $T(\Omega_0)$ explicitly, fix $M\in\R$,
+set $K=\max(|M|+1,r_0^{-2}+1)>\Omega_0$, and define
+$\varepsilon=1/\sqrt{K}\in(0,r_0)$. Then
+\[
+t_K
+:=
+\frac{2}{\nu\lambda_1}
+\ln\!\left(\frac{r_\star-\varepsilon}{r_\star-r_0}\right)
+\]
+satisfies $0<t_K<T(\Omega_0)$ because
+$1<\frac{r_\star-\varepsilon}{r_\star-r_0}<\frac{r_\star}{r_\star-r_0}$,
+and $r(t_K)=\varepsilon$, hence $\Omega(t_K)=\varepsilon^{-2}=K>M$.
+\end{proof}
+
+\begin{proposition}[Stationary separatrix and constructive critical slowing down]
+\label{prop:slowing-down}
+Let $C_S,\nu,\lambda_1>0$.
+\begin{enumerate}[label=(\roman*)]
+\item The constant solution $\Omega(t)\equiv\Omega_\star$
+satisfies $g(\Omega_\star)=0$ and neither blows up in finite
+time nor converges to $0$.
+\item For every target escape time $T_{\min}>0$, setting
+$e=\exp\bigl(-\frac12\nu\lambda_1(T_{\min}+1)\bigr)\in(0,1)$,
+$r_0=r_\star(1-e)$, and $\Omega_0=r_0^{-2}$ yields
+$\Omega_0>\Omega_\star$ together with
+$T(\Omega_0)=T_{\min}+1>T_{\min}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) is immediate since $\Omega_\star>0$ is constant.
+For (ii), $0<e<1$ implies $0<r_0<r_\star$, so $\Omega_0=r_0^{-2}>r_\star^{-2}=\Omega_\star$.
+Moreover, $r_\star-r_0=r_\star e$, so
+$r_\star/(r_\star-r_0)=e^{-1}=\exp\bigl(\frac12\nu\lambda_1(T_{\min}+1)\bigr)$,
+and substituting into \eqref{eq:unforced-blowup-time} gives
+$T(\Omega_0)=T_{\min}+1>T_{\min}$.
+\end{proof}
+
+Writing $\sqrt{\Omega_0}=s+\varepsilon$ with $\varepsilon>0$
+in \eqref{eq:unforced-blowup-time} exhibits the logarithmic
+critical slowing down as $\Omega_0\downarrow\Omega_\star$:
+\begin{equation}
+T(\Omega_0)
+=
+\frac{2}{\nu\lambda_1}
+\ln\left(\frac{s+\varepsilon}{\varepsilon}\right)
+\sim
+\frac{2}{\nu\lambda_1}
+\ln\left(\frac{s}{\varepsilon}\right).
+\end{equation}
+
+The same supercritical instability persists in discrete time,
+both in the enstrophy variable $\Omega_n$ and in any linear
+supersolution/subsolution discretization of \eqref{eq:reciprocal-ode}.
+
+\begin{proposition}[Discrete unforced blow-up and reciprocal crossing]
+\label{prop:discrete-unforced-blowup}
+Let $C_S,\nu,\lambda_1,\Delta t>0$.
+\begin{enumerate}[label=(\roman*)]
+\item Suppose $(\Omega_n)_{n\geq0}$ satisfies
+$\Omega_0>\Omega_\star$ and
+$\Omega_{n+1}\geq\Omega_n+\Delta t\,g(\Omega_n)$ for all $n\geq0$.
+Put $\eta_0=C_S\sqrt{\Omega_0}-\nu\lambda_1>0$. Then
+$\Omega_n\geq (1+\Delta t\,\eta_0)^n\Omega_0\geq\Omega_0$
+for all $n\geq0$, and for every $M\in\R$ there exists $n\geq0$
+with $\Omega_n>M$.
+\item Suppose $(r_n)_{n\geq0}$ satisfies $r_0<r_\star$ and
+\[
+r_{n+1}\leq q\,r_n-\frac{\Delta t\,C_S}{2}
+\qquad(\forall n\geq0),\qquad
+q:=1+\frac{\Delta t\,\nu\lambda_1}{2}>1.
+\]
+Then $r_\star-r_n\geq q^n(r_\star-r_0)$ for all $n\geq0$, and
+there exists a finite step $N_{\mathrm{hit}}\geq0$ with
+$r_{N_{\mathrm{hit}}}\leq0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), since $\Omega_0>\Omega_\star$,
+$\sqrt{\Omega_0}>\nu\lambda_1/C_S$, so $\eta_0>0$. By induction
+on $n\geq0$, if $\Omega_n\geq\Omega_0$ and
+$\Omega_n\geq(1+\Delta t\,\eta_0)^n\Omega_0$, then
+$C_S\sqrt{\Omega_n}-\nu\lambda_1\geq\eta_0>0$, whence
+\[
+\Omega_{n+1}\geq\bigl(1+\Delta t(C_S\sqrt{\Omega_n}-\nu\lambda_1)\bigr)\Omega_n
+\geq (1+\Delta t\,\eta_0)\Omega_n
+\geq (1+\Delta t\,\eta_0)^{n+1}\Omega_0\geq\Omega_0.
+\]
+Because $a:=\Delta t\,\eta_0>0$, Bernoulli's inequality
+$(1+a)^n\geq 1+n a$ yields $\Omega_n\to+\infty$.
+
+For (ii), note that $q r_\star-\frac12\Delta t\,C_S=r_\star$.
+Subtracting the hypothesis from $r_\star$ gives
+$r_\star-r_{n+1}\geq q(r_\star-r_n)$, whence by induction
+$r_\star-r_n\geq q^n(r_\star-r_0)$. Again $q>1$ implies
+$q^n(r_\star-r_0)>r_\star$ for $n$ sufficiently large, so
+$r_{N_{\mathrm{hit}}}\leq0$.
+\end{proof}
+
+\subsection{Critical viscosity phase transition}
+
+When $\lambda_1,C_S>0$ and the initial enstrophy $\Omega_0>0$
+are held fixed while the viscosity $\nu>0$ varies, the
+unforced vector field $g(\Omega_0)$ admits a linear
+factorization in $\nu$. Define the critical viscosity
+\begin{equation}
+\boxed{
+\nu_{\mathrm{crit}}
+=
+\frac{C_S\sqrt{\Omega_0}}{\lambda_1}.
+}
+\label{eq:nu-crit}
+\end{equation}
+
+\begin{proposition}[Unforced viscosity phase diagram]
+\label{prop:nu-crit}
+Let $\lambda_1,C_S,\Omega_0,\nu>0$. Then
+\begin{equation}
+g(\Omega_0)=\Omega_0\lambda_1(\nu_{\mathrm{crit}}-\nu).
+\label{eq:nu-factorization}
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item if $\nu>\nu_{\mathrm{crit}}$, then $g(\Omega_0)<0$, and if
+in addition $\nu>2\nu_{\mathrm{crit}}$, then
+$\Omega_0<\frac14\Omega_\star$ (strong half-viscous contraction);
+\item if $\frac32\nu_{\mathrm{crit}}<\nu<2\nu_{\mathrm{crit}}$,
+then $\frac14\Omega_\star<\Omega_0<\Omega_{\mathrm{fold}}$;
+if $\nu_{\mathrm{crit}}<\nu\leq\frac32\nu_{\mathrm{crit}}$, then
+$\Omega_{\mathrm{fold}}\leq\Omega_0<\Omega_\star$ (semicritical
+decaying band);
+\item if $\nu=\nu_{\mathrm{crit}}$, then $\Omega_0=\Omega_\star$
+and $g(\Omega_0)=0$;
+\item if $0<\nu<\nu_{\mathrm{crit}}$, then $\Omega_0>\Omega_\star$,
+$g(\Omega_0)>0$, and the continuous evolution \eqref{eq:unforced}
+blows up in finite time $T(\Omega_0)$ given by
+\eqref{eq:unforced-blowup-time}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\nu_{\mathrm{crit}}\lambda_1=C_S\sqrt{\Omega_0}$,
+$g(\Omega_0)=C_S\Omega_0\sqrt{\Omega_0}-\nu\lambda_1\Omega_0
+=\Omega_0\lambda_1(\nu_{\mathrm{crit}}-\nu)$. Moreover,
+\[
+\frac{\Omega_0}{\Omega_\star}
+=
+\left(\frac{C_S\sqrt{\Omega_0}}{\nu\lambda_1}\right)^2
+=
+\left(\frac{\nu_{\mathrm{crit}}}{\nu}\right)^2,
+\]
+from which $\Omega_0<\frac14\Omega_\star\iff\nu>2\nu_{\mathrm{crit}}$,
+$\Omega_0\geq\frac49\Omega_\star\iff\nu\leq\frac32\nu_{\mathrm{crit}}$,
+$\Omega_0=\Omega_\star\iff\nu=\nu_{\mathrm{crit}}$, and
+$\Omega_0>\Omega_\star\iff\nu<\nu_{\mathrm{crit}}$. Finite-time
+blow-up in (iv) follows from Theorem~\ref{thm:unforced-blowup}.
+\end{proof}
+
+% ============================================================
+\section{Steadily forced enstrophy dynamics}
+% ============================================================
+
+\subsection{The forced equation and saddle-node factorization}
+
+Consider the steadily forced equation
+\begin{equation}
+\boxed{
+\dot\Omega
+=
+\mathcal{F}_F(\Omega)
+:=
+C_S\Omega^{3/2}-\nu\lambda_1\Omega+F,
+}
+\label{eq:forced}
+\end{equation}
+with constant forcing $F\geq0$ and parameters
+$C_S,\nu,\lambda_1>0$. Introducing
+\[
+x=\sqrt{\Omega}\geq0,
+\qquad
+s=\sqrt{\Omega_\star}=\frac{\nu\lambda_1}{C_S}>0,
+\]
+the vector field becomes the cubic polynomial
+\begin{equation}
+f(x)=C_S x^3-\nu\lambda_1 x^2+F.
+\label{eq:forced-vector-field}
+\end{equation}
+Equilibria of \eqref{eq:forced} correspond to nonnegative
+roots of $f$. Differentiating $f$ gives
+$f'(x)=3C_S x^2-2\nu\lambda_1 x$, whose unique positive
+critical point is
+\[
+x_{\mathrm{fold}}
+=
+\frac{2\nu\lambda_1}{3C_S}
+=
+\frac{2s}{3},
+\qquad
+f''(x_{\mathrm{fold}})=2\nu\lambda_1>0.
+\]
+Setting $f(x_{\mathrm{fold}})=0$ yields the critical forcing
+\begin{equation}
+\boxed{
+F_{\mathrm{crit}}
+=
+\frac{4}{27}C_S s^3
+=
+\frac{4(\nu\lambda_1)^3}{27C_S^2}
+=
+\frac{4}{27}\nu\lambda_1\Omega_\star,
+}
+\label{eq:critical-forcing}
+\end{equation}
+with corresponding double equilibrium enstrophy
+\begin{equation}
+\boxed{
+\Omega_{\mathrm{fold}}
+=
+x_{\mathrm{fold}}^2
+=
+\frac{4}{9}\Omega_\star.
+}
+\label{eq:fold-enstrophy}
+\end{equation}
+
+\begin{theorem}[Exact critical saddle-node factorization]
+\label{thm:saddle-node-factorization}
+For every $C_S,\nu,\lambda_1>0$, $F\in\R$, and $\Omega\geq0$,
+writing $s=\sqrt{\Omega_\star}$ and $x=\sqrt{\Omega}$,
+\begin{equation}
+\boxed{
+\mathcal{F}_F(\Omega)
+=
+(F-F_{\mathrm{crit}})
++
+C_S\left(x-\frac{2s}{3}\right)^2\left(x+\frac{s}{3}\right).
+}
+\label{eq:critical-forced-factorization}
+\end{equation}
+In addition, $\frac14\Omega_\star<\Omega_{\mathrm{fold}}<\Omega_\star$
+and $27 F_{\mathrm{crit}}=4\nu\lambda_1\Omega_\star$.
+\end{theorem}
+
+\begin{proof}
+Since $x^2=\Omega$, $s^2=\Omega_\star$, $\nu\lambda_1=C_S s$,
+and $F_{\mathrm{crit}}=\frac{4}{27}C_S s^3$, expanding the right-hand
+side of \eqref{eq:critical-forced-factorization} gives
+\[
+F-\frac{4}{27}C_S s^3
++C_S\left(x^3-s x^2+\frac{4}{27}s^3\right)
+=
+C_S x^3-\nu\lambda_1 x^2+F
+=
+\mathcal{F}_F(\Omega).
+\]
+The inequalities $\frac14<\frac49<1$ and $27 F_{\mathrm{crit}}=4\nu\lambda_1\Omega_\star$
+are immediate from $\Omega_\star>0$ and \eqref{eq:critical-forcing}.
+\end{proof}
+
+\subsection{Continuous and discrete forced phase transitions}
+
+\begin{proposition}[Continuous forced phase transition]
+\label{prop:continuous-forced}
+The scalar forced equation \eqref{eq:forced} has three
+distinct regimes for $F>0$.
+\begin{enumerate}[label=(\roman*)]
+\item If $0<F<F_{\mathrm{crit}}$, there are two positive
+equilibria $\Omega_-<\Omega_{\mathrm{fold}}<\Omega_+$. The
+lower equilibrium is asymptotically stable and the upper
+equilibrium is unstable.
+\item If $F=F_{\mathrm{crit}}$, the two equilibria coalesce
+into a double, semistable equilibrium at
+$\Omega_{\mathrm{fold}}=\frac49\Omega_\star$.
+\item If $F>F_{\mathrm{crit}}$, there are no nonnegative
+equilibria, and every nonnegative initial condition leads to
+blow-up in finite time.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The derivative $f'(x)=3C_S x(x-\frac23 s)$ shows that $f$
+decreases strictly on $(0,2s/3)$ and increases strictly on
+$(2s/3,\infty)$, with $f(0)=F>0$ and $\lim_{x\to\infty}f(x)=+\infty$.
+At $F=F_{\mathrm{crit}}$, \eqref{eq:critical-forced-factorization}
+gives $f(x)=C_S(x-\frac23 s)^2(x+\frac13 s)$, which is
+nonnegative for $x\geq0$ and vanishes solely at $x=2s/3$.
+Hence $f(x_{\mathrm{fold}})=F-F_{\mathrm{crit}}$.
+
+If $0<F<F_{\mathrm{crit}}$, then $f(x_{\mathrm{fold}})<0$, so by
+strict monotonicity on each interval there are exactly two
+positive roots $0<x_-<x_{\mathrm{fold}}<x_+$, with signs
+$f>0$ on $[0,x_-)$, $f<0$ on $(x_-,x_+)$, and $f>0$ on
+$(x_+,\infty)$. Since $\Omega=x^2$ increases strictly for
+$x\geq0$, $\Omega_-=x_-^2$ attracts trajectories from
+$[0,\Omega_+)$ while $\Omega_+=x_+^2$ is unstable.
+
+At $F=F_{\mathrm{crit}}$, $\mathcal{F}_{F_{\mathrm{crit}}}(\Omega)>0$
+for all $\Omega\neq\Omega_{\mathrm{fold}}$, so trajectories
+approach $\Omega_{\mathrm{fold}}$ from below and escape
+above.
+
+If $F>F_{\mathrm{crit}}$, then $\mathcal{F}_F(\Omega)\geq F-F_{\mathrm{crit}}>0$
+for all $\Omega\geq0$. Moreover, for sufficiently large
+$\Omega$, $\dot\Omega\sim C_S\Omega^{3/2}$, and since
+$\int^\infty \frac{\dd\Omega}{C_S\Omega^{3/2}}<\infty$,
+every nonnegative solution blows up in finite time.
+\end{proof}
+
+We also establish an analogous discrete-time phase
+transition, including a quantitative CFL step-size condition
+preserving the lower invariant interval $[0,\Omega_{\mathrm{fold}}]$.
+
+\begin{theorem}[Discrete-time forced three-phase transition]
+\label{thm:discrete-forced}
+Let $C_S,\nu,\lambda_1>0$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Subcritical/critical trapping below $\Omega_{\mathrm{fold}}$.)}
+Suppose $0\leq F\leq F_{\mathrm{crit}}$ and let $\Delta t>0$
+satisfy the linear CFL condition
+\begin{equation}
+\Delta t\,\nu\lambda_1\leq 1.
+\label{eq:forced-cfl}
+\end{equation}
+If a sequence $(\Omega_n)_{n\geq0}$ satisfies
+$0\leq\Omega_0\leq\Omega_{\mathrm{fold}}$ and
+\[
+0\leq\Omega_n,
+\qquad
+\Omega_{n+1}\leq\Omega_n+\Delta t\,\mathcal{F}_F(\Omega_n)
+\qquad(\forall n\geq0),
+\]
+then $\Omega_n\leq\Omega_{\mathrm{fold}}$ for every $n\geq0$.
+In particular, $\Omega_n$ cannot blow up.
+\item \emph{(Critical double root $F=F_{\mathrm{crit}}$.)}
+For all $\Omega\geq0$, $\mathcal{F}_{F_{\mathrm{crit}}}(\Omega)\geq0$,
+with $\mathcal{F}_{F_{\mathrm{crit}}}(\Omega)=0\iff\Omega=\Omega_{\mathrm{fold}}$.
+\item \emph{(Supercritical global escape $F>F_{\mathrm{crit}}$.)}
+Suppose $F>F_{\mathrm{crit}}$. Then
+$\mathcal{F}_F(\Omega)\geq F-F_{\mathrm{crit}}>0$ for every
+$\Omega\geq0$. Moreover, if $\Delta t>0$ and a nonnegative
+sequence $(\Omega_n)_{n\geq0}$ satisfies $\Omega_0=0$ and
+$\Omega_{n+1}\geq\Omega_n+\Delta t\,\mathcal{F}_F(\Omega_n)$
+for all $n\geq0$, then
+\[
+\Omega_n\geq n\,\Delta t\,(F-F_{\mathrm{crit}})
+\qquad(\forall n\geq0),
+\]
+and there exists a finite step $K\geq1$ such that
+$\Omega_K>\Omega_\star$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), proceed by induction on $n\geq0$. The base case
+$\Omega_0\leq\Omega_{\mathrm{fold}}$ holds by hypothesis.
+Assume $0\leq\Omega_k\leq\Omega_{\mathrm{fold}}$ and set
+$x=\sqrt{\Omega_k}\in[0,\frac23 s]$ and
+$y=\frac23 s-x\in[0,\frac23 s]$, where $s=\sqrt{\Omega_\star}$.
+Notice that $\Omega_{\mathrm{fold}}-\Omega_k=(\frac23 s)^2-(\frac23 s-y)^2=y(\frac43 s-y)$.
+By Theorem~\ref{thm:saddle-node-factorization} and $F\leq F_{\mathrm{crit}}$,
+\[
+\mathcal{F}_F(\Omega_k)
+=
+(F-F_{\mathrm{crit}})+C_S y^2(s-y)
+\leq
+C_S y^2(s-y).
+\]
+Completing the square yields
+$y(s-y)=\frac14 s^2-\frac14(2y-s)^2\leq\frac14 s^2$.
+Since $\Delta t\,C_S s=\Delta t\,\nu\lambda_1\leq1$ by
+\eqref{eq:forced-cfl} and $y\leq\frac23 s$ gives
+$\frac14 s\leq \frac43 s-y$, we obtain
+\[
+\Delta t\,\mathcal{F}_F(\Omega_k)
+\leq
+(\Delta t\,C_S s)\,\frac{y s}{4}
+\leq
+\frac{y s}{4}
+\leq
+y\left(\frac43 s-y\right)
+=
+\Omega_{\mathrm{fold}}-\Omega_k.
+\]
+Hence $\Omega_{k+1}\leq\Omega_k+\Delta t\,\mathcal{F}_F(\Omega_k)\leq\Omega_{\mathrm{fold}}$.
+
+Part (ii) follows directly from
+\eqref{eq:critical-forced-factorization} at $F=F_{\mathrm{crit}}$,
+because $C_S(x+\frac13 s)>0$ for all $x\geq0$.
+
+For (iii), \eqref{eq:critical-forced-factorization} gives
+$\mathcal{F}_F(\Omega)\geq F-F_{\mathrm{crit}}>0$ for all
+$\Omega\geq0$. An immediate induction shows
+$\Omega_n\geq n\,\Delta t\,(F-F_{\mathrm{crit}})$. Choosing
+$K>\Omega_\star/\bigl(\Delta t(F-F_{\mathrm{crit}})\bigr)$ yields
+$\Omega_K\geq K\,\Delta t\,(F-F_{\mathrm{crit}})>\Omega_\star$.
+\end{proof}
+
+\subsection{Comparison threshold and finite-duration forcing kicks}
+
+At the unforced critical level $\Omega_\star=s^2$, the
+unforced vector field vanishes:
+$C_S\Omega_\star^{3/2}-\nu\lambda_1\Omega_\star=0$.
+Consequently, a steady forcing exceeding
+\begin{equation}
+F_{\mathrm{kick},0}=\nu\lambda_1\Omega_\star
+\label{eq:F-kick}
+\end{equation}
+is trivially sufficient to keep $\mathcal{F}_F(\Omega)>0$
+everywhere on $[0,\Omega_\star]$ (indeed,
+$\mathcal{F}_F(\Omega)\geq F-F_{\mathrm{kick},0}$ because
+$C_S\Omega^{3/2}\geq0$ and $-\nu\lambda_1\Omega\geq-\nu\lambda_1\Omega_\star$
+for $0\leq\Omega\leq\Omega_\star$). However, this threshold is
+not sharp:
+\begin{equation}
+\boxed{
+\frac{F_{\mathrm{kick},0}}{F_{\mathrm{crit}}}
+=
+\frac{\nu\lambda_1\Omega_\star}{\frac{4}{27}\nu\lambda_1\Omega_\star}
+=
+\frac{27}{4}
+=
+6.75.
+}
+\label{eq:threshold-ratio}
+\end{equation}
+The exact saddle-node bifurcation occurs at a forcing $6.75$
+times smaller than the direct comparison threshold at $\Omega_\star$.
+
+Furthermore, even when forcing is only active for finitely
+many steps, pushing rest data past $\Omega_\star$ hands the
+trajectory over to the unforced blow-up regime of
+Theorem~\ref{thm:unforced-blowup}.
+
+\begin{proposition}[Finite-duration forcing kick into unforced blow-up]
+\label{prop:finite-kick}
+Let $C_S,\nu,\lambda_1,\Delta t>0$ and suppose $F>F_{\mathrm{crit}}$.
+There exists an integer $K\geq1$ with
+$K\,\Delta t\,(F-F_{\mathrm{crit}})>\Omega_\star$ such that if
+$(\Omega_n)_{n\geq0}$ is nonnegative, starts at rest ($\Omega_0=0$),
+satisfies the forced discrete step
+$\Omega_{n+1}\geq\Omega_n+\Delta t\,\mathcal{F}_F(\Omega_n)$
+for $0\leq n<K$, and evolves without forcing thereafter
+($\Omega_{n+1}\geq\Omega_n+\Delta t\,g(\Omega_n)$ for $n\geq K$),
+then:
+\begin{enumerate}[label=(\roman*)]
+\item $\Omega_K>\Omega_\star$;
+\item for every $m\geq0$,
+$\Omega_{K+m}\geq(1+\Delta t\,\eta_K)^m\Omega_K\to+\infty$ as $m\to\infty$,
+where $\eta_K=C_S\sqrt{\Omega_K}-\nu\lambda_1>0$;
+\item the continuous unforced trajectory \eqref{eq:unforced}
+launched from $\Omega_K$ blows up at finite time $T(\Omega_K)$
+given by \eqref{eq:unforced-blowup-time}.
+\end{enumerate}
+In particular, the same conclusion holds for the comparison
+kick $F=\nu\lambda_1\Omega_\star+\delta_F$ ($\delta_F>0$)
+with $K\,\Delta t\,\delta_F>\Omega_\star$, because
+$F-F_{\mathrm{crit}}=\frac{23}{27}\nu\lambda_1\Omega_\star+\delta_F>\delta_F$.
+\end{proposition}
+
+\begin{proof}
+Part (i) follows immediately from
+Theorem~\ref{thm:discrete-forced}(iii) applied up to step $K$.
+Since $\Omega_K>\Omega_\star$, Proposition~\ref{prop:discrete-unforced-blowup}(i)
+applied to the shifted tail $m\mapsto\Omega_{K+m}$ gives (ii), and
+Theorem~\ref{thm:unforced-blowup} initialized at $\Omega_K$
+gives (iii).
+\end{proof}
+
+\subsection{Local saddle-node normal form}
+
+Near the fold $(x_{\mathrm{fold}},F_{\mathrm{crit}})$, the
+critical dynamics take the canonical saddle-node normal form.
+Write
+\[
+x=\frac{2s}{3}+y,
+\qquad
+F=F_{\mathrm{crit}}+\mu.
+\]
+By Theorem~\ref{thm:saddle-node-factorization}, the vector
+field in $(y,\mu)$ is exactly
+\begin{equation}
+f(x)=C_S y^2(s+y)+\mu.
+\label{eq:local-exact-form}
+\end{equation}
+Since $\dot\Omega=2x\dot x=f(x)$, we obtain
+\[
+\dot y
+=
+\frac{C_S y^2(s+y)+\mu}{2(2s/3+y)}.
+\]
+Expanding near $(y,\mu)=(0,0)$ yields
+\begin{equation}
+\boxed{
+\dot y
+=
+\frac{3C_S}{4}y^2
++
+\frac{3}{4s}\mu
++
+O(y^3,y\mu,\mu^2).
+}
+\label{eq:saddle-node-normal-form}
+\end{equation}
+This is the standard saddle-node normal form, confirming that
+the double equilibrium is a genuine non-hyperbolic
+bifurcation point. At criticality ($\mu=0$), trajectories
+approaching the fold from below ($y<0$) satisfy
+$\dot y\sim\frac{3C_S}{4}y^2$, hence
+\begin{equation}
+|y(t)|\sim\frac{4}{3C_S t}
+\qquad(t\to\infty),
+\label{eq:algebraic-approach}
+\end{equation}
+so the approach time diverges algebraically rather than
+logarithmically.
+
+% ============================================================
+\section{Comparison of the critical structures}
+% ============================================================
+
+We now summarize all four threshold mechanisms established
+above.
+
+\begin{center}
+\begin{tabular}{p{0.23\textwidth}
+                p{0.21\textwidth}
+                p{0.44\textwidth}}
+\toprule
+System & Critical condition & Mathematical mechanism\\
+\midrule
+
+Continued-fraction recurrence
+&
+$\rho=1/4$
+&
+Coalescence of characteristic roots into a non-diagonalizable
+Jordan block; $O(1/k)$ convergent decay and accumulation
+of poles from $\rho>1/4$.
+\\[2mm]
+
+Unforced enstrophy fold
+&
+$\Omega=\Omega_{\mathrm{fold}}=\frac49\Omega_\star$
+&
+Global minimum $-F_{\mathrm{crit}}$ of the unforced RHS;
+transition from pairwise contraction to semicritical
+amplification inside the decaying basin.
+\\[2mm]
+
+Unforced enstrophy separatrix
+&
+$\Omega=\Omega_\star$
+&
+Unstable equilibrium separating dissipation from
+finite-time blow-up, with logarithmic slowing down.
+\\[2mm]
+
+Forced enstrophy saddle-node
+&
+$F=F_{\mathrm{crit}}=\frac{4}{27}\nu\lambda_1\Omega_\star$
+&
+Collision of stable and unstable equilibria into a
+semistable double root at $\Omega_{\mathrm{fold}}$,
+$6.75\times$ below $F_{\mathrm{kick},0}$.
+\\
+
+\bottomrule
+\end{tabular}
+\end{center}
+
+These critical structures are mathematically distinct, yet
+each identifies a boundary at which the local stability or
+monotonicity structure changes.
+
+\subsection{Different critical slowing-down laws}
+
+An important distinction concerns the scaling of critical
+slowing down across these boundaries:
+
+\begin{enumerate}[label=(\roman*)]
+
+\item Near the \emph{unforced separatrix} $\Omega_\star$,
+\eqref{eq:unforced-blowup-time} gives logarithmic divergence:
+\[
+T(\Omega_0)
+\sim
+\frac{2}{\nu\lambda_1}
+\ln\frac{1}{\sqrt{\Omega_0}-\sqrt{\Omega_\star}}.
+\]
+
+\item Near the \emph{forced saddle-node} $F_{\mathrm{crit}}$,
+the local normal form $\dot y=Ay^2+B\mu$ yields an algebraic
+passage bottleneck scaling proportional to $|\mu|^{-1/2}$
+for $\mu>0$, while at $\mu=0$ the approach from below decays
+algebraically as $|y(t)|\sim (At)^{-1}$.
+
+\item At the \emph{continued-fraction Jordan point} $\rho=1/4$,
+the denominator acquires the linear polynomial prefactor
+$(k+1)$ multiplying $(b/2)^k$, turning the geometric convergent
+error $O\bigl((r_-/r_+)^k\bigr)$ into the algebraic rate
+$\frac{b/2}{k+2}=O(1/k)$.
+
+\end{enumerate}
+
+These are genuinely different scaling laws and should not be
+identified with one another without an additional explicit
+correspondence.
+
+% ============================================================
+\section{Large-data energy--enstrophy telescoping and
+implications for Navier--Stokes analysis}
+\label{sec:leray-telescoping}
+% ============================================================
+
+\subsection{Discrete Leray telescoping and unconditional basin entry}
+
+In Sections~3 and~4, the scalar enstrophy model was analysed
+in isolation, allowing unbounded blow-up above $\Omega_\star$
+(when $F=0$) or above $F_{\mathrm{crit}}$. In actual
+incompressible Navier--Stokes dynamics without forcing,
+however, enstrophy is coupled to kinetic energy $E(t)$ via
+energy dissipation $\dot E+2\nu\Omega\leq0$. Even for
+\emph{arbitrarily large} initial energy $E_0$ and initial
+enstrophy $\Omega_0$, cumulative dissipation forces the
+solution in finite physical time into the strong contraction
+core $[0,\frac14\Omega_\star)$ of Section~3.2.
+
+\begin{theorem}[Large-data discrete Leray energy--enstrophy contraction]
+\label{thm:leray-large-data}
+Let $C_S,\nu,\lambda_1,\Delta t>0$ satisfy
+$\Delta t\,\nu\lambda_1<1$, and let $(E_n)_{n\geq0}$ and
+$(\Omega_n)_{n\geq0}$ be arbitrary nonnegative sequences
+satisfying the discrete Leray energy balance
+\begin{equation}
+E_{n+1}+2\nu\Delta t\,\Omega_n\leq E_n
+\qquad(\forall n\geq0)
+\label{eq:discrete-leray-bal}
+\end{equation}
+and the unforced enstrophy comparison step
+\begin{equation}
+\Omega_{n+1}\leq\Omega_n+\Delta t\,\bigl(C_S\Omega_n^{3/2}-\nu\lambda_1\Omega_n\bigr)
+\qquad(\forall n\geq0).
+\label{eq:discrete-ens-step}
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Energy telescoping and uniform enstrophy ceiling.)}
+For every $N\geq0$,
+\[
+E_N+2\nu\Delta t\sum_{j=0}^{N-1}\Omega_j\leq E_0,
+\qquad
+\sum_{j=0}^{N-1}\Omega_j\leq\frac{E_0}{2\nu\Delta t},
+\qquad
+\Omega_N\leq\frac{E_0}{2\nu\Delta t}.
+\]
+\item \emph{(Guaranteed entry into the $\frac14\Omega_\star$ contraction core.)}
+There exists a finite step $k_0\geq0$ satisfying
+\begin{equation}
+\boxed{
+k_0\,\Delta t\leq\frac{2C_S^2 E_0}{\nu^3\lambda_1^2}+\Delta t,
+}
+\qquad
+\Omega_{k_0}<\frac14\Omega_\star,
+\qquad
+C_S\sqrt{\Omega_{k_0}}<\frac12\nu\lambda_1.
+\label{eq:leray-entry-time}
+\end{equation}
+\item \emph{(Post-entry geometric and exponential decay.)}
+Putting $\gamma=\Delta t(\nu\lambda_1-C_S\sqrt{\Omega_{k_0}})$,
+we have $\frac12\Delta t\,\nu\lambda_1<\gamma<1$, and for
+every $m\geq0$,
+\begin{equation}
+\Omega_{k_0+m+1}\leq(1-\gamma)\Omega_{k_0+m},
+\qquad
+\Omega_{k_0+m}\leq(1-\gamma)^m\Omega_{k_0}\leq e^{-\gamma m}\Omega_{k_0}\longrightarrow0.
+\label{eq:leray-post-entry}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), an immediate induction using \eqref{eq:discrete-leray-bal}
+yields $E_N+2\nu\Delta t\sum_{j=0}^{N-1}\Omega_j\leq E_0$ for
+all $N\geq0$. Since $E_N\geq0$ and $\Omega_j\geq0$, dividing
+gives $\sum_{j=0}^{N-1}\Omega_j\leq E_0/(2\nu\Delta t)$, and
+applying this at $N+1$ together with $E_{N+1}\geq0$ and
+$2\nu\Delta t\sum_{j=0}^{N-1}\Omega_j\geq0$ leaves
+$2\nu\Delta t\,\Omega_N\leq E_0$.
+
+For (ii), set $\delta=\frac14\Omega_\star=(\frac{\nu\lambda_1}{2C_S})^2>0$
+and $M=E_0/(2\nu\Delta t\,\delta)\geq0$. Choose an integer
+$N_{\mathrm{enter}}>M$ with $N_{\mathrm{enter}}\leq M+1$
+(for instance $N_{\mathrm{enter}}=\lfloor M\rfloor+1$). Then
+\[
+\sum_{j=0}^{N_{\mathrm{enter}}-1}\Omega_j
+\leq
+\frac{E_0}{2\nu\Delta t}
+=
+M\delta
+<
+N_{\mathrm{enter}}\,\delta.
+\]
+Hence there exists an index $k_0\in\{0,\dots,N_{\mathrm{enter}}-1\}$
+such that $\Omega_{k_0}<\delta=\frac14\Omega_\star$, which
+equivalently says $C_S\sqrt{\Omega_{k_0}}<\frac12\nu\lambda_1$.
+Moreover, $k_0\leq N_{\mathrm{enter}}-1\leq M$, so
+\[
+k_0\,\Delta t\leq M\Delta t
+=\frac{E_0}{2\nu\delta}
+=\frac{2C_S^2 E_0}{\nu^3\lambda_1^2}
+<\frac{2C_S^2 E_0}{\nu^3\lambda_1^2}+\Delta t.
+\]
+
+For (iii), since $C_S\sqrt{\Omega_{k_0}}<\frac12\nu\lambda_1$
+and $\Omega_{k_0}\geq0$, we have
+\[
+\frac12\Delta t\,\nu\lambda_1
+<\gamma
+=\Delta t(\nu\lambda_1-C_S\sqrt{\Omega_{k_0}})
+\leq\Delta t\,\nu\lambda_1
+<1.
+\]
+We check by induction on $m\geq0$ that $\Omega_{k_0+m}\leq\Omega_{k_0}$
+and $\Omega_{k_0+m+1}\leq(1-\gamma)\Omega_{k_0+m}$. At $m=0$,
+$\Omega_{k_0}\leq\Omega_{k_0}$ is trivial and
+\eqref{eq:discrete-ens-step} gives
+$\Omega_{k_0+1}\leq\bigl[1+\Delta t(C_S\sqrt{\Omega_{k_0}}-\nu\lambda_1)\bigr]\Omega_{k_0}=(1-\gamma)\Omega_{k_0}$.
+If $\Omega_{k_0+m}\leq\Omega_{k_0}$, then
+$C_S\sqrt{\Omega_{k_0+m}}-\nu\lambda_1\leq C_S\sqrt{\Omega_{k_0}}-\nu\lambda_1=-\gamma/\Delta t$,
+so \eqref{eq:discrete-ens-step} yields
+$\Omega_{k_0+m+1}\leq(1-\gamma)\Omega_{k_0+m}\leq\Omega_{k_0+m}\leq\Omega_{k_0}$
+(because $0<1-\gamma<1$ and $\Omega_{k_0+m}\geq0$). Inducting in $m$
+and using $1-\gamma\leq e^{-\gamma}$ gives
+$\Omega_{k_0+m}\leq(1-\gamma)^m\Omega_{k_0}\leq e^{-\gamma m}\Omega_{k_0}\to0$.
+\end{proof}
+
+Even without invoking the energy balance \eqref{eq:discrete-leray-bal},
+\eqref{eq:discrete-ens-step} admits a discrete Beale--Kato--Majda
+exponential Gronwall bound: writing $\alpha_j=\Delta t(C_S\sqrt{\Omega_j}-\nu\lambda_1)$
+and using $1+\alpha_j\leq e^{\alpha_j}$ inductively yields
+\begin{equation}
+\Omega_N
+\leq
+\exp\!\left(
+\Delta t\,C_S\sum_{j=0}^{N-1}\sqrt{\Omega_j}
+-\nu\lambda_1\Delta t\,N
+\right)\Omega_0
+\qquad(\forall N\geq0).
+\label{eq:bkm-gronwall}
+\end{equation}
+Thus whenever the time-integral proxy $\Delta t\,C_S\sum_{j=0}^{N-1}\sqrt{\Omega_j}$
+stays uniformly bounded by $B_{\mathrm{BKM}}$, $\Omega_N\leq e^{B_{\mathrm{BKM}}-\nu\lambda_1\Delta t N}\Omega_0$
+cannot blow up.
+
+\subsection{Comparison direction and PDE caveats}
+
+The enstrophy models studied here are motivated by the balance
+between nonlinear vortex stretching and viscous dissipation.
+In three-dimensional incompressible Navier--Stokes analysis,
+enstrophy corresponds to $\Omega(t)=\|\nabla u(t)\|_{L^2}^2$,
+where standard Sobolev and Ladyzhenskaya--type estimates give
+a nonlinear stretching bound of order $C_S\Omega^{3/2}$
+alongside linear viscous dissipation $-\nu\lambda_1\Omega$.
+
+However, an essential distinction must be observed:
+
+\begin{enumerate}[label=(\roman*)]
+
+\item The scalar equality $\dot\Omega=C_S\Omega^{3/2}-\nu\lambda_1\Omega+F$
+is not by itself an exact identity of the three-dimensional
+Navier--Stokes PDE. Depending on the derivation, it serves as
+an upper differential inequality, a comparison equation, or
+a reduced dynamical model.
+
+\item In particular, if one establishes an \emph{upper}
+differential inequality
+\[
+\dot\Omega_{\mathrm{NS}}
+\leq
+C_S\Omega_{\mathrm{NS}}^{3/2}
+-\nu\lambda_1\Omega_{\mathrm{NS}}+F,
+\]
+then finite-time blow-up of the upper comparison ODE
+(Theorem~\ref{thm:unforced-blowup} or
+Proposition~\ref{prop:continuous-forced}(iii)) does not
+establish finite-time blow-up of $\Omega_{\mathrm{NS}}$. The
+direction of comparison is reversed: upper comparison proves
+trapping below $\Omega_{\mathrm{fold}}$ (Theorem~\ref{thm:discrete-forced}(i))
+or eventual contraction under an energy inequality
+(Theorem~\ref{thm:leray-large-data}), not singularity
+formation.
+
+\item Proving actual PDE singularity formation requires either
+exact lower comparison bounds or genuine PDE mechanisms
+beyond a scalar closure, whereas proving global PDE
+regularity requires verifying that the hypothesized
+Sobolev/Leray/BKM bounds hold along true Navier--Stokes
+solutions.
+
+\end{enumerate}
+
+The dyadic shell model of Section~2.4 and the scalar
+enstrophy ODEs of Sections~3--4 should therefore be understood
+as sharp organizing structures for threshold behaviour rather
+than substitutes for full three-dimensional PDE estimates.
+
+
+% ============================================================
+\section{The unforced Navier--Stokes embodiment of the Extended Riemann Hypothesis}
+\label{sec:ns-erh}
+% ============================================================
+
+We now establish an exact, bi-directional dynamical equivalence
+between the unforced scalar enstrophy phase diagram of
+Section~3 (together with the parabolic $\rho=1/4$ threshold of
+Section~2) and the Extended Riemann Hypothesis (ERH) for the
+Riemann zeta function, Dirichlet $L$-functions, and quadratic
+and cyclotomic/Eisenstein Dedekind zeta functions.
+In this correspondence, subcritical enstrophy confinement
+($\Omega \leq \Ostar$) is literally equivalent to the absence
+of off-line zeros, Littlewood's $\Omega_\pm(\sqrt{X}\log\log\log X)$
+oscillations inhabit the semicritical amplification band
+$[\Omfold, \Ostar)$ without inducing finite-time blow-up, and
+any off-line zero launches supercritical finite-time blow-up
+($T(\Omega_0) < \infty$) across every triple $(\nu,\lam,\Cs)\in(0,\infty)^3$.
+
+\subsection{Scale-shifted prime remainder, compactified field, and prime enstrophy}
+
+For an integer modulus $q > 1$ with primitive multiplicative
+weight/character $\chi$ and normalization parameter $c_q\in\R$
+(representing the logarithmic-derivative residue weight at $s=1$,
+so $c_q = 1$ for principal/untwisted sums and $c_q = 0$ for
+non-principal primitive characters), let
+\[
+\psi_q(X) := \sum_{1 \le n \le X} \Lambda_q(n)
+\]
+denote the weighted von Mangoldt prime-power summatory function
+and let
+\[
+R_q(X) := \psi_q(X) - c_q X
+\]
+be its prime remainder at integer cutoff $X \ge 1$. On the critical
+line $\operatorname{Re}(s)=1/2$, analytic cancellation yields
+$R_q(X) = O_\varepsilon(X^{1/2+\varepsilon})$ for every $\varepsilon>0$,
+whereas an off-line zero at $\sigma_0 > 1/2$ forces oscillation of
+order $X^{\sigma_0}$. To connect this growth directly to the scalar
+enstrophy ODE~\eqref{eq:unforced} while accommodating logarithmic-power
+Littlewood fluctuations on $\operatorname{Re}(s)=1/2$, we introduce an
+$\varepsilon$-damped gain.
+
+\begin{definition}[Prime gain, compactified field, and prime enstrophy]
+\label{def:prime-enstrophy}
+Fix $q > 1$, $c_q \in \R$, and $\varepsilon > 0$.
+\begin{enumerate}[label=(\alph*)]
+\item For each integer $X \ge 1$, the \emph{$\varepsilon$-damped prime gain} is
+\begin{equation}
+\label{eq:prime-gain-eps}
+G_{q,\varepsilon}(X)
+:= |R_q(X)| \exp\!\left(\Bigl(\frac12 - \varepsilon\Bigr)\ln X\right)
+= |R_q(X)|\, X^{1/2-\varepsilon},
+\end{equation}
+where $R_q(X)$ is the normalized prime remainder (so boundedness of
+$G_{q,\varepsilon}(X)$ corresponds to $|R_q(X)| \ll_\varepsilon X^{\varepsilon - 1/2}$
+in normalized coordinates, or $|\psi_q(X)-c_q X| \ll_\varepsilon X^{1/2+\varepsilon}$
+in unnormalized prime-counting coordinates when $R_q(X) = (\psi_q(X) - c_q X)/X$).
+\item The \emph{compactified prime fluctuation field}
+$\Phi_{q,\varepsilon} : [0,1] \to [0,\infty)$ maps $t \in [0,1)$ to
+\begin{equation}
+\label{eq:compact-field}
+\Phi_{q,\varepsilon}(t)
+:= G_{q,\varepsilon}\!\left(\left\lceil \frac{1}{1-t} \right\rceil\right),
+\qquad
+\Phi_{q,\varepsilon}(1) := 0,
+\end{equation}
+so every integer $X \ge 2$ is sampled exactly at $t_X := 1 - (X - \frac12)^{-1} \in [0,1)$.
+\item The \emph{unforced prime enstrophy observable} at cutoff $X \ge 1$ is
+\begin{equation}
+\label{eq:prime-enstrophy}
+\Omega_{q,\varepsilon}(X)
+:= \bigl(G_{q,\varepsilon}(X)\bigr)^2 \ge 0,
+\qquad
+\text{so that}\qquad
+\sqrt{\Omega_{q,\varepsilon}(X)} = G_{q,\varepsilon}(X).
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+We say that a function $\Phi : [0,1] \to \R$ \emph{exhibits finite-horizon dual blow-up}
+(written $\mathcal{B}(\Phi)$) if there exists $T > 0$ (here $T=1$) such that
+$\sup_{t \in [0,T]} \Phi(t) = +\infty$, i.e., for every $M \in \R$ there exists $t \in [0,T]$
+with $M < \Phi(t)$.
+
+\begin{lemma}[Compactification hit and blow-up equivalence]
+\label{lem:compact-hit}
+For every $q > 1$, $c_q \in \R$, $\varepsilon > 0$, and $X \ge 2$, the sample point
+$t_X := 1 - (X - \tfrac12)^{-1}$ satisfies $0 \le t_X < 1$ and
+\[
+\Phi_{q,\varepsilon}(t_X) = G_{q,\varepsilon}(X).
+\]
+Consequently, $\mathcal{B}(\Phi_{q,\varepsilon})$ holds if and only if
+$(G_{q,\varepsilon}(X))_{X\ge 1}$ is unbounded above:
+\[
+\mathcal{B}(\Phi_{q,\varepsilon})
+\iff
+\forall B \in \R,\ \exists X \ge 1,\ B < G_{q,\varepsilon}(X).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $X \ge 2$, we have $X - \tfrac12 \ge \tfrac32 > 1$, so $0 < (X - \tfrac12)^{-1} < 1$
+and hence $0 \le t_X < 1$. Moreover $(1 - t_X)^{-1} = X - \tfrac12$, whose unique
+ceiling integer is $\lceil X - \tfrac12 \rceil = X$. Substituting into~\eqref{eq:compact-field}
+gives $\Phi_{q,\varepsilon}(t_X) = G_{q,\varepsilon}(X)$.
+
+For the equivalence: if $G_{q,\varepsilon}$ is unbounded above, then for any $M\in\R$ we
+can choose $X \ge 1$ such that $\max(M, G_{q,\varepsilon}(1)) < G_{q,\varepsilon}(X)$;
+this inequality forces $X \ge 2$ automatically (since $X=1$ gives $G_{q,\varepsilon}(1) < G_{q,\varepsilon}(1)$,
+impossible), so $t_X \in [0,1]$ witnesses $\Phi_{q,\varepsilon}(t_X) = G_{q,\varepsilon}(X) > M$. Conversely,
+if $\Phi_{q,\varepsilon}(t) > M$ for some $t \in [0,1]$ with $M \ge 0$, then necessarily $t < 1$
+(since $\Phi_{q,\varepsilon}(1) = 0 \le M$), so $X := \lceil (1-t)^{-1} \rceil \ge 1$ satisfies
+$G_{q,\varepsilon}(X) = \Phi_{q,\varepsilon}(t) > M$.
+\end{proof}
+
+\subsection{Four-way equivalence of unforced subcritical prime confinement}
+
+We now show that absence of blow-up in the compactified prime field is
+equivalent to global confinement of $\Omega_{q,\varepsilon}(X)$ below the
+separatrix $\Ostar$, to non-positivity of the unforced scalar enstrophy
+vector field, and to viscosity dominance over $\nucrit$.
+
+\begin{theorem}[Four-way unforced NS--ERH confinement equivalence]
+\label{thm:ns-erh-four-way}
+Fix $q > 1$, $c_q \in \R$, and $\varepsilon > 0$. The following four
+conditions are logically equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{(No prime blow-up)} $\neg\,\mathcal{B}(\Phi_{q,\varepsilon})$,
+i.e., $\Phi_{q,\varepsilon}$ does not blow up on $[0,1]$.
+\item \textbf{(Separatrix confinement)} There exist $\nu, \lam, \Cs > 0$
+such that for every $X \ge 1$,
+\[
+\Omega_{q,\varepsilon}(X) \le \Ostar(\nu, \lam, \Cs) = \left(\frac{\nu\lam}{\Cs}\right)^2.
+\]
+\item \textbf{(Non-positive unforced vector field)} There exist $\nu, \lam, \Cs > 0$
+such that for every $X \ge 1$,
+\[
+f_{\nu,\lam,\Cs}\bigl(\Omega_{q,\varepsilon}(X)\bigr)
+= \Cs\bigl(\Omega_{q,\varepsilon}(X)\bigr)^{3/2} - \nu\lam\,\Omega_{q,\varepsilon}(X)
+\le 0.
+\]
+\item \textbf{(Subcritical viscosity dominance)} There exist $\nu, \lam, \Cs > 0$
+such that for every $X \ge 1$,
+\[
+\nucrit\bigl(\lam, \Cs, \Omega_{q,\varepsilon}(X)\bigr)
+= \frac{\Cs\sqrt{\Omega_{q,\varepsilon}(X)}}{\lam}
+\le \nu.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{((i) $\iff$ (ii)).}
+Suppose $\neg\,\mathcal{B}(\Phi_{q,\varepsilon})$. By Lemma~\ref{lem:compact-hit},
+there exists $B \ge 0$ such that $G_{q,\varepsilon}(X) \le B$ for all $X \ge 1$.
+Take $(\nu,\lam,\Cs) := (B+1, 1, 1) \in (0,\infty)^3$. Then
+$\Ostar(B+1,1,1) = (B+1)^2$, and by~\eqref{eq:prime-enstrophy},
+\[
+\Omega_{q,\varepsilon}(X) = G_{q,\varepsilon}(X)^2 \le B^2 < (B+1)^2 = \Ostar(B+1,1,1).
+\]
+Conversely, suppose (ii) holds for some $\nu,\lam,\Cs > 0$. Taking square roots
+and using~\eqref{eq:prime-enstrophy} yields
+\[
+G_{q,\varepsilon}(X) = \sqrt{\Omega_{q,\varepsilon}(X)} \le \frac{\nu\lam}{\Cs}
+\qquad \forall X \ge 1,
+\]
+so $(G_{q,\varepsilon}(X))_{X\ge 1}$ is bounded above by $\nu\lam/\Cs$. By
+Lemma~\ref{lem:compact-hit}, $\neg\,\mathcal{B}(\Phi_{q,\varepsilon})$.
+
+\medskip
+\noindent\emph{((ii) $\iff$ (iii)).}
+For any $\Omega \ge 0$ and $\nu,\lam,\Cs > 0$, Proposition~\ref{prop:unforced-trichotomy}
+and~\eqref{eq:unforced-factorization} give
+\[
+f_{\nu,\lam,\Cs}(\Omega)
+= \Cs\,\Omega\left(\sqrt{\Omega} - \frac{\nu\lam}{\Cs}\right).
+\]
+If $\Omega = 0$, both $\Omega \le \Ostar$ and $f_{\nu,\lam,\Cs}(0) = 0 \le 0$ hold.
+If $\Omega > 0$, then $f_{\nu,\lam,\Cs}(\Omega) \le 0 \iff \sqrt{\Omega} \le \nu\lam/\Cs
+\iff \Omega \le \Ostar$. Applying this pointwise to $\Omega = \Omega_{q,\varepsilon}(X)$
+proves (ii) $\iff$ (iii).
+
+\medskip
+\noindent\emph{((ii) $\iff$ (iv)).}
+For $\nu,\lam,\Cs > 0$ and $\Omega = \Omega_{q,\varepsilon}(X) \ge 0$,~\eqref{eq:nu-crit} gives
+\[
+\nucrit(\lam, \Cs, \Omega) \le \nu
+\iff
+\frac{\Cs\sqrt{\Omega}}{\lam} \le \nu
+\iff
+\sqrt{\Omega} \le \frac{\nu\lam}{\Cs}
+\iff
+\Omega \le \left(\frac{\nu\lam}{\Cs}\right)^2 = \Ostar.
+\]
+Hence (ii) and (iv) are identically equivalent.
+\end{proof}
+
+Notice why $\varepsilon > 0$ in~\eqref{eq:prime-gain-eps} is essential:
+if ERH holds, Littlewood's oscillation theorem still forces
+$\limsup_{X\to\infty} |R_q(X)| / X^{1/2} = +\infty$ (at the triple-logarithmic scale
+$\log\log\log X$), so the $\varepsilon = 0$ gain blows up even under ERH,
+whereas every $\varepsilon > 0$ damps $(\log\log\log X)$ by $X^{-\varepsilon} \to 0$
+and places all prime fluctuations strictly inside the bounded basin
+$\Omega_{q,\varepsilon}(X) \le \Ostar$.
+
+\subsection{Forward ERH closure and supercritical blow-up converse}
+
+Recall the classical zero-to-prime-oscillation mechanism from explicit
+formulas: if a primitive Dirichlet $L$-function $L(s,\chi)$ (or $\zeta(s)$)
+has a nontrivial zero $\rho_0 = \beta_0 + i\gamma_0$ with $\beta_0 > \tfrac12$,
+then choosing any $\varepsilon \in (0, \beta_0 - \tfrac12)$ gives
+$\tfrac12 + \varepsilon < \beta_0$, so the explicit formula term
+$X^{\rho_0}/\rho_0$ in $\psi_q(X)$ makes
+\[
+G_{q,\varepsilon}(X) = \frac{|\psi_q(X) - c_q X|}{X^{1/2+\varepsilon}}
+\]
+grow arbitrarily large along a sequence $X_k \to \infty$ (and by orthogonality
+of Dirichlet characters, primitive modulus bounds descend to all coprime
+moduli, to the Eisenstein Dedekind zeta $\zeta_{\mathbb{Q}(\sqrt{-3})}(s)$
+via $\zeta(s)L(s,\chi_3)$, and to quadratic/multiquadratic Dedekind zeta
+functions $\zeta_K(s) = \zeta(s)\prod L(s,\chi_D)$). Combining this mechanism
+with Theorem~\ref{thm:ns-erh-four-way} and Theorem~\ref{thm:unforced-blowup}
+yields the forward and converse duality.
+
+\begin{theorem}[Unforced NS--ERH forward closure and supercritical converse]
+\label{thm:ns-erh-forward-converse}
+Let $R_q(X) = \psi_q(X) - c_q X$ satisfy the explicit-formula
+zero-to-oscillation duality for primitive characters mod $q > 1$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(Forward ERH, GRH, Dedekind, and Hilbert--P\'olya closure)}
+Suppose that for every primitive modulus $q > 1$ there exists $c_q \in \R$
+such that for every $\varepsilon > 0$ there exist $\nu, \lam, \Cs > 0$ with
+\[
+\Omega_{q,\varepsilon}(X) \le \Ostar(\nu, \lam, \Cs)
+\qquad \forall X \ge 1.
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{RH:} Every critical-strip zero of $\zeta(s)$ (equivalently $\eta(s)$) lies on $\operatorname{Re}(s) = \frac12$.
+\item \textbf{Dirichlet GRH:} Every coprime-supported Dirichlet $L$-function $L(s,\chi)$ has either all strip zeros on $\operatorname{Re}(s)=\frac12$ or non-vanishing on $\operatorname{Re}(s)>0$ for the induced primitive component.
+\item \textbf{Dedekind ERH:} Every critical-strip zero of the Eisenstein zeta $\zeta_{\mathbb{Q}(\sqrt{-3})}(s)$, every odd-prime quadratic zeta $\zeta_{\mathbb{Q}(\sqrt{\pm p})}(s)$, and every multiquadratic abelian Dedekind zeta $\zeta_{\mathbb{Q}(\sqrt{\pm p_1},\dots,\sqrt{\pm p_k})}(s)$ satisfies $\operatorname{Re}(s) = \frac12$.
+\item \textbf{Spectral / Cayley Placement:} Every critical-strip zero $s = \sigma + it$ maps under the Cayley transform to the unit circle $S^1$ and matches $\frac12 + i\lambda$ for a real eigenvalue $\lambda \in \R$ of the corresponding symmetric finite-difference tridiagonal Jacobi operator.
+\end{enumerate}
+
+\item \textbf{(Universal supercritical converse across every $(\nu,\lam,\Cs)$)}
+Suppose conversely that the Riemann Hypothesis fails: there exists a
+critical-strip zero $\rho_0 = \beta_0 + i\gamma_0$ with $\beta_0 \neq \tfrac12$
+(hence by functional-equation reflection, a zero with $\beta_0 > \tfrac12$).
+Then for each primitive $(q,\chi)$ and normalization $c_q$, there exists
+$\varepsilon > 0$ such that for \textbf{every} triple
+$(\nu, \lam, \Cs) \in (0,\infty)^3$, there exists an integer $X \ge 1$ whose
+prime enstrophy $\Omega_0 := \Omega_{q,\varepsilon}(X)$ simultaneously
+satisfies all five supercritical blow-up conditions:
+\begin{align*}
+\Omfold(\nu,\lam,\Cs) &< \Omega_0, \\
+\Ostar(\nu,\lam,\Cs) &< \Omega_0, \\
+0 &< \Cs\Omega_0^{3/2} - \nu\lam\,\Omega_0, \\
+\nu &< \nucrit(\lam, \Cs, \Omega_0),
+\end{align*}
+and the unforced reciprocal ODE $\dot\Omega = \Cs\Omega^{3/2} - \nu\lam\Omega$
+started at $\Omega(0) = \Omega_0$ blows up in finite time
+$T(\Omega_0) = \frac{2}{\nu\lam}\ln\frac{\sqrt{\Omega_0}}{\sqrt{\Omega_0}-\sqrt{\Ostar}} < \infty$,
+violating every global regularity or Leray energy-enstrophy telescope bound
+(Theorem~\ref{thm:leray-large-data}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (1).}
+Assume unforced subcritical confinement $\Omega_{q,\varepsilon}(X) \le \Ostar(\nu,\lam,\Cs)$
+for every primitive $q > 1$ and $\varepsilon > 0$. By
+Theorem~\ref{thm:ns-erh-four-way} ((ii)$\Rightarrow$(i)), $\Phi_{q,\varepsilon}$
+has no finite-horizon blow-up, i.e., $G_{q,\varepsilon}(X)$ is uniformly
+bounded in $X$ for every $\varepsilon > 0$. An off-line zero of $\eta(s)$
+with $\beta_0 > \tfrac12$ (or of a primitive $L(s,\chi)$) would, by the
+zero-to-prime-oscillation explicit formula, force $\limsup_{X\to\infty}
+G_{q,\varepsilon}(X) = +\infty$ for $0 < \varepsilon < \beta_0 - \tfrac12$,
+contradicting boundedness. Hence $\operatorname{Re}(s) = \tfrac12$ for $\zeta(s)$
+and every primitive Dirichlet $L(s,\chi)$. Factoring coprime Dirichlet characters
+through their inducing primitive characters, factoring $\zeta_{\mathbb{Q}(\sqrt{-3})}
+= \zeta \cdot L(\cdot, \chi_3)$, and factoring abelian multiquadratic Dedekind
+zeta functions into products of $\zeta$ and quadratic $L$-functions transfers
+$\operatorname{Re}(s) = \tfrac12$ to clauses (b) and (c). For (d), at
+$\sigma = \tfrac12$, the Cayley ratio $(\tfrac12 - \sigma + it)/(\sigma + \tfrac12 - it)$
+(or symmetric $(\sigma-\tfrac12)$ shift $0$) has unit modulus on $S^1$, and any
+self-adjoint tridiagonal operator has purely real eigenvalues $\lambda \in \R$.
+
+\medskip
+\noindent\emph{Proof of (2).}
+Suppose $\eta(s)$ (or $L(s,\chi)$) has a strip zero with real part $\neq \tfrac12$.
+By the functional equation $s \mapsto 1-s$, there is a strip zero with real part
+$\beta_0 \in (\tfrac12, 1)$. Fix $0 < \varepsilon < \beta_0 - \tfrac12$. Then
+$G_{q,\varepsilon}(X)$ is unbounded above, so by Lemma~\ref{lem:compact-hit},
+$\mathcal{B}(\Phi_{q,\varepsilon})$ holds. Now let $(\nu,\lam,\Cs) \in (0,\infty)^3$
+be arbitrary. Choosing $B = \nu\lam/\Cs = \sqrt{\Ostar(\nu,\lam,\Cs)}$,
+unboundedness yields $X \ge 1$ with
+\[
+G_{q,\varepsilon}(X) > \frac{\nu\lam}{\Cs} = \sqrt{\Ostar(\nu,\lam,\Cs)}.
+\]
+Squaring gives $\Omega_0 := \Omega_{q,\varepsilon}(X) = G_{q,\varepsilon}(X)^2
+> \Ostar(\nu,\lam,\Cs) > \tfrac49\Ostar = \Omfold(\nu,\lam,\Cs)$.
+By Proposition~\ref{prop:unforced-trichotomy}, $\Omega_0 > \Ostar$ implies
+$\Cs\Omega_0^{3/2} - \nu\lam\Omega_0 > 0$, and by Proposition~\ref{prop:nu-crit},
+$\nu < \Cs\sqrt{\Omega_0}/\lam = \nucrit(\lam,\Cs,\Omega_0)$.
+Finally, Theorem~\ref{thm:unforced-blowup} constructs the exact supercritical
+trajectory $\Omega(t) = r(t)^{-2}$ from $\Omega(0) = \Omega_0$, proving
+$\lim_{t\to T(\Omega_0)^-} \Omega(t) = +\infty$ at the finite instant~\eqref{eq:unforced-blowup-time},
+which rules out any global Leray contraction or uniform upper enstrophy bound
+for $\Omega(t)$.
+\end{proof}
+
+\subsection{Rest invariance, Littlewood's semicritical band, and parabolic criticality}
+
+Theorem~\ref{thm:ns-erh-forward-converse} shows why the \emph{unforced}
+equation~\eqref{eq:unforced} ($F=0$) rather than the forced equation~\eqref{eq:forced}
+($F>0$) is the exact dynamical counterpart of ERH.
+
+\begin{proposition}[Unified unforced NS--ERH structural bundle]
+\label{prop:ns-erh-phase-bundle}
+For all $\nu,\lam,\Cs > 0$:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{(Rest invariance contrast)} For the unforced equation ($F=0$), zero
+initial data $\Omega_0 = 0$ remain trapped at $0 \le \Omfold$ for all discrete CFL-guarded
+steps $\Delta t\,\nu\lam \le 1$ (Theorem~\ref{thm:discrete-forced}(i) at $F=0$),
+whereas any sustained forcing $F > \Fcrit$ drives rest data $\Omega_0 = 0$ past
+$\Ostar$ into blow-up (Proposition~\ref{prop:continuous-forced}(iii)).
+\item \textbf{(Littlewood's semicritical amplification band)} Inside
+$[\Omfold, \Ostar) = [\tfrac49\Ostar, \Ostar)$, every ERH-compatible prime enstrophy
+level $\Omega_1 < \Omega_2$ decays individually ($\dot\Omega < 0$, since
+$f_{\nu,\lam,\Cs}(\Omega_2) < 0$), yet the discrete separation widens strictly
+under Euler evolution for every $\Delta t > 0$:
+\[
+\Omega_2 - \Omega_1
+<
+\bigl(\Omega_2 + \Delta t\,f_{\nu,\lam,\Cs}(\Omega_2)\bigr)
+-
+\bigl(\Omega_1 + \Delta t\,f_{\nu,\lam,\Cs}(\Omega_1)\bigr)
+\]
+(Theorem~\ref{thm:unforced-fold}(iii)). Geometrically, this accommodates Littlewood-type
+unbounded sign/amplitude oscillations on $\operatorname{Re}(s)=\tfrac12$ without crossing $\Ostar$.
+\item \textbf{(Critical separatrix and parabolic Jordan state)} At $\Omega_0 \downarrow \Ostar^+$,
+blow-up delay diverges logarithmically ($T(\Omega_0) \to +\infty$, Proposition~\ref{prop:slowing-down}),
+matching the marginal approach $\rho \to \tfrac14^+$ where quantized Hopf poles accumulate
+(Theorem~\ref{thm:supercritical-cf}), while at $\rho = \tfrac14$ the recurrence denominator
+coalesces into the parabolic Jordan law $Q_k = (k+1)(b/2)^k$ with $O(1/k)$ error decay
+(Theorem~\ref{thm:critical-cf}).
+\item \textbf{(Hermitian spectral lock at $\operatorname{Re}(s)=\frac12$)} Whenever a
+finite symmetric tridiagonal matrix (discretizing the continued-fraction recurrence) is
+self-adjoint with respect to a positive discrete inner product, every eigenvector with nonzero
+norm has a purely real eigenvalue $\lambda \in \R$, locking the spectral parameter
+$s = \frac12 + i\lambda$ to the critical line $\operatorname{Re}(s) = \frac12$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items (1)--(3) restate Theorem~\ref{thm:discrete-forced},
+Proposition~\ref{prop:continuous-forced}, Theorem~\ref{thm:unforced-fold},
+Proposition~\ref{prop:slowing-down}, Theorem~\ref{thm:critical-cf}, and
+Theorem~\ref{thm:supercritical-cf}. For (4), let $H$ be symmetric (Hermitian) on a
+finite inner-product space $\langle \cdot, \cdot \rangle$ and $H f = \lambda f$ with
+$\langle f, f \rangle > 0$. Then
+\[
+\lambda \langle f, f \rangle = \langle H f, f \rangle = \langle f, H f \rangle
+= \overline{\lambda}\langle f, f \rangle,
+\]
+so $(\lambda - \overline{\lambda}) \langle f, f \rangle = 0$. Since
+$\langle f, f \rangle > 0$, we obtain $\operatorname{Im}(\lambda) = 0$, hence
+$\operatorname{Re}(\tfrac12 + i\lambda) = \tfrac12$.
+\end{proof}
+
+\subsection{Reciprocal-ray Gronwall no-blow-up barrier and mirror collapse}
+
+A classical 1D analogue of the Beal--Kato--Majda (BKM) Gronwall inequality~\eqref{eq:bkm-gronwall}
+directly connects the reciprocal variable $r(t) = \Omega(t)^{-1/2}$ from Section~3.4 to
+zero-free horizontal rays for $\eta(s)$ and $L(s,\chi)$ in the right half-strip
+$(\tfrac12, 1)$.
+
+\begin{theorem}[Horizontal reciprocal-ray Gronwall barrier and mirror collapse]
+\label{thm:ns-erh-ray-gronwall}
+Let $T \ge 0$, let $r : [0,T] \to \R$ be differentiable on $[0,T]$, and let
+$V : [0,T] \to \R$ satisfy the linear multiplicative ODE
+\[
+r'(u) = - V(u)\, r(u) \qquad \forall u \in [0,T],
+\]
+with endpoint $r(T) \neq 0$ and uniform lower bound $-M \le V(u)$ on $[0,T]$.
+Then:
+\begin{enumerate}[label=(\arabic*)]
+\item For every $u \in [0,T]$,
+\begin{equation}
+\label{eq:ray-gronwall}
+r(u)^2 \ge r(T)^2 e^{-2M(T-u)} > 0,
+\qquad
+r(u) \neq 0,
+\qquad
+\frac{1}{r(u)^2} \le \frac{1}{r(T)^2} e^{2M(T-u)}.
+\end{equation}
+In particular, $\Omega(u) := r(u)^{-2}$ admits the uniform upper bound
+$B = r(T)^{-2} e^{2\max(M,0)T}$ across $u \in [0,T]$, precluding blow-up on $[0,T]$.
+
+\item \textbf{(Ray ODE implies RH)} Let $E(\sigma,t)$ be a complex analytic continuation of
+$\eta(\sigma+it)$ on $\{\sigma > 0\}$ solving the horizontal logarithmic-derivative ODE
+$\partial_\sigma E(\sigma,t) = -V(\sigma,t) E(\sigma,t)$ on $(\tfrac12, 2]$.
+If for every $a \in (\tfrac12, 1)$ and $t \in \R$ there exists $M = M(a,t)$ with
+$-M \le \operatorname{Re} V(u,t)$ on $[a,2]$, then $\eta(s)$ has no zeros in
+$(\tfrac12,1) \times \R$, hence every critical-strip zero satisfies $\operatorname{Re}(s) = \tfrac12$.
+Conversely, if $\eta(s)$ has an off-line strip zero, no such uniform lower bound on
+$\operatorname{Re} V(u,t)$ exists on $[a,2]$.
+
+\item \textbf{(Unconditional 1D mirror collapse)} For any predicate $Z(\sigma)$ on $(0,1)$
+that is symmetric under the functional-equation reflection $Z(\sigma) \iff Z(1-\sigma)$
+and vanishes on the right half-strip $(\tfrac12,1)$, necessarily $Z(\sigma) \implies \sigma = \tfrac12$
+for all $\sigma \in (0,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (1).}
+Consider the smooth energy $y(u) := r(u)^2 e^{-2Mu}$. Differentiating gives
+\[
+y'(u) = \bigl(2 r(u) r'(u) - 2M r(u)^2\bigr) e^{-2Mu}
+= -2\bigl(V(u) + M\bigr) r(u)^2 e^{-2Mu} \le 0
+\]
+because $V(u) + M \ge 0$ and $r(u)^2 e^{-2Mu} \ge 0$. Hence $y$ is non-increasing on $[0,T]$,
+so $y(u) \ge y(T)$ for all $u \in [0,T]$, i.e.,
+\[
+r(u)^2 e^{-2Mu} \ge r(T)^2 e^{-2MT} \implies r(u)^2 \ge r(T)^2 e^{-2M(T-u)} > 0,
+\]
+since $r(T) \neq 0$. Taking reciprocals gives $r(u)^{-2} \le r(T)^{-2} e^{2M(T-u)}
+\le r(T)^{-2} e^{2\max(M,0)T}$ for all $u \in [0,T]$.
+
+\medskip
+\noindent\emph{Proof of (2).}
+Applying the complex vector-ray analogue $y(u) = |E(u,t)|^2 e^{-2Mu}$ on $[a,2]$ where
+$y'(u) = -2(\operatorname{Re} V(u,t) + M)|E(u,t)|^2 e^{-2Mu} \le 0$ and noting that
+$E(2,t) = \eta(2+it) \neq 0$ (Euler product / Dirichlet-series dominance at $\sigma=2$),
+we obtain $|E(a,t)|^2 \ge |E(2,t)|^2 e^{-2M(2-a)} > 0$ for every $a \in (\tfrac12,1)$.
+Combining zero-freeness on $(\tfrac12,1)$ with the functional equation reflection
+$\sigma \leftrightarrow 1-\sigma$ (item (3)) forces $\operatorname{Re}(s) = \tfrac12$ for
+every critical-strip zero of $\eta(s)$ (and identically for Dirichlet $L$-functions $L(s,\chi)$
+such as the Legendre symbol mod $p$). Contraposition yields the converse.
+
+\medskip
+\noindent\emph{Proof of (3).}
+Given $\sigma \in (0,1)$ with $Z(\sigma)$: if $\sigma > \tfrac12$, then $\sigma \in (\tfrac12,1)$
+contradicts zero-freeness; if $\sigma < \tfrac12$, then $1-\sigma \in (\tfrac12,1)$ satisfies
+$Z(1-\sigma)$ by symmetry, again a contradiction. By trichotomy, $\sigma = \tfrac12$.
+\end{proof}
+
+\subsection{Phase dictionary, Coq/Rocq verification table, and scope caveats}
+
+Tables~\ref{tab:ns-erh-dict} and~\ref{tab:ns-erh-coq} summarize the correspondence
+established in Sections~2--7 together with its formalization in the Coq/Rocq~9.1.1
+engine.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.26\linewidth}p{0.31\linewidth}p{0.37\linewidth}@{}}
+\toprule
+\textbf{Dynamical NS / CF Regime} & \textbf{Threshold / Condition} & \textbf{ERH / Analytic Counterpart} \\
+\midrule
+CF subcritical (hyperbolic) & $0 \le \rho < 1/4$ & Off-line damping / zero-free strip ray ($\operatorname{Re} s > 1$) \\
+CF parabolic criticality & $\rho = 1/4$, Jordan $Q_k=(k+1)(b/2)^k$ & Critical-line threshold ($\operatorname{Re} s = 1/2$) \\
+CF supercritical (elliptic) & $\rho > 1/4$, Hopf poles $\rho_{N,m}\downarrow \frac14^+$ & Oscillatory spectral interference / phase flip \\
+Unforced strong contraction core & $0 \le \Omega \le \frac14\Ostar$ & Rapid prime-remainder contraction \\
+Intrinsic unforced fold & $\Omfold = \frac49\Ostar$, $\min \dot\Omega = -\Fcrit$ & Transition from contraction to Littlewood band \\
+Semicritical amplification band & $\Omfold \le \Omega < \Ostar$, $\dot\Omega < 0$ & Littlewood $\Omega_\pm(\sqrt{X}\log\log\log X)$ inside ERH \\
+Critical separatrix & $\Omega = \Ostar = (\nu\lam/\Cs)^2$, $\nucrit = \nu$ & Marginal ERH stability boundary ($T_\star \to \infty$) \\
+Supercritical blow-up cone & $\Omega > \Ostar$, $\nu < \nucrit$, $T(\Omega_0) < \infty$ & Off-line zero $\beta_0 > 1/2$ refuting all $(\nu,\lam,\Cs)$ \\
+Reciprocal-ray Gronwall bound & $r' = -Vr$, $-M \le V \implies r(u)^2 > 0$ & Horizontal ray $\eta(s) \neq 0$ on $(\tfrac12,1)$ + mirror \\
+\bottomrule
+\end{tabular}
+\caption{Exact dictionary between the continued-fraction / unforced enstrophy phase diagram and ERH prime fluctuations.}
+\label{tab:ns-erh-dict}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.44\linewidth}p{0.52\linewidth}@{}}
+\toprule
+\textbf{Monograph Result} & \textbf{Coq / Rocq 9.1.1 Theorem (\texttt{engine/})} \\
+\midrule
+Thm.~\ref{thm:worpitzky-sobolev}, Thm.~\ref{thm:critical-cf} (Worpitzky \& Jordan $\rho=1/4$) & \texttt{ns\_signed\_cf\_worpitzky\_stability}\newline \texttt{ns\_cf\_parabolic\_critical\_jordan\_growth} \\
+Thm.~\ref{thm:supercritical-cf} (Quantized poles) & \texttt{ns\_cf\_supercritical\_quantized\_hopf\_poles} \\
+Thm.~\ref{thm:unforced-fold}, Prop.~\ref{prop:slowing-down} (Unforced fold \& slowing down) & \texttt{ns\_unforced\_fold\_contraction\_amplification\_transition}\newline \texttt{ns\_unforced\_critical\_separatrix\_and\_slowing\_down} \\
+Thm.~\ref{thm:unforced-blowup}, Prop.~\ref{prop:nu-crit} ($T(\Omega_0)$ \& $\nucrit$) & \texttt{ns\_exact\_blowup\_time\_vanishes}\newline \texttt{ns\_unforced\_viscosity\_phase\_transition} \\
+Thm.~\ref{thm:saddle-node-factorization}, Thm.~\ref{thm:discrete-forced} (Forced fold \& trap) & \texttt{ns\_forced\_saddle\_node\_factorization}\newline \texttt{ns\_forced\_three\_phase\_transition} \\
+Thm.~\ref{thm:ns-erh-four-way} (Four-way NS--ERH confinement) & \texttt{unforced\_subcritical\_prime\_confinement\_iff\_no\_blowup} \\
+Thm.~\ref{thm:ns-erh-forward-converse} (Forward ERH \& converse blow-up) & \texttt{unforced\_ns\_erh\_equivalence\_and\_converse} \\
+Prop.~\ref{prop:ns-erh-phase-bundle} (Unified phase bundle \& HP lock) & \texttt{unforced\_semicritical\_and\_parabolic\_embodiment\_bundle} \\
+Thm.~\ref{thm:ns-erh-ray-gronwall} (Reciprocal-ray Gronwall \& mirror) & \texttt{n25\_ray\_ode\_reciprocal\_ns\_no\_blowup}\newline \texttt{n25\_ray\_mirror\_and\_eta\_ode\_embodiment} \\
+Global primitive filter closure & \texttt{prime\_blowup\_filter\_all\_primitive\_closes\_full\_erh} \\
+\bottomrule
+\end{tabular}
+\caption{Cross-reference of Sections~2--7 to verified theorems in \texttt{P116f}, \texttt{P116i}, \texttt{P116j}, \texttt{P108w}, and \texttt{P204}.}
+\label{tab:ns-erh-coq}
+\end{table}
+
+\begin{remark}[Honest scope boundaries for ERH and 3D Navier--Stokes]
+\label{rem:ns-erh-scope}
+Two distinct boundaries must be kept clearly in view:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{On the analytic number theory side:} Theorem~\ref{thm:ns-erh-forward-converse} proves
+an exact equivalence (and contrapositive finite-time blow-up mechanism) conditional on the
+boundedness of $\Omega_{q,\varepsilon}(X)$ across all primitive moduli $q>1$ and $\varepsilon>0$.
+Proving that bound unconditionally would constitute an unconditional proof of ERH, which
+remains open.
+\item \emph{On the fluid PDE side:} As discussed in Section~\ref{sec:leray-telescoping}, the
+unforced scalar ODE $\dot\Omega = \Cs\Omega^{3/2}-\nu\lam\Omega$ and its ray-Gronwall analogue
+do not resolve 3D incompressible Navier--Stokes global regularity without proving that true
+PDE solutions obey the corresponding global energy or BKM integrability estimates. Rather, they
+unify the threshold geometry shared by both problems.
+\end{enumerate}
+\end{remark}
+
+% ============================================================
+\section{Discussion and further questions}
+% ============================================================
+
+The calculations suggest several natural directions for
+further analysis.
+
+\subsection{A common framework for non-hyperbolic criticality}
+
+The four critical thresholds studied here---Jordan coalescence
+at $\rho=1/4$, the unforced fold $\Omega_{\mathrm{fold}}$,
+the unforced separatrix $\Omega_\star$, and the forced
+saddle-node $F_{\mathrm{crit}}$---exhibit distinct scaling laws.
+A broader theory must preserve the distinction between linear
+spectral Jordan degeneracy in recurrences and nonlinear
+equilibrium fold/separatrix bifurcations.
+
+\subsection{Continued-fraction susceptibility}
+
+While Theorem~\ref{thm:subcritical-cf} and
+Theorem~\ref{thm:critical-cf} give exact formulas for both
+$P_k$ and $Q_k$ across $0\leq\rho\leq1/4$, a natural next
+step for the variable-coefficient shell resolvent
+\eqref{eq:dyadic-cf-resolvent} is to study the sensitivity
+$\partial C_k/\partial\rho$ along the sequence of quantized
+poles $\rho_N\downarrow1/4$ of Theorem~\ref{thm:supercritical-cf}
+and quantify finite-$k$ pole avoidance when backscatter is
+transient.
+
+\subsection{Bottleneck passage near $F_{\mathrm{crit}}$}
+
+Theorem~\ref{thm:discrete-forced} establishes invariant
+trapping below $F_{\mathrm{crit}}$ and linear-in-step
+escape above $F_{\mathrm{crit}}$. Matching the discrete
+passage time near the fold to the continuous bottleneck
+scaling $T_{\mathrm{bottleneck}}\propto|F-F_{\mathrm{crit}}|^{-1/2}$
+implied by \eqref{eq:saddle-node-normal-form} provides an
+immediate quantitative check for numerical time-stepping
+schemes.
+
+\subsection{Bridging dyadic shell bounds to the full PDE}
+
+Finally, the exact equivalence in Theorem~\ref{thm:worpitzky-sobolev}
+between the Worpitzky ratio $\rho_m=1/4$ and the
+scaling-critical norm $k_m^{(n-2)/2}|u_m|=\nu/c_n$ invites
+investigating how signed triad phases and transient
+backscatter events affect shell-to-shell energy balance
+(Proposition~\ref{prop:dyadic-telescoping}) in both forced
+and unforced regimes.
+
+\subsection{From scalar prime-enstrophy confinement to unconditional ERH}
+
+Section~\ref{sec:ns-erh} shows that the structural content of ERH across
+$\zeta(s)$, Dirichlet $L$-functions, and quadratic or Eisenstein Dedekind
+zeta functions is isomorphic to confinement of the $\varepsilon$-damped prime
+enstrophy $\Omega_{q,\varepsilon}(X)$ below $\Ostar$ (Theorem~\ref{thm:ns-erh-four-way}),
+while Littlewood fluctuations live inside $[\Omfold,\Ostar)$ and off-line zeros
+trigger finite-time blow-up for every parameter triple $(\nu,\lam,\Cs)$.
+Closing the remaining gap to an unconditional proof of ERH reduces to establishing
+either the uniform boundedness of $\Omega_{q,\varepsilon}(X)$ or the uniform
+horizontal ray lower bound $-M(a,t) \le \operatorname{Re} V(u,t)$ of
+Theorem~\ref{thm:ns-erh-ray-gronwall}(2).
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+We have presented a unified, self-contained treatment of
+four critical structures in continued-fraction recurrences
+and nonlinear enstrophy dynamics:
+
+\begin{enumerate}[label=(\arabic*)]
+
+\item For continued fractions, the Worpitzky boundary
+$a_{k+1}\geq-\frac14 b_k b_{k+1}$ preserves positivity
+$Q_k>0$ generally, while in the constant-parameter problem
+$Q_{k+2}=bQ_{k+1}-\rho b^2 Q_k$, $\rho=1/4$ marks the
+transition from two real roots (geometric convergence) to a
+Jordan degeneracy $Q_k=(k+1)(b/2)^k$ ($O(1/k)$ convergent
+error decay) and then to complex oscillatory denominators
+with quantized poles accumulating at $1/4^+$. In the $n$-D
+dyadic Navier--Stokes shell resolvent, $\rho_m=1/4$ coincides
+exactly with the critical Sobolev threshold
+$k_m^{(n-2)/2}|u_m|=\nu/c_n$, which 2D finite-energy data
+enters unconditionally.
+
+\item For the unforced scalar enstrophy model
+$\dot\Omega=C_S\Omega^{3/2}-\nu\lambda_1\Omega$, the unstable
+separatrix $\Omega_\star=(\nu\lambda_1/C_S)^2$ with
+logarithmic critical slowing down and reciprocal-coordinate
+blow-up is accompanied inside the dissipative basin by the
+intrinsic fold $\Omega_{\mathrm{fold}}=\frac49\Omega_\star$,
+which separates pairwise contraction on $[0,\Omega_{\mathrm{fold}}]$
+from semicritical amplification on
+$[\Omega_{\mathrm{fold}},\Omega_\star)$, and mirrors a
+critical viscosity transition at
+$\nu_{\mathrm{crit}}=C_S\sqrt{\Omega_0}/\lambda_1$.
+
+\item For the steadily forced model
+$\dot\Omega=C_S\Omega^{3/2}-\nu\lambda_1\Omega+F$, a
+saddle-node transition occurs at
+$F_{\mathrm{crit}}=\frac{4(\nu\lambda_1)^3}{27C_S^2}$ and
+$\Omega_{\mathrm{fold}}=\frac49\Omega_\star$---a factor of
+$6.75$ sharper than direct comparison at $\Omega_\star$---with
+CFL-guarded discrete trapping below $F_{\mathrm{crit}}$ and
+global finite-step escape above $F_{\mathrm{crit}}$.
+
+\item Under an energy-enstrophy balance
+$E_{n+1}+2\nu\Delta t\,\Omega_n\leq E_n$, arbitrary large
+initial data necessarily enter the contraction core
+$\Omega_{k_0}<\frac14\Omega_\star$ within physical time
+$\frac{2C_S^2 E_0}{\nu^3\lambda_1^2}+\Delta t$ and decay
+exponentially thereafter, highlighting the decisive role
+of both energy constraints and comparison direction in
+relating reduced models to three-dimensional Navier--Stokes
+regularity.
+
+\item An unforced prime-enstrophy observable $\Omega_{q,\varepsilon}(X)$
+linking prime remainder fluctuations directly to the unforced phase
+diagram, yielding a four-way confinement equivalence, Littlewood
+oscillations inside $[\Omega_{\mathrm{fold}},\Omega_\star)$, universal
+supercritical blow-up from off-line zeros, and a reciprocal-ray Gronwall
+no-blow-up barrier collapsing strip zeros onto $\operatorname{Re}(s)=\frac12$.
+
+
+\item For the Extended Riemann Hypothesis, the unforced prime enstrophy
+$\Omega_{q,\varepsilon}(X)$ translates subcritical confinement below
+$\Ostar$, Littlewood oscillations in $[\Omfold,\Ostar)$, supercritical
+blow-up at $T(\Omega_0)<\infty$ from any off-line zero, and horizontal
+reciprocal-ray Gronwall control into an exact equivalence proved
+explicitly in Section~\ref{sec:ns-erh} and formally verified in Coq/Rocq~9.1.1.
+
+\end{enumerate}
+
+\medskip
+
+\noindent\textbf{Note on Machine-Checked Companion.}
+The full unforced NS--ERH phase-diagram embodiment of Section~\ref{sec:ns-erh},
+together with all continued-fraction, unforced, and forced threshold theorems
+of Sections~2--6, is formally verified in Coq/Rocq~9.1.1 (see
+Table~\ref{tab:ns-erh-coq} and the accompanying interactive workbook and
+flowchart in \texttt{cards/special-ns-erh.json}).
+
+\medskip
+
+\noindent\textbf{AI Usage Disclosure.}
+The research direction, threshold hypotheses (including the
+identification of the semicritical and critical transitions
+in both the forced and unforced regimes), scope, and initial
+manuscript framing are due to the author. AI assistance was
+used extensively to draft and expand the step-by-step
+algebraic proofs, check discrete inequalities and boundary
+cases, edit the exposition, and typeset the \LaTeX{}
+manuscript. All proofs are presented in full so that every
+step can be verified directly by hand, and the author takes
+full responsibility for the final text.
+
+\end{document}

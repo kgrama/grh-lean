@@ -18,16 +18,17 @@
 
 \section*{Classical statement}
 For a smooth projective curve $C$ of genus $g \ge 2$ over a number field $K$, the effective Mordell statement asks for a computable bound on the heights of the points of $C(K)$. The Fermat curves $x^n + y^n = z^n$ with $n \ge 4$ have genus $(n-1)(n-2)/2 \ge 3$. By the Fermat-Wiles theorem (Wiles 1995, with Taylor) their solutions in positive integers are empty for $n \ge 3$. Effective Mordell is open in general.
+\paragraph{Literature.} Mordell (1922), Faltings (1983) for genus $g \ge 2$, and Wiles (1995, Ann. of Math. 141) for Fermat curves; smooth plane curves of degree $d$ have genus $(d-1)(d-2)/2$.
 \section*{What the Coq engine proves}
 The Coq theorem \texttt{abc\_\allowbreak{}implies\_\allowbreak{}fermat\_\allowbreak{}effective\_\allowbreak{}mordell} derives from \texttt{abc\_\allowbreak{}conjecture} one bound $Z_{\max}$ on $x$, $y$ and $z$ for all coprime positive solutions of $x^n + y^n = z^n$ with $n \ge 4$. The \texttt{int\_\allowbreak{}master} version and the plane-curve trichotomy restate it and take the same hypothesis.
 
 Conditional: \texttt{abc\_\allowbreak{}implies\_\allowbreak{}fermat\_\allowbreak{}effective\_\allowbreak{}mordell} (P111\_\allowbreak{}MordellShafarevich.v:279) takes \texttt{abc\_\allowbreak{}conjecture} as a hypothesis. No hypothesis-free theorem gives the bound for Fermat curves.
+\paragraph{Deciding Coq declaration.} \texttt{P111\_\allowbreak{}MordellShafarevich.abc\_\allowbreak{}implies\_\allowbreak{}fermat\_\allowbreak{}effective\_\allowbreak{}mordell} (\texttt{engine/P111\_\allowbreak{}MordellShafarevich.v}:279; stdlib axioms only).
 \paragraph{Difference from the classical statement.} The Coq statement covers only the Fermat family with $n \ge 4$ and bounds coprime positive solutions. Effective Mordell asks for a bound on rational points of every curve of genus at least 2. The engine does not use the fact that the Fermat solution sets are empty.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
 \begin{itemize}
 \item (b) Replace the abc\_\allowbreak{}conjecture premise of abc\_\allowbreak{}implies\_\allowbreak{}fermat\_\allowbreak{}effective\_\allowbreak{}mordell by a proved bound, or record it as open (P111\_\allowbreak{}MordellShafarevich.v:279-281).
 \item (a) Add curves of genus at least 2 beyond plane curves; the engine has only smooth\_\allowbreak{}plane\_\allowbreak{}genus (P202b\_\allowbreak{}PlaneCurveGenus.v:24-25).
-\item (c) Check the Fermat-Wiles attribution and the genus formula (n-1)(n-2)/2 against a literature source.
 \end{itemize}
 \paragraph{Coq modules.} \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P111\_\allowbreak{}MordellShafarevich.v}, \texttt{P201c\_\allowbreak{}IntMasterMordell.v}, \texttt{P202b\_\allowbreak{}PlaneCurveGenus.v}, \texttt{N16\_\allowbreak{}RadicalLine.v}
 \section*{Dependency chain}

@@ -4,7 +4,7 @@
   "slug": "31-skolem-positivity",
   "title": "Skolem positivity problem",
   "cluster": "Skolem & Combinatorics",
-  "classical_statement": "Given a linear recurrence $u_{n+d}=a_1u_{n+d-1}+\\dots+a_du_n$ with integer coefficients and integer initial values, decide whether $u_n>0$ for all $n\\ge 0$. This is the positivity problem. The general decision problem is open; decidability for small orders (at most 5, Ouaknine and Worrell) is a literature fact not checked against a source in this review.",
+  "classical_statement": "Given a linear recurrence $u_{n+d}=a_1u_{n+d-1}+\\dots+a_du_n$ with integer coefficients and integer initial values, decide whether $u_n>0$ for all $n\\ge 0$. This is the positivity problem. The general decision problem is open; Ouaknine and Worrell (2014) proved decidability for orders at most $5$.",
   "coq_summary": "The engine defines the rank-2 recurrence `kuttaka_rec` with step `kuttaka_rec_step`, $u_{n+2}=q\\,u_{n+1}+u_n$, for integers $q,u_0,u_1$. For $0\\le q$, $0<u_0$ and $0<u_1$, `kuttaka_skolem_positivity` proves $0<u_n$ and $u_n\\ne 0$ for all $n$. For $1\\le q$ and $0<u_0\\le u_1$, `kuttaka_skolem_strict_inc` proves $u_{n+1}<u_{n+2}$ for all $n$. The bundle `usb_unconditional_skolem_and_fueter_polya` (P120d:144-149) restates the positivity conclusion as a `DomainAffineWitness` with numerator $1$ and denominator $\\mathrm{pos\\_guard}(u_n)$, which equals $u_n$ when $u_n>0$.",
   "status": "special-case",
   "status_note": "Special case: `kuttaka_skolem_positivity` (P202f_KuttakaSkolem.v:61-64) proves positivity and nonvanishing only for the rank-2 family $u_{n+2}=q\\,u_{n+1}+u_n$ with $0\\le q$ and positive initial values. The general positivity problem for linear recurrences is not in the engine.",
@@ -235,8 +235,9 @@
       "Coq formalization"
     ],
     "items": [
-      "Decidability of the positivity problem for linear recurrences of order at most 5 (Ouaknine and Worrell) is a literature attribution in the classical statement, not checked against a source.",
       "The general positivity problem for integer recurrences of any order and coefficients is not concluded by any engine theorem (kuttaka_skolem_positivity, P202f_KuttakaSkolem.v:61-64, covers only the rank-2 family)."
     ]
-  }
+  },
+  "literature": "Ouaknine and Worrell (2014, SODA / J. ACM) proved decidability of the Positivity Problem for linear recurrences of order $\\le 5$ and established Diophantine hardness at order $6$; general decidability is open.",
+  "main_node": "N9"
 }

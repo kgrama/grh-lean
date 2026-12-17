@@ -5,7 +5,7 @@
   "title": "Extended Riemann hypothesis",
   "cluster": "Zeta & L-Functions",
   "classical_statement": "Every nontrivial zero of the Dedekind zeta function of a number field $K$, or of a Dirichlet or Hecke L-function, has real part $1/2$. For $K=\\mathbb{Q}$ and the zeta function this is the Riemann hypothesis. The statement is open in general.",
-  "coq_summary": "`riemann_holds_on_real_segment` proves the strip statement with no named hypothesis, but only on the real segment $t=0$, where no eta zero exists. The general `riemann_hypothesis` is reached only from `critical_line_eta` (`critical_line_implies_sbp_rh`) or from the frontier and comparison records.",
+  "coq_summary": "`riemann_holds_on_real_segment` proves the strip statement with no named hypothesis, but only on the real segment $t=0$, where no eta zero exists. The general `riemann_hypothesis` is reached only from `critical_line_eta` (`critical_line_implies_sbp_rh`) or from the frontier and comparison records. Companion NS phase-transition theorems in `P116i_NsPhaseTransitionCriticality` (`ns_unforced_fold_contraction_amplification_transition`, `ns_unforced_critical_separatrix_and_slowing_down`, `ns_unforced_viscosity_phase_transition`) and the exact finite-time blow-up vanish formula `ns_exact_blowup_time_vanishes` (P204_ClassicalHandSolved) formalize the hand-solved criticality paper `papers/ns-erh.pdf`.",
   "status": "special-case",
   "status_note": "Special case: `riemann_holds_on_real_segment` (P108a1_EtaStripRealMirror.v:161-165) has no named hypothesis, but it covers only the real segment $t=0$, where no eta zero exists (P108a1:150-151), so it is vacuous. The general `riemann_hypothesis` is conditional on the named hypothesis `critical_line_eta` in `critical_line_implies_sbp_rh` (P108g_ErhComparisonBridge.v:54-71), and on the frontier record of P108p_ErhUnifiedFrontier.v:150-213.",
   "gap": "The Coq states the eta-zero form of the Riemann hypothesis for the zeta function (`critical_line_eta`). It does not state ERH for general Hecke L-functions. The Dirichlet and Dedekind strip statements are for specific families (principal characters, the Eisenstein and quadratic Dedekind series), and each is reached only through a hypothesis. Instantiation: real segment $t=0$ only.",
@@ -18,7 +18,9 @@
     "P108u_EisensteinDedekindZetaErh",
     "P108w_PrimeBlowupFilterErh",
     "P120b_UniversalWitness_OpenAiAnalyticErhNs",
-    "N05a_ContinuousCore"
+    "N05a_ContinuousCore",
+    "P116i_NsPhaseTransitionCriticality",
+    "P204_ClassicalHandSolved"
   ],
   "bands": [
     "Definitions",
@@ -154,6 +156,48 @@
         "N2",
         "N3"
       ]
+    },
+    {
+      "id": "N14",
+      "band": 2,
+      "label": "Unforced fold contraction and critical forcing",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_unforced_fold_contraction_amplification_transition",
+      "explain": "At $\\Omega_{\\mathrm{fold}} = (4/9)\\Omega_*$, the unforced 3D NS enstrophy RHS hits its unique minimum $-F_{\\mathrm{crit}}$, separating subcritical contraction from supercritical amplification (`papers/ns-erh.pdf`).",
+      "deps": [
+        "N8"
+      ]
+    },
+    {
+      "id": "N15",
+      "band": 2,
+      "label": "Critical separatrix and logarithmic slowing down",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_unforced_critical_separatrix_and_slowing_down",
+      "explain": "At $\\Omega_0 = \\Omega_*$ the enstrophy RHS vanishes identically and blow-up time diverges logarithmically as $\\Omega_0 \\to \\Omega_*^+$.",
+      "deps": [
+        "N8",
+        "N14"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 2,
+      "label": "Viscosity phase transition across nu_crit",
+      "coq": "P116i_NsPhaseTransitionCriticality.ns_unforced_viscosity_phase_transition",
+      "explain": "Exact trichotomy in viscosity $\\nu$ relative to $\\nu_{\\mathrm{crit}} = C_S \\sqrt{\\Omega_0}/\\lambda_1$: global decay vs equilibrium vs finite-time blow-up.",
+      "deps": [
+        "N8",
+        "N15"
+      ]
+    },
+    {
+      "id": "N17",
+      "band": 2,
+      "label": "Exact blow-up time vanishes r(T) = 0",
+      "coq": "P204_ClassicalHandSolved.ns_exact_blowup_time_vanishes",
+      "explain": "Formalizes Thm. 3.4 of `papers/ns-erh.pdf`: at $T(\\Omega_0) = \\frac{2}{\\nu\\lambda_1}\\ln\\frac{\\sqrt{\\Omega_0}}{\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}}$, the dual radius satisfies $r(T) = 0$.",
+      "deps": [
+        "N15"
+      ]
     }
   ],
   "parts": [
@@ -276,6 +320,31 @@
       "statement": "The theorem `prime_blowup_filter_all_primitive_closes_full_erh` takes a hypothesis that, for every $q>1$, gives a constant $c_q$ with no blow-up for all $\\varepsilon>0$. Explain why the hypothesis is stated for all $q>1$, and which conclusions use that range.",
       "hint": "Compare the quantifiers over $q$ in the hypothesis with those in the conclusion.",
       "solution": "The conclusion includes strip statements for the Dirichlet, Eisenstein, odd-prime quadratic and abelian Dedekind families, and these quantify over several moduli. The hypothesis supplies one constant $c_q$ for each $q>1$, which is what those conclusions use. The hypothesis is therefore stated for every $q>1$, not for one modulus."
+    },
+    {
+      "id": "3.4",
+      "part": 2,
+      "title": "Exact finite-time blow-up instant T(Omega0)",
+      "coq": [
+        "P204_ClassicalHandSolved.ns_exact_blowup_time_vanishes",
+        "P116i_NsPhaseTransitionCriticality.ns_unforced_critical_separatrix_and_slowing_down"
+      ],
+      "node": "N17",
+      "statement": "Substitute $T = \\frac{2}{\\nu\\lambda_1}\\ln(\\sqrt{\\Omega_0}/(\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}))$ into $r_* + (r_0 - r_*) e^{(\\nu\\lambda_1/2)T}$ and verify it vanishes (`papers/ns-erh.pdf`, Thm. 3.4).",
+      "hint": "Use $e^{\\ln u} = u$ and $r_0 = 1/\\sqrt{\\Omega_0}$, $r_* = 1/\\sqrt{\\Omega_*}$.",
+      "solution": "The exponent cancels to $\\ln(\\sqrt{\\Omega_0}/(\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}))$, so $r_* + (r_0 - r_*)\\frac{\\sqrt{\\Omega_0}}{\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}} = \\frac{1}{\\sqrt{\\Omega_*}} - \\frac{1}{\\sqrt{\\Omega_*}} = 0$."
+    },
+    {
+      "id": "3.5",
+      "part": 2,
+      "title": "Viscosity trichotomy around nu_crit",
+      "coq": [
+        "P116i_NsPhaseTransitionCriticality.ns_unforced_viscosity_phase_transition"
+      ],
+      "node": "N16",
+      "statement": "Describe the three regimes of `ns_unforced_viscosity_phase_transition` as $\\nu$ crosses $\\nu_{\\mathrm{crit}} = C_S \\sqrt{\\Omega_0}/\\lambda_1$.",
+      "hint": "Compare the sign of `ns_enstrophy_rhs nu lam1 C_S Omega0` in all three cases.",
+      "solution": "For $\\nu > \\nu_{\\mathrm{crit}}$ the RHS is negative (global decay); at $\\nu = \\nu_{\\mathrm{crit}}$ it vanishes (separatrix); for $0 < \\nu < \\nu_{\\mathrm{crit}}$ it is strictly positive and yields a supercritical ODE trajectory."
     }
   ],
   "expansion": {
@@ -291,5 +360,13 @@
       "Prove `critical_line_eta` unconditionally; no engine theorem concludes it, and `critical_line_of_comparison` (P108g_ErhComparisonBridge.v:38-52) takes an `ErhComparisonSimple` instance as input.",
       "Formalize Hecke L-functions beyond the Dirichlet and Dedekind families of the strip statements in `usb_erh_witness_iff_unforced_ns_and_closes_full_erh` (P120b_UniversalWitness_OpenAiAnalyticErhNs.v:128)."
     ]
-  }
+  },
+  "classical_paper": {
+    "title": "NS-ERH Standalone Monograph: Parabolic Criticality, Nonlinear Enstrophy Phase Transitions, and Unforced NS Embodiment of ERH",
+    "pdf": "papers/ns-erh.pdf",
+    "wb": "papers/ns-workbook.html",
+    "fc": "papers/ns-flowchart.html"
+  },
+  "literature": "Riemann (1859) formulated RH for $\\zeta(s)$; Piltz (1884) extended it to Dirichlet $L$-functions and later authors to Dedekind zeta and Hecke $L$-functions; open in general.",
+  "main_node": "N8"
 }

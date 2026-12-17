@@ -18,18 +18,19 @@
 
 \section*{Classical statement}
 Shafarevich's theorem: for every finite set $S$ of primes there are only finitely many elliptic curves over $\mathbb{Q}$, up to isomorphism, with good reduction outside $S$. The effective version asks for an explicit bound on the coefficients $A,B$ of a model $y^2=x^3+Ax+B$ of such a curve, in terms of $S$.
+\paragraph{Literature.} Shafarevich (1962, ICM Stockholm) conjectured finiteness of elliptic curves over $K$ with good reduction outside finite $S$; Faltings (1983) proved it non-effectively via $p$-adic Hodge/Tate methods.
 \section*{What the Coq engine proves}
 Assuming \texttt{abc\_\allowbreak{}conjecture} as an argument, \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} proves that for every $R_0 \ge 1$ there is $M>0$ with $A \le M$ and $B \le M$ for all natural numbers $A,B \ge 1$ with $\gcd(4A^3,27B^2)=1$ and $\mathrm{rad}(A)\,\mathrm{rad}(B)\,\mathrm{rad}(D)\le R_0$, where $D=4A^3+27B^2$. The lemma \texttt{im\_\allowbreak{}abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1} gives the same statement for pairs of \texttt{int\_\allowbreak{}master} states.
 
-Conditional: the main theorem takes \texttt{abc\_\allowbreak{}conjecture} as an explicit hypothesis (P111\_\allowbreak{}MordellShafarevich.v:156), and the int\_\allowbreak{}master lift takes it likewise (P201c\_\allowbreak{}IntMasterMordell.v:29). No bound is proved unconditionally.
+Conditional: \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} (P111\_\allowbreak{}MordellShafarevich.v:156) and \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} (P203\_\allowbreak{}ExplicitCardClosures) both take \texttt{abc\_\allowbreak{}conjecture} as an explicit hypothesis; together they prove boundedness and explicit finite-list enumeration of short Weierstrass pairs $(A,B)$ under \texttt{weierstrass\_\allowbreak{}good\_\allowbreak{}outside S 1}.
+\paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:582; stdlib axioms only).
 \paragraph{Difference from the classical statement.} The engine has no elliptic curves over $\mathbb{Q}$, only integer pairs $(A,B)$ with the discriminant core $D=4A^3+27B^2$ and the coprimality condition $\gcd(4A^3,27B^2)=1$. The finiteness input is a bound on the product $\mathrm{rad}(A)\,\mathrm{rad}(B)\,\mathrm{rad}(D)$ rather than a fixed finite set of bad primes.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry (elliptic curves, Shafarevich finiteness), Coq formalization.
 \begin{itemize}
 \item Formalize elliptic curves over $\mathbb{Q}$ with good reduction outside $S$ and their short Weierstrass models, replacing the bare pairs $(A,B)$ of \texttt{weierstrass\_\allowbreak{}disc\_\allowbreak{}core} (P111\_\allowbreak{}MordellShafarevich.v:88-89).
 \item Discharge the premise \texttt{abc\_\allowbreak{}conjecture} of \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} (P111\_\allowbreak{}MordellShafarevich.v:156-158).
-\item Prove finiteness of the curves with good reduction outside $S$; no engine theorem concludes it, and P111\_\allowbreak{}MordellShafarevich.v:156-164 bounds $A,B$ only under ABC.
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P111\_\allowbreak{}MordellShafarevich.v}, \texttt{P201c\_\allowbreak{}IntMasterMordell.v}, \texttt{P02d\_\allowbreak{}IntegerMaster.v}, \texttt{N16\_\allowbreak{}RadicalLine.v}
+\paragraph{Coq modules.} \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P111\_\allowbreak{}MordellShafarevich.v}, \texttt{P201c\_\allowbreak{}IntMasterMordell.v}, \texttt{P02d\_\allowbreak{}IntegerMaster.v}, \texttt{N16\_\allowbreak{}RadicalLine.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Discriminant core of a short Weierstrass model.} \texttt{P111\_\allowbreak{}MordellShafarevich.weierstrass\_\allowbreak{}disc\_\allowbreak{}core} (\texttt{engine/P111\_\allowbreak{}MordellShafarevich.v}:88; no axioms). Uses: none.
@@ -68,6 +69,18 @@ Definition rad (n : nat) : nat :=
 The natural number stored in an \texttt{int\_\allowbreak{}master} state, used as $A$ or $B$.
 \begin{lstlisting}
 Definition im_n (m : int_master) : nat := dc_n (im_cyl m).
+\end{lstlisting}
+\textbf{N15 Short Weierstrass good reduction outside S.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.weierstrass\_\allowbreak{}good\_\allowbreak{}outside} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:572; no axioms). Uses: N1, N4.
+
+Concrete genus-1 reduction predicate on encoded pairs $(A,B)$: $A,B \ge 1$, $\gcd(4A^3,27B^2)=1$, and $\mathrm{rad}(A)\,\mathrm{rad}(B)\,\mathrm{rad}(4A^3+27B^2) \le S_{\mathrm{prod}}$.
+\begin{lstlisting}
+Definition weierstrass_good_outside (S : list nat) (d code : nat) : Prop :=
+  d = 1 /\
+  exists A B : nat,
+    code = cantor_pair A B /\
+    1 <= A /\ 1 <= B /\
+    Nat.gcd (4 * A ^ 3) (27 * B ^ 2) = 1 /\
+    rad A * rad B * rad (weierstrass_disc_core A B) <= fold_right Nat.mul 1 S.
 \end{lstlisting}
 \subsection*{2. Core lemmas}
 \textbf{N5 Radical of a power.} \texttt{N16\_\allowbreak{}RadicalLine.rad\_\allowbreak{}pow\_\allowbreak{}le\_\allowbreak{}rad} (\texttt{engine/N16\_\allowbreak{}RadicalLine.v}:235; no axioms). Uses: N4.
@@ -155,6 +168,14 @@ Theorem im_abc_implies_shafarevich_g1 :
         (rad (im_n mA) * rad (im_n mB) * rad (weierstrass_disc_core (im_n mA) (im_n mB)) <= R0)%nat ->
         INR (im_n mA) <= M /\ INR (im_n mB) <= M.
 \end{lstlisting}
+\textbf{N16 ABC closes genus-1 Shafarevich finiteness list.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:582; stdlib axioms only). Uses: N3, N10, N15.
+
+Assuming \texttt{abc\_\allowbreak{}conjecture}, proves \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint weierstrass\_\allowbreak{}good\_\allowbreak{}outside}: an explicit finite enumeration of all $(A,B)$ with good reduction outside $S$.
+\begin{lstlisting}
+Theorem abc_implies_shafarevich_varieties_g1 :
+  abc_conjecture ->
+  shafarevich_varieties_pinpoint weierstrass_good_outside.
+\end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Discriminant and radicals}
 \paragraph{1.1 Lower bound on the discriminant core.} {\small (Coq: \texttt{P111\_\allowbreak{}MordellShafarevich.weierstrass\_\allowbreak{}disc\_\allowbreak{}core})}
@@ -238,6 +259,14 @@ Let $A,B\ge 1$ with $\gcd(4A^3,27B^2)=1$ and $D=4A^3+27B^2$. Show that $(4A^3,27
 \emph{Hint.} Check the four clauses of the definition of abc\_\allowbreak{}triple.
 
 \emph{Solution.} An ABC triple $(a,b,c)$ needs $a\ge 1$, $b\ge 1$, $a+b=c$ and $\gcd(a,b)=1$. Here $a=4A^3\ge 4$, $b=27B^2\ge 27$, $a+b=D$ by definition, and $\gcd(a,b)=1$ is the hypothesis.
+
+\paragraph{3.4 From bounded coefficients to an explicit finite list.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.weierstrass\_\allowbreak{}good\_\allowbreak{}outside})}
+
+Explain how \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} converts the coordinate bounds $A \le M, B \le M$ of \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} into an explicit finite list of encoded curves.
+
+\emph{Hint.} Pair $(A,B)$ with $A,B \le M$ maps bijectively/injectively into natural codes via Cantor pairing bounded by $(2M+2)^2$.
+
+\emph{Solution.} Choosing $R_0 = \prod_{p\in S}(p+1)+1$, \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} bounds $A,B \le M$, bounding their Cantor code by \texttt{code \textless{}= B S}. Listing \texttt{0..B S} proves \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint weierstrass\_\allowbreak{}good\_\allowbreak{}outside}.
 
 \subsection*{Part 4. Integer master lift}
 \paragraph{4.1 Transfer to int\_\allowbreak{}master states.} {\small (Coq: \texttt{P201c\_\allowbreak{}IntMasterMordell.im\_\allowbreak{}abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1}, \texttt{P02d\_\allowbreak{}IntegerMaster.im\_\allowbreak{}n})}

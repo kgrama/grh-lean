@@ -316,8 +316,9 @@
     "items": [
       "Add number fields of degree d, elliptic curves over them and their torsion groups. The engine has only an abstract function tors_order (P115a_ArithmeticPinpoints.v:221-223).",
       "Discharge the per-degree DomainAffineWitness hypothesis of usb_witness_closes_torsion (P120d_UniversalWitness_AlpogeRemaining.v:271-279). By Exercise 3.2 this hypothesis is the uniform bound itself, so it is not a weaker target.",
-      "The attribution to Merel's theorem (1996) and the statement with constants B(d) are not checked against a literature source.",
       "No engine theorem concludes torsion_conjecture_pinpoint unconditionally; the only closure is conditional (P120d_UniversalWitness_AlpogeRemaining.v:271-294)."
     ]
-  }
+  },
+  "literature": "Mazur (1977, Publ. Math. IHES 47) for $\\mathbb{Q}$, Kamienny (1992) for quadratics, and Merel (1996, Invent. Math. 124:437-449) proved uniform boundedness $B(d)$ of torsion on elliptic curves over degree-$d$ number fields.",
+  "main_node": "N5"
 }

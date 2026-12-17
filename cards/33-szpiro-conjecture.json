@@ -303,8 +303,9 @@
     "items": [
       "Add elliptic curves over Q with minimal discriminant and conductor. The engine has only the abstract predicate is_ec (P115c_VariantPinpoints.v:176-179) and the Weierstrass proxy $4A^3+27B^2$ with a radical proxy for N (P202n_FrontierCrossClosures.v:77-84).",
       "Discharge the DomainAffineWitness family hypothesis of usb_witness_closes_szpiro_sharp (P120d_UniversalWitness_AlpogeRemaining.v:214-220), or the abc_conjecture hypothesis of abc_implies_weierstrass_szpiro_sharp (P202n_FrontierCrossClosures.v:77-92).",
-      "The classical exponent form $6+\\varepsilon$ and the statement with minimal discriminant and conductor are not checked against a literature source.",
       "No engine theorem concludes the pinpoint for elliptic curves over Q with minimal discriminant and conductor."
     ]
-  }
+  },
+  "literature": "Szpiro (1981; 1990, Asterisque 183) conjectured $|\\Delta_{\\min}(E)| \\ll_\\varepsilon N_E^{6+\\varepsilon}$ for elliptic curves $E/\\mathbb{Q}$, showing equivalence to $abc$-type discriminant bounds.",
+  "main_node": "N11"
 }

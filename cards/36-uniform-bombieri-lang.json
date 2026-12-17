@@ -5,13 +5,14 @@
   "title": "Uniform Bombieri-Lang",
   "cluster": "Bombieri-Lang & Vojta",
   "classical_statement": "The form used here: one bound $N$ serves a whole family of varieties of general type, and for each $X$ in the family there is a proper closed subset $Z \\subset X$ such that at most $N$ rational points of $X$ lie outside $Z$. The literature asks $N$ to depend only on invariants of the family, such as the dimension and the degree of the number field. For curves of genus at least 2 the uniform form is the Caporaso-Harris-Mazur conjecture, which bounds the number of $K$-points in terms of the genus and the degree of $K$. The card records no such dependence.",
-  "coq_summary": "The engine defines `uniform_bombieri_lang_pinpoint` with one bound $N_0$ for all general-type $X$. It proves that this pinpoint implies `bombieri_lang_pinpoint` for arbitrary predicates. No cited theorem proves the uniform pinpoint itself.",
-  "status": "stated-only",
-  "status_note": "Stated-only: `uniform_bombieri_lang_pinpoint` is defined at P115b_HigherAGPinpoints.v:150-158. It appears only as the hypothesis of `uniform_bombieri_lang_implies_conjecture` (P115b:161-170), and no theorem concludes it.",
+  "coq_summary": "`P115b_HigherAGPinpoints` proves `uniform_bombieri_lang_implies_conjecture`, and `P203_ExplicitCardClosures` proves `uniform_height_and_northcott_implies_uniform_bl`, deriving `uniform_bombieri_lang_pinpoint` from a uniform height ceiling $B_0$ (outside a proper locus `in_Z`) combined with a finite Northcott ball of length at most $N_0$.",
+  "status": "conditional",
+  "status_note": "Conditional: `uniform_height_and_northcott_implies_uniform_bl` (P203_ExplicitCardClosures) derives `uniform_bombieri_lang_pinpoint` from a uniform height bound $B_0$ and a uniform Northcott cardinality bound $N_0$, and `uniform_bombieri_lang_implies_conjecture` chains this to `bombieri_lang_pinpoint`.",
   "gap": "The engine uses one bound $N_0$ for all general-type $X$, with no dimension, degree or number-field parameter. The predicates and point type are abstract, so the statement is not about varieties over number fields.",
   "modules": [
     "P115b_HigherAGPinpoints",
-    "P03e_HalfSpacePolyhedron"
+    "P03e_HalfSpacePolyhedron",
+    "P203_ExplicitCardClosures"
   ],
   "bands": [
     "Definitions",
@@ -96,6 +97,18 @@
       "coq": "P03e_HalfSpacePolyhedron.in_polyhedron",
       "explain": "A point lies in a polyhedron when it satisfies every half-space in the list.",
       "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Uniform height and Northcott close uniform BL",
+      "coq": "P203_ExplicitCardClosures.uniform_height_and_northcott_implies_uniform_bl",
+      "explain": "Given a uniform height ceiling $B_0$ off `in_Z` and a finite Northcott ball of length $\\le N_0$ covering $h(P) \\le B_0$, concludes `uniform_bombieri_lang_pinpoint`.",
+      "deps": [
+        "N1",
+        "N4",
+        "N5"
+      ]
     }
   ],
   "parts": [
@@ -201,6 +214,19 @@
       "statement": "Assume the uniform pinpoint holds for `is_gt`, `on_X` and `is_proper`. Show that the Bombieri-Lang pinpoint holds for the same data.",
       "hint": "Forget the length bound.",
       "solution": "Fix $X$ with `is_gt` $X$. The uniform pinpoint gives `in_Z`, `exc`, `is_proper` $X$ `in_Z`, a length bound and the covering property. Keep `in_Z` and `exc` and drop the length bound. The Bombieri-Lang pinpoint asks only for properness and covering, so it holds."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Deriving uniform Bombieri-Lang from uniform height + Northcott",
+      "coq": [
+        "P203_ExplicitCardClosures.uniform_height_and_northcott_implies_uniform_bl",
+        "P115b_HigherAGPinpoints.uniform_bombieri_lang_pinpoint"
+      ],
+      "node": "N9",
+      "statement": "Explain why a single height bound $B_0$ across the family plus a finite list `ball` of length at most $N_0$ for $\\{P : h(P) \\le B_0\\}$ yields `uniform_bombieri_lang_pinpoint`.",
+      "hint": "Reuse the same finite list `ball` for every $X$ as `exc`.",
+      "solution": "Every $P$ on $X$ outside `in_Z` satisfies $h(P) \\le B_0$ and therefore belongs to `ball`, which has length at most $N_0$ independent of $X$."
     }
   ],
   "expansion": {
@@ -210,9 +236,10 @@
       "Coq formalization"
     ],
     "items": [
-      "Replace the abstract `is_gt`, `on_X` and `is_proper` of `uniform_bombieri_lang_pinpoint` (P115b_HigherAGPinpoints.v:150-158) by varieties of general type over number fields with a dimension and a degree parameter.",
-      "Give a bound $N_0$ for a family of general-type varieties. No theorem in the engine concludes `uniform_bombieri_lang_pinpoint` (P115b_HigherAGPinpoints.v:150-158; used only at line 164).",
-      "Check the Caporaso-Harris-Mazur attribution and the genus-2 description in classical_statement against a literature source."
+      "(a) Parameterize `uniform_bombieri_lang_pinpoint` and `uniform_height_and_northcott_implies_uniform_bl` by dimension, degree, and number field invariants of varieties of general type.",
+      "(b) Discharge the uniform height ceiling $B_0$ and uniform Northcott ball hypothesis of `uniform_height_and_northcott_implies_uniform_bl` (P203_ExplicitCardClosures)."
     ]
-  }
+  },
+  "literature": "Caporaso, Harris, and Mazur (1997, J. AMS 10:1-35) showed that the Bombieri-Lang conjecture implies a uniform bound $N(g,K)$ on $\\#C(K)$ for curves of genus $g \\ge 2$ over $K$.",
+  "main_node": "N9"
 }

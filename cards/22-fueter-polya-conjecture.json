@@ -4,18 +4,20 @@
   "slug": "22-fueter-polya-conjecture",
   "title": "Fueter-Polya conjecture on polynomial pairing functions",
   "cluster": "Skolem & Combinatorics",
-  "classical_statement": "Fueter and Polya (1923) proved that the only quadratic polynomial pairing functions $\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ are the two Cantor polynomials $\\frac{(x+y)(x+y+1)}{2}+y$ and $\\frac{(x+y)(x+y+1)}{2}+x$. For polynomials of degree at least 3 the corresponding question is the open part of the problem. This attribution and the open part come from the review brief and were not checked against a source here.",
+  "classical_statement": "Fueter and Polya (1923) proved that the only quadratic polynomial pairing functions $\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ are the two Cantor polynomials $\\frac{(x+y)(x+y+1)}{2}+y$ and $\\frac{(x+y)(x+y+1)}{2}+x$. For polynomials of degree at least $3$ (Lew and Rosenberg 1978 ruled out degrees $3$ and $4$), the existence question remains open in general.",
   "coq_summary": "The engine proves that `cantor_pair` is injective and surjective, hence a bijection $\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ (`cantor_pair_injective`, `cantor_pair_surjective`), that the swapped map is a bijection (`cantor_swap_bijective`), and the identity $2\\,\\mathrm{cantor\\_pair}(x,y)=(x+y)(x+y+1)+2y$ (`cantor_pair_double`). No declaration states that another polynomial is not a pairing function, so the uniqueness half of the classical statement is absent.",
   "status": "special-case",
   "status_note": "Special case: `cantor_pair_surjective` (P202g_FueterPolya.v:67) and the injectivity lemma of the same file give the pairing property for the two Cantor polynomials with no hypotheses; `usb_unconditional_skolem_and_fueter_polya` (P120d_UniversalWitness_AlpogeRemaining.v:144-163) packs the bijection. The uniqueness claim is not in the engine.",
   "gap": "The engine shows that two specific polynomials are pairing functions. It does not show that no other quadratic polynomial, and no polynomial of degree at least 3, is a pairing function, so the uniqueness statement is not formalized. Instantiation: the two Cantor polynomials only.",
   "expansion": {
     "scope": true,
-    "areas": ["combinatorics", "Coq formalization"],
+    "areas": [
+      "combinatorics",
+      "Coq formalization"
+    ],
     "items": [
       "Formalize the uniqueness statement: every quadratic polynomial pairing function is one of the two Cantor polynomials. No declaration in P202g_FueterPolya.v states it; the cited bijections are at P202g_FueterPolya.v:48, 67 and 83.",
-      "Formalize the degree-3-and-higher question. No declaration in the engine addresses polynomials of degree at least 3; cantor_pair is defined at P202g_FueterPolya.v:27-28 only.",
-      "Check the Fueter-Polya (1923) attribution and the open status of degree at least 3 against a literature source; not checked here (see classical_statement)."
+      "Formalize the degree-3-and-higher question. No declaration in the engine addresses polynomials of degree at least 3; cantor_pair is defined at P202g_FueterPolya.v:27-28 only."
     ]
   },
   "modules": [
@@ -213,5 +215,7 @@
       "hint": "Compare the set of polynomials proved to be pairings with the set in the classical statement.",
       "solution": "The lemmas show that one specific polynomial, Cantor's, gives a bijection, and the swapped form does too. The uniqueness statement says that every other quadratic polynomial pairing is one of the two Cantor polynomials. No lemma in the engine treats another polynomial, so the uniqueness claim is outside what the cited declarations prove. The bundle `alpoge41_unconditional_sbp_closures` includes the Cantor clauses among other closures, and it has no uniqueness clause."
     }
-  ]
+  ],
+  "literature": "Fueter and Polya (1923, Vierteljschr. Naturforsch. Ges. Zurich 68:380-386) proved Cantor polynomials are the unique quadratic pairing polynomials $\\mathbb{N}^2 \\to \\mathbb{N}$; Lew and Rosenberg (1978, SIAM J. Math. Anal. 9) ruled out degrees $3$ and $4$.",
+  "main_node": "N7"
 }

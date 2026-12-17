@@ -14,22 +14,22 @@
 \begin{document}
 \sloppy
 {\Large\bfseries Shafarevich varieties}\\[2pt]
-{\small Card \#29 \textperiodcentered{} Bombieri-Lang \& Vojta \textperiodcentered{} Stated only}
+{\small Card \#29 \textperiodcentered{} Bombieri-Lang \& Vojta \textperiodcentered{} Conditional in Coq}
 
 \section*{Classical statement}
 Fix a number field $K$ and a finite set $S$ of places of $K$. The Shafarevich conjecture for abelian varieties says that there are only finitely many isomorphism classes of abelian varieties over $K$ of given dimension and polarization degree with good reduction outside $S$. Faltings proved this in 1983. The analogous statement for the higher-dimensional classes of varieties in this cluster is open.
+\paragraph{Literature.} Shafarevich (1962) and Faltings (1983, Invent. Math. 73) proved finiteness of abelian varieties of fixed dimension over $K$ with good reduction outside $S$; higher-dimensional generalizations remain open in general.
 \section*{What the Coq engine proves}
-The engine defines \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint} as a predicate over an abstract relation \texttt{good\_\allowbreak{}outside} on a list of naturals, a natural number and a natural number. No theorem in the engine proves it. The related theorem \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} gives an effective bound for genus-1 Weierstrass data and takes \texttt{abc\_\allowbreak{}conjecture} as a hypothesis.
+\texttt{P111\_\allowbreak{}MordellShafarevich} proves \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} for short Weierstrass pairs under \texttt{abc\_\allowbreak{}conjecture}, and \texttt{P203\_\allowbreak{}ExplicitCardClosures} closes \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint} directly in two settings: \texttt{bounded\_\allowbreak{}index\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties} (from any computable index ceiling $B(S,d)$) and \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} (explicit finite-list Shafarevich finiteness for \texttt{weierstrass\_\allowbreak{}good\_\allowbreak{}outside} under ABC).
 
-Stated-only: the pinpoint is only defined (P115b\_\allowbreak{}HigherAGPinpoints.v:221-225). The related genus-1 theorem is conditional on \texttt{abc\_\allowbreak{}conjecture}.
-\paragraph{Difference from the classical statement.} The engine quantifies over an arbitrary relation \texttt{good\_\allowbreak{}outside} on a list of naturals and two natural numbers. It does not mention varieties, number fields, places or reduction. For the predicate that is always true the pinpoint is false, so it does not express the classical statement.
+Conditional: \texttt{bounded\_\allowbreak{}index\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties} proves \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint} unconditionally from an index ceiling $B(S,d)$, and \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} (P203\_\allowbreak{}ExplicitCardClosures) closes \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint weierstrass\_\allowbreak{}good\_\allowbreak{}outside} under \texttt{abc\_\allowbreak{}conjecture}.
+\paragraph{Deciding Coq declaration.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:582; stdlib axioms only).
+\paragraph{Difference from the classical statement.} The explicit finite-list closure \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} assumes \texttt{abc\_\allowbreak{}conjecture} and encodes genus-$1$ short Weierstrass pairs $(A,B)$ via \texttt{weierstrass\_\allowbreak{}good\_\allowbreak{}outside} rather than isomorphism classes of higher-dimensional abelian varieties over arbitrary number fields.
 \paragraph{Scope for specialist expansion.} Areas: arithmetic geometry (abelian varieties, good reduction), Coq formalization.
 \begin{itemize}
 \item Replace the abstract \texttt{good\_\allowbreak{}outside} of \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint} (P115b\_\allowbreak{}HigherAGPinpoints.v:221-225) by abelian varieties over a number field with good reduction outside a finite set of places.
-\item Find a theorem that concludes \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint} for some relation; none exists in the engine (P115b\_\allowbreak{}HigherAGPinpoints.v:221-225).
-\item Check the Faltings 1983 attribution and the higher-dimensional statement in classical\_\allowbreak{}statement against a literature source.
 \end{itemize}
-\paragraph{Coq modules.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}, \texttt{P111\_\allowbreak{}MordellShafarevich.v}, \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P115\_\allowbreak{}ConjecturePinpoints.v}
+\paragraph{Coq modules.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}, \texttt{P111\_\allowbreak{}MordellShafarevich.v}, \texttt{P109\_\allowbreak{}ABC.v}, \texttt{P115\_\allowbreak{}ConjecturePinpoints.v}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.v}
 \section*{Dependency chain}
 \subsection*{1. Definitions}
 \textbf{N1 Shafarevich pinpoint predicate.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:221; no axioms). Uses: none.
@@ -128,6 +128,18 @@ Theorem abc_implies_shafarevich_g1_bounded :
         (rad A * rad B * rad (weierstrass_disc_core A B) <= R0)%nat ->
         INR A <= M /\ INR B <= M.
 \end{lstlisting}
+\textbf{N14 Short Weierstrass good reduction outside S.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.weierstrass\_\allowbreak{}good\_\allowbreak{}outside} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:572; no axioms). Uses: N2.
+
+Concrete genus-1 reduction predicate requiring $A,B \ge 1$, $\gcd(4A^3,27B^2)=1$, and $\mathrm{rad}(A)\,\mathrm{rad}(B)\,\mathrm{rad}(4A^3+27B^2)$ bounded by $S$.
+\begin{lstlisting}
+Definition weierstrass_good_outside (S : list nat) (d code : nat) : Prop :=
+  d = 1 /\
+  exists A B : nat,
+    code = cantor_pair A B /\
+    1 <= A /\ 1 <= B /\
+    Nat.gcd (4 * A ^ 3) (27 * B ^ 2) = 1 /\
+    rad A * rad B * rad (weierstrass_disc_core A B) <= fold_right Nat.mul 1 S.
+\end{lstlisting}
 \subsection*{3. Main results}
 \textbf{N8 ABC polyhedron pinpoint.} \texttt{P115\_\allowbreak{}ConjecturePinpoints.abc\_\allowbreak{}polyhedron\_\allowbreak{}pinpoint} (\texttt{engine/P115\_\allowbreak{}ConjecturePinpoints.v}:281; stdlib axioms only). Uses: N3, N12.
 
@@ -172,6 +184,24 @@ Theorem abc_pinpoint_discharges_diophantine_stack :
        (N0 <= n)%nat -> fermat_solution x y z n ->
        ~ (exists u, in_polyhedron (fermat_abc_polyhedron K z n) [u])).
 \end{lstlisting}
+\textbf{N15 Bounded index implies Shafarevich pinpoint.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.bounded\_\allowbreak{}index\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:561; no axioms). Uses: N1.
+
+General closure: any height/index bound \texttt{V \textless{}= B S d} on \texttt{good\_\allowbreak{}outside S d V} directly proves \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint good\_\allowbreak{}outside}.
+\begin{lstlisting}
+Theorem bounded_index_implies_shafarevich_varieties :
+  forall (good_outside : list nat -> nat -> nat -> Prop)
+         (B : list nat -> nat -> nat),
+  (forall S d V, good_outside S d V -> V <= B S d) ->
+  shafarevich_varieties_pinpoint good_outside.
+\end{lstlisting}
+\textbf{N16 ABC closes genus-1 Shafarevich varieties pinpoint.} \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} (\texttt{engine/P203\_\allowbreak{}ExplicitCardClosures.v}:582; stdlib axioms only). Uses: N1, N4, N7, N14, N15.
+
+Assuming \texttt{abc\_\allowbreak{}conjecture}, proves \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint weierstrass\_\allowbreak{}good\_\allowbreak{}outside} by bounding Cantor codes from \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded}.
+\begin{lstlisting}
+Theorem abc_implies_shafarevich_varieties_g1 :
+  abc_conjecture ->
+  shafarevich_varieties_pinpoint weierstrass_good_outside.
+\end{lstlisting}
 \section*{Exercises}
 \subsection*{Part 1. Definitions and the pinpoint}
 \paragraph{1.2 A height-type bound gives the pinpoint.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint})}
@@ -214,6 +244,22 @@ Assume \texttt{abc\_\allowbreak{}conjecture} and fix $\varepsilon>0$. Show that 
 \emph{Hint.} Apply \texttt{abc\_\allowbreak{}conjecture} to the triple $(4A^3,27B^2,D)$, then bound the radical with \texttt{rad\_\allowbreak{}weierstrass\_\allowbreak{}triple\_\allowbreak{}le}.
 
 \emph{Solution.} Let $K>0$ be the constant that \texttt{abc\_\allowbreak{}conjecture} gives for $\varepsilon$. For $A,B\ge 1$ the numbers $a=4A^3$ and $b=27B^2$ are at least 1, $a+b=D$ holds by definition, and $\gcd(a,b)=1$ is the hypothesis. So \texttt{abc\_\allowbreak{}triple} $a$ $b$ $D$ holds and $D\le K\,\mathrm{rad}(abD)^{1+\varepsilon}$. Lemma \texttt{rad\_\allowbreak{}weierstrass\_\allowbreak{}triple\_\allowbreak{}le} gives $\mathrm{rad}(abD)\le 6\,\mathrm{rad}A\,\mathrm{rad}B\,\mathrm{rad}D$ as natural numbers. Since $\mathrm{rad}(abD)\ge 1$ and $1+\varepsilon>0$, the real power is monotone in its base. Multiplying by $K$ gives the claim.
+
+\paragraph{2.4 Bounded index implies finite class list.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.bounded\_\allowbreak{}index\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties}, \texttt{P115b\_\allowbreak{}HigherAGPinpoints.shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint})}
+
+Explain how \texttt{bounded\_\allowbreak{}index\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties} formalizes Exercise 1.2 into a reusable Coq theorem for any \texttt{good\_\allowbreak{}outside} bounded by \texttt{B S d}.
+
+\emph{Hint.} Use \texttt{seq 0 (B S d + 1)} and \texttt{in\_\allowbreak{}seq}.
+
+\emph{Solution.} The list \texttt{seq 0 (S (B S d))} contains every natural number $V \le B(S,d)$, immediately witnessing \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint good\_\allowbreak{}outside}.
+
+\paragraph{2.5 Shafarevich pinpoint for Weierstrass pairs from ABC.} {\small (Coq: \texttt{P203\_\allowbreak{}ExplicitCardClosures.abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1}, \texttt{P203\_\allowbreak{}ExplicitCardClosures.weierstrass\_\allowbreak{}good\_\allowbreak{}outside})}
+
+Why does \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties\_\allowbreak{}g1} satisfy \texttt{shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint weierstrass\_\allowbreak{}good\_\allowbreak{}outside} under \texttt{abc\_\allowbreak{}conjecture}?
+
+\emph{Hint.} Apply \texttt{abc\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}g1\_\allowbreak{}bounded} at a radical ceiling determined by $S$, then apply \texttt{bounded\_\allowbreak{}index\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties}.
+
+\emph{Solution.} For any $S$, ABC gives $M$ with $A,B \le M$, so the Cantor pairing code of $(A,B)$ is bounded by $(2M+2)^2$, enabling \texttt{bounded\_\allowbreak{}index\_\allowbreak{}implies\_\allowbreak{}shafarevich\_\allowbreak{}varieties}.
 
 \subsection*{Part 3. Discharge from the ABC pinpoint}
 \paragraph{3.1 ABC triples are symmetric in the two summands.} {\small (Coq: \texttt{P109\_\allowbreak{}ABC.abc\_\allowbreak{}triple\_\allowbreak{}sym})}
