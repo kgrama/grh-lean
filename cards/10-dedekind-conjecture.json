@@ -1,0 +1,232 @@
+{
+  "index": 10,
+  "id": "DedekindConjecture",
+  "slug": "10-dedekind-conjecture",
+  "title": "Dedekind zeta function conjecture",
+  "cluster": "Zeta & L-Functions",
+  "classical_statement": "For every number field $K$, the Dedekind zeta function $\\zeta_K(s)$ continues to an entire function except for a simple pole at $s=1$; equivalently $\\zeta_K/\\zeta$ is entire. This is open in general, and it is known for $K=\\mathbb{Q}$. It follows from Artin holomorphy for nontrivial irreducible representations, since $\\zeta_K$ is a product of Artin L-functions.",
+  "coq_summary": "`cyl_dirichlet_artin_concrete_l_witness` proves `dedekind_conjecture_pinpoint` for every list of primes `q`, with factors `dirichlet_partial_pole_ord (qleg_cyl q)` that are constantly 0, with no hypothesis. The general statement is reached only from the Artin witnesses (`usb_witness_closes_artin_and_dedekind`).",
+  "status": "special-case",
+  "status_note": "Special case: the Dedekind clause of `cyl_dirichlet_artin_concrete_l_witness` (P120f_ConcreteCylinderCarriers.v:550-551) proves `dedekind_conjecture_pinpoint` for every list of primes with no hypothesis, because each factor is the constant-zero pole-order map `dirichlet_partial_pole_ord` (P120f:542-543). The general pinpoint is conditional on the Artin witnesses of `usb_witness_closes_artin_and_dedekind` (P120a_UniversalWitness_AbcAndArtin.v:267-285).",
+  "gap": "No number field, Dedekind zeta function or pole structure is defined in the Coq. The pinpoint concerns an arbitrary list of pole-order maps, and entireness is not proved for any field. The series `quad_dedekind_partial` is a divisor sum of the Legendre symbol, and the Coq does not identify it with the Dedekind zeta function of $\\mathbb{Q}(\\sqrt p)$. That identification is a standard fact outside the Coq, and it needs the discriminant of $\\mathbb{Q}(\\sqrt p)$ to be $p$, which holds for $p\\equiv1 \\pmod 4$. Instantiation: pole orders constantly 0.",
+  "expansion": {
+    "scope": true,
+    "areas": ["analytic number theory", "Coq formalization"],
+    "items": [
+      "(a) Add Dedekind zeta functions of number fields; dedekind_conjecture_pinpoint (P115a_ArithmeticPinpoints.v:43) takes an arbitrary list of maps.",
+      "(a) Prove that quad_dedekind_partial (P108v1_QuadraticDedekindCore.v:259-260) is the Dedekind zeta factor of $\\mathbb{Q}(\\sqrt p)$ for $p\\equiv 1 \\pmod 4$, where the discriminant is $p$.",
+      "(b) Discharge the Forall DomainAffineWitness hypothesis of usb_witness_closes_artin_and_dedekind (P120a_UniversalWitness_AbcAndArtin.v:271-273).",
+      "(c) Check the Dedekind conjecture statement and the case $K = \\mathbb{Q}$ against a literature source (AUDIT 10 Unverified)."
+    ]
+  },
+  "modules": [
+    "P115a_ArithmeticPinpoints",
+    "P120a_UniversalWitness_AbcAndArtin",
+    "P108u_EisensteinDedekindZetaErh",
+    "P108u1_EisensteinChi3Core",
+    "P108v1_QuadraticDedekindCore",
+    "N14_DivisorConvLine"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Dedekind pinpoint",
+      "coq": "P115a_ArithmeticPinpoints.dedekind_conjecture_pinpoint",
+      "explain": "For a list `factors` of maps from $\\mathbb{R}\\times\\mathbb{R}$ to $\\mathbb{N}$, the sum of the values at $s$ is $0$ for every $s\\ne(1,0)$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Artin holomorphy pinpoint",
+      "coq": "P115a_ArithmeticPinpoints.artin_holomorphy_pinpoint",
+      "explain": "A single pole-order map vanishes at every $s\\ne(1,0)$.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Artin implies Dedekind",
+      "coq": "P115a_ArithmeticPinpoints.artin_holomorphy_implies_dedekind",
+      "explain": "Implication with no further hypothesis: if every map in the list satisfies the Artin pinpoint, the Dedekind pinpoint holds for the list.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Witness closes the Dedekind pinpoint",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_artin_and_dedekind",
+      "explain": "Second conjunct: if every map in the list has a DomainAffineWitness for `artin_usb` on $s\\ne(1,0)$, then the Dedekind pinpoint holds for the list.",
+      "deps": [
+        "N1",
+        "N3"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Quadratic Dirichlet series",
+      "coq": "P108v1_QuadraticDedekindCore.quad_dedekind_partial",
+      "explain": "The finite sum over $n\\le N$ of $\\mathrm{IZR}(\\mathrm{div\\_conv\\_qleg}(p,n))\\,n^{-s}$, where $\\mathrm{div\\_conv\\_qleg}(p,n)$ is the sum of the Legendre symbol $\\mathrm{qleg}(p,d)$ over the divisors $d$ of $n$.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "Quadratic Dedekind factorization on Re s > 1",
+      "coq": "P108v1_QuadraticDedekindCore.quad_dedekind_converges_and_factors_re_gt_1",
+      "explain": "For prime $p$ with $2<p$ and $1<\\mathrm{Re}\\,s$, if $Z$ is the limit of the zeta partial sums and $L_p$ the limit of the partial sums of `qleg_cyl p`, then the partial sums of `quad_dedekind_partial p s` converge to $Z\\cdot L_p$, and this product is not zero.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Eisenstein Dedekind factorization on Re s > 1",
+      "coq": "P108u_EisensteinDedekindZetaErh.eis_dedekind_converges_and_factors_re_gt_1",
+      "explain": "For $1<\\mathrm{Re}\\,s$ there are limits $Z$ of the zeta partial sums and $L_3$ of the partial sums of the character `phase_char_cyl 3 chi3_phase`, such that the partial sums of `eis_dedekind_partial` converge to $Z\\cdot L_3$, and this product is not zero.",
+      "deps": []
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Character mod 3 coefficient",
+      "coq": "P108u1_EisensteinChi3Core.eis_dedekind_coeff",
+      "explain": "Defined as `div_conv_qleg 3 n`: the sum of $\\mathrm{qleg}(3,d)$ over the divisors $d$ of $n$.",
+      "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 0,
+      "label": "Divisor sum at one",
+      "coq": "N14_DivisorConvLine.div_conv_qleg_1",
+      "explain": "For prime $p$ with $2<p$, the divisor sum `div_conv_qleg p 1` equals $1$.",
+      "deps": []
+    },
+    {
+      "id": "N10",
+      "band": 0,
+      "label": "Artin solver base",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.artin_usb",
+      "explain": "Domain $\\mathbb{R}\\times\\mathbb{R}$ with numerator $P(s)=\\mathrm{INR}(\\mathrm{pole\\_ord}(s))$ and constant denominator $Q=1/2$.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Pinpoint statements",
+    "Implications",
+    "Dirichlet series on Re s > 1"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Empty list",
+      "coq": [
+        "P115a_ArithmeticPinpoints.dedekind_conjecture_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Show that `dedekind_conjecture_pinpoint` holds for the empty list of factors.",
+      "hint": "The sum over the empty list is $0$.",
+      "solution": "For the empty list, $\\sum_{f\\in[]}f(s)$ is the empty sum, which is $0$ for every $s$. So the required equality $\\sum=0$ holds for all $s\\ne(1,0)$."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Zero factors",
+      "coq": [
+        "P115a_ArithmeticPinpoints.dedekind_conjecture_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let `factors` be the list $[f_1,f_2]$ where $f_1(s)=f_2(s)=0$ for all $s$. Show that `dedekind_conjecture_pinpoint factors` holds.",
+      "hint": "Each factor is zero, so the sum of their values is zero.",
+      "solution": "At every $s$, $f_1(s)+f_2(s)=0+0=0$, so the sum over the list is $0$ for every $s\\ne(1,0)$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Two Artin pinpoints give a Dedekind pinpoint",
+      "coq": [
+        "P115a_ArithmeticPinpoints.artin_holomorphy_implies_dedekind",
+        "P115a_ArithmeticPinpoints.artin_holomorphy_pinpoint"
+      ],
+      "node": "N3",
+      "statement": "Let $f,g$ be maps from $\\mathbb{R}\\times\\mathbb{R}$ to $\\mathbb{N}$, each satisfying `artin_holomorphy_pinpoint`. Show that `dedekind_conjecture_pinpoint [f; g]` holds.",
+      "hint": "For $s\\ne(1,0)$ both $f(s)$ and $g(s)$ are $0$.",
+      "solution": "Let $s\\ne(1,0)$. The Artin pinpoint for $f$ gives $f(s)=0$, and for $g$ gives $g(s)=0$. Hence $f(s)+g(s)=0$, which is the Dedekind condition for the list $[f;g]$. The lemma `artin_holomorphy_implies_dedekind` yields the same conclusion for any such list."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Witness for every factor",
+      "coq": [
+        "P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_artin_and_dedekind"
+      ],
+      "node": "N4",
+      "statement": "Show that the second conjunct of `usb_witness_closes_artin_and_dedekind` gives `dedekind_conjecture_pinpoint []` with no hypothesis on factors.",
+      "hint": "`Forall P []` is true for every predicate P.",
+      "solution": "The premise `Forall (fun f => DomainAffineWitness ...) []` holds vacuously. The conclusion is then `dedekind_conjecture_pinpoint []`, which holds by exercise 1.1. So the second conjunct gives this conclusion for the empty list with no witness hypothesis."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Witness for one factor suffices",
+      "coq": [
+        "P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_artin_and_dedekind",
+        "P120a_UniversalWitness_AbcAndArtin.artin_usb"
+      ],
+      "node": "N4",
+      "statement": "Let $f$ be a map from $\\mathbb{R}\\times\\mathbb{R}$ to $\\mathbb{N}$ with a DomainAffineWitness for `artin_usb f` on $s\\ne(1,0)$. Show that `dedekind_conjecture_pinpoint [f]` holds.",
+      "hint": "Apply the second conjunct to the one-element list $[f]$.",
+      "solution": "`Forall (fun g => DomainAffineWitness (artin_usb g) ...) [f]` consists of the witness for $f$ followed by `Forall` on the empty list, which is trivial. So the hypothesis of the second conjunct holds for $[f]$, and the conjunct gives `dedekind_conjecture_pinpoint [f]`."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Coefficient at n equal to 1",
+      "coq": [
+        "N14_DivisorConvLine.div_conv_qleg_1",
+        "P108v1_QuadraticDedekindCore.quad_dedekind_partial"
+      ],
+      "node": "N9",
+      "statement": "Let $p>2$ be prime. Show that the coefficient of $n=1$ in `quad_dedekind_partial p`, namely $\\mathrm{div\\_conv\\_qleg}(p,1)$, equals $1$.",
+      "hint": "Compute the divisor list of $1$, then use the value of `qleg` at $1$.",
+      "solution": "The divisors of $1$ are $[1]$, since `divisors 1` is the filter of `seq 1 1` (N14_DivisorConvLine.v:77-78). So $\\mathrm{div\\_conv\\_qleg}(p,1)=\\mathrm{qleg}(p,1)$. By `qleg_1` (N12_QuadraticLine.v:375-376), with $2<p$, this is $1$. This is the statement of `div_conv_qleg_1`."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Region of factorization",
+      "coq": [
+        "P108v1_QuadraticDedekindCore.quad_dedekind_converges_and_factors_re_gt_1"
+      ],
+      "node": "N6",
+      "statement": "State the half-plane on which `quad_dedekind_converges_and_factors_re_gt_1` asserts convergence, and say whether it covers $s=1/2$.",
+      "hint": "Read the hypothesis on $\\mathrm{Re}\\,s$ in the theorem statement.",
+      "solution": "The theorem asserts convergence and factorization for $\\mathrm{Re}\\,s>1$, with $p$ prime and $2<p$. The point $s=1/2$ has real part $1/2<1$, so it is not covered. The classical conjecture concerns the whole plane, so this result does not reach $s=1/2$."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "Eisenstein coefficient at 3",
+      "coq": [
+        "P108u1_EisensteinChi3Core.eis_dedekind_coeff",
+        "P108u_EisensteinDedekindZetaErh.eis_dedekind_converges_and_factors_re_gt_1"
+      ],
+      "node": "N8",
+      "statement": "Using `eis_dedekind_coeff n := div_conv_qleg 3 n`, compute the coefficient for $n=3$.",
+      "hint": "The divisors of $3$ are $1$ and $3$. Use the value of `qleg` at $1$ and at a multiple of $3$.",
+      "solution": "The divisors of $3$ are $1$ and $3$. By `qleg_1` with $2<3$, $\\mathrm{qleg}(3,1)=1$. By the definition of `qleg` (N12_QuadraticLine.v:354-359), $\\mathrm{qleg}(3,3)=0$ because $3 \\bmod 3=0$. So $\\mathrm{eis\\_dedekind\\_coeff}(3)=1+0=1$."
+    }
+  ]
+}

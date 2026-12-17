@@ -1,0 +1,316 @@
+{
+  "index": 19,
+  "id": "ErdosSzemeredi",
+  "slug": "19-erdos-szemeredi",
+  "title": "Erdos-Szemeredi sum-product",
+  "cluster": "Skolem & Combinatorics",
+  "classical_statement": "For every $\\varepsilon>0$ there is $C_\\varepsilon>0$ such that every finite set $A$ of integers with $|A|\\ge 2$ satisfies $\\max(|A+A|,\\,|A\\cdot A|)\\ge C_\\varepsilon\\,|A|^{2-\\varepsilon}$. In words, a finite set of integers cannot have both a small sumset and a small product set. The conjecture is open.",
+  "coq_summary": "`erdos_szemeredi_pinpoint` (P115c_VariantPinpoints) is a definition over arbitrary size functions `sum_sz`, `prod_sz`, `card_A` on an arbitrary type of sets. `erdos_szemeredi_geo_unconditional` (P202n_FrontierCrossClosures) proves it for geometric progressions $a r^k$ with $a\\ge 1$, $r\\ge 2$ and $N\\ge 2$ terms, with $C_0=1/2$, where the three size functions are the list lengths of `geo_ordered_sums`, `geo_prod_cover` and `geo_prog`. `usb_witness_closes_erdos_szemeredi` (P120d:43-49) derives the pinpoint from a `DomainAffineWitness` for each $\\varepsilon$; that witness inequality is the pinpoint inequality itself, so this route is conditional.",
+  "status": "special-case",
+  "status_note": "Special case: `erdos_szemeredi_geo_unconditional` (P202n_FrontierCrossClosures.v:351) gives `erdos_szemeredi_pinpoint` with no hypotheses, but only for geometric progressions with $a\\ge 1$ and $r\\ge 2$. The general pinpoint is conditional on the witness family of `usb_witness_closes_erdos_szemeredi` (P120d_UniversalWitness_AlpogeRemaining.v:43-49).",
+  "gap": "The engine proves the bound for one family, and its size functions are list lengths, not cardinalities. For progressions the sum list has $N(N+1)/2$ distinct entries, which equals $|A+A|$; the product cover has $2N-1$ entries, an upper bound for $|A\\cdot A|$ that the engine does not prove to be an equality. The sum side alone gives the bound, so the product side plays no role. The Coq pinpoint takes arbitrary size functions on arbitrary sets and restricts $\\varepsilon$ to $(0,2)$; for $\\varepsilon\\ge 2$ the classical bound is trivial, so the restriction loses nothing. Instantiation: geometric progressions with $a\\ge 1$ and $r\\ge 2$.",
+  "modules": [
+    "P115c_VariantPinpoints",
+    "P202h_ErdosSzemeredi",
+    "P202n_FrontierCrossClosures",
+    "P03e_HalfSpacePolyhedron",
+    "P120d_UniversalWitness_AlpogeRemaining"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results",
+    "Pinpoint and polyhedron"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Geometric progression",
+      "coq": "P202h_ErdosSzemeredi.geo_prog",
+      "explain": "The list $a r^0, a r^1, \\dots, a r^{N-1}$ of the first $N$ terms of a geometric progression with first term $a$ and ratio $r$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Covering list of products",
+      "coq": "P202h_ErdosSzemeredi.geo_prod_cover",
+      "explain": "The list of numbers $a^2 r^s$ for $0\\le s\\le 2N-2$. It has $2N-1$ entries.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Ordered pairwise sums",
+      "coq": "P202h_ErdosSzemeredi.geo_ordered_sums",
+      "explain": "The list of sums $a r^i + a r^j$ over the index pairs $(i,j)$ of `tri_pairs N`, in that order.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "Index pairs with i up to j",
+      "coq": "P202h_ErdosSzemeredi.tri_pairs",
+      "explain": "The list of pairs $(i,j)$ with $0\\le i\\le j\\le N-1$.",
+      "deps": []
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Length of the covering list",
+      "coq": "P202h_ErdosSzemeredi.geo_prod_cover_length",
+      "explain": "The covering list `geo_prod_cover` has $2N-1$ entries.",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Products of terms are covered",
+      "coq": "P202h_ErdosSzemeredi.geo_prog_prod_covered",
+      "explain": "Every product $xy$ of two terms of the progression is an entry of the covering list.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Separation of two-term power sums",
+      "coq": "P202h_ErdosSzemeredi.pow_sum_lt_next",
+      "explain": "For $r\\ge 2$ and $i\\le j$: $r^i+r^j\\le 2r^j$. If moreover $i<j$, then $r^i+r^j<r^{j+1}$.",
+      "deps": []
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Two-term sums determine their indices",
+      "coq": "P202h_ErdosSzemeredi.geo_prog_sum_injective",
+      "explain": "For $a\\ge 1$, $r\\ge 2$, $i_1\\le j_1$ and $i_2\\le j_2$: if $ar^{i_1}+ar^{j_1}=ar^{i_2}+ar^{j_2}$ then $i_1=i_2$ and $j_1=j_2$.",
+      "deps": [
+        "N7"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 1,
+      "label": "Number of index pairs",
+      "coq": "P202h_ErdosSzemeredi.tri_pairs_length",
+      "explain": "The list `tri_pairs N` satisfies $2\\cdot\\mathrm{length}=N(N+1)$, that is, it has $N(N+1)/2$ entries.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 2,
+      "label": "Sum-product dichotomy for progressions",
+      "coq": "P202h_ErdosSzemeredi.sbp_sum_product_dichotomy_geo",
+      "explain": "For $a\\ge 1$ and $r\\ge 2$: the covering list has $2N-1$ entries; the ordered sums are duplicate-free; $2\\cdot\\mathrm{length}=N(N+1)$ for the ordered sums; and each ordered sum is $x+y$ with $x,y$ terms of the progression.",
+      "deps": [
+        "N1",
+        "N2",
+        "N3",
+        "N5",
+        "N8",
+        "N9"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 2,
+      "label": "Sum-product bound for progressions",
+      "coq": "P202n_FrontierCrossClosures.erdos_szemeredi_geo_unconditional",
+      "explain": "For $a\\ge 1$ and $r\\ge 2$, the pinpoint of N12 holds with $C_0=1/2$ for the three size functions: sum is the length of `geo_ordered_sums`, product is the length of `geo_prod_cover`, and cardinality is the length of `geo_prog` when $1\\le a$, $2\\le r$, $2\\le N$, and $0$ otherwise.",
+      "deps": [
+        "N1",
+        "N2",
+        "N3",
+        "N10",
+        "N12",
+        "N13"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 3,
+      "label": "Pinpoint for sum and product sizes",
+      "coq": "P115c_VariantPinpoints.erdos_szemeredi_pinpoint",
+      "explain": "For each $\\varepsilon\\in(0,2)$ there is $C_0>0$ such that every set $A$ with $|A|\\ge 2$, $\\mathrm{sum}(A)\\ge 1$ and $\\mathrm{prod}(A)\\ge 1$ has a point of the polyhedron of N14 in the logarithmic coordinates. The three size functions are parameters of the definition.",
+      "deps": [
+        "N14",
+        "N16"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 3,
+      "label": "Pinpoint as a size inequality",
+      "coq": "P115c_VariantPinpoints.erdos_szemeredi_pinpoint_iff",
+      "explain": "The pinpoint holds iff for each $\\varepsilon\\in(0,2)$ there is $C_0>0$ with $C_0|A|^{2-\\varepsilon}\\le\\max(\\mathrm{sum}(A),\\mathrm{prod}(A))$ for all $A$ with $|A|\\ge 2$, $\\mathrm{sum}(A)\\ge 1$, $\\mathrm{prod}(A)\\ge 1$.",
+      "deps": [
+        "N12",
+        "N15"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 3,
+      "label": "Polyhedron for one set",
+      "coq": "P115c_VariantPinpoints.erdos_szemeredi_polyhedron",
+      "explain": "Three half-spaces in $(u_N,u_M)$: $(2-\\varepsilon)u_N-u_M\\le-\\ln C_0$, $\\;-u_N\\le-\\ln N$ (that is $u_N\\ge\\ln N$), and $u_M\\le\\ln\\max(\\mathrm{sum},\\mathrm{prod})$.",
+      "deps": []
+    },
+    {
+      "id": "N15",
+      "band": 3,
+      "label": "Feasibility criterion",
+      "coq": "P115c_VariantPinpoints.erdos_szemeredi_polyhedron_feasible_iff",
+      "explain": "For $\\varepsilon\\le 2$ the polyhedron has a point iff $(2-\\varepsilon)\\ln N+\\ln C_0\\le\\ln\\max(\\mathrm{sum},\\mathrm{prod})$.",
+      "deps": [
+        "N14",
+        "N16"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 3,
+      "label": "Half-space membership",
+      "coq": "P03e_HalfSpacePolyhedron.in_polyhedron",
+      "explain": "A point lies in a polyhedron when every half-space inequality $\\langle a,x\\rangle\\le b$ of the list holds.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Geometric progressions",
+    "Sum injectivity",
+    "Counting",
+    "Reduction to the pinpoint"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Products of progression terms",
+      "coq": [
+        "P202h_ErdosSzemeredi.geo_prog",
+        "P202h_ErdosSzemeredi.geo_prod_cover",
+        "P202h_ErdosSzemeredi.geo_prog_prod_covered"
+      ],
+      "node": "N6",
+      "statement": "Let $a\\ge 1$, $r\\ge 2$, $N\\ge 1$. Let $x=ar^i$ and $y=ar^j$ with $0\\le i,j\\le N-1$. Show that $xy=a^2r^s$ for some $s$ with $0\\le s\\le 2N-2$.",
+      "hint": "Take $s=i+j$ and use the law of exponents.",
+      "solution": "We have $xy=a^2r^{i+j}$. Put $s=i+j$. Since $0\\le i,j\\le N-1$, we get $0\\le s\\le 2N-2$. So $a^2r^s$ is an entry of the covering list, which has the entries $a\\cdot a\\cdot r^s$ for $s=0,\\dots,2N-2$."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Size of the covering list",
+      "coq": [
+        "P202h_ErdosSzemeredi.geo_prod_cover",
+        "P202h_ErdosSzemeredi.geo_prod_cover_length"
+      ],
+      "node": "N5",
+      "statement": "Let $a\\ge 1$, $r\\ge 2$ and $N\\ge 1$. Show that the covering list has $2N-1$ entries.",
+      "hint": "A map keeps the length of a list.",
+      "solution": "The covering list is the image of the list $0,1,\\dots,2N-2$ under $s\\mapsto a\\cdot a\\cdot r^s$. The map keeps the length, and the list $0,\\dots,2N-2$ has $2N-1$ entries."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Two-term sums determine their indices",
+      "coq": [
+        "P202h_ErdosSzemeredi.geo_prog_sum_injective",
+        "P202h_ErdosSzemeredi.pow_sum_lt_next"
+      ],
+      "node": "N8",
+      "statement": "Let $r\\ge 2$ and let $i_1\\le j_1$, $i_2\\le j_2$ be natural numbers with $r^{i_1}+r^{j_1}=r^{i_2}+r^{j_2}$. Show that $i_1=i_2$ and $j_1=j_2$.",
+      "hint": "Compare the larger powers first. Then use strict monotonicity of $t\\mapsto r^t$.",
+      "solution": "First $j_1=j_2$. Suppose $j_1<j_2$. Since $i_1\\le j_1$, we have $r^{i_1}\\le r^{j_1}$, so the left side is at most $2r^{j_1}\\le r\\cdot r^{j_1}=r^{j_1+1}\\le r^{j_2}$, using $r\\ge 2$ and $j_1+1\\le j_2$. The right side is $r^{i_2}+r^{j_2}>r^{j_2}$ because $r^{i_2}\\ge 1$. This contradicts the equality. The case $j_2<j_1$ is symmetric. So $j_1=j_2$, hence $r^{i_1}=r^{i_2}$. Since $r\\ge 2$, $t\\mapsto r^t$ is strictly increasing, so $i_1=i_2$. This is the Coq theorem with $a=1$."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Sums are sums of two progression terms",
+      "coq": [
+        "P202h_ErdosSzemeredi.geo_ordered_sums",
+        "P202h_ErdosSzemeredi.geo_prog",
+        "P202h_ErdosSzemeredi.sbp_sum_product_dichotomy_geo"
+      ],
+      "node": "N10",
+      "statement": "Let $a\\ge 1$, $r\\ge 2$, and let $s$ be an entry of the list of ordered sums for $(a,r,N)$. Show that $s=x+y$, where $x$ and $y$ are terms $ar^0,\\dots,ar^{N-1}$ of the progression.",
+      "hint": "Unfold the definition of the ordered sums.",
+      "solution": "By definition $s=ar^i+ar^j$ for some pair $0\\le i\\le j\\le N-1$. Put $x=ar^i$ and $y=ar^j$. Both indices lie in $0,\\dots,N-1$, so $x$ and $y$ are terms of the progression, and $s=x+y$. The fourth clause of `sbp_sum_product_dichotomy_geo` is proved this way."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Counting index pairs",
+      "coq": [
+        "P202h_ErdosSzemeredi.tri_pairs",
+        "P202h_ErdosSzemeredi.tri_pairs_length"
+      ],
+      "node": "N9",
+      "statement": "Show that the list `tri_pairs` $N$ of pairs $(i,j)$ with $0\\le i\\le j\\le N-1$ has $N(N+1)/2$ entries.",
+      "hint": "Group the pairs by the value of $j$.",
+      "solution": "For fixed $j$ there are $j+1$ pairs, namely $i=0,\\dots,j$. Summing over $j=0,\\dots,N-1$ gives $1+2+\\dots+N=N(N+1)/2$. The Coq lemma `tri_pairs_length` states $2\\cdot\\mathrm{length}=N(N+1)$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Distinct sums and their number",
+      "coq": [
+        "P202h_ErdosSzemeredi.sbp_sum_product_dichotomy_geo",
+        "P202h_ErdosSzemeredi.geo_ordered_sums",
+        "P202h_ErdosSzemeredi.tri_pairs_length"
+      ],
+      "node": "N10",
+      "statement": "Let $a\\ge 1$ and $r\\ge 2$. Show that the list of ordered sums for $(a,r,N)$ has no repeated entries and has $N(N+1)/2$ entries.",
+      "hint": "Use Exercise 2.1 for distinctness and Exercise 3.1 for the count.",
+      "solution": "Two different index pairs $(i_1,j_1)\\ne(i_2,j_2)$ give different sums: if $ar^{i_1}+ar^{j_1}=ar^{i_2}+ar^{j_2}$, dividing by $a\\ge 1$ gives the equation of Exercise 2.1, which forces equal pairs. So the list has no repeats. It has one entry per index pair, and there are $N(N+1)/2$ pairs by Exercise 3.1."
+    },
+    {
+      "id": "4.1",
+      "part": 3,
+      "title": "Quadratic lower bound for progressions",
+      "coq": [
+        "P202n_FrontierCrossClosures.erdos_szemeredi_geo_unconditional",
+        "P202h_ErdosSzemeredi.sbp_sum_product_dichotomy_geo",
+        "P202h_ErdosSzemeredi.geo_ordered_sums",
+        "P202h_ErdosSzemeredi.geo_prod_cover"
+      ],
+      "node": "N11",
+      "statement": "Let $a\\ge 1$, $r\\ge 2$, $N\\ge 2$ and $0<\\varepsilon<2$. Let $\\ell_1$ be the length of the ordered sums and $\\ell_2$ the length of the covering list. Show that $\\tfrac12 N^{2-\\varepsilon}\\le\\max(\\ell_1,\\ell_2)$.",
+      "hint": "Compare $N^{2-\\varepsilon}$ with $N^2$, and use $2\\ell_1=N(N+1)$.",
+      "solution": "Since $N\\ge 1$, $\\ln N\\ge 0$, and $2-\\varepsilon\\le 2$. So $N^{2-\\varepsilon}=\\exp((2-\\varepsilon)\\ln N)\\le\\exp(2\\ln N)=N^2$. By the dichotomy, $2\\ell_1=N(N+1)\\ge N^2$, so $\\ell_1\\ge N^2/2$. Hence $\\tfrac12 N^{2-\\varepsilon}\\le\\tfrac12 N^2\\le\\ell_1\\le\\max(\\ell_1,\\ell_2)$. The Coq proof uses the same comparison with constant $C_0=1/2$."
+    },
+    {
+      "id": "4.2",
+      "part": 3,
+      "title": "Polyhedron feasibility",
+      "coq": [
+        "P115c_VariantPinpoints.erdos_szemeredi_polyhedron_feasible_iff",
+        "P115c_VariantPinpoints.erdos_szemeredi_polyhedron",
+        "P03e_HalfSpacePolyhedron.in_polyhedron"
+      ],
+      "node": "N15",
+      "statement": "Let $N>0$, $C_0>0$, $0\\le\\varepsilon\\le 2$, and $S,P>0$ real. Show that there are real $u_N,u_M$ with $(2-\\varepsilon)u_N-u_M\\le-\\ln C_0$, $u_N\\ge\\ln N$ and $u_M\\le\\ln\\max(S,P)$, if and only if $(2-\\varepsilon)\\ln N+\\ln C_0\\le\\ln\\max(S,P)$.",
+      "hint": "For the forward direction use $u_N\\ge\\ln N$. For the backward direction take $u_N=\\ln N$ and $u_M=\\ln\\max(S,P)$.",
+      "solution": "Forward: since $2-\\varepsilon\\ge 0$ and $u_N\\ge\\ln N$, we get $(2-\\varepsilon)\\ln N\\le(2-\\varepsilon)u_N\\le u_M-\\ln C_0\\le\\ln\\max(S,P)-\\ln C_0$. Backward: take $u_N=\\ln N$ and $u_M=\\ln\\max(S,P)$. The first inequality becomes $(2-\\varepsilon)\\ln N-\\ln\\max(S,P)\\le-\\ln C_0$, which is the hypothesis. The second holds with equality and the third with equality. The Coq lemma has the same two directions."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": ["additive combinatorics", "Coq formalization"],
+    "items": [
+      "Prove the sum-product pinpoint for arbitrary finite sets of integers; P202n_FrontierCrossClosures.v:351-356 covers geometric progressions only.",
+      "Discharge the DomainAffineWitness premise of `usb_witness_closes_erdos_szemeredi` (P120d_UniversalWitness_AlpogeRemaining.v:43-49).",
+      "Replace list lengths by cardinalities in the size functions of `erdos_szemeredi_geo_unconditional` (P202n_FrontierCrossClosures.v:351-356), so that $|A+A|$ and $|A\\cdot A|$ are measured directly."
+    ]
+  }
+}

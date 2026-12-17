@@ -1,0 +1,310 @@
+{
+  "index": 11,
+  "id": "EffectiveFaltings",
+  "slug": "11-effective-faltings",
+  "title": "Effective Faltings height bound",
+  "cluster": "Mordell & Faltings",
+  "classical_statement": "Let $K$ be a number field and $C$ a smooth projective curve over $K$ of genus $g \\ge 2$. Faltings' theorem (1983) says that $C(K)$ is finite. The effective version asks for a bound on the height $h(P)$ of every point $P \\in C(K)$ that can be computed from $C$ and $K$.",
+  "coq_summary": "The engine states the bound as a predicate, `effective_faltings_pinpoint`, on an abstract point type with an abstract height `h_pt` and an abstract bound `B_of`. `usb_witness_closes_effective_mordell_and_faltings` proves that predicate from one `DomainAffineWitness` per curve and $c_1(g) > 0$ for $g \\ge 2$, and `effective_mordell_sharp_implies_faltings` proves it from the sharp Mordell predicate. Both results take hypotheses. `usb_absolute_shtuka_unconditional_chained_closure` concludes the Faltings predicate with no hypothesis beyond $0 < \\ln B$, but only for shtuka-loss heights with $c_1 = 1$ and $c_2 = 0$.",
+  "status": "special-case",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 4) gives `effective_faltings_pinpoint` for shtuka-loss heights and $c_1=1$, $c_2=0$, assuming only $0<\\ln B$. The general pinpoint is conditional on the per-curve witnesses of `usb_witness_closes_effective_mordell_and_faltings` (P120c_UniversalWitness_BombieriLangToMordell.v:138-164).",
+  "gap": "The engine has no number field, no curve and no finiteness claim: the bound `B_of` is an input. The witness hypothesis is equivalent to the bound itself, because `kuttaka_rebase_is_affine` tests $|P| \\le |Q|$ and here $P = \\exp h$, $Q = \\exp B$. In the unconditional instance, a point is a pair $(C, t)$, its height is `sc_total_loss_rho` of an absolute shtuka family at the primes up to $t$, and the bound is $1 \\cdot h_F(C) + 0$, with $h_F$ built from the same family (`sc_matrix_entropy_cost_rho`). Only those engine-defined heights are covered.",
+  "modules": [
+    "P115b_HigherAGPinpoints",
+    "P115c_VariantPinpoints",
+    "P120_UniversalSolverWitness",
+    "P120c_UniversalWitness_BombieriLangToMordell",
+    "P120e_UniversalWitness_ChainedClosures",
+    "P202j_Alpoge41StructuralCollapse",
+    "P116f_NDNavierStokesKuttakaCF",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Height ceiling polyhedron",
+      "coq": "P115b_HigherAGPinpoints.height_ceiling_polyhedron",
+      "explain": "The one-variable polyhedron $\\{u : u \\le B,\\ -u \\le -h\\}$, that is $\\{u : h \\le u \\le B\\}$. Its feasibility is the statement $h \\le B$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Half-space polyhedron membership",
+      "coq": "P03e_HalfSpacePolyhedron.in_polyhedron",
+      "explain": "A vector $x$ lies in `in_polyhedron Hs x` if and only if every half-space $a \\cdot x \\le r$ in the list holds.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Effective Faltings pinpoint predicate",
+      "coq": "P115b_HigherAGPinpoints.effective_faltings_pinpoint",
+      "explain": "For every curve $C$ of genus at least 2 and every point $P$ on $C$, the height ceiling polyhedron for $h(P)$ and $B(C)$ is feasible. By N4 this is $h(P) \\le B(C)$.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Height ceiling feasibility",
+      "coq": "P115b_HigherAGPinpoints.height_ceiling_polyhedron_feasible_iff",
+      "explain": "The polyhedron $\\{u : u \\le B, -u \\le -h\\}$ is feasible if and only if $h \\le B$. The Coq proof closes each direction with `lra`.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Pinpoint equals bound",
+      "coq": "P115b_HigherAGPinpoints.effective_faltings_pinpoint_iff_bound",
+      "explain": "The Faltings pinpoint holds if and only if $h(P) \\le B(C)$ for every $C$ of genus at least 2 and every $P$ on $C$.",
+      "deps": [
+        "N3",
+        "N4"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 0,
+      "label": "Sharp Mordell pinpoint predicate",
+      "coq": "P115c_VariantPinpoints.effective_mordell_sharp_pinpoint",
+      "explain": "For each $g \\ge 2$, $c_1(g) > 0$ (a given function with a positivity clause), and every $P$ on every $C$ of genus $g$ has a feasible `effective_mordell_sharp_polyhedron` with lhs $h(P)$, slope $c_1(g)$, rhs $h_F(C)$ and offset $c_2(g)$. The equivalence with $h(P) \\le c_1(g) h_F(C) + c_2(g)$ is `effective_mordell_sharp_pinpoint_iff` in the same file.",
+      "deps": []
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Sharp Mordell implies Faltings",
+      "coq": "P202j_Alpoge41StructuralCollapse.effective_mordell_sharp_implies_faltings",
+      "explain": "Given the sharp Mordell pinpoint as an argument, the Faltings pinpoint holds with $B(C) = c_1(g)\\,h_F(C) + c_2(g)$ for $g$ the genus of $C$.",
+      "deps": [
+        "N3",
+        "N5",
+        "N6",
+        "N15"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 0,
+      "label": "Domain affine witness",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "A proposition with two fields. For admissible $x$ it requires $0 < Q(x)$ and `kuttaka_rebase_is_affine` $(P(x), Q(x)) = $ true.",
+      "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 0,
+      "label": "Kuttaka affinity test",
+      "coq": "P116f_NDNavierStokesKuttakaCF.kuttaka_rebase_is_affine",
+      "explain": "Returns true if and only if $|P| \\le |Q|$, decided by `Rle_lt_dec` on $|P|$ and $|Q|$.",
+      "deps": []
+    },
+    {
+      "id": "N10",
+      "band": 0,
+      "label": "Height ceiling solver base",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.height_ceiling_usb",
+      "explain": "The solver base with $P(x) = \\exp(h(x))$ and $Q = \\exp(B)$; the positivity guard `pos_guard` returns $\\exp(B)$ itself because $\\exp(B) > 0$.",
+      "deps": []
+    },
+    {
+      "id": "N11",
+      "band": 1,
+      "label": "Affine witness gives height ceiling",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_height_ceiling",
+      "explain": "Given a `DomainAffineWitness` and the identity $P(x) = \\exp(h(x))$, $Q(x) = \\exp(B)$ on admissible $x$, we have $h(x) \\le B$ and the one-variable height ceiling polyhedron is feasible.",
+      "deps": [
+        "N1",
+        "N2",
+        "N4",
+        "N8",
+        "N14"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 2,
+      "label": "Witness closes Mordell and Faltings",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.usb_witness_closes_effective_mordell_and_faltings",
+      "explain": "Under $c_1(g) > 0$ and one witness per curve, the sharp Mordell pinpoint holds and so does the Faltings pinpoint with $B(C) = c_1(g)\\,h_F(C) + c_2(g)$.",
+      "deps": [
+        "N3",
+        "N6",
+        "N7",
+        "N8",
+        "N10",
+        "N11",
+        "N16"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 2,
+      "label": "Shtuka-loss special case of the Faltings bound",
+      "coq": "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+      "explain": "The Faltings item of the fourth block of the conclusion gives `effective_faltings_pinpoint` with $B(C) = 1 \\cdot h_F(C) + 0$, for the shtuka-loss heights of the construction. The only hypothesis is $0 < \\ln B$; the families are universally quantified. This is the special case described in the gap.",
+      "deps": [
+        "N3",
+        "N6",
+        "N8",
+        "N10"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 1,
+      "label": "Affinity bound for admissible points",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_le",
+      "explain": "For a `DomainAffineWitness` and admissible $x$: $|P(x)| \\le Q(x)$, $P(x) \\le Q(x)$, and `kuttaka_rebase_val` equals $P(x)/Q(x)$.",
+      "deps": [
+        "N8",
+        "N9"
+      ]
+    },
+    {
+      "id": "N15",
+      "band": 1,
+      "label": "Sharp pinpoint equals linear bound",
+      "coq": "P115c_VariantPinpoints.effective_mordell_sharp_pinpoint_iff",
+      "explain": "The sharp pinpoint holds iff for every $g \\ge 2$, $c_1(g) > 0$ and $h(P) \\le c_1(g)\\,h_F(C) + c_2(g)$ for every $C$ of genus $g$ and $P$ on $C$.",
+      "deps": [
+        "N6"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 0,
+      "label": "Positivity guard returns its argument",
+      "coq": "P120_UniversalSolverWitness.pos_guard_eq",
+      "explain": "For $v > 0$ the guard returns $v$, so `pos_guard` $v = v$.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Feasibility and witnesses",
+    "Pinpoint equivalences",
+    "Witness chains and gaps"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Feasibility of a height ceiling",
+      "coq": [
+        "P115b_HigherAGPinpoints.height_ceiling_polyhedron_feasible_iff"
+      ],
+      "node": "N4",
+      "statement": "Let $h$ and $B$ be real numbers. Show that the set $\\{u \\in \\mathbb{R} : u \\le B,\\ -u \\le -h\\}$ is nonempty if and only if $h \\le B$.",
+      "hint": "A point of the set satisfies $h \\le u \\le B$.",
+      "solution": "($\\Rightarrow$) If $u \\le B$ and $-u \\le -h$, then $h \\le u \\le B$, so $h \\le B$. ($\\Leftarrow$) If $h \\le B$, take $u = h$. Then $u \\le B$ holds, and $-u \\le -h$ holds with equality. The Coq proof does the same two steps with `lra`."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Affinity test forces the bound",
+      "coq": [
+        "P116f_NDNavierStokesKuttakaCF.kuttaka_rebase_is_affine"
+      ],
+      "node": "N9",
+      "statement": "Let $h, B \\in \\mathbb{R}$, $P = \\exp(h)$ and $Q = \\exp(B)$. Suppose `kuttaka_rebase_is_affine` $(P, Q) = $ true. Show that $h \\le B$.",
+      "hint": "Unfold the definition. Its else branch returns false.",
+      "solution": "The definition is `if Rle_lt_dec (Rabs P) (Rabs Q) then true else false`, so the value is true only when $|P| \\le |Q|$. Both $P$ and $Q$ are positive, so $\\exp h \\le \\exp B$. If $B < h$, then strict monotonicity of $\\exp$ gives $\\exp B < \\exp h$, which contradicts this. Hence $h \\le B$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Pinpoint is a bound",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_pinpoint_iff_bound"
+      ],
+      "node": "N5",
+      "statement": "Let $\\mathrm{genus}$, $\\mathrm{on}_C$, $h$ and $B$ be given. Show that the Faltings pinpoint holds if and only if $h(P) \\le B(C)$ for every $C$ with $\\mathrm{genus}(C) \\ge 2$ and every $P$ on $C$.",
+      "hint": "Apply exercise 1.1 under each quantifier.",
+      "solution": "The pinpoint says: for all $C$ with genus at least 2, for all $P$ on $C$, there is $u$ with $u$ in the polyhedron for $(h(P), B(C))$. By exercise 1.1 the existence of such $u$ is equivalent to $h(P) \\le B(C)$. The equivalence holds pointwise, so it passes through the quantifiers over $C$ and $P$. This is the Coq proof, which uses `height_ceiling_polyhedron_feasible_iff` in both directions."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Sharp Mordell implies a Faltings bound",
+      "coq": [
+        "P202j_Alpoge41StructuralCollapse.effective_mordell_sharp_implies_faltings"
+      ],
+      "node": "N7",
+      "statement": "Assume that for each $g \\ge 2$ there are $c_1(g) > 0$ and $c_2(g)$ such that $h(P) \\le c_1(g)\\,h_F(C) + c_2(g)$ for every $C$ of genus $g$ and every $P$ on $C$. Put $B(C) = c_1(\\mathrm{genus}\\,C)\\,h_F(C) + c_2(\\mathrm{genus}\\,C)$. Show that $h(P) \\le B(C)$ for every $C$ of genus at least 2 and every $P$ on $C$.",
+      "hint": "Use the hypothesis at $g = \\mathrm{genus}(C)$.",
+      "solution": "Let $C$ have genus $g \\ge 2$ and let $P$ be on $C$. The hypothesis at $g$ gives $h(P) \\le c_1(g)\\,h_F(C) + c_2(g)$, and the right side is $B(C)$ by definition. The Coq proof is the same, passing through `effective_mordell_sharp_pinpoint_iff` and `effective_faltings_pinpoint_iff_bound`."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Genus below 2 gives no condition",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_pinpoint"
+      ],
+      "node": "N3",
+      "statement": "Let $C$ be a curve with $\\mathrm{genus}(C) = 1$. Show that the Faltings pinpoint places no condition on the points of $C$.",
+      "hint": "The definition quantifies only over curves with $2 \\le \\mathrm{genus}$.",
+      "solution": "The definition quantifies over all $C$ with $2 \\le \\mathrm{genus}(C)$. For $\\mathrm{genus}(C) = 1$ the premise $2 \\le 1$ is false, so the implication holds for every $P$ on $C$. No bound is required there."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Witness gives the bound and feasibility",
+      "coq": [
+        "P120_UniversalSolverWitness.usb_affine_witness_height_ceiling"
+      ],
+      "node": "N11",
+      "statement": "Let $A$ be a set of admissible points, $h$ a real-valued function on $A$ and $B$ a real number. Let $W$ be a `DomainAffineWitness` for a solver base with $P(x) = \\exp(h(x))$ and $Q(x) = \\exp(B)$ for $x \\in A$. Show that for every $x \\in A$, $h(x) \\le B$ and the polyhedron $\\{u : u \\le B,\\ -u \\le -h(x)\\}$ is feasible.",
+      "hint": "Use the affinity field of $W$, then exercises 1.2 and 1.1.",
+      "solution": "For $x \\in A$ the affinity field of $W$ gives `kuttaka_rebase_is_affine` $(\\exp h(x), \\exp B) = $ true. Exercise 1.2 gives $h(x) \\le B$. Exercise 1.1 with $h = h(x)$ then shows the polyhedron is feasible, with witness $u = h(x)$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Witness chain to the Faltings pinpoint",
+      "coq": [
+        "P120c_UniversalWitness_BombieriLangToMordell.usb_witness_closes_effective_mordell_and_faltings"
+      ],
+      "node": "N12",
+      "statement": "Assume $c_1(g) > 0$ for all $g \\ge 2$. For each $C$ of genus at least 2 assume a `DomainAffineWitness` for the height ceiling base with bound $B(C) = c_1(\\mathrm{genus}\\,C)\\,h_F(C) + c_2(\\mathrm{genus}\\,C)$ on the points of $C$. Show that `effective_faltings_pinpoint` holds with this $B$.",
+      "hint": "Exercise 3.1 on each curve, then exercise 2.1.",
+      "solution": "Exercise 3.1 with $A$ the points of $C$ gives $h(P) \\le B(C)$ for each $P$ on $C$. Exercise 2.1 then says the Faltings pinpoint holds with $B_{\\mathrm{of}}(C) = B(C)$."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "Infinite point set with a bound",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_pinpoint"
+      ],
+      "node": "N3",
+      "statement": "Let the point type be $\\mathbb{N}$, let every $C$ have genus $2$, let every $P$ lie on every $C$, let $h(P) = 0$ for all $P$ and let $B(C) = 0$. Show that `effective_faltings_pinpoint` holds, although $\\mathbb{N}$ is infinite. What does this show about the definition?",
+      "hint": "Use exercise 1.1 with $h = 0$ and $B = 0$.",
+      "solution": "For every $C$ (genus 2, so $2 \\ge 2$) and every $P$ we have $h(P) = 0 \\le 0 = B(C)$. By exercise 1.1 the polyhedron is feasible with $u = 0$. So the predicate holds. The point set is infinite, so the predicate carries no finiteness claim; it only asserts the bound on the points that are given."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
+    "items": [
+      "(b) Discharge the per-curve DomainAffineWitness hypothesis of usb_witness_closes_effective_mordell_and_faltings (P120c_UniversalWitness_BombieriLangToMordell.v:138-148).",
+      "(a) Add a number field and a curve of genus at least 2 with its height, replacing the abstract genus, points and B_of of effective_faltings_pinpoint (P115b_HigherAGPinpoints.v:179-184).",
+      "(b) Find a hypothesis-free witness family for a classical height beyond the shtuka instance (P120e_UniversalWitness_ChainedClosures.v:490-544)."
+    ]
+  }
+}

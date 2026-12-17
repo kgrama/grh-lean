@@ -1,0 +1,310 @@
+{
+  "index": 33,
+  "id": "SzpiroConjecture",
+  "slug": "33-szpiro-conjecture",
+  "title": "Szpiro conjecture",
+  "cluster": "ABC & Szpiro",
+  "classical_statement": "For every $\\varepsilon > 0$ there is a constant $C(\\varepsilon)$ such that every elliptic curve E over Q with minimal discriminant $\\Delta(E)$ and conductor N(E) satisfies $|\\Delta(E)| \\le C(\\varepsilon)\\,N(E)^{6+\\varepsilon}$. This is Szpiro's conjecture in the form with exponent $6+\\varepsilon$. It is open.",
+  "coq_summary": "Part 2 of the shtuka closure `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544) proves `szpiro_sharp_pinpoint` for an arbitrary predicate `is_ec` and for $\\Delta$ and $N_{cond}$ defined from arbitrary shtuka families, with no hypothesis beyond $0<\\ln B$. The pinpoint for the Weierstrass data is reached only from a DomainAffineWitness family or from `abc_conjecture`.",
+  "status": "special-case",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 2) gives `szpiro_sharp_pinpoint` for shtuka-loss $\\Delta$ and $N_{cond}$, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_szpiro_sharp` (P120d_UniversalWitness_AlpogeRemaining.v:214-236) or on `abc_conjecture`.",
+  "gap": "The pinpoint is over an abstract predicate is_ec, not elliptic curves over Q with their conductor. In part 2 of the shtuka closure, $\\Delta$ and $N_{cond}$ are the shtuka-loss functions of arbitrary families (P120e:500-503), an instantiation of the abstract pinpoint. For Weierstrass data the engine uses $\\Delta = 4A^3 + 27B^2$ (not the minimal discriminant) and $N = 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$ (a radical proxy, not the conductor). On the DomainAffineWitness route the affine condition on each admissible E is the pinpoint inequality (usb_affine_witness_log_slope, P120_USW:262-279), so `usb_witness_closes_szpiro_sharp` only reformulates its hypothesis.",
+  "modules": [
+    "P115c_VariantPinpoints",
+    "P120_UniversalSolverWitness",
+    "P120d_UniversalWitness_AlpogeRemaining",
+    "P109_ABC",
+    "P111_MordellShafarevich",
+    "P202n_FrontierCrossClosures"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Szpiro sharp polyhedron",
+      "coq": "P115c_VariantPinpoints.szpiro_sharp_polyhedron",
+      "explain": "The slope polyhedron with lhs $\\ln\\Delta$, rhs $\\ln N$, slope $6+\\varepsilon$ and offset $\\ln C_0$.",
+      "deps": [
+        "N7"
+      ]
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Szpiro sharp pinpoint predicate",
+      "coq": "P115c_VariantPinpoints.szpiro_sharp_pinpoint",
+      "explain": "For every $\\varepsilon > 0$ there is $C_0 > 0$ such that every E with is_ec E, $\\Delta(E) > 0$ and $N(E) \\ge 1$ has a point in the Szpiro polyhedron.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Pinpoint as a power inequality",
+      "coq": "P115c_VariantPinpoints.szpiro_sharp_pinpoint_iff",
+      "explain": "The Szpiro pinpoint is equivalent to: for every $\\varepsilon > 0$ there is $C_0 > 0$ with $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon}$ for all admissible E.",
+      "deps": [
+        "N2",
+        "N6"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 2,
+      "label": "Sharp implies weak exponent",
+      "coq": "P115c_VariantPinpoints.szpiro_sharp_implies_szpiro_weak",
+      "explain": "If the Szpiro polyhedron has a point for admissible E at exponent $\\varepsilon$ with a constant $C_0$, then the same $C_0$ gives $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon'}$ and a polyhedron point at exponent $\\varepsilon'$, for every $\\varepsilon' \\ge \\varepsilon$.",
+      "deps": [
+        "N1",
+        "N5",
+        "N6"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Monotone powers",
+      "coq": "P115c_VariantPinpoints.rpower_le_mono_exp",
+      "explain": "For $b \\ge 1$ and $x \\le y$ one has $b^x \\le b^y$.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Polyhedron point as a power bound",
+      "coq": "P115c_VariantPinpoints.slope_polyhedron_2_Rpower_iff",
+      "explain": "For $m \\ge 0$ and $X, Y, C_0 > 0$, the slope polyhedron with lhs $\\ln X$ and rhs $\\ln Y$ has a point if and only if $X \\le C_0 Y^m$.",
+      "deps": [
+        "N7"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 0,
+      "label": "Two-variable slope polyhedron",
+      "coq": "P115c_VariantPinpoints.slope_polyhedron_2",
+      "explain": "Three half-spaces: $u_1 - s\\,u_2 \\le o$, $u_1 \\ge l$ and $u_2 \\le r$, where $l$, $r$, $s$ and $o$ are the lhs, rhs, slope and offset.",
+      "deps": []
+    },
+    {
+      "id": "N8",
+      "band": 0,
+      "label": "Domain affine witness record",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "On the admissible set the denominator is positive and $|P| \\le |Q|$ holds, the test of `kuttaka_rebase_is_affine`. Since $Q > 0$ this is $|P| \\le Q$.",
+      "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 1,
+      "label": "Witness gives the power bound and a polyhedron point",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_log_slope",
+      "explain": "For $m \\ge 0$ and $C_0 > 0$, if the numerator is $X$ and the denominator is $C_0 Y^m$ with $X, Y > 0$ on the admissible set, a DomainAffineWitness gives $X \\le C_0 Y^m$ and a point of the slope polyhedron with lhs $\\ln X$, rhs $\\ln Y$, slope $m$ and offset $\\ln C_0$.",
+      "deps": [
+        "N8"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 1,
+      "label": "Witness solver for the Szpiro family",
+      "coq": "P120d_UniversalWitness_AlpogeRemaining.szpiro_sharp_usb",
+      "explain": "The solver with numerator $\\Delta(E)$ and denominator pos_guard of $C_0 N(E)^{6+\\varepsilon}$.",
+      "deps": []
+    },
+    {
+      "id": "N11",
+      "band": 2,
+      "label": "Witnesses close the Szpiro pinpoint",
+      "coq": "P120d_UniversalWitness_AlpogeRemaining.usb_witness_closes_szpiro_sharp",
+      "explain": "If for each $\\varepsilon > 0$ some $C_0 > 0$ makes the Szpiro family a DomainAffineWitness on admissible E, then the Szpiro pinpoint holds.",
+      "deps": [
+        "N3",
+        "N8",
+        "N9",
+        "N10",
+        "N16"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 0,
+      "label": "ABC conjecture over Q",
+      "coq": "P109_ABC.abc_conjecture",
+      "explain": "For every $\\varepsilon > 0$ there is $K > 0$ with $c \\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for every coprime triple of positive integers with $a + b = c$.",
+      "deps": []
+    },
+    {
+      "id": "N13",
+      "band": 1,
+      "label": "ABC gives a discriminant bound",
+      "coq": "P111_MordellShafarevich.abc_implies_szpiro_disc_height",
+      "explain": "abc_conjecture gives, for each $\\varepsilon > 0$, a constant K with $D(A,B) \\le K\\,(6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D))^{1+\\varepsilon}$ for $A, B \\ge 1$ with $\\gcd(4A^3, 27B^2) = 1$.",
+      "deps": [
+        "N12",
+        "N14"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 0,
+      "label": "Weierstrass discriminant core",
+      "coq": "P111_MordellShafarevich.weierstrass_disc_core",
+      "explain": "$D(A,B) = 4A^3 + 27B^2$, the reduced discriminant core of $y^2 = x^3 + Ax + B$.",
+      "deps": []
+    },
+    {
+      "id": "N15",
+      "band": 2,
+      "label": "ABC implies the Weierstrass Szpiro bound",
+      "coq": "P202n_FrontierCrossClosures.abc_implies_weierstrass_szpiro_sharp",
+      "explain": "Under abc_conjecture, and for every E with is_ec E and the gcd condition on $(A(E),B(E))$, the Szpiro pinpoint holds for the Weierstrass data $\\Delta = D(A,B)$ and $N = 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$.",
+      "deps": [
+        "N2",
+        "N3",
+        "N5",
+        "N12",
+        "N13"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 1,
+      "label": "pos_guard on a positive value",
+      "coq": "P120_UniversalSolverWitness.pos_guard_eq",
+      "explain": "If $v > 0$ then pos_guard v equals v.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Polyhedron and the power criterion",
+    "Pinpoint and weak form",
+    "Weierstrass data and witnesses"
+  ],
+  "exercises": [
+    {
+      "id": "33.1",
+      "part": 0,
+      "title": "Feasibility of the Szpiro polyhedron",
+      "coq": [
+        "P115c_VariantPinpoints.szpiro_sharp_polyhedron",
+        "P115c_VariantPinpoints.slope_polyhedron_2"
+      ],
+      "node": "N1",
+      "statement": "Let $\\Delta, N, C_0 > 0$ and $\\varepsilon > 0$. The set of pairs $(u_1,u_2)$ with $u_1 - (6+\\varepsilon)u_2 \\le \\ln C_0$, $u_1 \\ge \\ln \\Delta$ and $u_2 \\le \\ln N$ is nonempty if and only if $\\ln \\Delta \\le (6+\\varepsilon)\\ln N + \\ln C_0$.",
+      "hint": "Eliminate $u_1$ between its lower and upper bounds, and use that the slope $6+\\varepsilon$ is positive.",
+      "solution": "Forward. Let $(u_1,u_2)$ be in the set. Then $\\ln\\Delta \\le u_1 \\le \\ln C_0 + (6+\\varepsilon)u_2$. Since $u_2 \\le \\ln N$ and $6+\\varepsilon > 0$, $(6+\\varepsilon)u_2 \\le (6+\\varepsilon)\\ln N$, which gives the inequality. Backward. Take $u_1 = \\ln\\Delta$ and $u_2 = \\ln N$. The lower bound and the upper bound on $u_2$ hold with equality, and $u_1 - (6+\\varepsilon)u_2 \\le \\ln C_0$ is the hypothesis rearranged."
+    },
+    {
+      "id": "33.2",
+      "part": 0,
+      "title": "Power criterion for a two-variable slope polyhedron",
+      "coq": [
+        "P115c_VariantPinpoints.slope_polyhedron_2_Rpower_iff",
+        "P115c_VariantPinpoints.slope_polyhedron_2"
+      ],
+      "node": "N6",
+      "statement": "Let $X, Y, C_0 > 0$ and $m \\ge 0$. Show that the polyhedron with the three half-spaces of slope_polyhedron_2 (ln X) (ln Y) m (ln C0) has a point if and only if $X \\le C_0 Y^m$, where $Y^m = \\exp(m\\ln Y)$.",
+      "hint": "First show the polyhedron has a point iff $\\ln X \\le m\\ln Y + \\ln C_0$, then apply the logarithmic power criterion.",
+      "solution": "Forward. A point $(u_1,u_2)$ satisfies $\\ln X \\le u_1 \\le m u_2 + \\ln C_0$ and $u_2 \\le \\ln Y$. Since $m \\ge 0$, $m u_2 \\le m\\ln Y$, so $\\ln X \\le m\\ln Y + \\ln C_0$. Backward. Take $u_1 = \\ln X$ and $u_2 = \\ln Y$; the three half-spaces hold because $\\ln X \\le m\\ln Y + \\ln C_0$. This shows the polyhedron has a point iff $\\ln X \\le m\\ln Y + \\ln C_0$. Since $\\ln(C_0Y^m) = \\ln C_0 + m\\ln Y$ and $\\ln$ is strictly increasing on positive reals, this is equivalent to $X \\le C_0 Y^m$."
+    },
+    {
+      "id": "33.3",
+      "part": 1,
+      "title": "Szpiro pinpoint as a power inequality",
+      "coq": [
+        "P115c_VariantPinpoints.szpiro_sharp_pinpoint_iff",
+        "P115c_VariantPinpoints.slope_polyhedron_2_Rpower_iff"
+      ],
+      "node": "N3",
+      "statement": "Show that szpiro_sharp_pinpoint is_ec $\\Delta$ N holds if and only if for every $\\varepsilon > 0$ there is $C_0 > 0$ with $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon}$ for every E with is_ec E, $\\Delta(E) > 0$ and $N(E) \\ge 1$.",
+      "hint": "Apply the power criterion pointwise, with the constant chosen before E.",
+      "solution": "Fix $\\varepsilon > 0$, $C_0 > 0$ and E with is_ec E, $\\Delta(E) > 0$ and $N(E) \\ge 1$. Take $X = \\Delta(E)$, $Y = N(E)$ and $m = 6+\\varepsilon \\ge 0$. By the power criterion, the Szpiro polyhedron has a point if and only if $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon}$. The pinpoint quantifies over $\\varepsilon$, then $C_0$, then E, and the power form does the same with the same $C_0$. So the two statements agree pointwise."
+    },
+    {
+      "id": "33.4",
+      "part": 1,
+      "title": "Weak exponent from the sharp bound",
+      "coq": [
+        "P115c_VariantPinpoints.szpiro_sharp_implies_szpiro_weak",
+        "P115c_VariantPinpoints.rpower_le_mono_exp"
+      ],
+      "node": "N4",
+      "statement": "Let $0 < \\varepsilon \\le \\varepsilon'$ and $C_0 > 0$. Assume $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon}$ for all admissible E. Show that $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon'}$ for all admissible E.",
+      "hint": "For $N \\ge 1$ the power is monotone in the exponent.",
+      "solution": "Let E be admissible, so $N = N(E) \\ge 1$. Since $6+\\varepsilon \\le 6+\\varepsilon'$, the monotone-power fact gives $N^{6+\\varepsilon} \\le N^{6+\\varepsilon'}$. Since $C_0 > 0$, $C_0N^{6+\\varepsilon} \\le C_0N^{6+\\varepsilon'}$. Combining with the hypothesis gives $\\Delta(E) \\le C_0N^{6+\\varepsilon'}$."
+    },
+    {
+      "id": "33.5",
+      "part": 1,
+      "title": "Powers of an integer at least one",
+      "coq": [
+        "P115c_VariantPinpoints.rpower_le_mono_exp"
+      ],
+      "node": "N5",
+      "statement": "Let $N \\ge 1$ and $\\varepsilon \\ge 0$. Show that $N^{6+\\varepsilon} \\ge 1$, where $N^x = \\exp(x\\ln N)$.",
+      "hint": "Compare with the power at exponent 0, which equals 1.",
+      "solution": "Apply the monotone-power fact with base $N \\ge 1$ and exponents $0 \\le 6+\\varepsilon$. It gives $N^0 \\le N^{6+\\varepsilon}$. Since $N^0 = \\exp(0) = 1$, we get $N^{6+\\varepsilon} \\ge 1$."
+    },
+    {
+      "id": "33.6",
+      "part": 2,
+      "title": "Discriminant core of a concrete curve",
+      "coq": [
+        "P111_MordellShafarevich.weierstrass_disc_core"
+      ],
+      "node": "N14",
+      "statement": "Compute $D(2,3) = 4\\cdot 2^3 + 27\\cdot 3^2$, and show that $\\gcd(4\\cdot 2^3,\\ 27\\cdot 3^2) = 1$.",
+      "hint": "Compute 32 and 243, then compare their prime factors.",
+      "solution": "We have $4\\cdot 2^3 = 32$ and $27\\cdot 3^2 = 243$, so $D(2,3) = 32 + 243 = 275$. Also $32 = 2^5$ and $243 = 3^5$ have no common prime factor, so $\\gcd(32,243) = 1$."
+    },
+    {
+      "id": "33.7",
+      "part": 2,
+      "title": "Discriminant bound with exponent 6 plus eps",
+      "coq": [
+        "P111_MordellShafarevich.abc_implies_szpiro_disc_height",
+        "P109_ABC.abc_conjecture",
+        "P115c_VariantPinpoints.rpower_le_mono_exp"
+      ],
+      "node": "N13",
+      "statement": "Assume abc_conjecture. Let $A, B \\ge 1$ with $\\gcd(4A^3, 27B^2) = 1$, let $D = D(A,B)$ and $N = 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$. For every $\\varepsilon > 0$ show there is $K > 0$ with $D \\le K N^{6+\\varepsilon}$ for all such A and B.",
+      "hint": "Use the discriminant bound with exponent $1+\\varepsilon$, then $N \\ge 1$ and monotone powers.",
+      "solution": "Let $\\varepsilon > 0$. By the discriminant bound of abc_implies_szpiro_disc_height there is $K > 0$ with $D \\le K N^{1+\\varepsilon}$, for every such pair (A,B). Each radical is at least 1 (the empty product is 1 and each factor is a prime), so $N \\ge 6 \\ge 1$. Since $1+\\varepsilon \\le 6+\\varepsilon$, the monotone-power fact gives $N^{1+\\varepsilon} \\le N^{6+\\varepsilon}$. Hence $D \\le KN^{1+\\varepsilon} \\le KN^{6+\\varepsilon}$. The constant K does not depend on A or B, which is the claimed bound."
+    },
+    {
+      "id": "33.8",
+      "part": 2,
+      "title": "Witness bound for the Szpiro family",
+      "coq": [
+        "P120d_UniversalWitness_AlpogeRemaining.usb_witness_closes_szpiro_sharp",
+        "P120_UniversalSolverWitness.usb_affine_witness_log_slope",
+        "P120d_UniversalWitness_AlpogeRemaining.szpiro_sharp_usb",
+        "P120_UniversalSolverWitness.pos_guard_eq"
+      ],
+      "node": "N11",
+      "statement": "Let $C_0, \\varepsilon > 0$ and assume DomainAffineWitness holds for szpiro_sharp_usb $\\Delta$ N C0 eps on the admissible set of E with is_ec E, $\\Delta(E) > 0$ and $N(E) \\ge 1$. Show that $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon}$ for every admissible E.",
+      "hint": "The denominator is the positive number $C_0 N^{6+\\varepsilon}$, which pos_guard returns unchanged. Apply usb_affine_witness_log_slope with $X = \\Delta$, $Y = N$, $m = 6+\\varepsilon$.",
+      "solution": "The denominator of szpiro_sharp_usb is pos_guard applied to $C_0 N(E)^{6+\\varepsilon}$. Since $N(E) \\ge 1 > 0$ we have $N(E)^{6+\\varepsilon} > 0$, and $C_0 > 0$, so the product is positive. By pos_guard_eq, the denominator equals $C_0 N(E)^{6+\\varepsilon}$, and the numerator is $\\Delta(E)$. So the hypothesis of usb_affine_witness_log_slope holds with $X = \\Delta$, $Y = N$, $m = 6+\\varepsilon \\ge 0$ and constant $C_0$. Its first conjunct gives $\\Delta(E) \\le C_0 N(E)^{6+\\varepsilon}$ for every admissible E."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
+    "items": [
+      "Add elliptic curves over Q with minimal discriminant and conductor. The engine has only the abstract predicate is_ec (P115c_VariantPinpoints.v:176-179) and the Weierstrass proxy $4A^3+27B^2$ with a radical proxy for N (P202n_FrontierCrossClosures.v:77-84).",
+      "Discharge the DomainAffineWitness family hypothesis of usb_witness_closes_szpiro_sharp (P120d_UniversalWitness_AlpogeRemaining.v:214-220), or the abc_conjecture hypothesis of abc_implies_weierstrass_szpiro_sharp (P202n_FrontierCrossClosures.v:77-92).",
+      "The classical exponent form $6+\\varepsilon$ and the statement with minimal discriminant and conductor are not checked against a literature source.",
+      "No engine theorem concludes the pinpoint for elliptic curves over Q with minimal discriminant and conductor."
+    ]
+  }
+}

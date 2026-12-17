@@ -1,0 +1,274 @@
+{
+  "index": 29,
+  "id": "ShafarevichVarieties",
+  "slug": "29-shafarevich-varieties",
+  "title": "Shafarevich varieties",
+  "cluster": "Bombieri-Lang & Vojta",
+  "classical_statement": "Fix a number field $K$ and a finite set $S$ of places of $K$. The Shafarevich conjecture for abelian varieties says that there are only finitely many isomorphism classes of abelian varieties over $K$ of given dimension and polarization degree with good reduction outside $S$. Faltings proved this in 1983. The analogous statement for the higher-dimensional classes of varieties in this cluster is open.",
+  "coq_summary": "The engine defines `shafarevich_varieties_pinpoint` as a predicate over an abstract relation `good_outside` on a list of naturals, a natural number and a natural number. No theorem in the engine proves it. The related theorem `abc_implies_shafarevich_g1_bounded` gives an effective bound for genus-1 Weierstrass data and takes `abc_conjecture` as a hypothesis.",
+  "status": "stated-only",
+  "status_note": "Stated-only: the pinpoint is only defined (P115b_HigherAGPinpoints.v:221-225). The related genus-1 theorem is conditional on `abc_conjecture`.",
+  "gap": "The engine quantifies over an arbitrary relation `good_outside` on a list of naturals and two natural numbers. It does not mention varieties, number fields, places or reduction. For the predicate that is always true the pinpoint is false, so it does not express the classical statement.",
+  "modules": [
+    "P115b_HigherAGPinpoints",
+    "P111_MordellShafarevich",
+    "P109_ABC",
+    "P115_ConjecturePinpoints"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Shafarevich pinpoint predicate",
+      "coq": "P115b_HigherAGPinpoints.shafarevich_varieties_pinpoint",
+      "explain": "For every list $S$ of naturals and every $d$, some finite list of codes contains every code $V$ with `good_outside` $S$ $d$ $V$. The relation `good_outside` is a parameter of the definition.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Weierstrass discriminant core",
+      "coq": "P111_MordellShafarevich.weierstrass_disc_core",
+      "explain": "For natural numbers $A,B$, $D(A,B)=4A^3+27B^2$. This is the discriminant core of $y^2=x^3+Ax+B$, since the discriminant is $-16D$.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "ABC triple",
+      "coq": "P109_ABC.abc_triple",
+      "explain": "Natural numbers $a,b,c$ with $a\\ge 1$, $b\\ge 1$, $a+b=c$ and $\\gcd(a,b)=1$.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "ABC conjecture (open)",
+      "coq": "P109_ABC.abc_conjecture",
+      "explain": "For every $\\varepsilon>0$ there is $K>0$ with $c\\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for every ABC triple. This is an open problem; the engine does not prove it.",
+      "deps": []
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Radical of the Weierstrass triple",
+      "coq": "P111_MordellShafarevich.rad_weierstrass_triple_le",
+      "explain": "For $A,B\\ge 1$ the radical of $4A^3\\cdot 27B^2\\cdot D$ is at most $6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$, where $D=D(A,B)$.",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Szpiro-type height bound from ABC",
+      "coq": "P111_MordellShafarevich.abc_implies_szpiro_disc_height",
+      "explain": "If `abc_conjecture` holds, then for each $\\varepsilon>0$ there is $K>0$ such that $D(A,B)\\le K(6\\,\\mathrm{rad}A\\,\\mathrm{rad}B\\,\\mathrm{rad}D)^{1+\\varepsilon}$ for all natural numbers $A,B\\ge 1$ with $\\gcd(4A^3,27B^2)=1$.",
+      "deps": [
+        "N2",
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Effective genus-1 Shafarevich bound",
+      "coq": "P111_MordellShafarevich.abc_implies_shafarevich_g1_bounded",
+      "explain": "If `abc_conjecture` holds, then for each natural number $R_0\\ge 1$ there is $M>0$ such that $A\\le M$ and $B\\le M$ for all natural numbers $A,B\\ge 1$ with $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}A\\cdot\\mathrm{rad}B\\cdot\\mathrm{rad}D\\le R_0$.",
+      "deps": [
+        "N2",
+        "N4",
+        "N6"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "ABC polyhedron pinpoint",
+      "coq": "P115_ConjecturePinpoints.abc_polyhedron_pinpoint",
+      "explain": "For every $\\varepsilon>0$ there is $K>0$ such that every ABC triple has a feasible point in the polyhedron `abc_polyhedron_3` for $K$ and $\\varepsilon$.",
+      "deps": [
+        "N3",
+        "N12"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "ABC pinpoint equivalent to ABC",
+      "coq": "P115_ConjecturePinpoints.abc_pinpoint_iff_abc_conjecture",
+      "explain": "The ABC polyhedron pinpoint holds if and only if `abc_conjecture` holds.",
+      "deps": [
+        "N4",
+        "N8",
+        "N13"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 2,
+      "label": "Discharge of the genus-1 bound",
+      "coq": "P115_ConjecturePinpoints.abc_pinpoint_discharges_diophantine_stack",
+      "explain": "The ABC polyhedron pinpoint implies three things: for $m,n \\ge 2$, `roth_polyhedron_pinpoint` for $m^{1/n}$ whenever $m^{1/n}$ is not rational; the genus-1 bound of N7 for every $R_0 \\ge 1$; and for some $K>0$ and $N_0$, no Fermat solution `fermat_solution` with $n \\ge N_0$ is feasible for `fermat_abc_polyhedron` $K$ $z$ $n$.",
+      "deps": [
+        "N2",
+        "N7",
+        "N8",
+        "N9"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 0,
+      "label": "ABC triple symmetry",
+      "coq": "P109_ABC.abc_triple_sym",
+      "explain": "If `abc_triple` $a$ $b$ $c$ holds then `abc_triple` $b$ $a$ $c$ holds.",
+      "deps": [
+        "N3"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 0,
+      "label": "ABC three-half-space polyhedron",
+      "coq": "P109_ABC.abc_polyhedron_3",
+      "explain": "Three half-spaces in $(u_a,u_b)$: $u_a+u_b\\le(1+\\varepsilon)\\ln\\mathrm{rad}(abc)+\\ln K$, $u_a\\ge\\ln a$, and $u_b\\ge\\ln c-\\ln a$.",
+      "deps": []
+    },
+    {
+      "id": "N13",
+      "band": 0,
+      "label": "Feasibility of the ABC polyhedron",
+      "coq": "P109_ABC.abc_polyhedron_3_feasible_iff",
+      "explain": "The polyhedron `abc_polyhedron_3` has a feasible point if and only if $\\ln c\\le(1+\\varepsilon)\\ln\\mathrm{rad}(abc)+\\ln K$.",
+      "deps": [
+        "N12"
+      ]
+    }
+  ],
+  "parts": [
+    "Definitions and the pinpoint",
+    "Genus-1 bound from ABC",
+    "Discharge from the ABC pinpoint"
+  ],
+  "exercises": [
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "A height-type bound gives the pinpoint",
+      "coq": [
+        "P115b_HigherAGPinpoints.shafarevich_varieties_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let $N$ be a function from pairs (list of naturals, natural number) to naturals, such that `good_outside` $S$ $d$ $V$ implies $V<N(S,d)$ for all $S$, $d$, $V$. Show that `shafarevich_varieties_pinpoint` `good_outside` holds.",
+      "hint": "Take the list $0,1,\\dots,N(S,d)-1$ as the finite list of classes.",
+      "solution": "Fix $S$ and $d$. Let classes be the list $0,1,\\dots,N(S,d)-1$. If `good_outside` $S$ $d$ $V$ holds, then $V<N(S,d)$ by hypothesis, and since $V$ is a natural number, $V$ occurs in this list. So the existence part of the definition holds for every $S$ and $d$."
+    },
+    {
+      "id": "1.3",
+      "part": 0,
+      "title": "The always-true predicate breaks the pinpoint",
+      "coq": [
+        "P115b_HigherAGPinpoints.shafarevich_varieties_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let `good_outside` be the relation that holds for all $S$, $d$, $V$. Show that `shafarevich_varieties_pinpoint` `good_outside` is false.",
+      "hint": "Any finite list of naturals has a natural number larger than all its entries.",
+      "solution": "Suppose a list classes of naturals satisfies the pinpoint for $S=[\\,]$ and $d=0$. Then every natural $V$ lies in classes. Let $m$ be the sum of the entries of classes and take $V=m+1$. Each entry is at most $m$, so $V$ is not in classes. This contradicts the assumption, so the pinpoint is false for this relation."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Finitely many small Weierstrass data",
+      "coq": [
+        "P111_MordellShafarevich.abc_implies_shafarevich_g1_bounded"
+      ],
+      "node": "N7",
+      "statement": "Assume `abc_conjecture` and fix $R_0\\ge 1$. Show that the set of pairs $(A,B)$ of positive integers with $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}A\\cdot\\mathrm{rad}B\\cdot\\mathrm{rad}(4A^3+27B^2)\\le R_0$ is finite.",
+      "hint": "Apply the bound of N7, then count integer points in a box.",
+      "solution": "By the theorem there is a real $M>0$ such that every such pair has $A\\le M$ and $B\\le M$. Hence every such pair lies in the set of pairs of integers in $\\{1,\\dots,\\lfloor M\\rfloor\\}$, which is finite. So the set is finite."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Hypotheses for A equal 1 and B equal 1",
+      "coq": [
+        "P111_MordellShafarevich.abc_implies_shafarevich_g1_bounded",
+        "P111_MordellShafarevich.weierstrass_disc_core"
+      ],
+      "node": "N7",
+      "statement": "Assume `abc_conjecture`. Let $A=B=1$ and $R_0=31$. Check the hypotheses of the genus-1 bound: that $\\gcd(4A^3,27B^2)=1$ and that $\\mathrm{rad}A\\cdot\\mathrm{rad}B\\cdot\\mathrm{rad}D\\le R_0$ for $D=4A^3+27B^2$.",
+      "hint": "Compute $D$ first. Then use that $31$ is prime.",
+      "solution": "We have $D=4\\cdot 1+27\\cdot 1=31$. Also $\\gcd(4,27)=1$. The radical of $1$ is $1$, and $31$ is prime, so $\\mathrm{rad}D=31$. The product is $1\\cdot 1\\cdot 31=31\\le 31$. All hypotheses hold, so the theorem gives $A\\le M$ and $B\\le M$ for some $M$ depending on $R_0=31$."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Szpiro-type height bound from ABC",
+      "coq": [
+        "P111_MordellShafarevich.abc_implies_szpiro_disc_height",
+        "P111_MordellShafarevich.rad_weierstrass_triple_le"
+      ],
+      "node": "N6",
+      "statement": "Assume `abc_conjecture` and fix $\\varepsilon>0$. Show that there is $K>0$ such that $D\\le K\\,(6\\,\\mathrm{rad}A\\,\\mathrm{rad}B\\,\\mathrm{rad}D)^{1+\\varepsilon}$ for all natural numbers $A,B\\ge 1$ with $\\gcd(4A^3,27B^2)=1$, where $D=4A^3+27B^2$.",
+      "hint": "Apply `abc_conjecture` to the triple $(4A^3,27B^2,D)$, then bound the radical with `rad_weierstrass_triple_le`.",
+      "solution": "Let $K>0$ be the constant that `abc_conjecture` gives for $\\varepsilon$. For $A,B\\ge 1$ the numbers $a=4A^3$ and $b=27B^2$ are at least 1, $a+b=D$ holds by definition, and $\\gcd(a,b)=1$ is the hypothesis. So `abc_triple` $a$ $b$ $D$ holds and $D\\le K\\,\\mathrm{rad}(abD)^{1+\\varepsilon}$. Lemma `rad_weierstrass_triple_le` gives $\\mathrm{rad}(abD)\\le 6\\,\\mathrm{rad}A\\,\\mathrm{rad}B\\,\\mathrm{rad}D$ as natural numbers. Since $\\mathrm{rad}(abD)\\ge 1$ and $1+\\varepsilon>0$, the real power is monotone in its base. Multiplying by $K$ gives the claim."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "ABC triples are symmetric in the two summands",
+      "coq": [
+        "P109_ABC.abc_triple_sym"
+      ],
+      "node": "N11",
+      "statement": "Show that if `abc_triple` $a$ $b$ $c$ holds, then `abc_triple` $b$ $a$ $c$ holds.",
+      "hint": "Use commutativity of addition and `Nat.gcd_comm`.",
+      "solution": "Assume $a\\ge 1$, $b\\ge 1$, $a+b=c$ and $\\gcd(a,b)=1$. Then $b\\ge 1$ and $a\\ge 1$. Also $b+a=a+b=c$ by commutativity. Finally $\\gcd(b,a)=\\gcd(a,b)=1$ by `Nat.gcd_comm`. So all four conditions hold for the triple $(b,a,c)$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "The ABC pinpoint implies ABC",
+      "coq": [
+        "P115_ConjecturePinpoints.abc_pinpoint_iff_abc_conjecture",
+        "P109_ABC.abc_polyhedron_3_feasible_iff"
+      ],
+      "node": "N9",
+      "statement": "Show that `abc_polyhedron_pinpoint` implies `abc_conjecture`.",
+      "hint": "Feasibility of the polyhedron gives $\\ln c\\le(1+\\varepsilon)\\ln\\mathrm{rad}(abc)+\\ln K$. Exponentiate.",
+      "solution": "Let $\\varepsilon>0$. The pinpoint gives $K>0$ such that every ABC triple has a feasible point in `abc_polyhedron_3` for $K$ and $\\varepsilon$. By `abc_polyhedron_3_feasible_iff`, $\\ln c\\le(1+\\varepsilon)\\ln\\mathrm{rad}(abc)+\\ln K$. Since $c\\ge 1$ and $\\mathrm{rad}(abc)\\ge 1$, exponentiating gives $c\\le \\exp((1+\\varepsilon)\\ln\\mathrm{rad}(abc))\\cdot K=K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$. This is the bound in `abc_conjecture`."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "Discharge of the genus-1 bound",
+      "coq": [
+        "P115_ConjecturePinpoints.abc_pinpoint_discharges_diophantine_stack",
+        "P111_MordellShafarevich.abc_implies_shafarevich_g1_bounded"
+      ],
+      "node": "N10",
+      "statement": "Assume `abc_polyhedron_pinpoint`. Show that the genus-1 bound of N7 holds, with the same statement as in that theorem.",
+      "hint": "Apply exercise 3.2, then the theorem N7.",
+      "solution": "By exercise 3.2, `abc_conjecture` holds. Then `abc_implies_shafarevich_g1_bounded` gives the bound for every $R_0\\ge 1$. This is the same argument as in `abc_pinpoint_discharges_diophantine_stack`, which applies the same theorem to the `abc_conjecture` obtained from the pinpoint."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "arithmetic geometry (abelian varieties, good reduction)",
+      "Coq formalization"
+    ],
+    "items": [
+      "Replace the abstract `good_outside` of `shafarevich_varieties_pinpoint` (P115b_HigherAGPinpoints.v:221-225) by abelian varieties over a number field with good reduction outside a finite set of places.",
+      "Find a theorem that concludes `shafarevich_varieties_pinpoint` for some relation; none exists in the engine (P115b_HigherAGPinpoints.v:221-225).",
+      "Check the Faltings 1983 attribution and the higher-dimensional statement in classical_statement against a literature source."
+    ]
+  }
+}

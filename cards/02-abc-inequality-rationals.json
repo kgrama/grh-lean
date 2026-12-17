@@ -1,0 +1,311 @@
+{
+  "index": 2,
+  "id": "AbcInequalityRationals",
+  "slug": "02-abc-inequality-rationals",
+  "title": "ABC inequality over the rationals",
+  "cluster": "ABC & Szpiro",
+  "classical_statement": "For every $\\varepsilon > 0$ there is a constant $K > 0$ such that every triple of coprime positive integers a, b, c with a + b = c satisfies $c < K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$, where rad(n) is the product of the distinct primes dividing n. This is the ABC conjecture of Masser and Oesterlé. It is open.",
+  "coq_summary": "`abc_conjecture` in P109_ABC is a Definition with this statement for triples with $a, b \\ge 1$, $a+b=c$ and $\\gcd(a,b)=1$. No theorem proves it. The engine proves it from hypotheses: a DomainAffineWitness family (`usb_witness_closes_abc_rationals_and_cascades`) or a log-radical cutoff (`abc_log_rad_closes_sbp_abc`). It also proves the equivalence with a cylinder-height form for each base (`abc_iff_cylinder_height_form`) and the converse cutoff (`abc_conjecture_implies_effective_cutoff`).",
+  "status": "conditional",
+  "status_note": "Conditional: `usb_witness_closes_abc_rationals_and_cascades` (P120a_UniversalWitness_AbcAndArtin.v:82-97) takes a DomainAffineWitness family for `abc_rationals_usb`, which is ABC itself. `usb_effective_abc_cutoff_builds_affine_witness` (P120a:127-158) takes the named hypothesis `abc_log_radical_bound`. No hypothesis-free theorem proves `abc_conjecture` (P109_ABC.v:503-507).",
+  "gap": "`abc_conjecture` (P109_ABC.v:503-507) matches the Masser-Oesterlé statement except for one point. It uses a non-strict $\\le$ where the usual form has $<$; the two are equivalent because $K$ can be replaced by $2K$. The witness condition $c \\le K\\,\\mathrm{rad}^{1+\\varepsilon}$ is the ABC inequality itself, so the witness closure restates it.",
+  "expansion": {
+    "scope": true,
+    "areas": ["arithmetic geometry", "Coq formalization"],
+    "items": [
+      "(b) Discharge the DomainAffineWitness family hypothesis of usb_witness_closes_abc_rationals_and_cascades (P120a_UniversalWitness_AbcAndArtin.v:83-85).",
+      "(c) Check the Masser-Oesterle statement and the non-strict form of abc_conjecture (P109_ABC.v:503-507) against a literature source (AUDIT 02 Unverified)."
+    ]
+  },
+  "modules": [
+    "P109_ABC",
+    "P109a_EffectiveABCCutoff",
+    "P02b_PrimePositionCylinder",
+    "N16_RadicalLine",
+    "P120a_UniversalWitness_AbcAndArtin",
+    "P202n_FrontierCrossClosures"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Triple of coprime positive integers",
+      "coq": "P109_ABC.abc_triple",
+      "explain": "The triple a, b, c has $a, b \\ge 1$, $a + b = c$ and $\\gcd(a,b) = 1$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Radical of an integer",
+      "coq": "N16_RadicalLine.rad",
+      "explain": "rad(n) is the product of the distinct prime divisors of n, for $n \\ge 1$.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Radial cylinder coordinate",
+      "coq": "P02b_PrimePositionCylinder.pp_rho",
+      "explain": "pp_rho lnB n is the radial coordinate of n on the prime-position cylinder. By the P02b definition its value is $\\ln n / \\mathrm{lnB}$.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "ABC conjecture over Q",
+      "coq": "P109_ABC.abc_conjecture",
+      "explain": "For every $\\varepsilon > 0$ there is $K > 0$ with $c \\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for every abc_triple a b c. This is the classical statement over the integers, up to the points in the gap field.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Cylinder-height form of ABC",
+      "coq": "P109_ABC.abc_cylinder_height_form",
+      "explain": "For every real base parameter $\\mathrm{lnB}$ and every $\\varepsilon > 0$ there is C with $\\rho(c) \\le (1+\\varepsilon)\\rho(\\mathrm{rad}(abc)) + C$ for every abc_triple, where $\\rho = $ pp_rho lnB is the radial coordinate of N3.",
+      "deps": [
+        "N1",
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "ABC equals its cylinder-height form",
+      "coq": "P109_ABC.abc_iff_cylinder_height_form",
+      "explain": "For every $\\mathrm{lnB} > 0$, abc_conjecture holds if and only if abc_cylinder_height_form lnB holds.",
+      "deps": [
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 0,
+      "label": "Log-radical cutoff hypothesis",
+      "coq": "P109a_EffectiveABCCutoff.abc_log_radical_bound",
+      "explain": "For a threshold function H, every $\\eta \\in (0,1/2)$ and every abc_triple with $H(\\eta) \\le \\ln c$ satisfy $(1-\\eta)\\ln c < \\ln \\mathrm{rad}(abc)$.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Cutoff implies ABC",
+      "coq": "P109a_EffectiveABCCutoff.abc_log_rad_closes_sbp_abc",
+      "explain": "If the threshold H is nonnegative on $(0,1/2)$ and the log-radical bound holds, then abc_conjecture holds.",
+      "deps": [
+        "N4",
+        "N7"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Witness family closes ABC",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_abc_rationals_and_cascades",
+      "explain": "If for each $\\varepsilon > 0$ some $K > 0$ makes the rational family a DomainAffineWitness on abc_triple, then abc_conjecture holds, together with further conclusions.",
+      "deps": [
+        "N1",
+        "N4"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 2,
+      "label": "ABC gives a log-radical cutoff",
+      "coq": "P202n_FrontierCrossClosures.abc_conjecture_implies_effective_cutoff",
+      "explain": "abc_conjecture gives $H_0 \\ge 0$ such that $(1-\\eta)\\ln c < \\ln \\mathrm{rad}(abc)$ for every abc_triple with $\\ln c \\ge H_0$, for $0 < \\eta < 1/2$.",
+      "deps": [
+        "N1",
+        "N2",
+        "N4"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 0,
+      "label": "Quality of a triple",
+      "coq": "P109_ABC.abc_quality",
+      "explain": "abc_quality lnB a b c is pp_rho lnB c divided by pp_rho lnB of rad(abc).",
+      "deps": [
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 2,
+      "label": "Quality of the triple (1, 8, 9)",
+      "coq": "P109_ABC.abc_hit_1_8_9_quality_gt_1",
+      "explain": "For every $\\mathrm{lnB} > 0$ the quality of the triple (1, 8, 9) is greater than 1.",
+      "deps": [
+        "N11",
+        "N13"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 1,
+      "label": "Strict order of cylinder coordinates",
+      "coq": "P02b_PrimePositionCylinder.pp_strictly_ordered",
+      "explain": "For $\\mathrm{lnB} > 0$ and $1 \\le m < n$ one has pp_rho lnB m $<$ pp_rho lnB n.",
+      "deps": [
+        "N3"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 0,
+      "label": "Eta as a function of delta",
+      "coq": "P109a_EffectiveABCCutoff.abc_eta",
+      "explain": "$\\eta(\\delta) = \\delta/(1+2\\delta)$.",
+      "deps": []
+    },
+    {
+      "id": "N15",
+      "band": 1,
+      "label": "Bounds on eta",
+      "coq": "P109a_EffectiveABCCutoff.abc_eta_bounds",
+      "explain": "For $\\delta > 0$ one has $0 < \\eta(\\delta) < 1/2$.",
+      "deps": [
+        "N14"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 1,
+      "label": "Radical of an integer at least 2",
+      "coq": "N16_RadicalLine.rad_ge_2",
+      "explain": "For $n \\ge 2$ one has $\\mathrm{rad}(n) \\ge 2$.",
+      "deps": [
+        "N2"
+      ]
+    }
+  ],
+  "parts": [
+    "Definitions and triples",
+    "Radical, cutoff and cylinder form",
+    "Concrete hit (1, 8, 9)"
+  ],
+  "exercises": [
+    {
+      "id": "2.1",
+      "part": 0,
+      "title": "Bounds on eta",
+      "coq": [
+        "P109a_EffectiveABCCutoff.abc_eta_bounds",
+        "P109a_EffectiveABCCutoff.abc_eta"
+      ],
+      "node": "N15",
+      "statement": "Let $\\delta > 0$ and $\\eta = \\delta/(1+2\\delta)$. Show that $0 < \\eta < 1/2$.",
+      "hint": "Compare $2\\delta$ with $1 + 2\\delta$.",
+      "solution": "The numerator $\\delta$ and the denominator $1+2\\delta$ are positive, so $\\eta > 0$. For the upper bound, multiply by the positive denominator: $\\eta < 1/2$ is equivalent to $2\\delta < 1 + 2\\delta$, which is true."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "The radical of an integer at least 2",
+      "coq": [
+        "N16_RadicalLine.rad_ge_2",
+        "N16_RadicalLine.rad"
+      ],
+      "node": "N16",
+      "statement": "Let $n \\ge 2$ be an integer. Show that $\\mathrm{rad}(n) \\ge 2$, where rad(n) is the product of the distinct primes dividing n.",
+      "hint": "Pick a prime divisor p of n and note that p is one of the factors of rad(n).",
+      "solution": "Since $n \\ge 2$, n has a prime divisor p. The prime p is one of the distinct prime divisors counted in rad(n). The other distinct prime factors of rad(n) are positive integers, so the product rad(n) is at least p. Since $p \\ge 2$, we get $\\mathrm{rad}(n) \\ge 2$."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Log-radical cutoff from ABC",
+      "coq": [
+        "P202n_FrontierCrossClosures.abc_conjecture_implies_effective_cutoff",
+        "P109_ABC.abc_conjecture",
+        "P109_ABC.abc_triple",
+        "N16_RadicalLine.rad"
+      ],
+      "node": "N10",
+      "statement": "Assume abc_conjecture. Let $0 < \\eta < 1/2$. Show that there is $H_0 \\ge 0$ such that every abc_triple (a,b,c) with $\\ln c \\ge H_0$ satisfies $(1-\\eta)\\ln c < \\ln \\mathrm{rad}(abc)$.",
+      "hint": "Apply the ABC bound with $\\varepsilon = \\eta/(2-\\eta)$, note $1+\\varepsilon = 1/(1-\\eta/2)$, and take $H_0 = (2/\\eta)(\\max(0,\\ln K)+1)$.",
+      "solution": "Let $\\varepsilon = \\eta/(2-\\eta) > 0$. Then $1+\\varepsilon = 2/(2-\\eta) = 1/(1-\\eta/2)$, so $(1-\\eta/2)(1+\\varepsilon) = 1$. The ABC hypothesis gives $K > 0$ with $c \\le K R^{1+\\varepsilon}$, where $R = \\mathrm{rad}(abc)$. Taking logarithms and multiplying by $1-\\eta/2 > 0$ gives (*) $(1-\\eta/2)\\ln c \\le (1-\\eta/2)\\ln K + \\ln R$. Let $M = \\max(0,\\ln K) \\ge 0$ and $H_0 = (2/\\eta)(M+1) \\ge 0$. Suppose $\\ln c \\ge H_0$. Then $(\\eta/2)\\ln c \\ge M+1$. Also $(1-\\eta/2)\\ln K \\le M$: if $\\ln K \\ge 0$ use $1-\\eta/2 \\le 1$, and if $\\ln K < 0$ the left side is negative. Hence $(1-\\eta/2)\\ln K < (\\eta/2)\\ln c$. From (*), $\\ln R \\ge (1-\\eta/2)\\ln c - (1-\\eta/2)\\ln K > (1-\\eta/2)\\ln c - (\\eta/2)\\ln c = (1-\\eta)\\ln c$."
+    },
+    {
+      "id": "2.4",
+      "part": 2,
+      "title": "Quality of the triple (1, 8, 9) exceeds 1",
+      "coq": [
+        "P109_ABC.abc_hit_1_8_9_quality_gt_1",
+        "P109_ABC.abc_quality",
+        "P02b_PrimePositionCylinder.pp_strictly_ordered"
+      ],
+      "node": "N12",
+      "statement": "Let $\\mathrm{lnB} > 0$ and write $\\rho(n) = \\ln n / \\mathrm{lnB}$. Using that $\\mathrm{rad}(1 \\cdot 8 \\cdot 9) = 6$ (because $72 = 2^3 \\cdot 3^2$), show that $\\rho(9)/\\rho(6) > 1$, and that this ratio is the quality of the triple (1,8,9).",
+      "hint": "Use $1 < 6 < 9$ and that $\\ln$ is strictly increasing on positive reals.",
+      "solution": "Since $1 < 6 < 9$ and $\\ln$ is strictly increasing on positive reals, $\\ln 6 < \\ln 9$, and $\\ln 6 > 0$. Dividing by $\\mathrm{lnB} > 0$ gives $0 < \\rho(6) < \\rho(9)$. Hence $\\rho(9)/\\rho(6) > 1$. By definition abc_quality lnB 1 8 9 equals $\\rho(9)$ divided by the cylinder coordinate of $\\mathrm{rad}(1\\cdot 8\\cdot 9) = 6$, which is $\\rho(6)$. So the quality is $\\rho(9)/\\rho(6) > 1$."
+    },
+    {
+      "id": "2.5",
+      "part": 1,
+      "title": "ABC implies its cylinder-height form",
+      "coq": [
+        "P109_ABC.abc_iff_cylinder_height_form",
+        "P109_ABC.abc_conjecture",
+        "P109_ABC.abc_cylinder_height_form"
+      ],
+      "node": "N6",
+      "statement": "Let $\\mathrm{lnB} > 0$ and assume abc_conjecture. Show that abc_cylinder_height_form lnB holds, that is, for every $\\varepsilon > 0$ there is C with $\\ln c/\\mathrm{lnB} \\le (1+\\varepsilon)\\ln \\mathrm{rad}(abc)/\\mathrm{lnB} + C$ for every abc_triple.",
+      "hint": "Take logarithms of the ABC bound and divide by lnB.",
+      "solution": "Let $\\varepsilon > 0$. ABC gives $K > 0$ with $c \\le K R^{1+\\varepsilon}$ for every abc_triple, where $R = \\mathrm{rad}(abc) \\ge 1$. Both sides are positive, so $\\ln c \\le \\ln K + (1+\\varepsilon)\\ln R$. Dividing by $\\mathrm{lnB} > 0$ gives $\\ln c/\\mathrm{lnB} \\le (1+\\varepsilon)\\ln R/\\mathrm{lnB} + \\ln K/\\mathrm{lnB}$. Put $C = \\ln K/\\mathrm{lnB}$, which does not depend on the triple. This is the required bound."
+    },
+    {
+      "id": "2.6",
+      "part": 0,
+      "title": "The triple (1, 8, 9)",
+      "coq": [
+        "P109_ABC.abc_triple"
+      ],
+      "node": "N1",
+      "statement": "Show that (1, 8, 9) is an abc_triple: $1 \\ge 1$, $8 \\ge 1$, $1 + 8 = 9$ and $\\gcd(1,8) = 1$.",
+      "hint": "Any common divisor of 1 and 8 divides 1.",
+      "solution": "The first two conditions and the sum $1 + 8 = 9$ are immediate. Any common divisor of 1 and 8 divides 1, so $\\gcd(1,8) = 1$."
+    },
+    {
+      "id": "2.7",
+      "part": 1,
+      "title": "Cylinder coordinates increase with n",
+      "coq": [
+        "P02b_PrimePositionCylinder.pp_strictly_ordered",
+        "P02b_PrimePositionCylinder.pp_rho"
+      ],
+      "node": "N13",
+      "statement": "Let $\\mathrm{lnB} > 0$ and $1 \\le m < n$. Using pp_rho lnB k $= \\ln k/\\mathrm{lnB}$ for $k \\ge 1$, show that pp_rho lnB m $<$ pp_rho lnB n.",
+      "hint": "Compare $\\ln m$ and $\\ln n$, then divide by lnB.",
+      "solution": "Since $1 \\le m < n$ and $\\ln$ is strictly increasing on positive reals, $\\ln m < \\ln n$. Dividing by $\\mathrm{lnB} > 0$ preserves the strict inequality, so $\\ln m/\\mathrm{lnB} < \\ln n/\\mathrm{lnB}$."
+    },
+    {
+      "id": "2.8",
+      "part": 0,
+      "title": "Quality as a cylinder ratio",
+      "coq": [
+        "P109_ABC.abc_quality"
+      ],
+      "node": "N11",
+      "statement": "Let $\\mathrm{lnB} \\ne 0$ and let a, b, c be positive integers. Show that abc_quality lnB a b c equals pp_rho lnB c divided by pp_rho lnB (rad(abc)).",
+      "hint": "Unfold the definition.",
+      "solution": "The definition of abc_quality is pp_rho lnB c divided by pp_rho lnB (rad (a*b*c)). Writing $\\mathrm{rad}(abc)$ for rad (a*b*c) gives exactly the stated expression, so the equality holds by unfolding."
+    }
+  ]
+}

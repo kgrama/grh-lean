@@ -1,0 +1,199 @@
+{
+  "index": 12,
+  "id": "EffectiveFaltingsCosets",
+  "slug": "12-effective-faltings-cosets",
+  "title": "Effective Faltings cosets for Mordell-Lang",
+  "cluster": "Mordell & Faltings",
+  "classical_statement": "Let $A$ be a semiabelian variety over a number field, $\\Gamma \\subseteq A$ a subgroup of finite rank and $X \\subseteq A$ a closed subvariety. The Mordell-Lang theorem (proved for abelian varieties by Faltings, 1991) says that $X \\cap \\Gamma$ is a finite union of cosets $a + H$ with $a + H \\subseteq X$ and $H$ an algebraic subgroup. The effective version asks for a bound on the number of cosets that is computable from $X$ and $\\Gamma$. This bound is not known in general.",
+  "coq_summary": "The engine defines `effective_faltings_cosets_pinpoint` on abstract predicates `in_X_cap_Gamma` and `in_coset` and an abstract count function `M_of`. No theorem in the `engine/*.v` files proves or uses it, so the card states the definition and nothing more.",
+  "status": "stated-only",
+  "status_note": "Stated-only: the pinpoint is only defined (P115b_HigherAGPinpoints.v:204-211), and no theorem concludes it.",
+  "gap": "The definition has no group structure, no finite-rank hypothesis on $\\Gamma$, no subvariety structure and no containment of cosets in $X$. The predicates and the count function are arbitrary. The docstring says the cosets lie in $X$, but the definition does not require it.",
+  "modules": [
+    "P115b_HigherAGPinpoints"
+  ],
+  "bands": [
+    "Definitions",
+    "Context from P115b"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Cosets pinpoint predicate",
+      "coq": "P115b_HigherAGPinpoints.effective_faltings_cosets_pinpoint",
+      "explain": "For every $X$ there is a list `cosets` of length at most $M(X)$ such that each $P$ with `in_X_cap_Gamma X P` satisfies `in_coset c P` for some $c$ in the list.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Context: Faltings height pinpoint",
+      "coq": "P115b_HigherAGPinpoints.effective_faltings_pinpoint",
+      "explain": "Context only, not used by this card. For curves of genus at least 2, the height ceiling polyhedron for $h(P)$ and $B(C)$ is feasible at every point, that is $h(P) \\le B(C)$.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Context: Shafarevich pinpoint",
+      "coq": "P115b_HigherAGPinpoints.shafarevich_varieties_pinpoint",
+      "explain": "Context only, not used by this card. For each finite set $S$ and each $d$ there is a finite list containing every $V$ with `good_outside S d V`.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Context: Zilber-Pink covering",
+      "coq": "P115b_HigherAGPinpoints.zilber_pink_pinpoint",
+      "explain": "Context only, not used by this card. For each $X$ there is a list of proper special predicates covering the atypical points of $X$.",
+      "deps": []
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Context: Zilber-Pink heights",
+      "coq": "P115b_HigherAGPinpoints.zilber_pink_heights_pinpoint",
+      "explain": "Context only, not used by this card. For each $X$ there is a bound $B$ with $h(P) \\le B$ on the atypical points of $X$.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Context: Bombieri-Lang pinpoint",
+      "coq": "P115b_HigherAGPinpoints.bombieri_lang_pinpoint",
+      "explain": "Context only, not used by this card. For each $X$ of general type there is a proper locus `in_Z` and a finite list `exc` containing every point of $X$ off `in_Z`.",
+      "deps": []
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Context: uniform Bombieri-Lang pinpoint",
+      "coq": "P115b_HigherAGPinpoints.uniform_bombieri_lang_pinpoint",
+      "explain": "There is one bound $N_0$ such that for every $X$ with `is_gt X` there is a proper locus `in_Z` and a list `exc` of length at most $N_0$ containing every point of $X$ off `in_Z`.",
+      "deps": []
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Context: atypical dimension test",
+      "coq": "P115b_HigherAGPinpoints.is_atypical_dim",
+      "explain": "Context only, not used by this card. In natural numbers, `is_atypical_dim` $a\\,x\\,h\\,i$ means $x + h < a + i$.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Unfolding the definition",
+    "Covering content",
+    "Context from P115b"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Empty intersection needs no cosets",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_cosets_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let $X$ be such that no $P$ satisfies `in_X_cap_Gamma X P`. Show that the cosets predicate holds for $X$ with the empty list, for every value of $M(X)$.",
+      "hint": "The empty list has length 0, and the implication has a false premise.",
+      "solution": "Take `cosets = []`. Its length $0$ is at most $M(X)$, because $M(X)$ is a natural number. For each $P$ the hypothesis `in_X_cap_Gamma X P` is false by assumption, so the implication holds. Hence the predicate holds for $X$."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Zero count forces an empty intersection",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_cosets_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Suppose the cosets predicate holds for $X$ with $M(X) = 0$. Show that no $P$ satisfies `in_X_cap_Gamma X P`.",
+      "hint": "A list of length at most 0 is empty.",
+      "solution": "The list has length at most 0, so it is empty. If some $P$ satisfied `in_X_cap_Gamma X P`, the predicate would give an `Exists` over the empty list, which is false. So no such $P$ exists."
+    },
+    {
+      "id": "1.3",
+      "part": 0,
+      "title": "Constant coset predicate",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_cosets_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let `in_coset c P` be the constant predicate True and let $M(X) = 1$ for every $X$. Show that the cosets predicate holds for every $X$, whatever `in_X_cap_Gamma` is.",
+      "hint": "Take a one-element list.",
+      "solution": "Take `cosets = [0]`. Its length is $1 \\le 1 = M(X)$. For every $P$, the `Exists` clause over `[0]` with the predicate True holds. So the predicate holds for every $X$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Infinitely many points need more cosets",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_cosets_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let the point type be $\\mathbb{N}$, let `in_X_cap_Gamma X P` be True for all $X, P$, let `in_coset c P` mean $P = c$, and let $M(X) = 5$. Show that the cosets predicate fails for every $X$.",
+      "hint": "A list of at most five natural numbers misses some $P$.",
+      "solution": "Suppose a list `cosets` of length at most 5 works. Let $P$ be one more than the largest element of the list, or $P = 0$ if the list is empty. Then $P \\ne c$ for every $c$ in the list, so the `Exists` clause, which asks for some $c$ in `cosets` with $c = P$, fails. This contradicts the predicate, so it fails for every $X$."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "The count bound is monotone",
+      "coq": [
+        "P115b_HigherAGPinpoints.effective_faltings_cosets_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Show that if the cosets predicate holds for $X$ with bound $M$, and $M \\le M'$, then it holds for $X$ with bound $M'$.",
+      "hint": "Use the same list.",
+      "solution": "The same list has length at most $M \\le M'$. Every other clause of the definition is unchanged. So the predicate holds with $M'$."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Atypical dimension test",
+      "coq": [
+        "P115b_HigherAGPinpoints.is_atypical_dim"
+      ],
+      "node": "N8",
+      "statement": "Decide whether `is_atypical_dim 3 1 1 1` holds, with ambient dimension $3$ and $\\dim X = \\dim H = \\dim(X \\cap H) = 1$.",
+      "hint": "Substitute into $x + h < a + i$.",
+      "solution": "The definition is $\\dim X + \\dim H < \\dim A + \\dim(X \\cap H)$. Here this reads $1 + 1 < 3 + 1$, that is $2 < 4$. This holds, so the intersection is atypical."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "No atypical points gives empty specials",
+      "coq": [
+        "P115b_HigherAGPinpoints.zilber_pink_pinpoint"
+      ],
+      "node": "N4",
+      "statement": "Suppose `in_atypical X P` is false for every $X$ and $P$. Show that `zilber_pink_pinpoint` holds with an empty list of special predicates.",
+      "hint": "Both clauses are vacuous.",
+      "solution": "Take `specials = []`. The clause `Forall (is_proper_special X) []` holds trivially. For each $P$ the premise `in_atypical X P` is false, so the implication holds."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Atypical dimension is strict",
+      "coq": [
+        "P115b_HigherAGPinpoints.is_atypical_dim"
+      ],
+      "node": "N8",
+      "statement": "Show that `is_atypical_dim a x h i` is false whenever $x + h = a + i$.",
+      "hint": "The definition is a strict inequality.",
+      "solution": "The definition requires $x + h < a + i$. If $x + h = a + i$, the strict inequality fails, so `is_atypical_dim` is false."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
+    "items": [
+      "(d) No theorem concludes effective_faltings_cosets_pinpoint; prove it for a concrete semiabelian variety, finite-rank subgroup and subvariety (P115b_HigherAGPinpoints.v:204-211).",
+      "(a) Add a group structure, a finite-rank subgroup and a closed subvariety in place of the abstract predicates in_X_cap_Gamma and in_coset (P115b_HigherAGPinpoints.v:204-211)."
+    ]
+  }
+}

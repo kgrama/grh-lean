@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Validate cards/*.json against the compiled Coq engine and render workbooks, flowcharts, PDFs."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from cardlib import coq, render_html, render_tex
+from cardlib.text import lint
+
+ROOT = Path(__file__).resolve().parent
+CARDS = ROOT / "cards"
+OUT = ROOT / "papers" / "cards"
+STATUSES = {"proved", "conditional", "special-case", "stated-only"}
+PROSE = ("classical_statement", "coq_summary", "status_note", "gap")
+
+
+def load_cards():
+    """Load all card JSON files, sorted by index."""
+    cards = []
+    for p in sorted(CARDS.glob("[0-9][0-9]-*.json")):
+        try:
+            cards.append(json.loads(p.read_text(encoding="utf-8")))
+        except json.JSONDecodeError as e:
+            print(f"ERROR {p.name}: invalid JSON: {e}")
+    return sorted(cards, key=lambda c: c.get("index", 0))
+
+
+def check_card(c, facts):
+    """Return a list of problems for one card."""
+    errs = []
+    need = ("index", "id", "slug", "title", "cluster", "status", "modules", "bands", "nodes", "parts", "exercises")
+    errs += [f"missing field {k}" for k in need + PROSE if k not in c]
+    if errs:
+        return errs
+    if c["status"] not in STATUSES:
+        errs.append(f"bad status {c['status']}")
+    ids = {n["id"] for n in c["nodes"]}
+    refs = {n["coq"] for n in c["nodes"]}
+    for n in c["nodes"]:
+        if not 0 <= n["band"] < len(c["bands"]):
+            errs.append(f"node {n['id']} bad band")
+        errs += [f"node {n['id']} dep {d} unknown" for d in n["deps"] if d not in ids]
+        errs += [f"node {n['id']} explain: {p}" for p in lint(n["explain"])]
+        if facts[n["coq"]]["ax"] == "missing":
+            errs.append(f"node {n['id']} Coq ref not found: {n['coq']}")
+    for e in c["exercises"]:
+        if not 0 <= e["part"] < len(c["parts"]):
+            errs.append(f"exercise {e['id']} bad part")
+        errs += [f"exercise {e['id']} cites {r} which is not a node" for r in e["coq"] if r not in refs]
+        if not e["coq"]:
+            errs.append(f"exercise {e['id']} cites nothing")
+        for k in ("statement", "hint", "solution", "title"):
+            errs += [f"exercise {e['id']} {k}: {p}" for p in lint(e[k])]
+    for k in PROSE:
+        errs += [f"{k}: {p}" for p in lint(c[k])]
+    errs += check_expansion(c.get("expansion"))
+    return errs
+
+
+def check_expansion(ex):
+    """Validate the optional expansion marker: {scope: bool, areas: [str], items: [str]}."""
+    if ex is None:
+        return []
+    if not isinstance(ex.get("scope"), bool) or not isinstance(ex.get("areas"), list) \
+            or not isinstance(ex.get("items"), list):
+        return ["expansion: needs scope (bool), areas (list), items (list)"]
+    if ex["scope"] and not (ex["areas"] and ex["items"]):
+        return ["expansion: scope true needs non-empty areas and items"]
+    return [f"expansion item: {p}" for i in ex["items"] for p in lint(i)]
+
+
+def mech_facts(cards):
+    """Coq facts for every node reference: file, line, source, assumptions."""
+    refs = [n["coq"] for c in cards for n in c.get("nodes", [])]
+    raw = coq.query(refs)
+    facts = {}
+    for r, info in raw.items():
+        mod = r.split(".")[0]
+        src = coq.source_text(mod, info.get("line")) if info.get("found") else ""
+        facts[r] = {"file": f"engine/{mod}.v", "line": info.get("line"), "src": src,
+                    "ax": coq.classify(info), "axioms": info.get("axioms", []),
+                    "section_vars": info.get("section_vars", [])}
+        for ch in render_tex.unknown_chars(src):
+            print(f"WARN {r}: unmapped character {ch!r} in Coq source")
+    return facts
+
+
+def build_pdfs(slugs):
+    """Compile all card .tex files with texlive in docker (user 1000), twice each."""
+    script = " ; ".join(
+        f"(pdflatex -interaction=nonstopmode -halt-on-error {s}.tex >/dev/null && "
+        f"pdflatex -interaction=nonstopmode -halt-on-error {s}.tex >/dev/null || echo PDFFAIL {s})"
+        for s in slugs)
+    cmd = ["docker", "run", "--rm", "--user", "1000:1000", "-v", f"{OUT}:/w", "-w", "/w",
+           "texlive/texlive", "sh", "-c", script]
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    fails = [ln.split()[1] for ln in p.stdout.split("\n") if ln.startswith("PDFFAIL")]
+    for ext in ("aux", "out", "toc"):
+        for f in OUT.glob(f"*.{ext}"):
+            f.unlink()
+    for s in slugs:
+        if s not in fails:
+            (OUT / f"{s}.log").unlink(missing_ok=True)
+    return fails
+
+
+def main():
+    """Validate, render and compile all cards; write cards/index.json for the map."""
+    cards = load_cards()
+    only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")]
+    if only:
+        keep = set(only[0].split(","))
+        cards = [c for c in cards if c.get("slug") in keep or f"{c.get('index', 0):02d}" in keep]
+    facts = mech_facts(cards)
+    OUT.mkdir(parents=True, exist_ok=True)
+    bad = 0
+    for c in cards:
+        errs = check_card(c, facts)
+        for e in errs:
+            print(f"ERROR {c.get('slug')}: {e}")
+        bad += bool(errs)
+    if bad and "--force" not in sys.argv:
+        print(f"{bad} card(s) with errors; nothing rendered (use --force to render anyway)")
+        return 1
+    for c in cards:
+        nodes_by_ref = {n["coq"]: n for n in c["nodes"]}
+        (OUT / f"{c['slug']}-workbook.html").write_text(render_html.workbook(c, nodes_by_ref), encoding="utf-8")
+        (OUT / f"{c['slug']}-flowchart.html").write_text(render_html.flowchart(c, facts), encoding="utf-8")
+        (OUT / f"{c['slug']}.tex").write_text(render_tex.document(c, facts), encoding="utf-8")
+    fails = build_pdfs([c["slug"] for c in cards]) if "--no-pdf" not in sys.argv else []
+    for s in fails:
+        print(f"ERROR {s}: pdflatex failed, see papers/cards/{s}.log")
+    summary = [{"index": c["index"], "id": c["id"], "slug": c["slug"], "title": c["title"],
+                "cluster": c["cluster"], "status": c["status"], "status_note": c["status_note"],
+                "coq_summary": c["coq_summary"], "modules": c["modules"], "expansion": c.get("expansion"),
+                "n_nodes": len(c["nodes"]), "n_ex": len(c["exercises"]),
+                "decls": [{"coq": n["coq"], "file": facts[n["coq"]]["file"], "line": facts[n["coq"]]["line"],
+                           "ax": facts[n["coq"]]["ax"]} for n in c["nodes"]]} for c in cards]
+    if only:
+        print(f"rendered {len(cards)} cards (--only: index.json not updated)")
+        return 1 if fails else 0
+    (CARDS / "index.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    print(f"rendered {len(cards)} cards, {len(fails)} PDF failure(s)")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

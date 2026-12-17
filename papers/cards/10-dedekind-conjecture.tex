@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Dedekind zeta function conjecture}\\[2pt]
+{\small Card \#10 \textperiodcentered{} Zeta \& L-Functions \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+For every number field $K$, the Dedekind zeta function $\zeta_K(s)$ continues to an entire function except for a simple pole at $s=1$; equivalently $\zeta_K/\zeta$ is entire. This is open in general, and it is known for $K=\mathbb{Q}$. It follows from Artin holomorphy for nontrivial irreducible representations, since $\zeta_K$ is a product of Artin L-functions.
+\section*{What the Coq engine proves}
+\texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} proves \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} for every list of primes \texttt{q}, with factors \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord (qleg\_\allowbreak{}cyl q)} that are constantly 0, with no hypothesis. The general statement is reached only from the Artin witnesses (\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind}).
+
+Special case: the Dedekind clause of \texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} (P120f\_\allowbreak{}ConcreteCylinderCarriers.v:550-551) proves \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} for every list of primes with no hypothesis, because each factor is the constant-zero pole-order map \texttt{dirichlet\_\allowbreak{}partial\_\allowbreak{}pole\_\allowbreak{}ord} (P120f:542-543). The general pinpoint is conditional on the Artin witnesses of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:267-285).
+\paragraph{Difference from the classical statement.} No number field, Dedekind zeta function or pole structure is defined in the Coq. The pinpoint concerns an arbitrary list of pole-order maps, and entireness is not proved for any field. The series \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}partial} is a divisor sum of the Legendre symbol, and the Coq does not identify it with the Dedekind zeta function of $\mathbb{Q}(\sqrt p)$. That identification is a standard fact outside the Coq, and it needs the discriminant of $\mathbb{Q}(\sqrt p)$ to be $p$, which holds for $p\equiv1 \pmod 4$. Instantiation: pole orders constantly 0.
+\paragraph{Scope for specialist expansion.} Areas: analytic number theory, Coq formalization.
+\begin{itemize}
+\item (a) Add Dedekind zeta functions of number fields; dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint (P115a\_\allowbreak{}ArithmeticPinpoints.v:43) takes an arbitrary list of maps.
+\item (a) Prove that quad\_\allowbreak{}dedekind\_\allowbreak{}partial (P108v1\_\allowbreak{}QuadraticDedekindCore.v:259-260) is the Dedekind zeta factor of $\mathbb{Q}(\sqrt p)$ for $p\equiv 1 \pmod 4$, where the discriminant is $p$.
+\item (b) Discharge the Forall DomainAffineWitness hypothesis of usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind (P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v:271-273).
+\item (c) Check the Dedekind conjecture statement and the case $K = \mathbb{Q}$ against a literature source (AUDIT 10 Unverified).
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}, \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}, \texttt{P108u\_\allowbreak{}EisensteinDedekindZetaErh.v}, \texttt{P108u1\_\allowbreak{}EisensteinChi3Core.v}, \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.v}, \texttt{N14\_\allowbreak{}DivisorConvLine.v}
+\section*{Dependency chain}
+\subsection*{1. Definitions}
+\textbf{N1 Dedekind pinpoint.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} (\texttt{engine/P115a\_\allowbreak{}ArithmeticPinpoints.v}:43; stdlib axioms only). Uses: none.
+
+For a list \texttt{factors} of maps from $\mathbb{R}\times\mathbb{R}$ to $\mathbb{N}$, the sum of the values at $s$ is $0$ for every $s\ne(1,0)$.
+\begin{lstlisting}
+Definition dedekind_conjecture_pinpoint (factors : list ((R * R) -> nat)) : Prop :=
+  forall s : R * R, s <> (1, 0) ->
+    sum_nat (map (fun f => f s) factors) = 0%nat.
+\end{lstlisting}
+\textbf{N2 Artin holomorphy pinpoint.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint} (\texttt{engine/P115a\_\allowbreak{}ArithmeticPinpoints.v}:31; stdlib axioms only). Uses: none.
+
+A single pole-order map vanishes at every $s\ne(1,0)$.
+\begin{lstlisting}
+Definition artin_holomorphy_pinpoint (pole_ord : (R * R) -> nat) : Prop :=
+  forall s : R * R, s <> (1, 0) -> pole_ord s = 0%nat.
+\end{lstlisting}
+\textbf{N9 Divisor sum at one.} \texttt{N14\_\allowbreak{}DivisorConvLine.div\_\allowbreak{}conv\_\allowbreak{}qleg\_\allowbreak{}1} (\texttt{engine/N14\_\allowbreak{}DivisorConvLine.v}:108; no axioms). Uses: none.
+
+For prime $p$ with $2<p$, the divisor sum \texttt{div\_\allowbreak{}conv\_\allowbreak{}qleg p 1} equals $1$.
+\begin{lstlisting}
+Lemma div_conv_qleg_1 : forall p,
+  Z.prime p -> 2 < p -> div_conv_qleg p 1 = 1.
+\end{lstlisting}
+\textbf{N10 Artin solver base.} \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.artin\_\allowbreak{}usb} (\texttt{engine/P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}:259; stdlib axioms only). Uses: none.
+
+Domain $\mathbb{R}\times\mathbb{R}$ with numerator $P(s)=\mathrm{INR}(\mathrm{pole\_ord}(s))$ and constant denominator $Q=1/2$.
+\begin{lstlisting}
+Definition artin_usb (pole_ord : (R * R) -> nat) : UniversalSolverBase :=
+  mk_std_usb
+    (R * R)
+    (fun s => cyl_finite (fst s) (snd s))
+    (fun s => INR (pole_ord s))
+    (fun _ => 1 / 2)
+    (fun _ H => ltac:(destruct H; lra)).
+\end{lstlisting}
+\subsection*{2. Core lemmas}
+\textbf{N3 Artin implies Dedekind.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.artin\_\allowbreak{}holomorphy\_\allowbreak{}implies\_\allowbreak{}dedekind} (\texttt{engine/P115a\_\allowbreak{}ArithmeticPinpoints.v}:49; stdlib axioms only). Uses: N1, N2.
+
+Implication with no further hypothesis: if every map in the list satisfies the Artin pinpoint, the Dedekind pinpoint holds for the list.
+\begin{lstlisting}
+Theorem artin_holomorphy_implies_dedekind :
+  forall factors : list ((R * R) -> nat),
+  Forall artin_holomorphy_pinpoint factors ->
+  dedekind_conjecture_pinpoint factors.
+\end{lstlisting}
+\textbf{N4 Witness closes the Dedekind pinpoint.} \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} (\texttt{engine/P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.v}:267; stdlib axioms only). Uses: N1, N3.
+
+Second conjunct: if every map in the list has a DomainAffineWitness for \texttt{artin\_\allowbreak{}usb} on $s\ne(1,0)$, then the Dedekind pinpoint holds for the list.
+\begin{lstlisting}
+Theorem usb_witness_closes_artin_and_dedekind :
+  (forall pole_ord : (R * R) -> nat,
+     DomainAffineWitness (artin_usb pole_ord) (fun s => s <> (1, 0)) ->
+     artin_holomorphy_pinpoint pole_ord) /\
+  (forall factors : list ((R * R) -> nat),
+     Forall (fun f => DomainAffineWitness (artin_usb f) (fun s => s <> (1, 0))) factors ->
+     dedekind_conjecture_pinpoint factors).
+\end{lstlisting}
+\subsection*{3. Main results}
+\textbf{N5 Quadratic Dirichlet series.} \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.quad\_\allowbreak{}dedekind\_\allowbreak{}partial} (\texttt{engine/P108v1\_\allowbreak{}QuadraticDedekindCore.v}:259; stdlib axioms only). Uses: none.
+
+The finite sum over $n\le N$ of $\mathrm{IZR}(\mathrm{div\_conv\_qleg}(p,n))\,n^{-s}$, where $\mathrm{div\_conv\_qleg}(p,n)$ is the sum of the Legendre symbol $\mathrm{qleg}(p,d)$ over the divisors $d$ of $n$.
+\begin{lstlisting}
+Definition quad_dedekind_partial (p : Z) (s : C) (N : nat) : C :=
+  dirichlet_partial (fun n => (IZR (div_conv_qleg p n), 0)) s N.
+\end{lstlisting}
+\textbf{N6 Quadratic Dedekind factorization on Re s \textgreater{} 1.} \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.quad\_\allowbreak{}dedekind\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}factors\_\allowbreak{}re\_\allowbreak{}gt\_\allowbreak{}1} (\texttt{engine/P108v1\_\allowbreak{}QuadraticDedekindCore.v}:359; stdlib axioms only). Uses: N5.
+
+For prime $p$ with $2<p$ and $1<\mathrm{Re}\,s$, if $Z$ is the limit of the zeta partial sums and $L_p$ the limit of the partial sums of \texttt{qleg\_\allowbreak{}cyl p}, then the partial sums of \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}partial p s} converge to $Z\cdot L_p$, and this product is not zero.
+\begin{lstlisting}
+Theorem quad_dedekind_converges_and_factors_re_gt_1 : forall p s Z_val Lp_val,
+  Z.prime p -> (2 < p)%Z -> 1 < fst s ->
+  c_lim (zeta_partial s) Z_val ->
+  c_lim (dirichlet_L_partial (qleg_cyl p) s) Lp_val ->
+  c_lim (quad_dedekind_partial p s) (c_mul Z_val Lp_val) /\ ~ c_is_zero (c_mul Z_val Lp_val).
+\end{lstlisting}
+\textbf{N7 Eisenstein Dedekind factorization on Re s \textgreater{} 1.} \texttt{P108u\_\allowbreak{}EisensteinDedekindZetaErh.eis\_\allowbreak{}dedekind\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}factors\_\allowbreak{}re\_\allowbreak{}gt\_\allowbreak{}1} (\texttt{engine/P108u\_\allowbreak{}EisensteinDedekindZetaErh.v}:42; stdlib axioms only). Uses: none.
+
+For $1<\mathrm{Re}\,s$ there are limits $Z$ of the zeta partial sums and $L_3$ of the partial sums of the character \texttt{phase\_\allowbreak{}char\_\allowbreak{}cyl 3 chi3\_\allowbreak{}phase}, such that the partial sums of \texttt{eis\_\allowbreak{}dedekind\_\allowbreak{}partial} converge to $Z\cdot L_3$, and this product is not zero.
+\begin{lstlisting}
+Theorem eis_dedekind_converges_and_factors_re_gt_1 : forall s : C,
+  1 < fst s ->
+  exists Z_val L3_val : C,
+    c_lim (zeta_partial s) Z_val /\
+    c_lim (dirichlet_L_partial (phase_char_cyl 3%Z chi3_phase) s) L3_val /\
+    c_lim (eis_dedekind_partial s) (c_mul Z_val L3_val) /\
+    ~ c_is_zero (c_mul Z_val L3_val).
+\end{lstlisting}
+\textbf{N8 Character mod 3 coefficient.} \texttt{P108u1\_\allowbreak{}EisensteinChi3Core.eis\_\allowbreak{}dedekind\_\allowbreak{}coeff} (\texttt{engine/P108u1\_\allowbreak{}EisensteinChi3Core.v}:142; no axioms). Uses: none.
+
+Defined as \texttt{div\_\allowbreak{}conv\_\allowbreak{}qleg 3 n}: the sum of $\mathrm{qleg}(3,d)$ over the divisors $d$ of $n$.
+\begin{lstlisting}
+Definition eis_dedekind_coeff (n : nat) : Z := div_conv_qleg 3%Z n.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Pinpoint statements}
+\paragraph{1.1 Empty list.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint})}
+
+Show that \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} holds for the empty list of factors.
+
+\emph{Hint.} The sum over the empty list is $0$.
+
+\emph{Solution.} For the empty list, $\sum_{f\in[]}f(s)$ is the empty sum, which is $0$ for every $s$. So the required equality $\sum=0$ holds for all $s\ne(1,0)$.
+
+\paragraph{1.2 Zero factors.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint})}
+
+Let \texttt{factors} be the list $[f_1,f_2]$ where $f_1(s)=f_2(s)=0$ for all $s$. Show that \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint factors} holds.
+
+\emph{Hint.} Each factor is zero, so the sum of their values is zero.
+
+\emph{Solution.} At every $s$, $f_1(s)+f_2(s)=0+0=0$, so the sum over the list is $0$ for every $s\ne(1,0)$.
+
+\subsection*{Part 2. Implications}
+\paragraph{2.1 Two Artin pinpoints give a Dedekind pinpoint.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.artin\_\allowbreak{}holomorphy\_\allowbreak{}implies\_\allowbreak{}dedekind}, \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint})}
+
+Let $f,g$ be maps from $\mathbb{R}\times\mathbb{R}$ to $\mathbb{N}$, each satisfying \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}pinpoint}. Show that \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint [f; g]} holds.
+
+\emph{Hint.} For $s\ne(1,0)$ both $f(s)$ and $g(s)$ are $0$.
+
+\emph{Solution.} Let $s\ne(1,0)$. The Artin pinpoint for $f$ gives $f(s)=0$, and for $g$ gives $g(s)=0$. Hence $f(s)+g(s)=0$, which is the Dedekind condition for the list $[f;g]$. The lemma \texttt{artin\_\allowbreak{}holomorphy\_\allowbreak{}implies\_\allowbreak{}dedekind} yields the same conclusion for any such list.
+
+\paragraph{2.2 Witness for every factor.} {\small (Coq: \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind})}
+
+Show that the second conjunct of \texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} gives \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint []} with no hypothesis on factors.
+
+\emph{Hint.} \texttt{Forall P []} is true for every predicate P.
+
+\emph{Solution.} The premise \texttt{Forall (fun f =\textgreater{} DomainAffineWitness ...) []} holds vacuously. The conclusion is then \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint []}, which holds by exercise 1.1. So the second conjunct gives this conclusion for the empty list with no witness hypothesis.
+
+\paragraph{2.3 Witness for one factor suffices.} {\small (Coq: \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind}, \texttt{P120a\_\allowbreak{}UniversalWitness\_\allowbreak{}AbcAndArtin.artin\_\allowbreak{}usb})}
+
+Let $f$ be a map from $\mathbb{R}\times\mathbb{R}$ to $\mathbb{N}$ with a DomainAffineWitness for \texttt{artin\_\allowbreak{}usb f} on $s\ne(1,0)$. Show that \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint [f]} holds.
+
+\emph{Hint.} Apply the second conjunct to the one-element list $[f]$.
+
+\emph{Solution.} \texttt{Forall (fun g =\textgreater{} DomainAffineWitness (artin\_\allowbreak{}usb g) ...) [f]} consists of the witness for $f$ followed by \texttt{Forall} on the empty list, which is trivial. So the hypothesis of the second conjunct holds for $[f]$, and the conjunct gives \texttt{dedekind\_\allowbreak{}conjecture\_\allowbreak{}pinpoint [f]}.
+
+\subsection*{Part 3. Dirichlet series on Re s \textgreater{} 1}
+\paragraph{3.1 Coefficient at n equal to 1.} {\small (Coq: \texttt{N14\_\allowbreak{}DivisorConvLine.div\_\allowbreak{}conv\_\allowbreak{}qleg\_\allowbreak{}1}, \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.quad\_\allowbreak{}dedekind\_\allowbreak{}partial})}
+
+Let $p>2$ be prime. Show that the coefficient of $n=1$ in \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}partial p}, namely $\mathrm{div\_conv\_qleg}(p,1)$, equals $1$.
+
+\emph{Hint.} Compute the divisor list of $1$, then use the value of \texttt{qleg} at $1$.
+
+\emph{Solution.} The divisors of $1$ are $[1]$, since \texttt{divisors 1} is the filter of \texttt{seq 1 1} (N14\_\allowbreak{}DivisorConvLine.v:77-78). So $\mathrm{div\_conv\_qleg}(p,1)=\mathrm{qleg}(p,1)$. By \texttt{qleg\_\allowbreak{}1} (N12\_\allowbreak{}QuadraticLine.v:375-376), with $2<p$, this is $1$. This is the statement of \texttt{div\_\allowbreak{}conv\_\allowbreak{}qleg\_\allowbreak{}1}.
+
+\paragraph{3.2 Region of factorization.} {\small (Coq: \texttt{P108v1\_\allowbreak{}QuadraticDedekindCore.quad\_\allowbreak{}dedekind\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}factors\_\allowbreak{}re\_\allowbreak{}gt\_\allowbreak{}1})}
+
+State the half-plane on which \texttt{quad\_\allowbreak{}dedekind\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}factors\_\allowbreak{}re\_\allowbreak{}gt\_\allowbreak{}1} asserts convergence, and say whether it covers $s=1/2$.
+
+\emph{Hint.} Read the hypothesis on $\mathrm{Re}\,s$ in the theorem statement.
+
+\emph{Solution.} The theorem asserts convergence and factorization for $\mathrm{Re}\,s>1$, with $p$ prime and $2<p$. The point $s=1/2$ has real part $1/2<1$, so it is not covered. The classical conjecture concerns the whole plane, so this result does not reach $s=1/2$.
+
+\paragraph{3.3 Eisenstein coefficient at 3.} {\small (Coq: \texttt{P108u1\_\allowbreak{}EisensteinChi3Core.eis\_\allowbreak{}dedekind\_\allowbreak{}coeff}, \texttt{P108u\_\allowbreak{}EisensteinDedekindZetaErh.eis\_\allowbreak{}dedekind\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}factors\_\allowbreak{}re\_\allowbreak{}gt\_\allowbreak{}1})}
+
+Using \texttt{eis\_\allowbreak{}dedekind\_\allowbreak{}coeff n := div\_\allowbreak{}conv\_\allowbreak{}qleg 3 n}, compute the coefficient for $n=3$.
+
+\emph{Hint.} The divisors of $3$ are $1$ and $3$. Use the value of \texttt{qleg} at $1$ and at a multiple of $3$.
+
+\emph{Solution.} The divisors of $3$ are $1$ and $3$. By \texttt{qleg\_\allowbreak{}1} with $2<3$, $\mathrm{qleg}(3,1)=1$. By the definition of \texttt{qleg} (N12\_\allowbreak{}QuadraticLine.v:354-359), $\mathrm{qleg}(3,3)=0$ because $3 \bmod 3=0$. So $\mathrm{eis\_dedekind\_coeff}(3)=1+0=1$.
+
+\end{document}

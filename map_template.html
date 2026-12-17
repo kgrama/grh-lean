@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>41 statements in the SBP Coq engine</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="papers/cards/assets/card.css">
+<style>
+header { background: var(--page); border-bottom: 1px solid var(--line); padding: 16px 24px 10px; }
+header h1 { margin: 0 0 4px; }
+header p { margin: 0; color: var(--ink2); font-size: 14.5px; }
+nav { display: flex; gap: 4px; padding: 0 24px; background: var(--page); border-bottom: 1px solid var(--line);
+  flex-wrap: wrap; align-items: center; }
+nav button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 9px 13px;
+  color: var(--ink2); background: none; font-size: 14.5px; }
+nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav .ext { margin-left: auto; font-size: 13.5px; display: flex; gap: 14px; }
+main { max-width: 1400px; }
+.bar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.bar-row select, .bar-row input { font: inherit; font-size: 14px; padding: 5px 9px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--page); color: var(--ink); }
+.bar-row input { width: min(380px, 100%); }
+.fbtn.active { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.card { background: var(--page); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 6px; }
+.card .num { font-size: 12px; color: var(--ink2); font-weight: 700; }
+.card h3 { margin: 0; font-size: 15.5px; }
+.card p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+.card .acts { margin-top: auto; display: flex; gap: 10px; font-size: 13.5px; font-weight: 600; padding-top: 4px; }
+.split { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+.row { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.row span { color: var(--ink2); font-size: 13px; }
+[hidden] { display: none !important; }
+footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--ink2); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>41 statements in the SBP Coq engine</h1>
+  <p id="lede"></p>
+</header>
+<nav role="tablist">
+  <button data-tab="statements" aria-selected="true">Statements</button>
+  <button data-tab="decls" aria-selected="false">Declarations</button>
+  <button data-tab="modules" aria-selected="false">Coq modules</button>
+  <span class="ext" id="ext"></span>
+</nav>
+<main>
+<section id="statements">
+  <div class="bar-row">
+    <span id="st-filters"></span>
+    <select id="cl"></select>
+    <input type="search" id="q" placeholder="Filter by name or Coq module" aria-label="Filter statements">
+  </div>
+  <div id="cards"></div>
+</section>
+<section id="decls" hidden>
+  <div class="bar-row"><input type="search" id="dq" placeholder="Filter by statement, declaration or file" aria-label="Filter declarations"></div>
+  <div id="dtable"></div>
+</section>
+<section id="modules" hidden>
+  <div class="bar-row"><input type="search" id="mq" placeholder="Filter Coq modules" aria-label="Filter modules"></div>
+  <div class="split"><div class="box" id="mlist"></div><div class="box" id="mdetail"><p class="legend">Select a module.</p></div></div>
+</section>
+</main>
+<footer id="foot"></footer>
+<script>
+const DATA = __DATA__;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const prose = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const STATUS = { "proved": "Proved in Coq", "conditional": "Conditional in Coq",
+  "special-case": "Special case in Coq", "stated-only": "Stated only" };
+const AX = { "closed": "no axioms", "std-axioms": "stdlib axioms only", "section-vars": "section hypotheses",
+  "extra-axioms": "extra axioms", "missing": "not found" };
+const CARDS = DATA.cards;
+const MODS = new Map(DATA.modules.map((m) => [m.name, m]));
+const USED = new Map(DATA.modules.map((m) => [m.name, []]));
+DATA.modules.forEach((m) => m.imports.forEach((i) => USED.get(i) && USED.get(i).push(m.name)));
+let stFilter = "all";
+const math = (el) => window.renderMathInElement && renderMathInElement(el, { delimiters: [
+  { left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+const page = (c, kind) => `papers/cards/${c.slug}${kind}`;
+const modLink = (n) => MODS.has(n) ? `<a href="#" data-mod="${esc(n)}"><code>${esc(n)}</code></a>` : `<code>${esc(n)}</code>`;
+
+function renderCards() {
+  const q = $("#q").value.trim().toLowerCase(), cl = $("#cl").value;
+  const items = CARDS.filter((c) => (stFilter === "all" || c.status === stFilter) && (cl === "all" || c.cluster === cl) &&
+    (!q || `${c.id} ${c.title} ${c.cluster} ${c.modules.join(" ")} ${c.decls.map((d) => d.coq).join(" ")}`.toLowerCase().includes(q)));
+  const card = (c) => `<div class="card"><div class="num">#${String(c.index).padStart(2, "0")} · ${esc(c.cluster)}</div>` +
+    `<h3><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></h3>` +
+    `<div><span class="chip st-${c.status}">${STATUS[c.status]}</span>` +
+    (c.expansion ? (c.expansion.scope ? ` <span class="chip xp-yes" title="${esc(c.expansion.areas.join(", "))}">Specialist expansion: open</span>`
+      : ` <span class="chip xp-no">Specialist expansion: none identified</span>`) : "") + `</div>` +
+    `<p>${prose(c.status_note)}</p>` +
+    `<p>${c.n_nodes} Coq declarations · ${c.n_ex} exercises · ${c.modules.map(modLink).join(" ")}</p>` +
+    `<div class="acts"><a href="${page(c, "-workbook.html")}">Workbook</a><a href="${page(c, "-flowchart.html")}">Flowchart</a>` +
+    `<a href="${page(c, ".pdf")}">PDF</a></div></div>`;
+  const groups = [...new Set(items.map((c) => c.cluster))];
+  $("#cards").innerHTML = groups.map((g) => `<h2>${esc(g)}</h2><div class="grid">${items.filter((c) => c.cluster === g).map(card).join("")}</div>`).join("")
+    || `<p class="legend">No statement matches.</p>`;
+  math($("#cards"));
+}
+
+function renderDecls() {
+  const q = $("#dq").value.trim().toLowerCase();
+  let h = `<table><thead><tr><th>#</th><th>Statement</th><th>Status</th><th>Coq declaration</th><th>Source</th><th>Assumptions</th></tr></thead><tbody>`;
+  for (const c of CARDS) for (const d of c.decls) {
+    if (q && !`${c.title} ${d.coq} ${d.file}`.toLowerCase().includes(q)) continue;
+    const node = c.decls.indexOf(d);
+    h += `<tr><td>${c.index}</td><td><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></td>` +
+      `<td><span class="chip st-${c.status}">${STATUS[c.status]}</span></td>` +
+      `<td><a href="${page(c, "-flowchart.html")}"><code>${esc(d.coq)}</code></a></td>` +
+      `<td><code>${esc(d.file)}:${d.line}</code></td><td><span class="chip ax-${d.ax}">${AX[d.ax]}</span></td></tr>`;
+  }
+  $("#dtable").innerHTML = h + `</tbody></table>`;
+  math($("#dtable"));
+}
+
+function listMods() {
+  const q = $("#mq").value.trim().toLowerCase();
+  const hit = DATA.modules.filter((m) => !q || `${m.name} ${m.title}`.toLowerCase().includes(q));
+  $("#mlist").innerHTML = `<p class="legend">${hit.length} of ${DATA.modules.length} modules</p>` +
+    hit.map((m) => `<div class="row">${modLink(m.name)}<br><span>${esc(m.title)}</span></div>`).join("");
+}
+
+function showMod(n) {
+  const m = MODS.get(n); if (!m) return;
+  const cards = CARDS.filter((c) => c.modules.includes(n) || c.decls.some((d) => d.coq.startsWith(n + ".")));
+  const by = USED.get(n);
+  $("#mdetail").innerHTML = `<h2 style="margin-top:0"><code>${esc(n)}.v</code></h2><p>${esc(m.title)}</p>` +
+    `<p class="legend">${m.lines} lines · engine/${esc(n)}.v</p>` +
+    `<div class="lbl">Statement cards</div><p>${cards.map((c) => `<a href="${page(c, "-workbook.html")}">${esc(c.title)}</a>`).join("<br>") || "—"}</p>` +
+    `<div class="lbl">Requires (${m.imports.length})</div><p>${m.imports.map(modLink).join(" ") || "Stdlib only"}</p>` +
+    `<div class="lbl">Required by (${by.length})</div><p>${by.map(modLink).join(" ") || "—"}</p>`;
+  math($("#mdetail"));
+}
+
+function showTab(t) {
+  document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== t));
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === t));
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-tab],[data-mod],[data-st]");
+  if (!t) return;
+  if (t.dataset.tab) showTab(t.dataset.tab);
+  else if (t.dataset.mod) { e.preventDefault(); showTab("modules"); showMod(t.dataset.mod); }
+  else if (t.dataset.st) {
+    stFilter = t.dataset.st;
+    document.querySelectorAll("[data-st]").forEach((b) => b.classList.toggle("active", b === t));
+    renderCards();
+  }
+});
+
+const counts = {};
+CARDS.forEach((c) => (counts[c.status] = (counts[c.status] || 0) + 1));
+$("#st-filters").innerHTML = `<button class="fbtn active" data-st="all">All (${CARDS.length})</button> ` +
+  Object.keys(STATUS).filter((s) => counts[s]).map((s) => `<button class="fbtn" data-st="${s}">${STATUS[s]} (${counts[s]})</button>`).join(" ");
+const clusters = [...new Set(CARDS.map((c) => c.cluster))];
+$("#cl").innerHTML = `<option value="all">All clusters</option>` + clusters.map((c) => `<option>${esc(c)}</option>`).join("");
+const nDecl = new Set(CARDS.flatMap((c) => c.decls.map((d) => d.coq))).size;
+$("#lede").innerHTML = `Each card states a classical problem, then what the Coq/Rocq 9.1.1 engine in <code>engine/</code> proves about it: ` +
+  `${nDecl} declarations, each checked with <code>Print Assumptions</code>.`;
+$("#ext").innerHTML = (DATA.solver_pdf ? `<a href="papers/universal-solver.pdf">Universal solver (PDF)</a>` : "") +
+  `<a href="engine/README.md">Engine README</a>`;
+$("#foot").innerHTML = `Coq sources: <code>engine/</code> (${DATA.modules.length} modules)` + (DATA.commit ? `, commit <code>${esc(DATA.commit)}</code>` : "") +
+  `. Build: <code>cd engine && make</code>, then <code>python3 build_cards.py && python3 build_index.py</code>.`;
+$("#q").oninput = renderCards; $("#cl").onchange = renderCards;
+$("#dq").oninput = renderDecls; $("#mq").oninput = listMods;
+document.addEventListener("DOMContentLoaded", () => { renderCards(); renderDecls(); });
+renderCards(); renderDecls(); listMods();
+</script>
+</body>
+</html>

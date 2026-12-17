@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Build index.html (Coq-only map) from cards/index.json and engine/*.v."""
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ENGINE = ROOT / "engine"
+
+
+def module_info(path):
+    """Title, line count and SBP imports of one .v file."""
+    txt = path.read_text(encoding="utf-8")
+    title = ""
+    m = re.match(r"\s*\(\*\*?\s*\*?\s*(.*?)(?:\n\s*\n|\*\))", txt, re.S)
+    if m:
+        title = re.sub(r"\s+", " ", m.group(1)).strip()
+        title = re.sub(rf"^{re.escape(path.stem)}(\.v)?\s*[—:-]+\s*", "", title)[:240]
+    imports = []
+    for stmt in re.findall(r"From\s+SBP\s+Require\s+(?:Import\s+|Export\s+)?(.*?)\.(?:\s|$)", txt, re.S):
+        imports += [t for t in stmt.split() if re.match(r"^[A-Za-z]\w*$", t)]
+    code = sum(1 for ln in txt.split("\n") if ln.strip())
+    return {"name": path.stem, "title": title, "lines": txt.count("\n") + 1, "code": code,
+            "imports": sorted(set(imports))}
+
+
+def engine_modules():
+    """All engine modules listed in _CoqProject, in order."""
+    names = [ln.strip() for ln in (ENGINE / "_CoqProject").read_text().split("\n") if ln.strip().endswith(".v")]
+    mods = [module_info(ENGINE / n) for n in names if (ENGINE / n).exists()]
+    known = {m["name"] for m in mods}
+    for m in mods:
+        m["imports"] = [i for i in m["imports"] if i in known]
+    return mods
+
+
+def git_commit():
+    """Short commit hash of the working tree, or empty."""
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
+                              text=True).stdout.strip()
+    except OSError:
+        return ""
+
+
+def main():
+    """Write index.html."""
+    cards = json.loads((ROOT / "cards" / "index.json").read_text(encoding="utf-8"))
+    data = {"cards": cards, "modules": engine_modules(), "commit": git_commit(),
+            "solver_pdf": (ROOT / "papers" / "universal-solver.pdf").exists()}
+    tpl = (ROOT / "map_template.html").read_text(encoding="utf-8")
+    js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    (ROOT / "index.html").write_text(tpl.replace("__DATA__", js), encoding="utf-8")
+    print(f"index.html: {len(cards)} cards, {len(data['modules'])} modules")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,658 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+\newcommand{\cn}[1]{\texttt{\detokenize{#1}}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  xleftmargin=0pt,
+  literate={~}{{$\sim$}}1 {<-}{{$\leftarrow$}}1 {->}{{$\rightarrow$}}1 {<>}{{$\neq$}}1
+}
+
+\title{The SBP Universal Solver Base (\texttt{UniversalSolverBase}) and Its Four-Component Witness\\
+\large Coq/Rocq 9.1.1 formalization, engine directory}
+\author{Generated from engine/*.v}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Overview}
+
+The solver base is a Coq record of four pieces. The record is \cn{UniversalSolverBase}
+in \cn{P120_UniversalSolverWitness.v}, declared at lines 51--76. Its fields hold the number
+line scale, the cylinder carrier, the mirrored solver parameters, and a projective rebase
+pair. Admissibility is not a field: it is a separate predicate \cn{adm} in the witness
+\cn{DomainAffineWitness U adm} shown below. The record is shown in abbreviated form: the
+proof fields are written as \cn{0 < x}, which is the Coq type \cn{Rlt (IZR 0) x}.
+
+\begin{lstlisting}
+Record UniversalSolverBase : Type := mk_usb {
+  (* Piece 1: Number line scale parameters *)
+  usb_Q : R;
+  usb_lnB : R;
+  usb_Q_pos : 0 < usb_Q;
+  usb_lnB_pos : 0 < usb_lnB;
+  (* Piece 2: Domain carrier and faithful P00R cylinder embedding *)
+  usb_dom : Type;
+  usb_cyl : usb_dom -> cyl_val;
+  (* Piece 3: Mirrored dual-reading solver parameters (N32) *)
+  usb_mu : R;
+  usb_m0 : R;
+  usb_b : R;
+  usb_s : R;
+  usb_sth : R;
+  usb_gamma : R;
+  usb_B : R;
+  usb_C : R;
+  usb_gamma_pos : 0 < usb_gamma;
+  usb_B_pos : 0 < usb_B;
+  usb_C_pos : 0 < usb_C;
+  (* Piece 4: Projective Kuttaka rebase pair (P, Q_den) *)
+  usb_P : usb_dom -> R;
+  usb_Q_den : usb_dom -> R;
+  usb_nondeg : forall x : usb_dom, ~ (usb_P x = 0 /\ usb_Q_den x = 0)
+}.
+\end{lstlisting}
+
+A domain state \cn{x} of type \cn{usb_dom U} gives a rebase pair
+$(P,Q)=(\cn{usb_P U x},\cn{usb_Q_den U x})$. The projective value is
+$P/Q$ when $|P|\le|Q|$ and $Q/P$ otherwise. The pair is never both zero.
+
+The witness is \cn{DomainAffineWitness U adm} (\cn{P120_UniversalSolverWitness.v:87--91}),
+for a predicate \cn{adm} on states. A value \cn{W : DomainAffineWitness U adm} says two
+things for every admissible state: the denominator is strictly positive, and the rebase
+chart is affine, i.e.\ \cn{kuttaka_rebase_is_affine P Q = true}. By its definition
+(\cn{P116f:355--356}) this means $|P|\le|Q|$.
+
+\begin{lstlisting}
+Record DomainAffineWitness (U : UniversalSolverBase) (adm : usb_dom U -> Prop) : Prop := mk_daw {
+  daw_Q_pos : forall x : usb_dom U, adm x -> 0 < usb_Q_den U x;
+  daw_affine : forall x : usb_dom U, adm x ->
+    kuttaka_rebase_is_affine (usb_P U x) (usb_Q_den U x) = true
+}.
+\end{lstlisting}
+
+The main theorem types are of two kinds.
+
+\textbf{Base facts} (\cn{usb_projective_always_bounded},
+\cn{usb_mirrored_pair_and_cylinder_core}, \cn{usb_three_phase_enstrophy_diagram})
+are stated for every \cn{U : UniversalSolverBase}. Their hypotheses are at most
+numeric side conditions (Section~4).
+
+\textbf{Extractors} turn a \cn{DomainAffineWitness} into a bound. For example:
+
+\begin{lstlisting}
+Theorem usb_affine_witness_le :
+  forall (U : UniversalSolverBase) (adm : usb_dom U -> Prop),
+  DomainAffineWitness U adm ->
+  forall x : usb_dom U, adm x ->
+    Rabs (usb_P U x) <= usb_Q_den U x /\
+    usb_P U x <= usb_Q_den U x /\
+    kuttaka_rebase_val (usb_P U x) (usb_Q_den U x) = usb_P U x / usb_Q_den U x.
+\end{lstlisting}
+
+Each extractor except \cn{usb_ray_mirror_critical_line} takes a
+\cn{DomainAffineWitness}. That lemma is a one-dimensional ray estimate with no
+witness argument.
+
+The domain files \cn{P120a}--\cn{P120f} instantiate \cn{UniversalSolverBase}
+for concrete problems. Each closure theorem takes a \cn{DomainAffineWitness} (or a family of them, indexed by
+$\varepsilon$ or by the data) as a hypothesis and returns the pinpoint or predicate named
+in its conclusion.
+Section~4 lists all 67 declarations of these files.
+
+\section{The four components}
+
+\subsection{Component 1: number line (\cn{P00F_TwoReadings.v})}
+
+\textbf{Files.} \cn{P00F_TwoReadings.v} imports \cn{P00A_WordStructure} and
+\cn{P00E_NumberLineOps}. Its proofs refer to \cn{P00_NumberLine.omul_raw}
+(line 355, where \cn{P00_NumberLine.omul_raw} is defined at \cn{P00_NumberLine.v:259}).
+\cn{N32_TwoReadingsSolversLine.v} imports \cn{P00_NumberLine}
+and \cn{P00F_TwoReadings}. The number line piece used by \cn{P120} is the
+pair \cn{geo}, \cn{off}, defined in \cn{P00F} inside \cn{Section Readings}
+(line 21) with \cn{Variable Q lnB : R} (line 25) and hypotheses
+\cn{HQ : 0 < Q} and \cn{HB : 0 < lnB} (lines 26--27).
+
+\textbf{Definitions (verbatim, lines 34--35).}
+\begin{lstlisting}
+  Definition geo (d : R) : R := exp (lnB * d / Q).
+  Definition off (d : R) : R := lnB * d / Q.
+\end{lstlisting}
+
+\textbf{Math.} For $Q>0$ and $\mathit{lnB}>0$ write $g(d)=e^{\mathit{lnB}\,d/Q}$
+and $o(d)=\mathit{lnB}\,d/Q$. The multiplicative reading $g$ turns addition
+into multiplication. The offset reading $o$ is linear.
+
+\textbf{Lemmas used by P120 or N32 (file:line, statement).}
+\begin{itemize}
+  \item \cn{geo_add_is_product}, P00F:41. $g(d_a+d_b)=g(d_a)\,g(d_b)$. Premise $0<Q$.
+  \item \cn{off_add_is_sum}, P00F:51. $o(d_a+d_b)=o(d_a)+o(d_b)$. Premise $0<Q$.
+  \item \cn{one_op_two_readings}, P00F:59. Both identities together. Its
+    signature is \cn{forall Q lnB, 0 < Q -> ...}. The hypothesis \cn{0 < lnB}
+    is not needed.
+  \item \cn{reading_gap_nonneg}, P00F:94. $1+o(d)\le g(d)$. No premises.
+  \item \cn{readings_agree_only_at_mirror}, P00F:105. For $d\neq0$,
+    $1+o(d)<g(d)$. Its closed signature takes both $0<Q$ and $0<\mathit{lnB}$.
+  \item \cn{geo_sub_is_quotient}, P00F:157. $g(d_a-d_b)=g(d_a)/g(d_b)$. Premise $0<Q$.
+  \item \cn{switch_is_integral}, P00F:255. $g(n)-1=(g(1)-1)\sum_{j<n}g(j)$, where the sum is the
+    Fixpoint \cn{geo_sum} (P00F:249--250), so $j$ ranges over $0\le j<n$.
+  \item \cn{rebase_preserves_offset_reading}, P00F:236. $o(c\,d)=c\,o(d)$. Premise $0<Q$.
+\end{itemize}
+
+\subsection{Component 2: cylinder (\cn{P00R_CylinderEquivalence.v})}
+
+\textbf{Files.} \cn{P00R_CylinderEquivalence.v} imports \cn{N05_ContinuousLine},
+\cn{N07_ComplexLine}, \cn{P00J_PolarMirrorCylinder}, \cn{P00M_RebaseCylinder},
+\cn{P00O_UniversalDomains}, and \cn{P00Q_DecayOscillationCylinder}. The
+helper symbols are defined elsewhere: \cn{cline_add} at
+\cn{N05a_ContinuousCore.v:80}; \cn{cval_exp} at \cn{N05a_ContinuousCore.v:188}
+(body \cn{exp ((x - M) / scale)}); \cn{ccx_re} and \cn{ccx_im} at
+\cn{N07_ComplexLine.v:685--686}, as \cn{cval_exp Mr scale rho * cos theta} and
+\cn{cval_exp Mr scale rho * sin theta}. They reach \cn{P00R} through its imports.
+
+\textbf{Definitions (verbatim, lines 39--62; \cn{cyl_mul}, lines 49--54, is omitted).}
+\begin{lstlisting}
+Inductive cyl_val : Type :=
+  | cyl_zero   : cyl_val
+  | cyl_finite : R -> R -> cyl_val.
+
+Definition cyl_decode (v : cyl_val) : R * R :=
+  match v with
+  | cyl_zero => (0, 0)
+  | cyl_finite rho theta => (ccx_re 0 1 rho theta, ccx_im 0 1 rho theta)
+  end.
+
+Definition cyl_equiv (u v : cyl_val) : Prop :=
+  match u, v with
+  | cyl_zero, cyl_zero => True
+  | cyl_finite r1 t1, cyl_finite r2 t2 =>
+      r1 = r2 /\ cos t1 = cos t2 /\ sin t1 = sin t2
+  | _, _ => False
+  end.
+\end{lstlisting}
+
+\textbf{Math.} The lemma \cn{ccx_0_1_eval} (P00R:77) states
+$\mathit{ccx\_re}\ 0\ 1\ \rho\ \theta=e^{\rho}\cos\theta$ and
+$\mathit{ccx\_im}\ 0\ 1\ \rho\ \theta=e^{\rho}\sin\theta$. Hence
+\cn{cyl_decode (cyl_finite rho theta)} $=(e^{\rho}\cos\theta,\ e^{\rho}\sin\theta)$.
+So a finite cylinder point is the complex number $e^{\rho+i\theta}$. The
+sentinel \cn{cyl_zero} is the point $0$. \cn{cyl_equiv} compares the radius
+by equality and the phase by its cosine and sine.
+
+\textbf{Lemmas used.}
+\begin{itemize}
+  \item \cn{cyl_equiv_iff_decode_eq}, P00R:100. $\mathit{cyl\_equiv}\ u\ v \iff \mathit{cyl\_decode}\ u=\mathit{cyl\_decode}\ v$.
+  \item \cn{cyl_not_equiv_iff_decode_neq}, P00R:135. $\neg\mathit{cyl\_equiv}\ u\ v \iff \mathit{cyl\_decode}\ u\neq\mathit{cyl\_decode}\ v$.
+  \item \cn{cyl_zero_neq_finite}, P00R:141. The decodes of \cn{cyl_zero} and any finite point differ.
+  \item \cn{cyl_diff_rad_neq}, P00R:148. $r_1\neq r_2$ implies the decodes differ.
+  \item \cn{cyl_diff_phase_neq}, P00R:155. $\cos\theta_1\neq\cos\theta_2$ or $\sin\theta_1\neq\sin\theta_2$ implies the decodes differ.
+  \item \cn{domain_eq_iff_cyl_equiv}, P00R:218. For a chart \cn{enc} with $x=y \iff \mathit{cyl\_equiv}(\mathit{enc}\,x)(\mathit{enc}\,y)$, the decodes agree iff $x=y$.
+  \item \cn{ccx_0_1_norm2}, P00R:85. $\mathit{ccx\_re}^2+\mathit{ccx\_im}^2=e^{\rho}e^{\rho}$ (that is, $|\mathit{decode}|^2=e^{2\rho}$).
+  \item \cn{cs_to_S2_unit_sphere}, P00R:816. The stereographic image satisfies $X^2+Y^2+Z^2=1$.
+\end{itemize}
+
+\subsection{Component 3: mirrored dual-reading pair (\cn{N32_TwoReadingsSolversLine.v})}
+
+\textbf{Files.} \cn{N32} imports \cn{P00_NumberLine}, \cn{P00E_NumberLineOps}, \cn{P00F_TwoReadings},
+\cn{P00G_ReadingDomains}, \cn{N01_SignMirrorLine}, \cn{N05a_ContinuousCore}, \cn{N06_RebaseLine},
+\cn{N09b_RiemannCalculusLine}, \cn{N13_SignedCFLine}, \cn{N13a_KuttakaSolverLine},
+\cn{N13b_RamanujanCFLine}, \cn{N27_RebaseIntegralLine}. The record \cn{rmat2} is in
+\cn{N13a_KuttakaSolverLine.v} (lines 301--304).
+
+\textbf{Definitions (verbatim).}
+\begin{lstlisting}
+Definition stueckelberg_resolvent (s m2 xi : R) : R :=
+  / (s - m2) - / (s - xi * m2).
+
+Definition cutkosky_disc (s m2 gamma : R) : R :=
+  2 * gamma / ((s - m2) * (s - m2) + gamma * gamma).
+
+Definition cutkosky_threshold (s sth gamma : R) : R :=
+  if Rle_dec sth s then cutkosky_disc s sth gamma else 0.
+
+Definition lin_solver_step (mu m0 b x : R) : R :=
+  x + (1 - mu) * ((b - x) - mu * (x - m0)).
+
+Definition nl_riccati_root (B C : R) : R :=
+  (- 1 + sqrt (1 + 4 * B / C)) * C / 2.
+
+Fixpoint nl_solver_iter (k : nat) (c b x : R) : R :=
+  match k with
+  | O => x
+  | S k' => nl_solver_iter k' c b (nl_solver_step c b x)
+  end.
+
+Definition nl_solver_exact (c b : R) : R :=
+  ln (nl_riccati_root (exp b) (exp c)).
+
+Definition rmat2_mobius (M : rmat2) (x : R) : R :=
+  (rm11 M * x + rm12 M) / (rm21 M * x + rm22 M).
+
+Definition mat2_dff_step_mat (s sth mu m0 b B C : R) : rmat2 :=
+  if Rle_dec sth s then mat2_nl_step B C else mat2_lin_step mu m0 b.
+\end{lstlisting}
+
+(The body of \cn{nl_solver_step} is \cn{x + (b - ln (1 + exp (x - c)) - x) / 2}.
+The body of \cn{mat2_nl_step} is \cn{mk_rmat2 0 B (/ C) 1}. The body of
+\cn{mat2_lin_step} is \cn{mk_rmat2 (mu * mu) ((1 - mu) * (b + mu * m0)) 0 1}.
+The record is \cn{Record rmat2 : Type := mk_rmat2 { rm11 : R; rm12 : R; rm21 : R; rm22 : R }}.)
+
+\textbf{Math.}
+\begin{itemize}
+  \item \emph{Linear branch.} $L(x)=x+(1-\mu)\big((b-x)-\mu(x-m_0)\big)$ has the fixed point
+    $(b+\mu m_0)/(1+\mu)$. \cn{lin_solver_step_error} (N32:124) gives
+    $L(x)-x^\ast=\mu^2(x-x^\ast)$ under the premise $1+\mu\neq0$.
+  \item \emph{Nonlinear branch.} $X(1+X/C)=B$ has the positive root
+    $X=(-1+\sqrt{1+4B/C})\,C/2$ (\cn{nl_riccati_root_solves}, N32:156, under $0<B$, $0<C$). The
+    step $N(x)=x+(b-\ln(1+e^{x-c})-x)/2$ has derivative
+    $1/(2(1+e^{x-c}))\in(0,1/2)$. So \cn{nl_solver_global_contraction} (N32:271)
+    gives $|N(x)-N(y)|\le\tfrac12|x-y|$ with no premise.
+  \item \emph{Mobius form.} \cn{mat2_lin_step_mobius} (N32:425) gives
+    $M_{\mathrm{lin}}(x)=\mu^2x+(1-\mu)(b+\mu m_0)=L(x)$. \cn{mat2_nl_step_mobius}
+    (N32:447) gives $M_{\mathrm{nl}}(x)=B/(1+x/C)$ under $C\neq0$ and $1+x/C\neq0$.
+  \item \emph{Switch.} The matrix is nonlinear when $\mathit{sth}\le s$ and
+    linear when $s<\mathit{sth}$.
+\end{itemize}
+
+\textbf{Lemmas used.}
+\begin{itemize}
+  \item \cn{cutkosky_threshold_nonneg}, N32:69. $0<\gamma \Rightarrow 0\le \mathrm{cut}(s,\mathit{sth},\gamma)$.
+  \item \cn{lin_solver_iter_error}, N32:132. Under $1+\mu\neq0$: $\mathrm{iter}_k-x^\ast=(\mu^2)^k(x_0-x^\ast)$.
+  \item \cn{lin_solver_off_reading}, N32:141. Under $0<Q$: $o(L(x))=\mathit{lin\_solver\_step}\,\mu\,o(m_0)\,o(b)\,o(x)$.
+  \item \cn{nl_solver_iter_contract}, N32:293. $|\mathrm{iter}_k-x^\ast|\le(1/2)^k|x_0-x^\ast|$.
+  \item \cn{nl_solver_geo_reading}, N32:353. The geometric-reading value $X$ satisfies $X(1+X/g(c))=g(b)$, under $0<Q$ and $0<\mathit{lnB}$.
+  \item \cn{mat2_dff_self_switch}, N32:468. Gives both branch statements used by P120.
+  \item \cn{two_readings_solvers_duality}, N32:374. A conjunction of the above (premises $0<Q$, $0<\mathit{lnB}$, $1+\mu\neq0$, $0<\gamma$).
+\end{itemize}
+
+\subsection{Component 4: kuttaka\_rebase (\cn{P116f_NDNavierStokesKuttakaCF.v})}
+
+\textbf{Definitions (verbatim, lines 352--356).}
+\begin{lstlisting}
+Definition kuttaka_rebase_val (P Q : R) : R :=
+  if Rle_lt_dec (Rabs P) (Rabs Q) then P / Q else Q / P.
+
+Definition kuttaka_rebase_is_affine (P Q : R) : bool :=
+  if Rle_lt_dec (Rabs P) (Rabs Q) then true else false.
+\end{lstlisting}
+
+\textbf{Math.} The value is $P/Q$ when $|P|\le|Q|$, and $Q/P$ otherwise. The
+affine flag is true exactly when $|P|\le|Q|$.
+
+\textbf{Lemma used.} \cn{kuttaka_rebase_globally_bounded} (P116f:373).
+\begin{lstlisting}
+Theorem kuttaka_rebase_globally_bounded :
+  forall P Q : R,
+  ~ (P = 0 /\ Q = 0) ->
+  Rabs (kuttaka_rebase_val P Q) <= 1 /\
+  (Q = 0 -> P <> 0 /\ kuttaka_rebase_is_affine P Q = false /\ kuttaka_rebase_val P Q = 0).
+\end{lstlisting}
+So $|\mathit{val}|\le1$ whenever the pair is not $(0,0)$. When $Q=0$ the chart
+is not affine and the value is $0$.
+
+\section{Assembly into the witness}
+
+\textbf{Record and constructor.} \cn{mk_std_usb} (P120:78--85) fixes
+$Q=\mathit{lnB}=1$, $\mu=\tfrac12$, $m_0=0$, $b=s=\mathit{sth}=\gamma=B=C=1$, and
+takes the domain, cylinder, $P$, $Q_{\mathrm{den}}$, and nondegeneracy proof.
+The concrete instances in P120a--f are built with it.
+
+\textbf{pos\_guard (P120:109--110).}
+\begin{lstlisting}
+Definition pos_guard (v : R) : R :=
+  if Rlt_le_dec 0 v then v else 1.
+\end{lstlisting}
+Lemma \cn{pos_guard_pos} (P120:112) states $0<\mathit{pos\_guard}\ v$.
+\cn{pos_guard_eq} (P120:117) states $0<v\Rightarrow\mathit{pos\_guard}\ v=v$.
+\cn{pos_guard_nondeg} (P120:122) states that $(P,\mathit{pos\_guard}\,V)$
+is never $(0,0)$. The P120a--f files use these to build a nondegenerate
+denominator from any positive expression.
+
+\textbf{daw\_of\_le (P120:93--105).} If every admissible $x$ has
+$0\le P\le Q$ and $0<Q$, then \cn{DomainAffineWitness U adm} holds. Its
+statement is
+\begin{lstlisting}
+Lemma daw_of_le :
+  forall (U : UniversalSolverBase) (adm : usb_dom U -> Prop),
+  (forall x, adm x -> 0 <= usb_P U x /\ 0 < usb_Q_den U x /\ usb_P U x <= usb_Q_den U x) ->
+  DomainAffineWitness U adm.
+\end{lstlisting}
+
+\textbf{Extractors (P120).} Each takes \cn{DomainAffineWitness U adm} and
+returns a bound, except \cn{usb_ray_mirror_critical_line}.
+\begin{itemize}
+  \item \cn{usb_affine_witness_le} (P120:244). $|P|\le Q$ and $P/Q$ value (shown above).
+  \item \cn{usb_affine_witness_log_slope} (P120:262). If $P=X$ and $Q=C_0\,Y^m$ on admissible
+    states, with $0\le m$, $0<C_0$, $0<X$, $0<Y$, then $X\le C_0 Y^m$ and the log-slope
+    polyhedron is feasible.
+  \item \cn{usb_affine_witness_div_slope} (P120:281). If $P=C_0$ and $Q=d\,Y^m$ then
+    $C_0/Y^m\le d$ and the reciprocal-slope polyhedron is feasible.
+  \item \cn{usb_affine_witness_height_ceiling} (P120:304). If $P=e^{h}$ and $Q=e^{B}$ on
+    admissible states, then $h\le B$ and the height-ceiling polyhedron is feasible.
+  \item \cn{usb_affine_witness_enstrophy_confinement} (P120:325). If $P=\sqrt{\Omega}$ and
+    $Q=\nu\lambda_1/C_S$ on admissible states, it gives $\Omega\le\Omega_\ast$,
+    $\mathrm{rhs}(\Omega)\le0$, $\mathrm{ns\_critical\_viscosity}\le\nu$, and no finite-time
+    blow-up of $\Omega$ along any admissible sequence.
+  \item \cn{usb_affine_witness_nat_zero} (P120:371). If $P=\mathrm{INR}(f)$ and $Q=1/2$ then $f=0$.
+  \item \cn{usb_ray_mirror_critical_line} (P120:387). Under ODE hypotheses for two real
+    functions on $[a,b]$, a lower bound $V_r\ge -M$, mirror symmetry of \cn{Z\_at} on $(0,1)$,
+    and no \cn{Z\_at} point on $(1/2,1)$, every point $u\in(0,1)$ with \cn{Z\_at} equals
+    \cn{u_sign_mirror} $=1/2$ (N05a:299).
+\end{itemize}
+
+\textbf{Combinators (P120e).}
+\begin{lstlisting}
+Theorem daw_pullback :
+  forall (U : UniversalSolverBase) (adm1 : usb_dom U -> Prop)
+         (Dom2 : Type) (f : Dom2 -> usb_dom U) (adm2 : Dom2 -> Prop),
+  (forall y : Dom2, adm2 y -> adm1 (f y)) ->
+  DomainAffineWitness U adm1 ->
+  DomainAffineWitness
+    (mk_std_usb Dom2 (fun y => usb_cyl U (f y))
+                     (fun y => usb_P U (f y))
+                     (fun y => usb_Q_den U (f y))
+                     (fun y => usb_nondeg U (f y)))
+    adm2.
+
+Theorem daw_monotone_tighten :
+  forall (U1 U2 : UniversalSolverBase)
+         (adm1 : usb_dom U1 -> Prop) (adm2 : usb_dom U2 -> Prop)
+         (f : usb_dom U2 -> usb_dom U1),
+  DomainAffineWitness U1 adm1 ->
+  (forall y : usb_dom U2, adm2 y ->
+     adm1 (f y) /\
+     0 <= usb_P U2 y /\
+     usb_P U2 y <= usb_P U1 (f y) /\
+     usb_Q_den U1 (f y) <= usb_Q_den U2 y) ->
+  DomainAffineWitness U2 adm2.
+
+Theorem daw_add_product_chain :
+  forall (U1 U2 : UniversalSolverBase)
+         (adm1 : usb_dom U1 -> Prop) (adm2 : usb_dom U2 -> Prop),
+  DomainAffineWitness U1 adm1 ->
+  DomainAffineWitness U2 adm2 ->
+  DomainAffineWitness
+    (mk_std_usb (usb_dom U1 * usb_dom U2)
+       (fun '(x, y) => cyl_finite (fst (cyl_decode (usb_cyl U1 x)) + fst (cyl_decode (usb_cyl U2 y))) 0)
+       (fun '(x, y) => usb_P U1 x + usb_P U2 y)
+       (fun p => pos_guard (let '(x, y) := p in usb_Q_den U1 x + usb_Q_den U2 y))
+       (pos_guard_nondeg (usb_dom U1 * usb_dom U2)
+          (fun '(x, y) => usb_P U1 x + usb_P U2 y)
+          (fun '(x, y) => usb_Q_den U1 x + usb_Q_den U2 y)))
+    (fun '(x, y) => adm1 x /\ adm2 y).
+\end{lstlisting}
+In words: pullback along a map of domains keeps the witness. Monotone tightening
+passes to a subset $Y$ whose $P$ is bounded above by the parent's $P$ and whose
+$Q$ is bounded below by the parent's $Q$. The add product chain combines two
+witnesses on a product domain, with $P$ added and $Q$ added and then guarded.
+
+\textbf{Record field assembly.} A witness for a domain is the tuple of four pieces.
+The number line piece fixes $Q$ and $\mathit{lnB}$. The cylinder piece is \cn{usb_cyl}.
+The N32 piece fixes the mirrored solver parameters. The kuttaka piece is
+\cn{usb_P}, \cn{usb_Q_den}, and \cn{usb_nondeg}. The base
+theorem \cn{usb_mirrored_pair_and_cylinder_core} (P120:154) combines
+the number line and N32 pieces with the cylinder equivalence.
+
+\section{Declarations of P120--P120f}
+
+Each row lists the declaration, file and line, the hypothesis column (H or U),
+and the conclusion. The column is H when some premise is a
+\cn{DomainAffineWitness}, a pinpoint or conjecture predicate, a closure or
+bound family, or another hypothesis about given objects. It is U when the only
+premises are numeric (positivity, shape, lower bounds) or the statement has no
+premise. Universal quantifiers over \cn{UniversalSolverBase}, \cn{AbsoluteShtuka}
+families, and other data types are not counted as hypotheses; this is an
+interpretation of the brief's ``record argument'' rule and is flagged for the
+author. The table covers the 67 Theorem, Lemma and Corollary declarations of
+the seven files (14 in P120, 9 in P120a, 6 in P120b, 9 in P120c, 9 in P120d,
+11 in P120e, 9 in P120f). Each row's file:line was checked against the source in this revision. The statements of
+the record, the witness, the extractors and the combinators were checked with coqtop
+under Coq/Rocq 9.1.1; the axiom claims are in Section~5.1.
+
+\begin{longtable}{p{5.1cm}p{2.3cm}p{0.9cm}p{7.5cm}}
+\toprule
+Name & file:line & H/U & conclusion (math) \\
+\midrule
+\endhead
+\multicolumn{4}{l}{\textbf{P120\_UniversalSolverWitness.v}} \\
+\texttt{daw\_\allowbreak{}of\_\allowbreak{}le} & P120:93 (Lemma) & H & bound $0\le P\le Q$, $0<Q$ on $\mathit{adm}$ gives DomainAffineWitness. \\
+\texttt{pos\_\allowbreak{}guard\_\allowbreak{}pos} & P120:112 (Lemma) & U & $0<\mathit{pos\_guard}\,v$. \\
+\texttt{pos\_\allowbreak{}guard\_\allowbreak{}eq} & P120:117 (Lemma) & U & $0<v\Rightarrow \mathit{pos\_guard}\,v=v$. \\
+\texttt{pos\_\allowbreak{}guard\_\allowbreak{}nondeg} & P120:122 (Lemma) & U & $\neg(P=0\wedge\mathit{pos\_guard}\,V=0)$. \\
+\texttt{usb\_\allowbreak{}projective\_\allowbreak{}always\_\allowbreak{}bounded} & P120:134 & U & $|\mathit{val}|\le1$; $Q=0$ forces non-affine, value $0$; no blow-up of $|\mathit{val}|$ along any sequence. \\
+\texttt{usb\_\allowbreak{}mirrored\_\allowbreak{}pair\_\allowbreak{}and\_\allowbreak{}cylinder\_\allowbreak{}core} & P120:154 & U & geo/off additivity; cylinder equivalence iff decode equal; cutkosky $\ge0$; mirrored switch; $(1/2)^k$ contraction. \\
+\texttt{usb\_\allowbreak{}three\_\allowbreak{}phase\_\allowbreak{}enstrophy\_\allowbreak{}diagram} & P120:191 & U & three-phase enstrophy ODE facts for $\nu,\lambda_1,C_S>0$. \\
+\texttt{usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}le} & P120:244 & H & $|P|\le Q$, $P\le Q$, value $=P/Q$. \\
+\texttt{usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}log\_\allowbreak{}slope} & P120:262 & H & $X\le C_0Y^m$ and log-slope polyhedron feasible. \\
+\texttt{usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}div\_\allowbreak{}slope} & P120:281 & H & $C_0/Y^m\le d$ and reciprocal-slope polyhedron feasible. \\
+\texttt{usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}height\_\allowbreak{}ceiling} & P120:304 & H & $h\le B$ and height-ceiling polyhedron feasible. \\
+\texttt{usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}enstrophy\_\allowbreak{}confinement} & P120:325 & H & $\Omega\le\Omega_\ast$, $\mathrm{rhs}\le0$, $\nu_c\le\nu$ on admissible states; no blow-up. \\
+\texttt{usb\_\allowbreak{}affine\_\allowbreak{}witness\_\allowbreak{}nat\_\allowbreak{}zero} & P120:371 & H & $f(x)=0$ for admissible $x$. \\
+\texttt{usb\_\allowbreak{}ray\_\allowbreak{}mirror\_\allowbreak{}critical\_\allowbreak{}line} & P120:387 & H & ODE and mirror hypotheses on $[a,b]$; no zero on $(1/2,1)$; zeros in $(0,1)$ equal $u=1/2$. \\
+\multicolumn{4}{l}{\textbf{P120a\_UniversalWitness\_AbcAndArtin.v}} \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}fields} & P120a:37 & H & abc-fields pinpoint; $H_K\le C_0 R_K^{1+\varepsilon}$. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}rationals\_\allowbreak{}and\_\allowbreak{}cascades} & P120a:82 & H & abc conjecture and abc polyhedron pinpoint, conditional on the witness family; $n+1\le K\,\mathrm{rad}(n(n+1))^{1+\varepsilon}$; Szpiro sharp. \\
+\texttt{usb\_\allowbreak{}effective\_\allowbreak{}abc\_\allowbreak{}cutoff\_\allowbreak{}builds\_\allowbreak{}affine\_\allowbreak{}witness} & P120a:127 & H & explicit witness from a log-radical bound; gives abc pinpoints and the abc conjecture. \\
+\texttt{Rpower\_\allowbreak{}two\_\allowbreak{}sq} & P120a:160 (Lemma) & U & $x^{1+1}=x\cdot x$ for $x>0$. \\
+\texttt{usb\_\allowbreak{}abc\_\allowbreak{}concrete\_\allowbreak{}affine\_\allowbreak{}witnesses} & P120a:171 & U & witnesses for $(2,3,5)$, $(4,27,31)$ at $K=1$, $\varepsilon=1$; $\mathrm{quality}(1,8,9)>1$. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}abc\_\allowbreak{}relative\_\allowbreak{}and\_\allowbreak{}fields} & P120a:217 & H & relative abc pinpoint; fields polyhedron feasible. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}artin\_\allowbreak{}and\_\allowbreak{}dedekind} & P120a:267 & H & Artin holomorphy pinpoint; formal Dedekind pinpoint for a list. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}bmy} & P120a:299 & H & Bogomolov--Miyaoka--Yau inequality $c_1^2\le 3c_2$ on \texttt{is\_\allowbreak{}gt}. \\
+\texttt{usb\_\allowbreak{}bmy\_\allowbreak{}smooth\_\allowbreak{}hypersurface\_\allowbreak{}d\_\allowbreak{}ge\_\allowbreak{}5} & P120a:318 & U & BMY inequality for $c_1^2=d(d-4)^2$, $c_2=d(d^2-4d+6)$, $d\ge5$. \\
+\multicolumn{4}{l}{\textbf{P120b\_UniversalWitness\_OpenAiAnalyticErhNs.v}} \\
+\texttt{usb\_\allowbreak{}7\_\allowbreak{}8\_\allowbreak{}quasi\_\allowbreak{}rh\_\allowbreak{}and\_\allowbreak{}siegel\_\allowbreak{}closure} & P120b:47 & H & zeros absent in $\Re s\in(7/8,1)$ give $1/8\le\Re s\le7/8$ for zeros in the strip; Siegel gap $c>0$ witness given a hypothesis on $L_p$. \\
+\texttt{erh\_\allowbreak{}prime\_\allowbreak{}usb\_\allowbreak{}witness\_\allowbreak{}iff\_\allowbreak{}omega} & P120b:93 (Lemma) & U & DomainAffineWitness $\iff$ unforced omega bound for all $X\ge1$. \\
+\texttt{usb\_\allowbreak{}erh\_\allowbreak{}witness\_\allowbreak{}iff\_\allowbreak{}unforced\_\allowbreak{}ns\_\allowbreak{}and\_\allowbreak{}closes\_\allowbreak{}full\_\allowbreak{}erh} & P120b:128 & H & forward: for every $q>1$ some $c_q$ and, for each $\varepsilon>0$, some $\nu,\lambda_1,C_S>0$ with a witness on \texttt{erh\_prime\_usb} give \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}, RH, Dirichlet and Dedekind statements; converse: $\neg$\texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} (primitive phase character) gives the affine flip and blow-up of a closed-form ODE profile. \\
+\texttt{usb\_\allowbreak{}unconditional\_\allowbreak{}abel\_\allowbreak{}ray\_\allowbreak{}and\_\allowbreak{}chi5\_\allowbreak{}sieve} & P120b:220 & U & Abel ray witness for $\Re s>1$; a real $s^\ast\in(1/2,1)$ where the partial sum of $\chi_5$ up to $N=3$ vanishes (not $L(s,\chi_5)$). \\
+\texttt{usb\_\allowbreak{}ns\_\allowbreak{}three\_\allowbreak{}phase\_\allowbreak{}complete\_\allowbreak{}witness} & P120b:280 & U & Riccati phase (1D model) with contraction; enstrophy phases: affine band, plastic amplification, supercritical chart flip and blow-up of the closed-form ODE profile. \\
+\texttt{usb\_\allowbreak{}ym\_\allowbreak{}mass\_\allowbreak{}gap\_\allowbreak{}witness} & P120b:379 & U & DomainAffineWitness; \texttt{ym\_\allowbreak{}mass\_\allowbreak{}gap\_\allowbreak{}pinpoint} on a finite Gray-grid list; Stueckelberg resolvent identity; $\mathrm{cutkosky\_disc}>0$. \\
+\multicolumn{4}{l}{\textbf{P120c\_UniversalWitness\_BombieriLangToMordell.v}} \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}heights\_\allowbreak{}and\_\allowbreak{}conjecture} & P120c:40 & H & height bound outside a proper locus; Bombieri--Lang pinpoint given a finiteness hypothesis. \\
+\texttt{usb\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}hypersurface\_\allowbreak{}witness} & P120c:76 & U & witness for hypersurfaces of degree $d\ge n+3$, equivalent to positive canonical degree. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}class\_\allowbreak{}groups} & P120c:102 & H & Brauer--Siegel-type bound $h_R\le C_0 D^{1/2+\varepsilon}$. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}effective\_\allowbreak{}mordell\_\allowbreak{}and\_\allowbreak{}faltings} & P120c:138 & H & effective Mordell sharp and effective Faltings heights. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}ridout} & P120c:179 & H & Ridout bound $|\alpha-p/q|\ge C/q^{1+\varepsilon}$ for $S$-smooth $q$. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}roth} & P120c:218 & H & \texttt{roth\_\allowbreak{}statement} $\alpha$ and polyhedron form, given the witness family. \\
+\texttt{usb\_\allowbreak{}effective\_\allowbreak{}roth\_\allowbreak{}sqrt2\_\allowbreak{}witness} & P120c:248 & U & Roth statement and polyhedron form for $\alpha=\sqrt2$. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}subspace} & P120c:287 & H & subspace theorem pinpoint with finitely many subspaces. \\
+\texttt{usb\_\allowbreak{}transcendence\_\allowbreak{}schanuel\_\allowbreak{}kuttaka\_\allowbreak{}bundle} & P120c:328 & H & Schanuel pinpoint from a dimension hypothesis \texttt{Hsch}; $e$ and $\pi\pm e$ irrational; Kuttaka gap witness. \\
+\multicolumn{4}{l}{\textbf{P120d\_UniversalWitness\_AlpogeRemaining.v}} \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}erdos\_\allowbreak{}szemeredi} & P120d:43 & H & Erd\H{o}s--Szemer\'edi pinpoint $\max(\Sigma,\Pi)\ge C\,|A|^{2-\varepsilon}$ for $|A|\ge2$, $\Sigma,\Pi\ge1$. \\
+\texttt{usb\_\allowbreak{}erdos\_\allowbreak{}szemeredi\_\allowbreak{}geo\_\allowbreak{}witness} & P120d:69 & U & witness for geometric progressions, and pinpoint restricted to them. \\
+\texttt{usb\_\allowbreak{}unconditional\_\allowbreak{}skolem\_\allowbreak{}and\_\allowbreak{}fueter\_\allowbreak{}polya} & P120d:144 & U & Skolem positivity of the recursion; Cantor pairing is injective and surjective. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}lang\_\allowbreak{}silverman} & P120d:180 & H & Lang--Silverman lower bound $h\ge c\log\Delta+c_2$ for non-torsion points. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}szpiro\_\allowbreak{}sharp} & P120d:214 & H & Szpiro sharp bound $\Delta\le C_0 N^{6+\varepsilon}$. \\
+\texttt{usb\_\allowbreak{}torsion\_\allowbreak{}selmer\_\allowbreak{}unconditional\_\allowbreak{}witness} & P120d:250 & H & Selmer family size $\le m^{r}$ with witness, given NoDup and cylinder-membership hypotheses. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}torsion} & P120d:271 & H & torsion orders bounded uniformly in $E$. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}vojta\_\allowbreak{}and\_\allowbreak{}collapses} & P120d:308 & H & Vojta pinpoint; collapses to abc, Roth, Szpiro, Fermat-type bounds. \\
+\texttt{usb\_\allowbreak{}witness\_\allowbreak{}closes\_\allowbreak{}zilber\_\allowbreak{}pink\_\allowbreak{}heights\_\allowbreak{}and\_\allowbreak{}conjecture} & P120d:379 & H & Zilber--Pink height ceiling; finiteness of atypical points given a Northcott-type bound. \\
+\multicolumn{4}{l}{\textbf{P120e\_UniversalWitness\_ChainedClosures.v}} \\
+\texttt{daw\_\allowbreak{}pullback} & P120e:66 & H & pullback of a witness along a map of domains. \\
+\texttt{daw\_\allowbreak{}monotone\_\allowbreak{}tighten} & P120e:83 & H & witness on a subset $Y$: child $P\le$ parent $P$, child $Q\ge$ parent $Q$. \\
+\texttt{daw\_\allowbreak{}add\_\allowbreak{}product\_\allowbreak{}chain} & P120e:103 & H & witness on a product with added $P$ and $Q$. \\
+\texttt{usb\_\allowbreak{}vojta\_\allowbreak{}to\_\allowbreak{}abc\_\allowbreak{}relative\_\allowbreak{}fields\_\allowbreak{}chain} & P120e:140 & H & Vojta witness gives relative abc, fields abc, and pinpoints. \\
+\texttt{usb\_\allowbreak{}abc\_\allowbreak{}witness\_\allowbreak{}chains\_\allowbreak{}to\_\allowbreak{}cutoff\_\allowbreak{}and\_\allowbreak{}weierstrass\_\allowbreak{}szpiro} & P120e:203 & H & abc gives effective cutoff, Szpiro sharp and weak. \\
+\texttt{usb\_\allowbreak{}vojta\_\allowbreak{}to\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}and\_\allowbreak{}faltings\_\allowbreak{}chain} & P120e:254 & H & Vojta gives Bombieri--Lang heights and effective Faltings. \\
+\texttt{usb\_\allowbreak{}subspace\_\allowbreak{}to\_\allowbreak{}ridout\_\allowbreak{}chain} & P120e:339 & H & subspace witness gives Ridout pinpoint for irrational $\alpha$. \\
+\texttt{usb\_\allowbreak{}mordell\_\allowbreak{}uniform\_\allowbreak{}and\_\allowbreak{}zp\_\allowbreak{}chains} & P120e:368 & H & Mordell sharp chain; uniform Mordell chain; Zilber--Pink chain. \\
+\texttt{usb\_\allowbreak{}analytic\_\allowbreak{}erh\_\allowbreak{}ns\_\allowbreak{}artin\_\allowbreak{}chained\_\allowbreak{}closure} & P120e:416 & H & ERH-type family gives RH, Dedekind, Artin, the $7/8$ strip statement, Abel ray, $\chi_5$. \\
+\texttt{usb\_\allowbreak{}absolute\_\allowbreak{}shtuka\_\allowbreak{}unconditional\_\allowbreak{}chained\_\allowbreak{}closure} & P120e:490 & U & for arbitrary families of absolute shtukas (heights are shtuka losses, P120e:495) and $0<\mathit{lnB}$, $M$, genus: relative/fields ABC, Szpiro, BMY, Mordell and Zilber--Pink pinpoints with witnesses. \\
+\texttt{usb\_\allowbreak{}unconditional\_\allowbreak{}master\_\allowbreak{}chained\_\allowbreak{}closure} & P120e:646 & U & conjunction of concrete witnesses (abc, Weierstrass, BMY, the NS ODE model, Yang--Mills finite lattice, Bombieri--Lang hypersurfaces, Roth $\sqrt2$, geometric Erd\H{o}s--Szemer\'edi, Skolem, Cantor, Selmer torsion, prime reciprocal sums, gaps and 2-APs). \\
+\multicolumn{4}{l}{\textbf{P120f\_ConcreteCylinderCarriers.v}} \\
+\texttt{sqrt\_\allowbreak{}Rpower\_\allowbreak{}half\_\allowbreak{}sq} & P120f:74 (Lemma) & U & $1\le x\Rightarrow x\le (x\cdot x)^{1/2}$ in Rpower form. \\
+\texttt{cyl\_\allowbreak{}quad\_\allowbreak{}number\_\allowbreak{}field\_\allowbreak{}pell\_\allowbreak{}and\_\allowbreak{}abc\_\allowbreak{}witness} & P120f:84 & U & Pell orbit height zero; $\mathbb{Z}[\sqrt2]$ triple; class group witness; Arakelov cancellation. \\
+\texttt{cyl\_\allowbreak{}proj\_\allowbreak{}vojta\_\allowbreak{}fermat\_\allowbreak{}hypersurface\_\allowbreak{}witness} & P120f:222 & H & projective height scaling; Fermat hypersurface count bound given the conjecture cylinder hypothesis. \\
+\texttt{ec\_\allowbreak{}point\_\allowbreak{}height\_\allowbreak{}nonneg} & P120f:284 (Lemma) & U & $0\le \mathrm{ec\_point\_height}\ P$. \\
+\texttt{cyl\_\allowbreak{}elliptic\_\allowbreak{}weierstrass\_\allowbreak{}szpiro\_\allowbreak{}torsion\_\allowbreak{}lang\_\allowbreak{}silverman} & P120f:293 & H & $E_{1,1}$ Szpiro witness; Selmer torsion; Lang--Silverman; abc to all Weierstrass curves, given witness hypotheses. \\
+\texttt{cyl\_\allowbreak{}plane\_\allowbreak{}curve\_\allowbreak{}and\_\allowbreak{}finite\_\allowbreak{}scheme\_\allowbreak{}witness} & P120f:394 & H & plane curve genus; BMY $d\ge5$; DualZ tangent rigidity; Fermat ceiling, given the abc witness family. \\
+\texttt{cyl\_\allowbreak{}concrete\_\allowbreak{}shtuka\_\allowbreak{}and\_\allowbreak{}cm\_\allowbreak{}moduli\_\allowbreak{}witness} & P120f:461 & U & concrete shtuka chain with $\mathit{lnB}=1$, $M=5$, genus $2$, and CM Euler factor; $\mathit{deg}$ is constantly $1$, and the predicates $\mathit{is\_ec}$, the BMY $\mathit{is\_gt}$, and the triple and atypical predicates are instantiated as $\mathrm{True}$ (P120f:464--465, 488--489, 494, 501). \\
+\texttt{cyl\_\allowbreak{}dirichlet\_\allowbreak{}artin\_\allowbreak{}concrete\_\allowbreak{}l\_\allowbreak{}witness} & P120f:545 & H & Artin pinpoints with pole order identically $0$; Dedekind for lists; NS--ERH chain on principal characters, given a witness family. \\
+\texttt{usb\_\allowbreak{}all\_\allowbreak{}concrete\_\allowbreak{}cylinder\_\allowbreak{}carriers\_\allowbreak{}bundle} & P120f:606 & U & conjunction of concrete witnesses from P120f. \\
+\bottomrule
+\end{longtable}
+
+\section{Scope: classical statements and what the Coq theorems say}
+
+Each item below states the classical problem, the Coq predicate used, and what
+the closure theorem needs. No P120 theorem with no hypotheses proves a named
+conjecture below. The cases where a U-classified theorem states a named
+predicate are listed in the NS and Artin items.
+
+\subsection{Axioms}
+
+\cn{Print Assumptions} (Rocq 9.1.1) was run on all 67 theorems and lemmas of P120--P120f.
+All 67 use \cn{FunctionalExtensionality.functional_extensionality_dep} and
+\cn{ClassicalDedekindReals.sig_forall_dec}. 51 also use \cn{ClassicalDedekindReals.sig_not_dec};
+49 of these also use \cn{Classical_Prop.classic}. 16 use only the first two. No other axiom
+appears and none of the 67 is closed under the empty context. The P120 header comment
+``ZERO [Classical]'' does not match this output.
+
+\subsection{Classical problems}
+
+\begin{itemize}
+  \item \textbf{abc conjecture.} Classical form: for every $\varepsilon>0$ there is $K$
+    with $c\le K\,\mathrm{rad}(abc)^{1+\varepsilon}$ for coprime $a+b=c$ (P109:503).
+    The P120a closure \cn{usb_witness_closes_abc_rationals_and_cascades} takes a family
+    of witnesses as a hypothesis. It does not prove the conjecture. The concrete
+    triples $(2,3,5)$ and $(4,27,31)$ have DomainAffineWitness instances at $K=1$, $\varepsilon=1$ (P120a:171).
+  \item \textbf{Extended Riemann hypothesis and RH.} The predicates are
+    \cn{critical_line_eta} (P108g:22), which says that every zero $s$ in the critical strip with
+    \cn{eta_zero} has $\Re s=1/2$, and \cn{riemann_hypothesis} (P108a1:107). The
+    closure \cn{usb_erh_witness_iff_unforced_ns_and_closes_full_erh} is
+    conditional on the witness family of Section~5.3: for each $q>1$ a constant $c_q$ and, for each $\varepsilon>0$, witnesses on \cn{erh_prime_usb}.
+  \item \textbf{Navier--Stokes.} See Section~5.3. The Coq theorems concern a scalar enstrophy
+    ODE with explicit constants and a generic blow-up predicate
+    \cn{ns_blowup_dual_pinpoint} (P116d:37). That predicate is for an arbitrary
+    function $\mathbb{R}\to\mathbb{R}$; the ODE enters only through the instantiation.
+    No Coq theorem states existence and smoothness for the 3D Navier--Stokes equations on $\mathbb{R}^3$ or $\mathbb{T}^3$.
+  \item \textbf{Yang--Mills mass gap.} \cn{usb_ym_mass_gap_witness} is a finite-index
+    witness: \cn{ym_mass_gap_pinpoint} (P116a:208) ranges over a finite list of
+    Gray-grid points. It is not the continuum Yang--Mills mass gap.
+  \item \textbf{Bombieri--Lang.} Classical form: $X$ of general type has its rational
+    points in a proper closed subset. The Coq predicate \cn{bombieri_lang_pinpoint}
+    (P115b:79) asserts a finite exceptional list outside a proper locus. The closure
+    \cn{usb_witness_closes_bombieri_lang_heights_and_conjecture} (P120c:40-49) assumes, for every
+    $X$ with \cn{is_gt X}, a locus \cn{in_Z} with \cn{is_proper X in_Z} and a bound $B$ with a
+    \cn{DomainAffineWitness} for \cn{height_ceiling_usb h_pt B} on the points of $X$ outside
+    \cn{in_Z}. It concludes \cn{bombieri_lang_heights_pinpoint}; with the additional Northcott
+    hypothesis (finitely many points below each height) it concludes \cn{bombieri_lang_pinpoint}.
+  \item \textbf{Vojta.} \cn{vojta_pinpoint} (P115c:295) is a polyhedron statement:
+    $h\le(1+\varepsilon)N+C_0$ on the admissible set.
+    \cn{usb_witness_closes_vojta_and_collapses} takes a witness family as a
+    hypothesis.
+  \item \textbf{Roth.} Classical Roth's theorem: for \emph{algebraic} irrational $\alpha$
+    and $\varepsilon>0$, $|\alpha-p/q|\ge C/q^{2+\varepsilon}$. The Coq predicate
+    \cn{roth_statement} (P110:50) has no algebraicity or irrationality premise. It
+    asserts the inequality for an arbitrary real $\alpha$, guarded only by
+    $\alpha\neq p/q$ for each $(p,q)$. The Roth theorem is not in the Coq predicate. The
+    unconditional result \cn{usb_effective_roth_sqrt2_witness} is for $\alpha=\sqrt2$ only.
+  \item \textbf{Schanuel and transcendence.} \cn{schanuel_pinpoint} (P116b:278) is the
+    dimension bound $n\le \mathrm{tr\_deg}$. \cn{usb_transcendence_schanuel_kuttaka_bundle}
+    takes that bound as hypothesis \cn{Hsch}. The irrationality facts for $e$ and $\pi\pm e$ are
+    unconditional: \cn{e_is_irrational} (P110c:376) and \cn{pi_e_sum_or_diff_irrational}
+    (P110c:403).
+  \item \textbf{Torsion conjecture.} \cn{torsion_conjecture_pinpoint} (P115a:221) asks for a
+    uniform bound on torsion orders, where \cn{tors_order} is an uninterpreted function. This
+    is the shape of the statement, not Merel's theorem. \cn{usb_witness_closes_torsion} takes a witness for each
+    $d$. \cn{usb_torsion_selmer_unconditional_witness} bounds only the size of a Selmer family.
+  \item \textbf{Zilber--Pink.} \cn{zilber_pink_pinpoint} (P115b:240) and
+    \cn{zilber_pink_heights_pinpoint} (P115b:250). The closures take height and
+    finiteness hypotheses.
+  \item \textbf{Erd\H{o}s--Szemer\'edi.} \cn{erdos_szemeredi_pinpoint} (P115c:160) is not stated for all sets.
+    It requires $|A|\ge2$, $\Sigma(A)\ge1$, $\Pi(A)\ge1$ and $0<\varepsilon<2$. The
+    unconditional result \cn{usb_erdos_szemeredi_geo_witness} is restricted to
+    geometric progressions.
+  \item \textbf{Lang--Silverman and Szpiro.} \cn{lang_silverman_pinpoint} (P115a:185) and
+    \cn{szpiro_sharp_pinpoint} (P115c:177). The closures take witness families as
+    hypotheses. The concrete $E_{1,1}$ Szpiro witness in P120f is for one curve.
+  \item \textbf{Siegel zero and the $7/8$ zero-free region.} \cn{usb_7_8_quasi_rh_and_siegel_closure}
+    takes a zero-free hypothesis as argument. It is not unconditional.
+  \item \textbf{Artin holomorphy and Dedekind.} \cn{artin_holomorphy_pinpoint} (P115a:31) says
+    $\mathrm{pole\_ord}(s)=0$ for $s\neq(1,0)$, and \cn{dedekind_conjecture_pinpoint} (P115a:43) is a
+    formal pole-order sum, not an analytic statement about $\zeta_K/\zeta$. The closure takes witnesses as hypotheses.
+    The P120f characters use \cn{dirichlet_partial_pole_ord}, which is identically $0$
+    (P120f:542--543). Their Artin witnesses are therefore trivial, not evidence for any L-function.
+\end{itemize}
+
+\subsection{Navier--Stokes model in Coq}
+
+\textbf{Model.} The unforced model is a single real enstrophy $\Omega$ with
+parameters $\nu,\lambda_1,C_S>0$. It is a scalar ODE, not 3D Navier--Stokes on
+$\mathbb{R}^3$ or $\mathbb{T}^3$. The right-hand side is
+$\mathrm{ns\_enstrophy\_rhs}\,\nu\,\lambda_1\,C_S\,\Omega = C_S\,\Omega\sqrt{\Omega}-\nu\lambda_1\Omega$
+(P116e:32--33). The instability value is $\Omega_\ast=(\nu\lambda_1/C_S)^2$
+(P116e:29--31), and $\mathrm{ns\_critical\_viscosity}\,\lambda_1\,C_S\,\Omega_0=C_S\sqrt{\Omega_0}/\lambda_1$
+(P116i:458).
+
+\textbf{Fold at $4/9$.} The fold is $\Omega_{\mathrm{fold}}=\tfrac49\,\Omega_\ast$ (P116i:165).
+At the fold the right-hand side attains its minimum $-F_{\mathrm{crit}}$, where
+$F_{\mathrm{crit}}=\tfrac{4}{27}\,\nu\lambda_1\,\Omega_\ast$ (P116i:166; minimum proved at P116i:331--340).
+The sign pattern (P116e:62--68) is: $\mathrm{rhs}<0$ on $(0,\Omega_\ast)$, $\mathrm{rhs}=0$ at $\Omega_\ast$, and
+$\mathrm{rhs}>0$ above $\Omega_\ast$. The plastic band $[\Omega_{\mathrm{fold}},\Omega_\ast)$ has
+$\mathrm{rhs}<0$ and $\mathrm{rhs}$ increasing.
+
+\textbf{Transition at $\rho=1/4$.} The discriminant of the continued fraction with parameter $\rho$ is $1-4\rho$
+(P116i:18). At $\rho=1/4$ it vanishes. With $a=-\tfrac14 b^2$ and $b_s=b$, the denominators are
+$Q_k=(k+1)(b/2)^k$, a Jordan-type growth, and the convergents tend to $-b/2$ at rate $1/(k+2)$
+(\cn{ns_cf_parabolic_critical_jordan_growth}, P116i:36--45). Subcritical $\rho<1/4$ gives exponential convergence, and supercritical $\rho>1/4$ gives complex roots
+(P116i:73--84, 132--140).
+
+\textbf{ERH $\leftrightarrow$ unforced NS (P120b:128--173).} The ERH predicate is
+\cn{critical_line_eta} (P108g:22) together with \cn{riemann_hypothesis} (P108a1:107), both built on \cn{eta_zero} (P108a1:104--105).
+\begin{itemize}
+  \item \emph{Forward.} The hypothesis is: for every $q>1$ some $c_q$ such that for every $\varepsilon>0$ there are $\nu,\lambda_1,C_S>0$ with a \cn{DomainAffineWitness} on \cn{erh_prime_usb}. For one such choice this is equivalent
+    by \cn{erh_prime_usb_witness_iff_omega} (P120b:93--98) to the bound
+    $\mathrm{prime\_unforced\_omega}\le\mathrm{ns\_instability\_omega}$ for all $X\ge1$. The conclusion is ERH, RH and the Dirichlet and Dedekind statements. Part two of the
+    forward conclusion additionally needs a primitive phase character.
+  \item \emph{Converse.} The hypothesis is $\neg$\cn{critical_line_eta} with a primitive phase character
+    for $q>1$. The conclusion gives $\varepsilon>0$ such that for all $\nu,\lambda_1,C_S>0$ there is $X\ge1$ where
+    \cn{kuttaka_rebase_is_affine} is \cn{false} and an \cn{ens_ode} with
+    \cn{ens_ode 0 = Omega0} and \cn{ns_blowup_dual_pinpoint ens_ode} (P120b:162--173).
+\end{itemize}
+So the ERH side is a hypothesis in the converse and the conclusion in the forward direction. The NS side is
+a conclusion in the converse, never a hypothesis.
+
+\textbf{Gap.} The Coq does not prove that \cn{ens_ode} satisfies the ODE $\dot\Omega=\mathrm{rhs}(\Omega)$. The profile is the closed form in
+P116e:157--169, and the identity is not stated as a theorem. The P120b:280 theorem inherits this gap
+in its supercritical phase.
+
+\textbf{3D regularity.} No theorem asserts existence or smoothness for 3D Navier--Stokes. The
+``3D'' regularity theorems take abstract step inequalities and conclude a bound on $[0,T]$ only:
+P116d:325--354, P116d:357--392, P87ah:605--696, P87ah2:150--176. The conditional certificate
+P116d:58--70 is conditional on an external cell condition. \cn{viscous_heat_step_from} (P87ah:311--316)
+is a linear heat step, and the nonlinear shell \cn{ns_nd_rhs} (P116f:40--47) is not used by these theorems.
+
+\section{Doubts and unread material}
+
+\begin{itemize}
+  \item Read in full and checked against the document: \cn{P00_NumberLine.v}, \cn{P00E_NumberLineOps.v},
+    \cn{P00F_TwoReadings.v}, \cn{P00R_CylinderEquivalence.v}, \cn{N32_TwoReadingsSolversLine.v},
+    \cn{N13a_KuttakaSolverLine.v}, \cn{N01_SignMirrorLine.v}, \cn{N25_LogDerivRayLine.v},
+    \cn{N05a_ContinuousCore.v}, \cn{P109_ABC.v}, \cn{P110_Roth.v}, \cn{P115a/b/c}, \cn{P116a}, \cn{P116b},
+    \cn{P116d}, \cn{P116e}, \cn{P116f}, \cn{P116i}, \cn{P116j}, \cn{P87ah}, \cn{P87ah1}, \cn{P87ah2},
+    \cn{P108g}, and all P120 files. The helper symbols \cn{cline_add} (N05a:80), \cn{cval_exp} (N05a:188) and
+    \cn{ccx_re}, \cn{ccx_im} (N07\_ComplexLine.v:685--686) are now located.
+  \item Not read: the README and \cn{audit_assumptions.sh}. The claim that the audit script allows classical axioms is
+    therefore not checked against the script. Only \cn{Print Assumptions} output is cited.
+  \item Proofs were not replayed (no \cn{make}). Axioms and statements were checked with coqtop on the compiled engine.
+  \item The P120 header's pillar description is not a set of records. The four pieces are fields of
+    \cn{UniversalSolverBase}, as the header itself says ``4-piece base''. The header's ``ZERO [Classical]'' line
+    is inaccurate (Section~5.1).
+\end{itemize}
+
+\end{document}

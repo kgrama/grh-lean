@@ -1,0 +1,242 @@
+{
+  "index": 31,
+  "id": "SkolemPositivity",
+  "slug": "31-skolem-positivity",
+  "title": "Skolem positivity problem",
+  "cluster": "Skolem & Combinatorics",
+  "classical_statement": "Given a linear recurrence $u_{n+d}=a_1u_{n+d-1}+\\dots+a_du_n$ with integer coefficients and integer initial values, decide whether $u_n>0$ for all $n\\ge 0$. This is the positivity problem. The general decision problem is open; decidability for small orders (at most 5, Ouaknine and Worrell) is a literature fact not checked against a source in this review.",
+  "coq_summary": "The engine defines the rank-2 recurrence `kuttaka_rec` with step `kuttaka_rec_step`, $u_{n+2}=q\\,u_{n+1}+u_n$, for integers $q,u_0,u_1$. For $0\\le q$, $0<u_0$ and $0<u_1$, `kuttaka_skolem_positivity` proves $0<u_n$ and $u_n\\ne 0$ for all $n$. For $1\\le q$ and $0<u_0\\le u_1$, `kuttaka_skolem_strict_inc` proves $u_{n+1}<u_{n+2}$ for all $n$. The bundle `usb_unconditional_skolem_and_fueter_polya` (P120d:144-149) restates the positivity conclusion as a `DomainAffineWitness` with numerator $1$ and denominator $\\mathrm{pos\\_guard}(u_n)$, which equals $u_n$ when $u_n>0$.",
+  "status": "special-case",
+  "status_note": "Special case: `kuttaka_skolem_positivity` (P202f_KuttakaSkolem.v:61-64) proves positivity and nonvanishing only for the rank-2 family $u_{n+2}=q\\,u_{n+1}+u_n$ with $0\\le q$ and positive initial values. The general positivity problem for linear recurrences is not in the engine.",
+  "gap": "The engine covers one family of order-2 recurrences $u_{n+2}=q\\,u_{n+1}+u_n$ with integer $q\\ge 0$ and positive initial values. The coefficient of $u_n$ is fixed at $+1$, and negative $q$ or nonpositive initial values are excluded by the hypotheses. It gives no decision procedure for arbitrary integer recurrences of any order.",
+  "modules": [
+    "P202f_KuttakaSkolem",
+    "P202j_Alpoge41StructuralCollapse",
+    "P120d_UniversalWitness_AlpogeRemaining"
+  ],
+  "bands": [
+    "Definitions",
+    "Positivity lemmas",
+    "Bundled closure"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Two-term recurrence step",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_step",
+      "explain": "The map $(a,b)\\mapsto(b,\\,q\\,b+a)$ on pairs of integers.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Rank-2 recurrence sequence",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec",
+      "explain": "The integer $\\mathrm{kuttaka\\_rec}\\,q\\,u_0\\,u_1\\,n$, the first component of the $n$-fold iterate of the step applied to $(u_0,u_1)$. Its values satisfy $u_{n+2}=q\\,u_{n+1}+u_n$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Step as a matrix action",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_step_is_mat",
+      "explain": "For all integers $q,a,b$, the step at $(a,b)$ equals the action of the integer matrix `kuttaka_mat (-q)` (defined in N13_SignedCFLine) on $(a,b)$, with first entry $m_{11}a+m_{12}b$ and second entry $m_{21}a+m_{22}b$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Iterates stay positive",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_step_pos",
+      "explain": "For $0\\le q$, $0<u_0$ and $0<u_1$: for every $n$, both components of the $n$-fold iterate of `kuttaka_rec_step q` applied to $(u_0,u_1)$ are positive. These components are $u_n$ and $u_{n+1}$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Positivity of the recurrence",
+      "coq": "P202f_KuttakaSkolem.kuttaka_skolem_positivity",
+      "explain": "For $0\\le q$, $0<u_0$, $0<u_1$: for every $n$, $0<\\mathrm{kuttaka\\_rec}\\,q\\,u_0\\,u_1\\,n$ and $\\mathrm{kuttaka\\_rec}\\,q\\,u_0\\,u_1\\,n\\ne 0$.",
+      "deps": [
+        "N2",
+        "N4"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Strict increase of the recurrence",
+      "coq": "P202f_KuttakaSkolem.kuttaka_skolem_strict_inc",
+      "explain": "For $1\\le q$, $0<u_0$ and $u_0\\le u_1$: for every $n$, $\\mathrm{kuttaka\\_rec}\\,q\\,u_0\\,u_1\\,(n+1)<\\mathrm{kuttaka\\_rec}\\,q\\,u_0\\,u_1\\,(n+2)$.",
+      "deps": [
+        "N2",
+        "N4"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Bundled positivity clause",
+      "coq": "P202j_Alpoge41StructuralCollapse.alpoge41_unconditional_sbp_closures",
+      "explain": "A conjunction of closed statements in the Alpoge file. Its first clause is the positivity statement of N5 with the same hypotheses; the other clauses are Cantor injectivity and surjectivity, sum-product clauses, a hypersurface degree clause and a Selmer cylinder count bound.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Periodicity modulo p (not positivity)",
+      "coq": "P202f_KuttakaSkolem.im_kuttaka_skolem_periodic",
+      "explain": "For an integer master state $m$ with $1\\le \\mathrm{im\\_p}(m)$, the sequence `kuttaka_rec (im_w m) 1 (im_signed m)` is purely periodic modulo $\\mathrm{im\\_p}(m)$. It concerns residues, not signs, and marks what the file does not prove about positivity.",
+      "deps": [
+        "N10"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Witness form of the positivity clause",
+      "coq": "P120d_UniversalWitness_AlpogeRemaining.usb_unconditional_skolem_and_fueter_polya",
+      "explain": "The first conjunct says that for $0\\le q$, $0<u_0$, $0<u_1$, `skolem_pos_usb q u0 u1` is a `DomainAffineWitness` on all inputs, with numerator $1$ and denominator $\\mathrm{pos\\_guard}(u_n)$, and that $0<u_n$ for all $n$. Its affine condition is $1\\le \\mathrm{pos\\_guard}(u_n)$. The second conjunct is the Cantor bijection, which is not part of the Skolem question.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 2,
+      "label": "Modular periodicity of the rank-2 family",
+      "coq": "P202f_KuttakaSkolem.kuttaka_skolem_mod_p_periodic",
+      "explain": "For all integers $q,u_0,u_1$ and $1\\le p$ there is $T$ with $1\\le T\\le p^2$ such that residues mod $p$ and the zero set mod $p$ are $T$-periodic. It is the statement that N8 specializes to master states.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Recurrence step",
+    "Positivity induction",
+    "Strict growth and gap"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "First terms of the recurrence",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_rec",
+        "P202f_KuttakaSkolem.kuttaka_rec_step"
+      ],
+      "node": "N2",
+      "statement": "Show that $u_0=\\mathrm{kuttaka\\_rec}\\,q\\,u_0\\,u_1\\,0$, that $u_1$ is the value at index $1$, and that the value at index $2$ is $q\\,u_1+u_0$.",
+      "hint": "Compute the first two iterates of the step on $(u_0,u_1)$.",
+      "solution": "The step sends $(u_0,u_1)$ to $(u_1,\\,q u_1+u_0)$. The first component of the zeroth iterate is $u_0$. The first component of the first iterate is $u_1$. The first component of the second iterate is $q u_1+u_0$, which is the second component of the first iterate."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Iterates keep positive components",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_rec_step_pos",
+        "P202f_KuttakaSkolem.kuttaka_rec_step"
+      ],
+      "node": "N4",
+      "statement": "Let $q\\ge 0$, $u_0>0$, $u_1>0$. Show that for every $n$ both components of the $n$-fold iterate of the step applied to $(u_0,u_1)$ are positive.",
+      "hint": "Induct on $n$. The inductive step is the one-step computation: the image $(b,\\,qb+a)$ of a pair with $a,b>0$ has positive entries.",
+      "solution": "For $n=0$ the components are $u_0$ and $u_1$, both positive. Suppose the pair $(a,b)$ at stage $n$ has $a,b>0$. The next pair is $(b,\\,qb+a)$. Its first entry $b$ is positive. Since $q\\ge 0$ and $b>0$, $qb\\ge 0$, and since $a>0$, $qb+a>0$. So the claim holds at stage $n+1$."
+    },
+    {
+      "id": "1.3",
+      "part": 0,
+      "title": "Initial positivity is needed",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_positivity"
+      ],
+      "node": "N5",
+      "statement": "Show that the hypothesis $0<u_0$ cannot be dropped from `kuttaka_skolem_positivity`, by giving $q=0$, $u_0=-1$, $u_1=1$ with a term that is not positive.",
+      "hint": "Compute the first term.",
+      "solution": "With $q=0$ the recurrence is $u_{n+2}=u_n$, so $u_0=-1$ gives $\\mathrm{kuttaka\\_rec}\\,0\\,(-1)\\,1\\,0=-1$, which is not positive. So the conclusion fails without $0<u_0$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Induction for positivity",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_positivity",
+        "P202f_KuttakaSkolem.kuttaka_rec_step_pos"
+      ],
+      "node": "N5",
+      "statement": "Let $q\\ge 0$, $u_0>0$, $u_1>0$. Prove by induction on $n$ that the pair $(u_n,u_{n+1})$ of the sequence has both entries positive.",
+      "hint": "The base case is the hypothesis. The inductive step is the one-step computation in Exercise 1.2.",
+      "solution": "Base case $n=0$: the pair is $(u_0,u_1)$, both positive by hypothesis. Inductive step: if $(u_n,u_{n+1})$ has positive entries, then the next pair is $(u_{n+1},\\,q u_{n+1}+u_n)$. Its first entry is positive, and since $q\\ge 0$ and $u_{n+1}>0$, the second entry $q u_{n+1}+u_n$ is positive. Hence every pair has positive entries, so every term $u_n$ is positive."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Nonvanishing",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_positivity"
+      ],
+      "node": "N5",
+      "statement": "Deduce from Exercise 2.1 that every term $u_n$ of the sequence is nonzero.",
+      "hint": "A positive number is not zero.",
+      "solution": "By Exercise 2.1 each $u_n>0$, so $u_n\\ne 0$."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Positivity in the bundle",
+      "coq": [
+        "P202j_Alpoge41StructuralCollapse.alpoge41_unconditional_sbp_closures",
+        "P202f_KuttakaSkolem.kuttaka_skolem_positivity"
+      ],
+      "node": "N7",
+      "statement": "Explain how the first clause of `alpoge41_unconditional_sbp_closures` relates to `kuttaka_skolem_positivity`.",
+      "hint": "Read the statement of the bundle at its first clause.",
+      "solution": "The bundle is a conjunction of closed statements. Its first clause is the positivity statement for the same family as `kuttaka_skolem_positivity`, with the same hypotheses $0\\le q$, $0<u_0$, $0<u_1$, and the same two conclusions $0<u_n$ and $u_n\\ne 0$. The bundle adds no new mathematical content for this card; it repeats the positivity theorem."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Strict growth",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_strict_inc",
+        "P202f_KuttakaSkolem.kuttaka_skolem_positivity"
+      ],
+      "node": "N6",
+      "statement": "Let $q\\ge 1$, $0<u_0\\le u_1$. Show that $u_{n+1}<u_{n+2}$ for every $n$.",
+      "hint": "Write $u_{n+2}=q\\,u_{n+1}+u_n$ and use $q\\ge 1$, $u_{n+1}>0$ and $u_n>0$.",
+      "solution": "Since $u_{n+2}=q u_{n+1}+u_n$ and $q\\ge 1$ with $u_{n+1}>0$, we get $q u_{n+1}\\ge u_{n+1}$. Since $u_n>0$ (Exercise 2.1), $u_{n+2}\\ge u_{n+1}+u_n>u_{n+1}$. This uses the positivity of all terms, so it is stated for the family of N5."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Gap to the classical problem",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_positivity",
+        "P202f_KuttakaSkolem.im_kuttaka_skolem_periodic"
+      ],
+      "node": "N8",
+      "statement": "Explain why the theorems of this card do not decide the classical Skolem positivity problem for an arbitrary integer recurrence.",
+      "hint": "Count the parameters that the theorems fix.",
+      "solution": "The positivity theorems fix the order to $2$, the coefficient pattern to $u_{n+2}=q u_{n+1}+u_n$ with $q\\ge 0$, and the initial values to be positive. The periodicity theorem `im_kuttaka_skolem_periodic` takes arbitrary integer master states, but it concludes only residue periodicity (P202f:259-268), so it says nothing about the signs of the terms. A decision procedure for arbitrary recurrences must handle all orders and coefficients, and no declaration in the engine does this."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "Skolem problem",
+      "Coq formalization"
+    ],
+    "items": [
+      "Decidability of the positivity problem for linear recurrences of order at most 5 (Ouaknine and Worrell) is a literature attribution in the classical statement, not checked against a source.",
+      "The general positivity problem for integer recurrences of any order and coefficients is not concluded by any engine theorem (kuttaka_skolem_positivity, P202f_KuttakaSkolem.v:61-64, covers only the rank-2 family)."
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Serre's uniformity question for mod p Galois representations}\\[2pt]
+{\small Card \#28 \textperiodcentered{} Heights \& Elliptic Curves \textperiodcentered{} Stated only}
+
+\section*{Classical statement}
+Serre's uniformity question (open): there is a constant $P_0$ such that for every non-CM elliptic curve $E$ over $\mathbb{Q}$ and every prime $p>P_0$, the mod $p$ Galois representation of $E$ is surjective. Serre's expected optimal value is $P_0=37$.
+\section*{What the Coq engine proves}
+The engine defines \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} for two abstract predicates, \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} on one natural number and \texttt{rho\_\allowbreak{}surj} on two natural numbers. The definition says there is a $P_0$ such that \texttt{rho\_\allowbreak{}surj E p} holds for all natural numbers \texttt{E} with \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} and all \texttt{p} with \texttt{Z.prime (Z.of\_\allowbreak{}nat p)} and $P_0<p$ (P115a\_\allowbreak{}ArithmeticPinpoints.v, lines 141-145). No lemma in the engine proves, instantiates or uses this definition.
+
+Stated-only: the pinpoint is only defined (P115a\_\allowbreak{}ArithmeticPinpoints.v:141-145). No theorem concludes it.
+\paragraph{Difference from the classical statement.} The predicates \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} and \texttt{rho\_\allowbreak{}surj} are arbitrary. The engine has no elliptic curves over $\mathbb{Q}$, no CM condition, no Galois representations, and \texttt{E} and \texttt{p} are just natural numbers.
+\paragraph{Scope for specialist expansion.} Areas: arithmetic geometry (elliptic curves, Galois representations), Coq formalization.
+\begin{itemize}
+\item Add elliptic curves over Q and their mod p Galois representations; in the engine E and p are bare naturals (P115a\_\allowbreak{}ArithmeticPinpoints.v:141-145).
+\item Prove or refute \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} for a concrete is\_\allowbreak{}non\_\allowbreak{}cm and rho\_\allowbreak{}surj; no theorem concludes it (P115a\_\allowbreak{}ArithmeticPinpoints.v:141-145).
+\item Check the constant 37 in classical\_\allowbreak{}statement against a literature source.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.v}
+\section*{Dependency chain}
+\subsection*{1. Definitions}
+\textbf{N1 Serre uniformity pinpoint.} \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} (\texttt{engine/P115a\_\allowbreak{}ArithmeticPinpoints.v}:141; no axioms). Uses: none.
+
+There is $P_0$ such that for all $E,p$: if \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} and $p$ is prime with $P_0<p$, then \texttt{rho\_\allowbreak{}surj E p}.
+\begin{lstlisting}
+Definition serre_uniformity_pinpoint
+  (is_non_cm : nat -> Prop) (rho_surj : nat -> nat -> Prop) : Prop :=
+  exists P0 : nat,
+    forall E p : nat,
+      is_non_cm E -> Z.prime (Z.of_nat p) -> (P0 < p)%nat -> rho_surj E p.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Pinpoint properties}
+\paragraph{1.1 Trivial surjectivity gives the pinpoint.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
+
+Show that \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} holds for any \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} if \texttt{rho\_\allowbreak{}surj E p} is true for all $E,p$.
+
+\emph{Hint.} Take $P_0=0$.
+
+\emph{Solution.} Take $P_0=0$. Then for all $E,p$ the required conclusion \texttt{rho\_\allowbreak{}surj E p} holds by assumption.
+
+\paragraph{1.2 Weakening the uniform bound.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
+
+Assume \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint is\_\allowbreak{}non\_\allowbreak{}cm rho\_\allowbreak{}surj} holds with the constant $P_0$. Let $P_1\ge P_0$. Show that it holds with $P_1$.
+
+\emph{Hint.} If $P_1<p$ then $P_0<p$.
+
+\emph{Solution.} Let $E$ satisfy \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E}, let $p$ be prime and $P_1<p$. Then $P_0\le P_1<p$, so the hypothesis with $P_0$ gives \texttt{rho\_\allowbreak{}surj E p}.
+
+\subsection*{Part 2. Monotonicity and failure}
+\paragraph{2.1 Failure criterion.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
+
+Suppose that for every natural number $P_0$ there are a natural number $E$ and a natural number $p$ with \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E}, \texttt{Z.prime (Z.of\_\allowbreak{}nat p)}, $P_0<p$ and not \texttt{rho\_\allowbreak{}surj E p}. Show that \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint is\_\allowbreak{}non\_\allowbreak{}cm rho\_\allowbreak{}surj} does not hold.
+
+\emph{Hint.} Assume the pinpoint holds with some $P_0$ and apply the assumption to that $P_0$.
+
+\emph{Solution.} Suppose the pinpoint holds with some $P_0$. The assumption gives $E,p$ with \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E}, $p$ prime, $P_0<p$ and not \texttt{rho\_\allowbreak{}surj E p}. The pinpoint says \texttt{rho\_\allowbreak{}surj E p}, a contradiction.
+
+\paragraph{2.2 Vacuous non-CM predicate.} {\small (Coq: \texttt{P115a\_\allowbreak{}ArithmeticPinpoints.serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint})}
+
+Show that \texttt{serre\_\allowbreak{}uniformity\_\allowbreak{}pinpoint} holds for the \texttt{is\_\allowbreak{}non\_\allowbreak{}cm} predicate that is false everywhere, for every \texttt{rho\_\allowbreak{}surj}.
+
+\emph{Hint.} The hypothesis \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} is never satisfied.
+
+\emph{Solution.} Take $P_0=0$. For every $E$ the hypothesis \texttt{is\_\allowbreak{}non\_\allowbreak{}cm E} is \texttt{False}, so the implication holds vacuously for every $E,p$.
+
+\end{document}

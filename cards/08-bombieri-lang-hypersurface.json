@@ -1,0 +1,239 @@
+{
+  "index": 8,
+  "id": "BombieriLangHypersurface",
+  "slug": "08-bombieri-lang-hypersurface",
+  "title": "Bombieri-Lang for hypersurfaces",
+  "cluster": "Bombieri-Lang & Vojta",
+  "classical_statement": "A smooth hypersurface of degree $d$ in $\\mathbb{P}^{n+1}$ has canonical bundle $\\mathcal{O}(d-n-2)$ by adjunction. Hence it is of general type exactly when $d \\ge n+3$. The Bombieri-Lang conjecture then applies to these hypersurfaces.",
+  "coq_summary": "The engine defines `hypersurface_canonical_deg` as the integer $d-n-2$ and proves that it is positive exactly when $n+3 \\le d$. It also proves, with no hypothesis, that `hypersurface_usb` has a domain affine witness on the degrees $d \\ge n+3$. No statement about rational points on hypersurfaces is defined or proved.",
+  "status": "stated-only",
+  "status_note": "No Bombieri-Lang statement for hypersurfaces is defined in the engine (P115b_HigherAGPinpoints.v:136-146). Only the integer criterion $0<d-n-2 \\iff n+3\\le d$ is proved, by `lia`, in `hypersurface_general_type_iff` (P115b:142-146); `usb_bombieri_lang_hypersurface_witness` (P120c_UniversalWitness_BombieriLangToMordell.v:76-88) restates it as a witness.",
+  "gap": "Only the integer $d-n-2$ is formalized. Smoothness, the canonical bundle and adjunction are not formalized. The criterion is not restricted to $n \\ge 1$: for $n = 0$ the value $d-2$ is positive for $d \\ge 3$, while a degree $d$ subscheme of $\\mathbb{P}^1$ is a finite set of points and is not of general type. The predicate `is_general_type_hypersurface` is only the positivity of `canonical_slope`, in the $\\mathbb{P}^k$ convention.",
+  "expansion": {
+    "scope": true,
+    "areas": ["arithmetic geometry", "Coq formalization"],
+    "items": [
+      "(a) Add smoothness, the canonical bundle and adjunction for hypersurfaces; hypersurface_canonical_deg (P115b_HigherAGPinpoints.v:139-140) is only the integer d-n-2.",
+      "(d) No theorem concludes a Bombieri-Lang statement for hypersurfaces: define that predicate for degree d hypersurfaces and conclude it, instead of stopping at the integer criterion of hypersurface_general_type_iff (P115b_HigherAGPinpoints.v:142-146).",
+      "(c) Check the adjunction formula K = O(d-n-2) and the n = 0 remark against a literature source (AUDIT 08 Unverified)."
+    ]
+  },
+  "modules": [
+    "P115b_HigherAGPinpoints",
+    "P120_UniversalSolverWitness",
+    "P120c_UniversalWitness_BombieriLangToMordell",
+    "P00S_ProjCylinder"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Canonical degree of a hypersurface",
+      "coq": "P115b_HigherAGPinpoints.hypersurface_canonical_deg",
+      "explain": "The integer $d-n-2$, the degree of the canonical bundle of a degree $d$ hypersurface of dimension $n$ in $\\mathbb{P}^{n+1}$ in the engine convention.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Positive canonical degree iff n+3 at most d",
+      "coq": "P115b_HigherAGPinpoints.hypersurface_general_type_iff",
+      "explain": "The integer $d-n-2$ is positive if and only if $n+3 \\le d$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Hypersurface height-ceiling solver base",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.hypersurface_usb",
+      "explain": "A solver base with numerator the constant $n+3$ and denominator the guarded value of $d$.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 2,
+      "label": "Hypersurface affine witness",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.usb_bombieri_lang_hypersurface_witness",
+      "explain": "For each $n$, the affine witness holds on the degrees $d \\ge n+3$, and these are exactly the degrees with positive canonical degree.",
+      "deps": [
+        "N2",
+        "N3",
+        "N5",
+        "N6",
+        "N7"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 0,
+      "label": "Domain affine witness",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "On admissible states the denominator is positive and the rebase chart is affine, meaning $|P| \\le |Q|$.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Bounds give a domain affine witness",
+      "coq": "P120_UniversalSolverWitness.daw_of_le",
+      "explain": "If on admissible states $0 \\le P$, $0 < Q$ and $P \\le Q$, then the domain affine witness holds.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Guarded positive value",
+      "coq": "P120_UniversalSolverWitness.pos_guard_eq",
+      "explain": "The guarded value `pos_guard` $v$ equals $v$ whenever $v > 0$.",
+      "deps": []
+    },
+    {
+      "id": "N8",
+      "band": 0,
+      "label": "Canonical slope in P^k",
+      "coq": "P00S_ProjCylinder.canonical_slope",
+      "explain": "The integer $d-k-1$, the canonical slope $K = (d-k-1)H$ of a degree $d$ hypersurface in $\\mathbb{P}^k$.",
+      "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 0,
+      "label": "General type by positive slope",
+      "coq": "P00S_ProjCylinder.is_general_type_hypersurface",
+      "explain": "The predicate that the canonical slope $d-k-1$ is positive. It is the engine's only test for general type of a hypersurface, and it is not a geometric definition.",
+      "deps": [
+        "N8"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 1,
+      "label": "Positive slope iff k+2 at most d",
+      "coq": "P00S_ProjCylinder.general_type_iff_deg_ge",
+      "explain": "The canonical slope in $\\mathbb{P}^k$ is positive if and only if $k+2 \\le d$.",
+      "deps": [
+        "N8",
+        "N9"
+      ]
+    }
+  ],
+  "parts": [
+    "Degree formula",
+    "Worked hypersurfaces",
+    "Witness and cross-check"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Degree criterion for natural numbers",
+      "coq": [
+        "P115b_HigherAGPinpoints.hypersurface_general_type_iff",
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg"
+      ],
+      "node": "N2",
+      "statement": "For natural numbers $n$ and $d$, show that the integer $d-n-2$ is positive if and only if $n+3 \\le d$.",
+      "hint": "Compare the integers $d$ and $n+2$.",
+      "solution": "The inequality $0 < d-n-2$ in the integers means $d > n+2$. Since $d$ and $n+2$ are integers, $d > n+2$ is equivalent to $d \\ge n+3$. So the two conditions are equivalent."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Degree at most n+2",
+      "coq": [
+        "P115b_HigherAGPinpoints.hypersurface_general_type_iff",
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg"
+      ],
+      "node": "N2",
+      "statement": "For natural numbers $n$ and $d$ with $d \\le n+2$, show that the integer $d-n-2$ is at most $0$.",
+      "hint": "This is one line of arithmetic.",
+      "solution": "If $d \\le n+2$ then $d - n - 2 \\le 0$ by subtracting $n+2$ from both sides. So the canonical degree is at most $0$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Quintic surface",
+      "coq": [
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg"
+      ],
+      "node": "N1",
+      "statement": "Let $n = 2$ and $d = 5$. Compute `hypersurface_canonical_deg` $d$ $n$ and state its sign.",
+      "hint": "Evaluate $5-2-2$.",
+      "solution": "The value is $5-2-2 = 1$, which is positive. In the standard setting a smooth quintic surface in $\\mathbb{P}^3$ has canonical bundle $\\mathcal{O}(1)$, consistent with this value."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Quartic surface",
+      "coq": [
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg"
+      ],
+      "node": "N1",
+      "statement": "Let $n = 2$ and $d = 4$. Compute `hypersurface_canonical_deg` $d$ $n$ and state its sign.",
+      "hint": "Evaluate $4-2-2$.",
+      "solution": "The value is $4-2-2 = 0$, which is not positive. In the standard setting a smooth quartic surface in $\\mathbb{P}^3$ has trivial canonical bundle, consistent with this value."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Quintic threefold",
+      "coq": [
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg"
+      ],
+      "node": "N1",
+      "statement": "Let $n = 3$ and $d = 5$. Compute `hypersurface_canonical_deg` $d$ $n$ and state its sign.",
+      "hint": "Evaluate $5-3-2$.",
+      "solution": "The value is $5-3-2 = 0$, which is not positive. In the standard setting a smooth quintic threefold in $\\mathbb{P}^4$ has trivial canonical bundle, consistent with this value."
+    },
+    {
+      "id": "2.4",
+      "part": 1,
+      "title": "Canonical degree at the threshold",
+      "coq": [
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg"
+      ],
+      "node": "N1",
+      "statement": "For every natural number $n$, show that `hypersurface_canonical_deg` $(n+3)$ $n$ equals $1$.",
+      "hint": "Subtract in the integers.",
+      "solution": "The value is $(n+3) - n - 2 = 1$, which holds for every $n$ by ring arithmetic on the integers."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Cross-check with the P^k convention",
+      "coq": [
+        "P00S_ProjCylinder.canonical_slope",
+        "P00S_ProjCylinder.general_type_iff_deg_ge",
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg"
+      ],
+      "node": "N10",
+      "statement": "Show that `hypersurface_canonical_deg` $d$ $n$ equals `canonical_slope` $d$ $(n+1)$. Deduce that $0 <$ `hypersurface_canonical_deg` $d$ $n$ holds if and only if $n+3 \\le d$, using `general_type_iff_deg_ge` with $k = n+1$.",
+      "hint": "Note that $n+1$ in place of $n$ gives $n+3$.",
+      "solution": "`canonical_slope` $d$ $(n+1)$ is $\\mathrm{Z}.\\mathrm{of\\_nat}(d) - \\mathrm{Z}.\\mathrm{of\\_nat}(n+1) - 1$. Since $\\mathrm{Z}.\\mathrm{of\\_nat}(n+1) = \\mathrm{Z}.\\mathrm{of\\_nat}(n) + 1$, this equals $d - n - 2$, which is `hypersurface_canonical_deg` $d$ $n$. By `general_type_iff_deg_ge`, positivity of `canonical_slope` $d$ $(n+1)$ holds iff $(n+1)+2 \\le d$, that is $n+3 \\le d$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Domain affine witness on degrees at least n+3",
+      "coq": [
+        "P120c_UniversalWitness_BombieriLangToMordell.usb_bombieri_lang_hypersurface_witness",
+        "P120_UniversalSolverWitness.daw_of_le",
+        "P120_UniversalSolverWitness.pos_guard_eq",
+        "P120_UniversalSolverWitness.DomainAffineWitness"
+      ],
+      "node": "N4",
+      "statement": "Let $n$ be a natural number and `hypersurface_usb` $n$ the solver base with numerator the constant $n+3$ and denominator the guarded value of $d$. Show that `DomainAffineWitness` holds on the set of natural numbers $d$ with $n+3 \\le d$.",
+      "hint": "Use `daw_of_le` and check $0 \\le P \\le Q$ with $Q > 0$.",
+      "solution": "Take $d$ with $n+3 \\le d$. The numerator is $\\mathrm{INR}(n+3) \\ge 0$. Since $d \\ge 3 > 0$, the denominator is positive and equals $\\mathrm{INR}(d)$ by `pos_guard_eq`. Finally $\\mathrm{INR}(n+3) \\le \\mathrm{INR}(d)$ because $n+3 \\le d$ and INR is monotone. By `daw_of_le` the witness holds."
+    }
+  ]
+}

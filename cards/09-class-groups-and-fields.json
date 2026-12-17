@@ -1,0 +1,228 @@
+{
+  "index": 9,
+  "id": "ClassGroupsAndFields",
+  "slug": "09-class-groups-and-fields",
+  "title": "Class groups and fields (Brauer-Siegel bound)",
+  "cluster": "Zeta & L-Functions",
+  "classical_statement": "For a number field $K$ with discriminant $D_K$, class number $h_K$ and regulator $R_K$, the Brauer-Siegel theorem states that $\\log(h_K R_K)/\\log\\sqrt{|D_K|}\\to 1$ along families with $[K:\\mathbb{Q}]=o(\\log|D_K|)$ (in particular, bounded degree) as $|D_K|\\to\\infty$. For fixed $\\varepsilon>0$ this gives $h_K R_K\\le C_\\varepsilon |D_K|^{1/2+\\varepsilon}$ for all fields in such a family with $|D_K|$ large. The uniform statement over all fields is not proved here.",
+  "coq_summary": "Part (c) of `cyl_quad_number_field_pell_and_abc_witness` proves $hR_X \\le D_X^{1/2+\\varepsilon}$ with $D_X=\\max(1,X^2)$ and $hR_X$ the length of a duplicate-free list of integers in $[1,X]$. This holds because such a list has at most $X$ entries. The general `class_groups_pinpoint` is reached only from a DomainAffineWitness family per $\\varepsilon$ (`usb_witness_closes_class_groups`).",
+  "status": "special-case",
+  "status_note": "Special case: part (c) of `cyl_quad_number_field_pell_and_abc_witness` (P120f_ConcreteCylinderCarriers.v:84-116) proves, with hypotheses only on the lists, $hR_X \\le D_X^{1/2+\\varepsilon}$ for $D_X=\\max(1,X^2)$ and $hR_X$ the length of a duplicate-free list of integers in $[1,X]$. It does not state `class_groups_pinpoint`; the pinpoint for this instance follows by `class_groups_pinpoint_iff_bound`. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_class_groups` (P120c_UniversalWitness_BombieriLangToMordell.v:102-132).",
+  "gap": "The sequences $h$ and $D$ are arbitrary. The Coq defines no number field, class number, regulator or discriminant. No limit as in Brauer-Siegel is stated; the pinpoint is a fixed-$\\varepsilon$ power bound with a constant $C_0$. Part (c) concerns duplicate-free lists $\\mathrm{Ds}(X)$ of integers in $\\{1,\\dots,X\\}$, with $h_X$ the list length and $D_X=\\max(1,X^2)$. These are not fields. Instantiation: $D_X=\\max(1,X^2)$ and $hR_X$ equal to the length of a duplicate-free list of integers in $[1,X]$.",
+  "expansion": {
+    "scope": true,
+    "areas": ["analytic number theory", "Coq formalization"],
+    "items": [
+      "(a) Add number fields with class number, regulator and discriminant; class_groups_pinpoint (P115a_ArithmeticPinpoints.v:94) takes abstract hR_of and D_of.",
+      "(b) Discharge the DomainAffineWitness family hypothesis of usb_witness_closes_class_groups (P120c_UniversalWitness_BombieriLangToMordell.v:104-107).",
+      "(c) Check the Brauer-Siegel statement, its limit form and the degree condition $o(\\log|D|)$ against a literature source (AUDIT 09 Unverified)."
+    ]
+  },
+  "modules": [
+    "P115a_ArithmeticPinpoints",
+    "P120_UniversalSolverWitness",
+    "P120c_UniversalWitness_BombieriLangToMordell",
+    "P120f_ConcreteCylinderCarriers"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Brauer-Siegel polyhedron",
+      "coq": "P115a_ArithmeticPinpoints.brauer_siegel_polyhedron",
+      "explain": "Three half-spaces in $(u_1,u_2)$: $u_1-(1/2+\\varepsilon)u_2\\le\\ln C_0$, $-u_1\\le-\\ln h$, and $u_2\\le\\ln D$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Feasibility criterion",
+      "coq": "P115a_ArithmeticPinpoints.brauer_siegel_polyhedron_feasible_iff",
+      "explain": "For $\\varepsilon\\ge-1/2$, some $(u_1,u_2)$ lies in the polyhedron exactly when $\\ln h\\le(1/2+\\varepsilon)\\ln D+\\ln C_0$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Class-group pinpoint",
+      "coq": "P115a_ArithmeticPinpoints.class_groups_pinpoint",
+      "explain": "For each $\\varepsilon>0$ there is $C_0>0$ such that every index $k$ with $h_k>0$ and $D_k\\ge1$ has a point in the Brauer-Siegel polyhedron.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 2,
+      "label": "Pinpoint as a power bound",
+      "coq": "P115a_ArithmeticPinpoints.class_groups_pinpoint_iff_bound",
+      "explain": "The pinpoint is equivalent to: for each $\\varepsilon>0$ there is $C_0>0$ with $h_k\\le C_0 D_k^{1/2+\\varepsilon}$ for all $k$ with $h_k>0$ and $D_k\\ge1$.",
+      "deps": [
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 0,
+      "label": "Class-group solver base",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.class_groups_usb",
+      "explain": "Base with cylinder $\\ln\\max(1,h_k)$, numerator $P=h_k$, and denominator $Q=\\mathrm{pos\\_guard}(C_0 D_k^{1/2+\\varepsilon})$.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 0,
+      "label": "Domain affine witness record",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "A proposition on a solver base $U$ and a predicate `adm`. The denominator $Q$ is positive at admissible points, and the affine test `kuttaka_rebase_is_affine` returns true there.",
+      "deps": []
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Discriminant-count witness",
+      "coq": "P120f_ConcreteCylinderCarriers.cyl_quad_number_field_pell_and_abc_witness",
+      "explain": "Part (c): for every family $\\mathrm{Ds}$ of lists with no duplicates and entries in $[1,X]$, with $h_X$ the length and $D_X=\\max(1,X^2)$, a DomainAffineWitness holds for `class_groups_usb` with constant $C_0=1$ on $X\\ge1$, and $h_X\\le D_X^{1/2+\\varepsilon}$ for $X\\ge1$.",
+      "deps": [
+        "N5",
+        "N6",
+        "N8"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Affine bound from a witness",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_le",
+      "explain": "A DomainAffineWitness gives $|P|\\le Q$, $P\\le Q$ and the rebase value $P/Q$ at admissible points.",
+      "deps": [
+        "N6"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Witness family closes the pinpoint",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.usb_witness_closes_class_groups",
+      "explain": "If for each $\\varepsilon>0$ some $C_0>0$ gives a DomainAffineWitness for `class_groups_usb` on the indices with $h>0$ and $D\\ge1$, then `class_groups_pinpoint` holds, together with the power bound.",
+      "deps": [
+        "N3",
+        "N4",
+        "N5",
+        "N6"
+      ]
+    }
+  ],
+  "parts": [
+    "Brauer-Siegel polyhedron",
+    "Bound equivalence and a counterexample",
+    "Discriminant witness"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Feasibility of the polyhedron",
+      "coq": [
+        "P115a_ArithmeticPinpoints.brauer_siegel_polyhedron_feasible_iff"
+      ],
+      "node": "N2",
+      "statement": "Let $h>0$, $D>0$, $C_0>0$ and $\\varepsilon\\ge-1/2$, and put $c=1/2+\\varepsilon$. Show that real numbers $u_1,u_2$ satisfying $u_1-cu_2\\le\\ln C_0$, $-u_1\\le-\\ln h$ and $u_2\\le\\ln D$ exist if and only if $\\ln h\\le c\\ln D+\\ln C_0$.",
+      "hint": "For the forward direction use $c\\ge0$. For the reverse take $u_1=\\ln h$ and $u_2=\\ln D$.",
+      "solution": "Forward: suppose such $u_1,u_2$ exist. The second inequality gives $u_1\\ge\\ln h$. The third gives $u_2\\le\\ln D$, and since $c\\ge0$ we have $cu_2\\le c\\ln D$. The first gives $u_1\\le\\ln C_0+cu_2\\le\\ln C_0+c\\ln D$. Hence $\\ln h\\le\\ln C_0+c\\ln D$. Reverse: take $u_1=\\ln h$ and $u_2=\\ln D$. The second and third inequalities hold with equality, and the first reads $\\ln h-c\\ln D\\le\\ln C_0$, which is the hypothesis."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "The case eps equal to zero",
+      "coq": [
+        "P115a_ArithmeticPinpoints.brauer_siegel_polyhedron_feasible_iff"
+      ],
+      "node": "N2",
+      "statement": "Let $h,D,C_0>0$. Show that the feasibility condition of exercise 1.1 with $\\varepsilon=0$ is equivalent to $h^2\\le C_0^2 D$.",
+      "hint": "Multiply the inequality by $2$ and use that $\\ln$ is strictly increasing on $(0,\\infty)$.",
+      "solution": "With $\\varepsilon=0$ the condition is $\\ln h\\le\\tfrac12\\ln D+\\ln C_0$. Multiplying by $2$ gives $\\ln(h^2)\\le\\ln D+\\ln(C_0^2)=\\ln(C_0^2D)$. Since $\\ln$ is strictly increasing on positive reals, this holds if and only if $h^2\\le C_0^2D$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Power bound implies the pinpoint",
+      "coq": [
+        "P115a_ArithmeticPinpoints.class_groups_pinpoint_iff_bound"
+      ],
+      "node": "N4",
+      "statement": "Suppose that for every $\\varepsilon>0$ there is $C_0>0$ with $h_k\\le C_0 D_k^{1/2+\\varepsilon}$ for all $k$ with $h_k>0$ and $D_k\\ge1$. Show that `class_groups_pinpoint h D` holds.",
+      "hint": "Take logarithms and apply exercise 1.1 with $u_1=\\ln h_k$ and $u_2=\\ln D_k$.",
+      "solution": "Fix $\\varepsilon>0$ and the constant $C_0>0$ from the hypothesis. Take $k$ with $h_k>0$ and $D_k\\ge1$. Put $c=1/2+\\varepsilon>0$; then $D_k^{c}=\\exp(c\\ln D_k)$, so $h_k\\le C_0\\exp(c\\ln D_k)$. Taking logarithms gives $\\ln h_k\\le\\ln C_0+c\\ln D_k$. Since $c\\ge-1/2$, exercise 1.1 gives a point of the Brauer-Siegel polyhedron for each such $k$. That is the definition of `class_groups_pinpoint`."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "A sequence that violates the pinpoint",
+      "coq": [
+        "P115a_ArithmeticPinpoints.class_groups_pinpoint",
+        "P115a_ArithmeticPinpoints.class_groups_pinpoint_iff_bound"
+      ],
+      "node": "N3",
+      "statement": "Let $h_k=2^k$ and $D_k=1$ for all $k\\in\\mathbb{N}$. Show that `class_groups_pinpoint` fails for this pair.",
+      "hint": "Use the power-bound form from `class_groups_pinpoint_iff_bound` with $\\varepsilon=1$.",
+      "solution": "Suppose the pinpoint holds. By `class_groups_pinpoint_iff_bound` with $\\varepsilon=1$ there is $C_0>0$ with $2^k\\le C_0\\cdot1^{3/2}=C_0$ for all $k$, since every $h_k>0$ and $D_k=1\\ge1$. But $2^k\\to\\infty$, so no constant $C_0$ works. This contradiction shows the pinpoint fails."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Square root of a square",
+      "coq": [
+        "P120f_ConcreteCylinderCarriers.cyl_quad_number_field_pell_and_abc_witness"
+      ],
+      "node": "N7",
+      "statement": "For real $X\\ge1$, show that $\\exp\\!\\big(\\tfrac12\\ln(X^2)\\big)=X$. This is the identity $(X^2)^{1/2}=X$ needed to read the bound $h_X\\le X$ as $h_X\\le D_X^{1/2}$ in part (c).",
+      "hint": "Use $\\ln(X^2)=2\\ln X$ and $\\exp(\\ln X)=X$ for $X>0$.",
+      "solution": "Since $X\\ge1>0$, $\\ln(X^2)=2\\ln X$. Hence $\\exp(\\tfrac12\\ln(X^2))=\\exp(\\ln X)=X$. This is arithmetic; the exercise does not claim the Coq proof uses this step."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Length of a duplicate-free list",
+      "coq": [
+        "P120f_ConcreteCylinderCarriers.cyl_quad_number_field_pell_and_abc_witness"
+      ],
+      "node": "N7",
+      "statement": "Let $\\mathrm{Ds}(X)$ be a list of natural numbers with no duplicates, each entry lying in $\\{1,\\dots,X\\}$. Show that $\\mathrm{length}(\\mathrm{Ds}(X))\\le X$.",
+      "hint": "Count the elements of $\\{1,\\dots,X\\}$ that occur in the list.",
+      "solution": "The entries of $\\mathrm{Ds}(X)$ are pairwise distinct and all lie in the set $\\{1,\\dots,X\\}$, which has $X$ elements. Distinct list positions therefore hold distinct elements of this set, so the length is at most $X$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Power bound for the discriminant witness",
+      "coq": [
+        "P120f_ConcreteCylinderCarriers.cyl_quad_number_field_pell_and_abc_witness"
+      ],
+      "node": "N7",
+      "statement": "Under the hypotheses of part (c) (duplicate-free lists with entries in $[1,X]$), let $h_X=\\mathrm{length}(\\mathrm{Ds}(X))$ and $D_X=\\max(1,X^2)$. For $X\\ge1$ and $\\varepsilon>0$, show that $h_X\\le D_X^{1/2+\\varepsilon}$.",
+      "hint": "Combine exercises 3.1 and 2.3, then use that the power $D^{a}=\\exp(a\\ln D)$ is increasing in $a$ when $D\\ge1$.",
+      "solution": "Since $X\\ge1$, $X^2\\ge1$ and so $D_X=X^2$. By exercise 3.1, $h_X\\le X=(X^2)^{1/2}=D_X^{1/2}$, using exercise 2.3 for the last equality. Because $D_X\\ge1$, $\\ln D_X\\ge0$, and $\\varepsilon>0$, we get $D_X^{1/2}=\\exp(\\tfrac12\\ln D_X)\\le\\exp((\\tfrac12+\\varepsilon)\\ln D_X)=D_X^{1/2+\\varepsilon}$."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "The duplicate-free hypothesis is needed",
+      "coq": [
+        "P120f_ConcreteCylinderCarriers.cyl_quad_number_field_pell_and_abc_witness"
+      ],
+      "node": "N7",
+      "statement": "Take $\\mathrm{Ds}(X)=[1,1,1]$ for all $X$. Show that the bound $h_X\\le D_X^{1/2+\\varepsilon}$ fails at $X=1$ for every $\\varepsilon>0$, so the no-duplicates hypothesis cannot be dropped.",
+      "hint": "Evaluate both sides at $X=1$.",
+      "solution": "At $X=1$, $h_1=\\mathrm{length}[1,1,1]=3$ and $D_1=\\max(1,1)=1$. Then $D_1^{1/2+\\varepsilon}=1$, and $3\\le1$ is false. The list $[1,1,1]$ has duplicates and is excluded by the hypothesis of part (c), so the bound in part (c) needs that hypothesis."
+    }
+  ]
+}

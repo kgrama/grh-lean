@@ -1,0 +1,324 @@
+{
+  "index": 41,
+  "id": "ZilberPinkHeights",
+  "slug": "41-zilber-pink-heights",
+  "title": "Zilber-Pink heights",
+  "cluster": "Zilber-Pink",
+  "classical_statement": "Let $X$ be a quasi-projective subvariety of a mixed Shimura variety or of a semiabelian variety, with an ambient height $h$. Outside a finite union of proper special subvarieties of $X$, the points of the atypical intersections of $X$ with special subvarieties have height bounded by a constant depending only on $X$. The statement is open in general.",
+  "coq_summary": "The shtuka closure `usb_absolute_shtuka_unconditional_chained_closure` proves `zilber_pink_heights_pinpoint` with predicate True and heights given by the shtuka loss at index 0, with no hypothesis beyond $0<\\ln B$. The general heights pinpoint is reached only from a DomainAffineWitness family per $X$ (`usb_witness_closes_zilber_pink_heights_and_conjecture`).",
+  "status": "special-case",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 5 at lines 537-540) gives `zilber_pink_heights_pinpoint` with predicate True and the shtuka loss at index 0, assuming only $0<\\ln B$. The general heights pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_zilber_pink_heights_and_conjecture` (P120d_UniversalWitness_AlpogeRemaining.v:379-389).",
+  "gap": "The pinpoint bounds the height on the whole atypical locus. It has no exceptional set, although its docstring says outside the optimal special subvarieties. The predicate `in_atypical` is a parameter, and the dimension count `is_atypical_dim` is not used. In the instance `usb_absolute_shtuka_unconditional_chained_closure`, the atypical locus is all of the index set, so the bound is a bound on $h$ over all points.",
+  "modules": [
+    "P115b_HigherAGPinpoints",
+    "P120_UniversalSolverWitness",
+    "P120c_UniversalWitness_BombieriLangToMordell",
+    "P120d_UniversalWitness_AlpogeRemaining",
+    "P120e_UniversalWitness_ChainedClosures",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Definitions",
+    "Heights",
+    "Witnesses",
+    "Closures"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Atypical dimension count",
+      "coq": "P115b_HigherAGPinpoints.is_atypical_dim",
+      "explain": "The intersection is atypical when $\\dim X+\\dim H<\\mathrm{amb}+\\dim(X\\cap H)$ in naturals.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Height ceiling polyhedron",
+      "coq": "P115b_HigherAGPinpoints.height_ceiling_polyhedron",
+      "explain": "Two half-spaces $u\\le B$ and $-u\\le -h$ in one variable $u$.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Polyhedron membership",
+      "coq": "P03e_HalfSpacePolyhedron.in_polyhedron",
+      "explain": "A point lies in the polyhedron when it satisfies every half-space of the list.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "Half-space membership",
+      "coq": "P03e_HalfSpacePolyhedron.in_halfspace",
+      "explain": "A point lies in a half-space when the dot product of its normal with the point is at most the right-hand side.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 0,
+      "label": "Dot product of lists",
+      "coq": "P03e_HalfSpacePolyhedron.rdot",
+      "explain": "Sums the products of corresponding entries of two real lists. Entries beyond the length of the shorter list are ignored.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 0,
+      "label": "Domain affine witness",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "Record stating that on the admissible points the denominator is positive and the Kuttaka rebase is affine.",
+      "deps": []
+    },
+    {
+      "id": "N7",
+      "band": 0,
+      "label": "Positive guard",
+      "coq": "P120_UniversalSolverWitness.pos_guard",
+      "explain": "Returns $v$ when $v>0$ and returns $1$ otherwise.",
+      "deps": []
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Positive guard equality",
+      "coq": "P120_UniversalSolverWitness.pos_guard_eq",
+      "explain": "If $0<v$ then `pos_guard` $v$ equals $v$.",
+      "deps": [
+        "N7"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 1,
+      "label": "Height feasibility iff bound",
+      "coq": "P115b_HigherAGPinpoints.height_ceiling_polyhedron_feasible_iff",
+      "explain": "There is a real $u$ with the height ceiling polyhedron feasible if and only if $h\\le B$.",
+      "deps": [
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 1,
+      "label": "Heights pinpoint",
+      "coq": "P115b_HigherAGPinpoints.zilber_pink_heights_pinpoint",
+      "explain": "For each $X$ there is $B$ such that every atypical point $P$ has a feasible point in the height ceiling polyhedron of $h(P)$ and $B$.",
+      "deps": [
+        "N2",
+        "N3"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 1,
+      "label": "Heights pinpoint as a bound",
+      "coq": "P115b_HigherAGPinpoints.zilber_pink_heights_pinpoint_iff_bound",
+      "explain": "The heights pinpoint holds if and only if for each $X$ there is $B$ with $h(P)\\le B$ for all atypical $P$.",
+      "deps": [
+        "N9",
+        "N10"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 2,
+      "label": "Affine witness gives inequality",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_le",
+      "explain": "A domain affine witness gives $|P|\\le Q$, $P\\le Q$ and the rebase value $P/Q$ on admissible points.",
+      "deps": [
+        "N6"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 2,
+      "label": "Height ceiling base",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.height_ceiling_usb",
+      "explain": "The solver base with numerator $\\exp(h(P))$ and denominator $\\exp B$, guarded to be positive.",
+      "deps": [
+        "N7"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 2,
+      "label": "Affine witness gives height ceiling",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_height_ceiling",
+      "explain": "For a universal base $U$ whose numerator is $\\exp(h(P))$ and whose denominator is $\\exp B$ on admissible points, a domain affine witness for $U$ gives $h(P)\\le B$ and a feasible point of the height ceiling polyhedron on admissible points.",
+      "deps": [
+        "N2",
+        "N3",
+        "N6",
+        "N9",
+        "N12"
+      ]
+    },
+    {
+      "id": "N15",
+      "band": 3,
+      "label": "Witnesses close the heights pinpoint",
+      "coq": "P120d_UniversalWitness_AlpogeRemaining.usb_witness_closes_zilber_pink_heights_and_conjecture",
+      "explain": "A witness for each $X$ gives the heights pinpoint. The theorem also gives the Zilber-Pink pinpoint under two extra hypotheses.",
+      "deps": [
+        "N6",
+        "N8",
+        "N10",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 3,
+      "label": "Shtuka instance of the heights pinpoint",
+      "coq": "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+      "explain": "Part 5 states the heights pinpoint for the constant predicate true on the natural numbers, with height given by a shtuka loss at index 0. The theorem assumes $0<\\mathrm{lnB}$ and quantifies over all families of absolute shtukas.",
+      "deps": [
+        "N6",
+        "N10",
+        "N13"
+      ]
+    }
+  ],
+  "parts": [
+    "Definitions",
+    "Heights and witnesses",
+    "Closures"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Typical intersections",
+      "coq": [
+        "P115b_HigherAGPinpoints.is_atypical_dim"
+      ],
+      "node": "N1",
+      "statement": "Show that `is_atypical_dim` $a$ $d_X$ $d_H$ $d_I$ is false if and only if $d_X+d_H\\ge a+d_I$.",
+      "hint": "The definition is a strict inequality between naturals.",
+      "solution": "`is_atypical_dim` is defined as $d_X+d_H<a+d_I$. For natural numbers the negation of $m<n$ is $n\\le m$. So the predicate is false exactly when $d_X+d_H\\ge a+d_I$."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Positive guard keeps positive values",
+      "coq": [
+        "P120_UniversalSolverWitness.pos_guard_eq"
+      ],
+      "node": "N8",
+      "statement": "Let $v$ be a real number with $0<v$. Show that `pos_guard` $v=v$.",
+      "hint": "Case split on whether $0<v$.",
+      "solution": "By definition `pos_guard` $v$ is $v$ when $0<v$ and $1$ otherwise. Since $0<v$ holds, `pos_guard` $v=v$."
+    },
+    {
+      "id": "1.3",
+      "part": 0,
+      "title": "Membership in the height ceiling polyhedron",
+      "coq": [
+        "P03e_HalfSpacePolyhedron.in_polyhedron",
+        "P03e_HalfSpacePolyhedron.in_halfspace",
+        "P03e_HalfSpacePolyhedron.rdot",
+        "P115b_HigherAGPinpoints.height_ceiling_polyhedron"
+      ],
+      "node": "N2",
+      "statement": "Show that `in_polyhedron` (`height_ceiling_polyhedron` $h$ $B$) [$u$] holds if and only if $h\\le u$ and $u\\le B$.",
+      "hint": "Compute `rdot` on the one-entry lists.",
+      "solution": "`in_polyhedron` of a two-element list holds when both half-spaces hold. The first half-space has normal $[1]$ and right-hand side $B$. Here `rdot` $[1]$ $[u]$ is $1\\cdot u$ plus `rdot` of empty lists, and `rdot` of empty lists is $0$, so the condition is $u\\le B$. The second has normal $[-1]$ and right-hand side $-h$, giving $-u\\le -h$, that is $h\\le u$. So the membership holds exactly when $h\\le u\\le B$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Height ceiling feasibility",
+      "coq": [
+        "P115b_HigherAGPinpoints.height_ceiling_polyhedron_feasible_iff"
+      ],
+      "node": "N9",
+      "statement": "Show that there is a real $u$ with `in_polyhedron` (`height_ceiling_polyhedron` $h$ $B$) [$u$] if and only if $h\\le B$.",
+      "hint": "Use exercise 1.3. For the converse take $u=h$.",
+      "solution": "By exercise 1.3, a feasible $u$ satisfies $h\\le u\\le B$, so $h\\le B$. Conversely, if $h\\le B$, take $u=h$. Then $h\\le h\\le B$, so the membership holds by exercise 1.3."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Heights pinpoint as a bound",
+      "coq": [
+        "P115b_HigherAGPinpoints.zilber_pink_heights_pinpoint_iff_bound"
+      ],
+      "node": "N11",
+      "statement": "Show that `zilber_pink_heights_pinpoint` `in_atypical` $h$ holds if and only if for each $X$ there is $B$ with $h(P)\\le B$ for every $P$ with `in_atypical` $X$ $P$.",
+      "hint": "Apply exercise 2.1 pointwise.",
+      "solution": "Suppose the pinpoint holds. For each $X$ there is $B$ such that each atypical $P$ has a feasible point for $h(P)$ and $B$. By exercise 2.1, $h(P)\\le B$. Conversely, given such $B$, exercise 2.1 gives the feasible points. So the two statements are equivalent."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Witness bounds the height",
+      "coq": [
+        "P120_UniversalSolverWitness.usb_affine_witness_le",
+        "P120c_UniversalWitness_BombieriLangToMordell.height_ceiling_usb",
+        "P120_UniversalSolverWitness.DomainAffineWitness"
+      ],
+      "node": "N12",
+      "statement": "Let `DomainAffineWitness` (`height_ceiling_usb` $h$ $B$) adm hold. Show that $h(x)\\le B$ for every $x$ with adm $x$.",
+      "hint": "Compare $\\exp(h(x))$ with $\\exp B$.",
+      "solution": "`usb_affine_witness_le` gives numerator at most denominator at $x$. The numerator is $\\exp(h(x))$. The denominator is `pos_guard` $(\\exp B)$, which is $\\exp B$ since $\\exp B>0$. So $\\exp(h(x))\\le\\exp B$. If $h(x)>B$, strict monotonicity of $\\exp$ gives a contradiction. So $h(x)\\le B$."
+    },
+    {
+      "id": "2.4",
+      "part": 1,
+      "title": "Witness gives a feasible point",
+      "coq": [
+        "P120_UniversalSolverWitness.usb_affine_witness_height_ceiling"
+      ],
+      "node": "N14",
+      "statement": "Let `DomainAffineWitness` (`height_ceiling_usb` $h$ $B$) adm hold. Show that for every $x$ with adm $x$ there is a real $u$ with `in_polyhedron` (`height_ceiling_polyhedron` $(h(x))$ $B$) [$u$].",
+      "hint": "Use exercise 2.3, then exercise 1.3 with $u=h(x)$.",
+      "solution": "By exercise 2.3, $h(x)\\le B$. The hypothesis of `usb_affine_witness_height_ceiling` holds for `height_ceiling_usb`: its numerator is $\\exp(h(x))$ and its denominator is `pos_guard` $(\\exp B)$, which equals $\\exp B$ by `pos_guard_eq`, since $\\exp B>0$. So the theorem gives the feasible point. Then $h(x)\\le h(x)\\le B$, and exercise 1.3 with $u=h(x)$ gives the same conclusion."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Witnesses give the heights pinpoint",
+      "coq": [
+        "P120d_UniversalWitness_AlpogeRemaining.usb_witness_closes_zilber_pink_heights_and_conjecture"
+      ],
+      "node": "N15",
+      "statement": "Assume for each $X$ a number $B$ with `DomainAffineWitness` (`height_ceiling_usb` $h$ $B$) (atypical $X$). Show that `zilber_pink_heights_pinpoint` holds for `in_atypical` and $h$.",
+      "hint": "Apply exercise 2.4 for each $X$.",
+      "solution": "Fix $X$ and take the $B$ given by the hypothesis. By exercise 2.4, each atypical $P$ has a feasible point of the height ceiling polyhedron for $h(P)$ and $B$. So the pinpoint holds for $X$. Since $X$ was arbitrary, the pinpoint holds. This is the first conjunct of `usb_witness_closes_zilber_pink_heights_and_conjecture`."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "The constant predicate gives a bounded height",
+      "coq": [
+        "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+        "P115b_HigherAGPinpoints.zilber_pink_heights_pinpoint_iff_bound"
+      ],
+      "node": "N16",
+      "statement": "Let `in_atypical` be the constant predicate true on the natural numbers. Show that the heights pinpoint of part 5 of `usb_absolute_shtuka_unconditional_chained_closure` says that the height $h(P)=$ `h_loss 0 P` is bounded on all of the natural numbers.",
+      "hint": "Use the bound form of the pinpoint, exercise 2.2.",
+      "solution": "By exercise 2.2, the pinpoint holds if and only if for each $X$ there is $B$ with $h(P)\\le B$ for all $P$ atypical for $X$. When `in_atypical` is constantly true, every natural number is atypical for every $X$, and the condition does not depend on $X$. So it says that $h(P)=$ `h_loss 0 P` is bounded above on the natural numbers."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "arithmetic geometry",
+      "Coq formalization"
+    ],
+    "items": [
+      "Replace the constant predicate `fun _ _ => True` in part 5 of `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:538-540) by the atypical locus of a mixed Shimura variety, and the shtuka loss `h_loss 0` by a height of that variety (gap).",
+      "Prove a heights pinpoint with an exceptional set. `zilber_pink_heights_pinpoint` (P115b_HigherAGPinpoints.v:250-255) has no proper locus, though its docstring (lines 248-249) describes one, and no theorem in the engine has such a set.",
+      "Check the height form in classical_statement (points outside finitely many special subvarieties, height bounded by a constant depending on X) against a literature source."
+    ]
+  }
+}

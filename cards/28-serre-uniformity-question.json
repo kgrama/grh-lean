@@ -1,0 +1,94 @@
+{
+  "index": 28,
+  "id": "SerreUniformityQuestion",
+  "slug": "28-serre-uniformity-question",
+  "title": "Serre's uniformity question for mod p Galois representations",
+  "cluster": "Heights & Elliptic Curves",
+  "classical_statement": "Serre's uniformity question (open): there is a constant $P_0$ such that for every non-CM elliptic curve $E$ over $\\mathbb{Q}$ and every prime $p>P_0$, the mod $p$ Galois representation of $E$ is surjective. Serre's expected optimal value is $P_0=37$.",
+  "coq_summary": "The engine defines `serre_uniformity_pinpoint` for two abstract predicates, `is_non_cm` on one natural number and `rho_surj` on two natural numbers. The definition says there is a $P_0$ such that `rho_surj E p` holds for all natural numbers `E` with `is_non_cm E` and all `p` with `Z.prime (Z.of_nat p)` and $P_0<p$ (P115a_ArithmeticPinpoints.v, lines 141-145). No lemma in the engine proves, instantiates or uses this definition.",
+  "status": "stated-only",
+  "status_note": "Stated-only: the pinpoint is only defined (P115a_ArithmeticPinpoints.v:141-145). No theorem concludes it.",
+  "gap": "The predicates `is_non_cm` and `rho_surj` are arbitrary. The engine has no elliptic curves over $\\mathbb{Q}$, no CM condition, no Galois representations, and `E` and `p` are just natural numbers.",
+  "modules": [
+    "P115a_ArithmeticPinpoints"
+  ],
+  "bands": [
+    "Definitions"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Serre uniformity pinpoint",
+      "coq": "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint",
+      "explain": "There is $P_0$ such that for all $E,p$: if `is_non_cm E` and $p$ is prime with $P_0<p$, then `rho_surj E p`.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Pinpoint properties",
+    "Monotonicity and failure"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Trivial surjectivity gives the pinpoint",
+      "coq": [
+        "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Show that `serre_uniformity_pinpoint` holds for any `is_non_cm` if `rho_surj E p` is true for all $E,p$.",
+      "hint": "Take $P_0=0$.",
+      "solution": "Take $P_0=0$. Then for all $E,p$ the required conclusion `rho_surj E p` holds by assumption."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Weakening the uniform bound",
+      "coq": [
+        "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Assume `serre_uniformity_pinpoint is_non_cm rho_surj` holds with the constant $P_0$. Let $P_1\\ge P_0$. Show that it holds with $P_1$.",
+      "hint": "If $P_1<p$ then $P_0<p$.",
+      "solution": "Let $E$ satisfy `is_non_cm E`, let $p$ be prime and $P_1<p$. Then $P_0\\le P_1<p$, so the hypothesis with $P_0$ gives `rho_surj E p`."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Failure criterion",
+      "coq": [
+        "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Suppose that for every natural number $P_0$ there are a natural number $E$ and a natural number $p$ with `is_non_cm E`, `Z.prime (Z.of_nat p)`, $P_0<p$ and not `rho_surj E p`. Show that `serre_uniformity_pinpoint is_non_cm rho_surj` does not hold.",
+      "hint": "Assume the pinpoint holds with some $P_0$ and apply the assumption to that $P_0$.",
+      "solution": "Suppose the pinpoint holds with some $P_0$. The assumption gives $E,p$ with `is_non_cm E`, $p$ prime, $P_0<p$ and not `rho_surj E p`. The pinpoint says `rho_surj E p`, a contradiction."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Vacuous non-CM predicate",
+      "coq": [
+        "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Show that `serre_uniformity_pinpoint` holds for the `is_non_cm` predicate that is false everywhere, for every `rho_surj`.",
+      "hint": "The hypothesis `is_non_cm E` is never satisfied.",
+      "solution": "Take $P_0=0$. For every $E$ the hypothesis `is_non_cm E` is `False`, so the implication holds vacuously for every $E,p$."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "arithmetic geometry (elliptic curves, Galois representations)",
+      "Coq formalization"
+    ],
+    "items": [
+      "Add elliptic curves over Q and their mod p Galois representations; in the engine E and p are bare naturals (P115a_ArithmeticPinpoints.v:141-145).",
+      "Prove or refute `serre_uniformity_pinpoint` for a concrete is_non_cm and rho_surj; no theorem concludes it (P115a_ArithmeticPinpoints.v:141-145).",
+      "Check the constant 37 in classical_statement against a literature source."
+    ]
+  }
+}

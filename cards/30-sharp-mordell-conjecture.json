@@ -1,0 +1,285 @@
+{
+  "index": 30,
+  "id": "SharpMordellConjecture",
+  "slug": "30-sharp-mordell-conjecture",
+  "title": "Sharp Mordell conjecture: linear height bound outside a small exceptional set",
+  "cluster": "Mordell & Faltings",
+  "classical_statement": "Let $K$ be a number field and $C$ a smooth projective curve of genus $g \\ge 2$ over $K$, with Faltings height $h_F(C)$. The sharp form predicted by Vojta's conjecture says that there are constants $c_1(g) > 0$ and $c_2(g)$, depending only on $g$, and a finite set of exceptional points, of size bounded in terms of $g$, such that $h(P) \\le c_1(g)\\, h_F(C) + c_2(g)$ for every other point $P \\in C(K)$.",
+  "coq_summary": "The engine defines `sharp_mordell_pinpoint` over abstract types `Pt`, `genus`, `on_C`, `h_pt` and `h_F`. The predicate allows an exceptional list of length at most $N_0(g)$. `usb_mordell_uniform_and_zp_chains` proves it from a per-curve witness hypothesis. `usb_absolute_shtuka_unconditional_chained_closure` proves it for an abstract shtuka model, with only the positivity assumption $0 < \\ln B$.",
+  "status": "special-case",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 4) gives `sharp_mordell_pinpoint` for shtuka-loss heights and $h_F$, assuming only $0<\\ln B$. For general curves the sharp pinpoint is conditional on the per-curve witnesses of `usb_mordell_uniform_and_zp_chains` (P120e:368-383).",
+  "gap": "The engine has no curve, field or point set. In the shtuka instance the curve index is a natural number, the points are pairs $P = (C, M)$ with $\\mathrm{fst}\\,P = C$, and the genus function is arbitrary. The height is the shtuka total loss `sc_total_loss_rho` evaluated at the primes up to $M$, not a Weil height. The bound uses $h_F(C) = \\max(0, \\cdot)$ of the matrix entropy cost of the same system, with $c_1 = 1$ and $c_2 = 0$ in the effective conjunct. For curves, the witness hypothesis is equivalent to $h(P) \\le B$ on the points of $C$, by `usb_affine_witness_height_ceiling` (P120_UniversalSolverWitness.v:304-322) and `daw_of_le` (P120_UniversalSolverWitness.v:93-106).",
+  "modules": [
+    "P115c_VariantPinpoints",
+    "P120_UniversalSolverWitness",
+    "P120c_UniversalWitness_BombieriLangToMordell",
+    "P120e_UniversalWitness_ChainedClosures",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Half-space polyhedron membership",
+      "coq": "P03e_HalfSpacePolyhedron.in_polyhedron",
+      "explain": "A vector lies in `in_polyhedron` of a list of half-spaces if and only if each half-space inequality $a \\cdot x \\le r$ in the list holds.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Three-constraint slope polyhedron",
+      "coq": "P115c_VariantPinpoints.slope_polyhedron_2",
+      "explain": "For `lhs`, `rhs`, `slope` and `offset`, the list of three half-spaces $u_1 - s\\,u_2 \\le o$, $-u_1 \\le -\\ell$ and $u_2 \\le r$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Slope polyhedron feasibility",
+      "coq": "P115c_VariantPinpoints.slope_polyhedron_2_feasible_iff",
+      "explain": "For slope $s \\ge 0$, the polyhedron `slope_polyhedron_2 lhs rhs slope offset` has a feasible point if and only if $\\mathrm{lhs} \\le s \\cdot \\mathrm{rhs} + \\mathrm{offset}$.",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "Sharp Mordell pinpoint predicate",
+      "coq": "P115c_VariantPinpoints.sharp_mordell_pinpoint",
+      "explain": "For each $g \\ge 2$ there are $\\kappa > 0$, $c_2$ and $N_0$ such that for each $C$ of genus $g$ there is a list `exc` of at most $N_0$ points, and every point $P$ on $C$ outside `exc` has a feasible point of the slope polyhedron with lhs $h(P)$, slope $\\kappa$, rhs $h_F(C)$ and offset $c_2$.",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Sharp pinpoint is the bound",
+      "coq": "P115c_VariantPinpoints.sharp_mordell_pinpoint_iff",
+      "explain": "The sharp pinpoint holds if and only if for each $g \\ge 2$ there are $\\kappa > 0$, $c_2$ and $N_0$ such that each $C$ of genus $g$ has an exceptional list of length at most $N_0$ outside which $h(P) \\le \\kappa\\, h_F(C) + c_2$.",
+      "deps": [
+        "N3",
+        "N4"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 0,
+      "label": "Effective Mordell pinpoint predicate",
+      "coq": "P115c_VariantPinpoints.effective_mordell_sharp_pinpoint",
+      "explain": "For the given functions `c1_of` and `c2_of` (parameters of the predicate, not existentially quantified): for every $g \\ge 2$, `c1_of` $g > 0$, and every point $P$ on every $C$ of genus $g$ has a feasible slope polyhedron with lhs $h(P)$, slope `c1_of` $g$, rhs $h_F(C)$ and offset `c2_of` $g$. It has no exceptional set.",
+      "deps": [
+        "N2"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Effective pinpoint is the bound",
+      "coq": "P115c_VariantPinpoints.effective_mordell_sharp_pinpoint_iff",
+      "explain": "The effective Mordell pinpoint holds if and only if, for the given functions `c1_of` and `c2_of`, every $g \\ge 2$ has `c1_of` $g > 0$, and $h(P) \\le$ `c1_of` $g\\, h_F(C) +$ `c2_of` $g$ for every $C$ of genus $g$ and every $P$ on $C$.",
+      "deps": [
+        "N3",
+        "N6"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 0,
+      "label": "Domain affine witness",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "A proposition with two fields. For admissible $x$ it requires $0 < Q(x)$ and `kuttaka_rebase_is_affine` $(P(x), Q(x)) = $ true.",
+      "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 1,
+      "label": "Witness from a non-strict bound",
+      "coq": "P120_UniversalSolverWitness.daw_of_le",
+      "explain": "If for each admissible $x$ we have $0 \\le P(x)$, $0 < Q(x)$ and $P(x) \\le Q(x)$, then `DomainAffineWitness` holds for the admissible set. The affinity test is then the inequality $|P| \\le |Q|$.",
+      "deps": [
+        "N8"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 1,
+      "label": "Affine witness gives the height bound",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_height_ceiling",
+      "explain": "If $P(x) = \\exp(h(x))$ and $Q(x) = \\exp(B)$ on the admissible set and the witness holds, then $h(x) \\le B$ and the one-variable height ceiling polyhedron is feasible.",
+      "deps": [
+        "N8"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 0,
+      "label": "Height ceiling solver base",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.height_ceiling_usb",
+      "explain": "The solver base with $P(x) = \\exp(h(x))$ and $Q = \\exp(B)$. Its positivity guard returns $\\exp(B)$ itself, since $\\exp(B) > 0$.",
+      "deps": []
+    },
+    {
+      "id": "N12",
+      "band": 2,
+      "label": "Witness per curve closes effective Mordell",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.usb_witness_closes_effective_mordell_and_faltings",
+      "explain": "If $c_1(g) > 0$ for $g \\ge 2$ and each $C$ of genus at least 2 has a `DomainAffineWitness` for `height_ceiling_usb` with bound $c_1(\\mathrm{genus}\\,C)\\, h_F(C) + c_2(\\mathrm{genus}\\,C)$ on the points of $C$, then the effective Mordell pinpoint and the effective Faltings pinpoint hold. The witness is a hypothesis of the theorem.",
+      "deps": [
+        "N6",
+        "N7",
+        "N8",
+        "N10",
+        "N11"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 2,
+      "label": "Chained closure to the sharp pinpoint",
+      "coq": "P120e_UniversalWitness_ChainedClosures.usb_mordell_uniform_and_zp_chains",
+      "explain": "First conjunct: under $c_1(g) > 0$ and the per-curve witness hypothesis, the effective Mordell pinpoint, the effective Faltings pinpoint and `sharp_mordell_pinpoint` all hold. The sharp pinpoint is taken with exceptional list `nil`, $N_0 = 0$, $\\kappa = c_1(g)$ and $c_2 = c_2(g)$.",
+      "deps": [
+        "N5",
+        "N7",
+        "N12"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 2,
+      "label": "Shtuka model: sharp pinpoint without witness hypothesis",
+      "coq": "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure",
+      "explain": "For an abstract family of shtuka data and any `genus` function, with $0 < \\ln B$ as the only hypothesis, the fourth conjunct gives a witness for the height ceiling base with bound $1 \\cdot h_F(C) + 0$, and the effective Mordell, effective Faltings and sharp pinpoints for the model points. This is a model result, not a theorem about curves.",
+      "deps": [
+        "N13",
+        "N9"
+      ]
+    }
+  ],
+  "parts": [
+    "Pinpoint predicates and their bounds",
+    "Witnesses and the sharp closure for curves",
+    "The shtuka model"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Feasibility of the slope polyhedron",
+      "coq": [
+        "P115c_VariantPinpoints.slope_polyhedron_2_feasible_iff"
+      ],
+      "node": "N3",
+      "statement": "Let $\\mathrm{lhs}, \\mathrm{rhs}, s, o$ be real numbers with $s \\ge 0$. Show that there exist real $u_1, u_2$ with $u_1 - s\\,u_2 \\le o$, $-u_1 \\le -\\mathrm{lhs}$ and $u_2 \\le \\mathrm{rhs}$ if and only if $\\mathrm{lhs} \\le s\\,\\mathrm{rhs} + o$.",
+      "hint": "For the forward direction, chain $\\mathrm{lhs} \\le u_1 \\le s\\,u_2 + o \\le s\\,\\mathrm{rhs} + o$. For the converse take $u_1 = \\mathrm{lhs}$ and $u_2 = \\mathrm{rhs}$.",
+      "solution": "($\\Rightarrow$) From the second constraint, $\\mathrm{lhs} \\le u_1$. From the first, $u_1 \\le s\\,u_2 + o$. Since $s \\ge 0$ and $u_2 \\le \\mathrm{rhs}$, we have $s\\,u_2 \\le s\\,\\mathrm{rhs}$. Combining, $\\mathrm{lhs} \\le s\\,\\mathrm{rhs} + o$. ($\\Leftarrow$) Put $u_1 = \\mathrm{lhs}$ and $u_2 = \\mathrm{rhs}$. The first constraint becomes $\\mathrm{lhs} - s\\,\\mathrm{rhs} \\le o$, which is the hypothesis. The second holds with equality and the third with equality. The Coq proof uses `nra` for these steps."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Sharp pinpoint is the exceptional-set bound",
+      "coq": [
+        "P115c_VariantPinpoints.sharp_mordell_pinpoint_iff",
+        "P115c_VariantPinpoints.slope_polyhedron_2_feasible_iff"
+      ],
+      "node": "N5",
+      "statement": "Show that `sharp_mordell_pinpoint genus on_C h_pt h_F` holds if and only if for every $g \\ge 2$ there are $\\kappa > 0$, $c_2$ and $N_0$ such that for every $C$ of genus $g$ there is a list `exc` of length at most $N_0$ with $h(P) \\le \\kappa\\, h_F(C) + c_2$ for every $P$ on $C$ not in `exc`.",
+      "hint": "Use exercise 1.1 under each quantifier, keeping the same `exc` list.",
+      "solution": "The predicate asserts, for $g \\ge 2$, the existence of $\\kappa > 0$, $c_2$ and $N_0$, and for each $C$ of genus $g$ an `exc` of length at most $N_0$ such that for $P$ on $C$ outside `exc` the slope polyhedron with lhs $h(P)$, slope $\\kappa$, rhs $h_F(C)$ and offset $c_2$ is feasible. By exercise 1.1 with $s = \\kappa \\ge 0$ this feasibility is equivalent to $h(P) \\le \\kappa\\,h_F(C) + c_2$. The quantifiers and the list `exc` are the same on both sides. The Coq proof does this with `slope_polyhedron_2_feasible_iff` in each direction."
+    },
+    {
+      "id": "1.3",
+      "part": 0,
+      "title": "Effective pinpoint is the bound with positive constant",
+      "coq": [
+        "P115c_VariantPinpoints.effective_mordell_sharp_pinpoint_iff"
+      ],
+      "node": "N7",
+      "statement": "Show that `effective_mordell_sharp_pinpoint` holds if and only if for every $g \\ge 2$ one has $c_1(g) > 0$, and for every $C$ of genus $g$ and every $P$ on $C$ one has $h(P) \\le c_1(g)\\,h_F(C) + c_2(g)$.",
+      "hint": "The predicate has the extra conjunct $0 < c_1(g)$ at the start, which is kept on both sides.",
+      "solution": "The predicate for each $g \\ge 2$ asserts $0 < c_1(g)$ and, for each $C$ of genus $g$ and $P$ on $C$, a feasible slope polyhedron with lhs $h(P)$, slope $c_1(g)$, rhs $h_F(C)$ and offset $c_2(g)$. The slope is $c_1(g) > 0$, so exercise 1.1 applies. The equivalence is pointwise in $(C,P)$, and the Coq proof is the same argument."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Witness gives the height bound",
+      "coq": [
+        "P120_UniversalSolverWitness.usb_affine_witness_height_ceiling"
+      ],
+      "node": "N10",
+      "statement": "Let $A$ be a set of points and $h$, $B$ real functions and numbers. Assume $P(x) = \\exp(h(x))$ and $Q(x) = \\exp(B)$ for $x \\in A$, and that the affinity test holds on $A$ with `DomainAffineWitness`. Show that $h(x) \\le B$ for every $x \\in A$.",
+      "hint": "The affinity test says $|P| \\le |Q|$. Use strict monotonicity of $\\exp$.",
+      "solution": "For $x \\in A$ the affinity test gives $\\exp(h(x)) \\le \\exp(B)$, since both values are positive. If $B < h(x)$ then strict monotonicity of $\\exp$ gives $\\exp(B) < \\exp(h(x))$, a contradiction. So $h(x) \\le B$. The Coq proof does the same case split with `Rle_lt_dec` and `exp_increasing`. The feasibility part of the conclusion comes from `height_ceiling_polyhedron_feasible_iff` (P120_UniversalSolverWitness.v:321-322)."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Non-strict bounds give a witness",
+      "coq": [
+        "P120_UniversalSolverWitness.daw_of_le"
+      ],
+      "node": "N9",
+      "statement": "Let $A$ be a set and let $P, Q : A \\to \\mathbb{R}$. Assume that for every $x \\in A$ one has $0 \\le P(x)$, $0 < Q(x)$ and $P(x) \\le Q(x)$. Show that the affinity test holds on $A$ for the pair $(P,Q)$.",
+      "hint": "Use $|P| = P$ and $|Q| = Q$ for nonnegative values, then the test reduces to $P \\le Q$.",
+      "solution": "For $x \\in A$ we have $|P(x)| = P(x)$ and $|Q(x)| = Q(x)$ because both are nonnegative. The test `kuttaka_rebase_is_affine` $(P(x), Q(x))$ returns true when $|P(x)| \\le |Q(x)|$, which is $P(x) \\le Q(x)$, true by hypothesis. The positivity field $0 < Q(x)$ is also given. The Coq proof applies `constructor` and `Rabs_pos_eq` in the same way."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Two-curve case of the witness closure",
+      "coq": [
+        "P120c_UniversalWitness_BombieriLangToMordell.usb_witness_closes_effective_mordell_and_faltings"
+      ],
+      "node": "N12",
+      "statement": "Assume $c_1(g) > 0$ for every $g \\ge 2$, and for each $C$ of genus at least 2 assume a `DomainAffineWitness` for `height_ceiling_usb h_pt (c_1(genus C) * h_F C + c_2(genus C))` on the points of $C$. Show that the effective Mordell pinpoint holds.",
+      "hint": "Apply exercise 2.1 on each curve to get $h(P) \\le c_1 h_F + c_2$, then exercise 1.3.",
+      "solution": "Fix $C$ of genus $g \\ge 2$ and $P$ on $C$. The witness for $C$ has $P(x) = \\exp(h_{\\mathrm{pt}}(P))$ and $Q = \\exp(c_1(g)\\,h_F(C) + c_2(g))$. Exercise 2.1 gives $h_{\\mathrm{pt}}(P) \\le c_1(g)\\,h_F(C) + c_2(g)$. Exercise 1.3 then gives the effective pinpoint. The Coq proof builds the same bound with `usb_affine_witness_height_ceiling` and `effective_mordell_sharp_pinpoint_iff`."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Sharp pinpoint from the witness hypothesis",
+      "coq": [
+        "P120e_UniversalWitness_ChainedClosures.usb_mordell_uniform_and_zp_chains"
+      ],
+      "node": "N13",
+      "statement": "Assume $c_1(g) > 0$ for every $g \\ge 2$ and the per-curve witness hypothesis of exercise 2.3. Show that `sharp_mordell_pinpoint` holds.",
+      "hint": "Use exercise 2.3, then take the exceptional list to be empty and $N_0 = 0$.",
+      "solution": "Exercise 2.3 gives the effective Mordell pinpoint. For each $g \\ge 2$ take $\\kappa = c_1(g) > 0$, $c_2 = c_2(g)$ and $N_0 = 0$. For each $C$ of genus $g$ take `exc = nil`, whose length is 0 $\\le N_0$. Every $P$ on $C$ is outside `exc`, and the effective bound gives $h(P) \\le \\kappa\\,h_F(C) + c_2$. The Coq proof does this, with `cbn [length]; lia` for the length bound."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Model points have a bound with positive slope",
+      "coq": [
+        "P120e_UniversalWitness_ChainedClosures.usb_absolute_shtuka_unconditional_chained_closure"
+      ],
+      "node": "N14",
+      "statement": "Let `usb_absolute_shtuka_unconditional_chained_closure` be given with its hypothesis $0 < \\ln B$. Explain which hypotheses of the theorem are assumed, and which conjunct gives `sharp_mordell_pinpoint` for the model.",
+      "hint": "Read the binder list, then the conjunct that starts at the line for effective Mordell, and the proof lines that build the witness hypothesis.",
+      "solution": "The binders are `deg`, `is_ec`, `fam2`, `fam1`, `lnB`, `M`, `genus` and the hypothesis $0 < \\ln B$. No other hypothesis is assumed. The fourth conjunct (statement lines 531 to 536) contains `sharp_mordell_pinpoint genus on_C h_pt h_F` as its last item. In the proof the witness hypothesis for `usb_mordell_uniform_and_zp_chains` is built at lines 590 to 600 from the bound `Hcyl_bd`, and that bound is passed to part 1 at lines 613 to 615. The sharp pinpoint is then returned at line 634."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "arithmetic geometry (curves, Faltings height)",
+      "Coq formalization"
+    ],
+    "items": [
+      "Add a curve object with genus and Faltings height; `sharp_mordell_pinpoint` takes abstract `genus`, `on_C`, `h_pt`, `h_F` (P115c_VariantPinpoints.v:214-216).",
+      "Discharge the per-curve witness hypothesis of `usb_mordell_uniform_and_zp_chains` (P120e_UniversalWitness_ChainedClosures.v:368-375) for actual curves.",
+      "Check the Vojta constants c1(g), c2(g) in classical_statement against a literature source."
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "index": 18,
+  "id": "EffectiveSubspace",
+  "slug": "18-effective-subspace",
+  "title": "Effective Subspace bound for linear forms",
+  "cluster": "Diophantine Approximation",
+  "classical_statement": "Schmidt's Subspace theorem: let $L_1,\\dots,L_n$ be linear forms in $n$ variables with algebraic coefficients and linearly independent coefficient vectors, and let $\\varepsilon>0$. The integer solutions $x\\ne0$ of $\\prod_i|L_i(x)|<|x|^{-\\varepsilon}$ lie in finitely many proper rational subspaces. Equivalently, outside finitely many proper subspaces, $\\prod_i|L_i(x)|\\ge c/|x|^{\\varepsilon}$ for some $c>0$. The effective version asks that $c$ and the list of subspaces be computable; this is open in general.",
+  "coq_summary": "The engine defines the polyhedron `subspace_polyhedron` and the abstract pinpoint `subspace_pinpoint`, and proves that the pinpoint is equivalent to the inequality form. The Ridout bound is derived from a Subspace pinpoint in `subspace_implies_ridout_effective`, and a witness family premise gives the pinpoint in `usb_witness_closes_subspace`. Both take the Subspace data as premises.",
+  "status": "conditional",
+  "status_note": "Conditional: `usb_witness_closes_subspace` (P120c_UniversalWitness_BombieriLangToMordell.v:287-313) takes a DomainAffineWitness family per $\\varepsilon$ with a list of proper subspaces. `subspace_implies_ridout_effective` takes the subspace pinpoint as a premise.",
+  "gap": "The Coq quantifies over an arbitrary type `Vec`, an arbitrary function `prod_L`, an arbitrary norm `norm_v` and an arbitrary predicate `is_proper_sub`. It does not state Schmidt's theorem for algebraic linear forms, and the list of exceptional subspaces is given only by existence with length at most `M_of eps`.",
+  "modules": [
+    "P03e_HalfSpacePolyhedron",
+    "P115c_VariantPinpoints",
+    "P120c_UniversalWitness_BombieriLangToMordell",
+    "P202n_FrontierCrossClosures"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Subspace polyhedron",
+      "coq": "P115c_VariantPinpoints.subspace_polyhedron",
+      "explain": "The slope polyhedron with $L=\\ln(1/P)$, $R=\\ln N$, slope $\\varepsilon$ and offset $-\\ln C_0$, for $P=$`prod_forms` and $N=$`norm_x`.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Subspace pinpoint",
+      "coq": "P115c_VariantPinpoints.subspace_pinpoint",
+      "explain": "For each $\\varepsilon>0$ there is $C_0(\\varepsilon)>0$ and a list of at most $M(\\varepsilon)$ proper predicates such that the Subspace polyhedron is feasible at every nonzero $x$ with $\\mathrm{prod}_L(x)>0$, $\\mathrm{norm}(x)\\ge1$, lying outside all of them. The forms and predicates are parameters.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Subspace pinpoint equals the inequality",
+      "coq": "P115c_VariantPinpoints.subspace_pinpoint_iff",
+      "explain": "The pinpoint holds iff for each $\\varepsilon>0$, $C_0(\\varepsilon)>0$ and the inequality $C_0(\\varepsilon)/\\mathrm{norm}(x)^{\\varepsilon}\\le\\mathrm{prod}_L(x)$ holds for every nonzero $x$ with $\\mathrm{prod}_L(x)>0$ and $\\mathrm{norm}(x)\\ge1$ that lies outside that list of at most $M(\\varepsilon)$ proper predicates.",
+      "deps": [
+        "N2",
+        "N1",
+        "N5"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "Two-variable slope polyhedron",
+      "coq": "P115c_VariantPinpoints.slope_polyhedron_2",
+      "explain": "Three half-spaces in $(u_1,u_2)$: $u_1-\\lambda u_2\\le c$, $u_1\\ge L$ and $u_2\\le R$.",
+      "deps": [
+        "N9"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Feasibility of the slope polyhedron",
+      "coq": "P115c_VariantPinpoints.slope_polyhedron_2_feasible_iff",
+      "explain": "For $\\lambda\\ge0$ the polyhedron has a point iff $L\\le\\lambda R+c$.",
+      "deps": [
+        "N4",
+        "N9"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "Ridout bound from a Subspace pinpoint",
+      "coq": "P202n_FrontierCrossClosures.subspace_implies_ridout_effective",
+      "explain": "Assuming $\\alpha$ irrational and the Subspace pinpoint for the forms $q|\\alpha-p/q|$ with norm $q$ on the lattice $\\{(p,q): q\\ge1\\}$, the Ridout bound with exponent $1+\\varepsilon$ holds, together with the feasibility of `ridout_polyhedron`, for every $q$ with `is_S_smooth`. The Subspace pinpoint is a premise.",
+      "deps": [
+        "N2",
+        "N8"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Subspace witness closes the pinpoint",
+      "coq": "P120c_UniversalWitness_BombieriLangToMordell.usb_witness_closes_subspace",
+      "explain": "If for each $\\varepsilon>0$ there are a constant $C_0>0$ and a list of at most $M(\\varepsilon)$ proper predicates with a domain affine witness for the Subspace family on the points outside that list, then `subspace_pinpoint` holds. The witness is a premise.",
+      "deps": [
+        "N2",
+        "N1"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 0,
+      "label": "Ridout polyhedron",
+      "coq": "P115c_VariantPinpoints.ridout_polyhedron",
+      "explain": "The slope polyhedron with $L=\\ln(1/|\\alpha-p/q|)$, $R=\\ln q$, slope $1+\\varepsilon$ and offset $-\\ln C_0$.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 0,
+      "label": "Half-space polyhedron",
+      "coq": "P03e_HalfSpacePolyhedron.in_polyhedron",
+      "explain": "A point $x$ lies in a list of half-spaces $\\mathrm{rdot}(a,x)\\le r$ when it satisfies every one of them.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Polyhedron feasibility",
+    "Linear subspaces and exceptional sets",
+    "From the Subspace bound to the Ridout bound"
+  ],
+  "exercises": [
+    {
+      "id": "3.1",
+      "part": 0,
+      "title": "Feasibility of a two-variable slope polyhedron",
+      "coq": [
+        "P115c_VariantPinpoints.slope_polyhedron_2_feasible_iff"
+      ],
+      "node": "N5",
+      "statement": "Let $\\lambda\\ge0$ and let $L$, $R$, $c$ be real. Show that there are real $u_1,u_2$ with $u_1-\\lambda u_2\\le c$, $u_1\\ge L$ and $u_2\\le R$ if and only if $L\\le\\lambda R+c$.",
+      "hint": "Use $u_2\\le R$ and $\\lambda\\ge0$ in one direction, and try $u_1=L$, $u_2=R$ in the other.",
+      "solution": "(Only if.) From $u_1\\ge L$ and $u_1\\le c+\\lambda u_2$ we get $L\\le c+\\lambda u_2$. Since $\\lambda\\ge0$ and $u_2\\le R$, $\\lambda u_2\\le\\lambda R$, so $L\\le c+\\lambda R$. (If.) Put $u_1=L$ and $u_2=R$. Then $u_1\\ge L$ and $u_2\\le R$ hold, and $u_1-\\lambda u_2=L-\\lambda R\\le c$ by hypothesis."
+    },
+    {
+      "id": "3.2",
+      "part": 0,
+      "title": "Feasibility of the Subspace polyhedron",
+      "coq": [
+        "P115c_VariantPinpoints.subspace_polyhedron",
+        "P115c_VariantPinpoints.slope_polyhedron_2_feasible_iff"
+      ],
+      "node": "N1",
+      "statement": "Let $P>0$, $N\\ge1$, $C>0$ and $\\varepsilon\\ge0$ be real. Show that the polyhedron `subspace_polyhedron` $(P,N,C,\\varepsilon)$ has a point if and only if $C/N^{\\varepsilon}\\le P$.",
+      "hint": "Rewrite the feasibility condition of Exercise 3.1 as $\\ln(C/P)\\le\\ln(N^{\\varepsilon})$.",
+      "solution": "By definition the polyhedron is `slope_polyhedron_2` with $L=\\ln(1/P)$, $R=\\ln N$, $\\lambda=\\varepsilon\\ge0$ and $c=-\\ln C$. By Exercise 3.1 it has a point iff $\\ln(1/P)\\le\\varepsilon\\ln N-\\ln C$. Rearranging, this is $\\ln C-\\ln P\\le\\varepsilon\\ln N$, i.e. $\\ln(C/P)\\le\\ln(N^{\\varepsilon})$, since $\\varepsilon\\ln N=\\ln(N^{\\varepsilon})$. Both $C/P$ and $N^{\\varepsilon}$ are positive and $\\ln$ is strictly increasing, so this is $C/P\\le N^{\\varepsilon}$, i.e. $C/N^{\\varepsilon}\\le P$."
+    },
+    {
+      "id": "3.3",
+      "part": 1,
+      "title": "Lines through the origin in the lattice",
+      "coq": [
+        "P202n_FrontierCrossClosures.subspace_implies_ridout_effective"
+      ],
+      "node": "N6",
+      "statement": "Let $\\alpha$ be irrational and let $a,b$ be integers with $(a,b)\\ne(0,0)$. Let $W=\\{(p,q)\\in\\mathbb{Z}\\times\\mathbb{Z}: ap+bq=0\\}$. (i) If $a=0$, no $(p,q)\\in W$ has $q\\ge1$. (ii) If $a\\ne0$, every $(p,q)\\in W$ with $q\\ge1$ satisfies $|\\alpha-p/q|=|\\alpha+b/a|>0$.",
+      "hint": "In (ii) rewrite $ap=-bq$ as $p/q=-b/a$.",
+      "solution": "(i) If $a=0$ then $b\\ne0$, and $(p,q)\\in W$ means $bq=0$. With $q\\ge1$ this forces $b=0$, a contradiction. (ii) If $a\\ne0$ and $(p,q)\\in W$ with $q\\ge1$, then $ap=-bq$, so $p/q=-b/a$ and $\\alpha-p/q=\\alpha+b/a$. This is nonzero because $\\alpha$ is irrational and $-b/a$ is rational, so $|\\alpha-p/q|=|\\alpha+b/a|>0$."
+    },
+    {
+      "id": "3.4",
+      "part": 2,
+      "title": "Step from the Subspace bound to the Ridout bound",
+      "coq": [
+        "P202n_FrontierCrossClosures.subspace_implies_ridout_effective"
+      ],
+      "node": "N6",
+      "statement": "Let $C_0>0$, $\\varepsilon>0$, let $q\\ge1$ be an integer and let $d>0$. Suppose $C_0/q^{\\varepsilon}\\le q\\,d$. Show that $C_0/q^{1+\\varepsilon}\\le d$.",
+      "hint": "Write $q^{1+\\varepsilon}=q^{\\varepsilon}\\cdot q$.",
+      "solution": "Since $q\\ge1$, $q>0$ and $q^{1+\\varepsilon}=q^{\\varepsilon}\\cdot q$. Hence $C_0/q^{1+\\varepsilon}=(C_0/q^{\\varepsilon})/q\\le(q\\,d)/q=d$."
+    },
+    {
+      "id": "3.5",
+      "part": 2,
+      "title": "Monotonicity of the Subspace inequality in the exponent",
+      "coq": [
+        "P115c_VariantPinpoints.subspace_pinpoint_iff"
+      ],
+      "node": "N3",
+      "statement": "Let $N\\ge1$, $C>0$ and $0<\\varepsilon\\le\\varepsilon'$. Show that $C/N^{\\varepsilon'}\\le C/N^{\\varepsilon}$.",
+      "hint": "Use $\\ln N\\ge0$.",
+      "solution": "Since $\\ln N\\ge0$ and $\\varepsilon'\\ge\\varepsilon$, $\\varepsilon'\\ln N\\ge\\varepsilon\\ln N$, so $N^{\\varepsilon'}\\ge N^{\\varepsilon}>0$. Taking reciprocals and multiplying by $C>0$ gives $C/N^{\\varepsilon'}\\le C/N^{\\varepsilon}$."
+    },
+    {
+      "id": "3.6",
+      "part": 1,
+      "title": "A common positive lower bound for finitely many constants",
+      "coq": [
+        "P202n_FrontierCrossClosures.subspace_implies_ridout_effective"
+      ],
+      "node": "N6",
+      "statement": "Let $k\\ge0$ and let $c_1,\\dots,c_k>0$ be real. Show there is $C>0$ with $C\\le c_i$ for all $i$.",
+      "hint": "Induct on $k$ and take minima.",
+      "solution": "For $k=0$ take $C=1$. If $C'>0$ works for $c_1,\\dots,c_k$, take $C=\\min(C',c_{k+1})>0$; it is at most each $c_i$."
+    },
+    {
+      "id": "3.7",
+      "part": 2,
+      "title": "The Subspace polyhedron for the Ridout forms",
+      "coq": [
+        "P115c_VariantPinpoints.subspace_polyhedron",
+        "P115c_VariantPinpoints.subspace_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let $\\alpha$ be real, $C_0>0$ and $\\varepsilon\\ge0$. For integers $p$ and $q\\ge1$ with $\\alpha\\ne p/q$, put $P=q\\,|\\alpha-p/q|$ and $N=q$. Show that `subspace_polyhedron` $(P,N,C_0,\\varepsilon)$ has a point iff $C_0/q^{\\varepsilon}\\le q\\,|\\alpha-p/q|$.",
+      "hint": "Check $P>0$ and $N\\ge1$, then apply Exercise 3.2.",
+      "solution": "Since $\\alpha\\ne p/q$, $P=q|\\alpha-p/q|>0$, and $N=q\\ge1$. Exercise 3.2 with these values says the polyhedron has a point iff $C_0/q^{\\varepsilon}\\le q|\\alpha-p/q|$."
+    },
+    {
+      "id": "3.8",
+      "part": 1,
+      "title": "Rational lines miss an irrational",
+      "coq": [
+        "P202n_FrontierCrossClosures.subspace_implies_ridout_effective"
+      ],
+      "node": "N6",
+      "statement": "Let $\\alpha$ be irrational and let $a\\ne0$ and $b$ be integers. Show that $\\alpha\\ne-b/a$.",
+      "hint": "A rational number is not irrational.",
+      "solution": "If $\\alpha=-b/a$ then $\\alpha$ is a quotient of integers with $a\\ne0$, hence rational. This contradicts the irrationality of $\\alpha$."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": ["Diophantine approximation", "Coq formalization"],
+    "items": [
+      "Instantiate `prod_L` and `norm_v` with linear forms with algebraic coefficients on $\\mathbb{Z}^n$; `subspace_pinpoint` takes them as arguments (P115c_VariantPinpoints.v:134-138).",
+      "Discharge the DomainAffineWitness premise of `usb_witness_closes_subspace` (P120c_UniversalWitness_BombieriLangToMordell.v:287-296).",
+      "Prove an effective bound on the exceptional subspaces $M(\\varepsilon)$ and constants $C_0(\\varepsilon)$; the engine gives them only as existentials (P120c_UniversalWitness_BombieriLangToMordell.v:290-293)."
+    ]
+  }
+}

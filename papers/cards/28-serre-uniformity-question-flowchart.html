@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serre&#x27;s uniformity question for mod p Galois representations · Flowchart</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/card.css">
+<script defer src="assets/card.js"></script>
+</head>
+<body>
+<div class="top"><div class="top-in"><span>#28 Serre&#x27;s uniformity question for mod p Galois representations</span><span class="sp"></span><a href="../../index.html">Map</a> · <a href="28-serre-uniformity-question-workbook.html">Workbook</a> · <strong>Flowchart</strong> · <a href="28-serre-uniformity-question.pdf">PDF</a></div></div>
+<main class="wide">
+<h1>Serre&#x27;s uniformity question for mod p Galois representations</h1>
+<p class="legend"><span class="chip st-stated-only">Stated only</span> 1 Coq declarations. Arrows run from a declaration to the declarations whose proofs use it. Click a node, or use the arrow keys.</p>
+<div class="fc"><div class="fc-graph"><svg id="edges"></svg>
+<div class="band"><div class="band-t">Definitions</div><div class="nodes"><div class="node" data-id="N1"><span class="dot"></span>Serre uniformity pinpoint<small>serre_uniformity_pinpoint</small></div></div></div>
+</div><div class="box panel" id="panel"></div></div>
+</main>
+<script>const DATA = {"page": "flowchart", "key": "card_28-serre-uniformity-question_v1", "wb": "28-serre-uniformity-question-workbook.html", "bands": ["Definitions"], "nodes": [{"id": "N1", "label": "Serre uniformity pinpoint", "coq": "P115a_ArithmeticPinpoints.serre_uniformity_pinpoint", "band": 0, "deps": [], "explain_html": "There is $P_0$ such that for all $E,p$: if <code>is_non_cm E<\/code> and $p$ is prime with $P_0&lt;p$, then <code>rho_surj E p<\/code>.", "src_html": "Definition serre_uniformity_pinpoint\n  (is_non_cm : nat -&gt; Prop) (rho_surj : nat -&gt; nat -&gt; Prop) : Prop :=\n  exists P0 : nat,\n    forall E p : nat,\n      is_non_cm E -&gt; Z.prime (Z.of_nat p) -&gt; (P0 &lt; p)%nat -&gt; rho_surj E p.", "file": "engine/P115a_ArithmeticPinpoints.v", "line": 141, "ax": "closed", "ax_label": "no axioms", "axioms": []}], "exercises": [{"id": "1.1", "title": "Trivial surjectivity gives the pinpoint", "node": "N1", "coq": ["P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"]}, {"id": "1.2", "title": "Weakening the uniform bound", "node": "N1", "coq": ["P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"]}, {"id": "2.1", "title": "Failure criterion", "node": "N1", "coq": ["P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"]}, {"id": "2.2", "title": "Vacuous non-CM predicate", "node": "N1", "coq": ["P115a_ArithmeticPinpoints.serre_uniformity_pinpoint"]}]};</script>
+</body>
+</html>

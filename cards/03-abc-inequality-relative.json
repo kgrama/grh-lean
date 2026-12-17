@@ -1,0 +1,304 @@
+{
+  "index": 3,
+  "id": "AbcInequalityRelative",
+  "slug": "03-abc-inequality-relative",
+  "title": "Relative ABC inequality (fixed degree)",
+  "cluster": "ABC & Szpiro",
+  "classical_statement": "For every degree d $\\ge$ 1 and $\\varepsilon > 0$ there is a constant C(d,$\\varepsilon$) such that for every number field K of degree d and every triple a, b, c of coprime elements of the ring of integers of K with a + b = c, the height H(a:b:c) is at most $C(d,\\varepsilon)\\,(R_K D_K)^{1+\\varepsilon}$, where $R_K$ is the norm of the radical of abc and $D_K$ is the absolute discriminant of K. This is the relative form of ABC with a fixed degree. It is open.",
+  "coq_summary": "The shtuka closure `usb_absolute_shtuka_unconditional_chained_closure` proves `abc_relative_pinpoint` with predicate True and heights given by the shtuka weighted loss, from arbitrary shtuka families. The general statement is reached only from a DomainAffineWitness family per degree and $\\varepsilon$ (`usb_witness_closes_abc_relative_and_fields`).",
+  "status": "special-case",
+  "status_note": "Special case: `usb_absolute_shtuka_unconditional_chained_closure` (P120e_UniversalWitness_ChainedClosures.v:490-544, part 1) gives `abc_relative_pinpoint` with predicate True and heights $H_K$ equal to the shtuka loss, assuming only $0<\\ln B$. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_abc_relative_and_fields` (P120a_UniversalWitness_AbcAndArtin.v:217-253).",
+  "gap": "The data $H_K$, $R_K$, $D_K$, the predicate is_triple and the degree function are arbitrary functions and predicates on natural numbers. The Coq contains no number fields, heights or discriminants. The witness condition $H \\le C_0 (RD)^{1+\\varepsilon}$ is the pinpoint inequality itself, so the closure restates it. The degree-one collapse instantiates is_triple as the constant True and $D$ as the constant 1.",
+  "expansion": {
+    "scope": true,
+    "areas": ["arithmetic geometry", "Coq formalization"],
+    "items": [
+      "(a) Add number fields with degree d, absolute discriminant D_K and the norm of the radical, so that usb_witness_closes_abc_relative_and_fields (P120a_UniversalWitness_AbcAndArtin.v:217-223) is no longer over abstract deg, is_triple and D_K.",
+      "(b) Discharge the per-degree DomainAffineWitness family hypothesis of usb_witness_closes_abc_relative_and_fields (P120a_UniversalWitness_AbcAndArtin.v:220-223).",
+      "(c) Check the relative ABC statement, the dependence of C(d, eps) on d, and the attribution against a literature source (AUDIT 03 Unverified)."
+    ]
+  },
+  "modules": [
+    "P115c_VariantPinpoints",
+    "P120_UniversalSolverWitness",
+    "P120a_UniversalWitness_AbcAndArtin",
+    "P202j_Alpoge41StructuralCollapse",
+    "P202n_FrontierCrossClosures",
+    "P109_ABC",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Relative polyhedron",
+      "coq": "P115c_VariantPinpoints.abc_relative_polyhedron",
+      "explain": "Four half-spaces: $u_h - (1+\\varepsilon)(u_r+u_d) \\le \\ln C_0$, $u_h \\ge \\ln H$, $u_r \\le \\ln R$ and $u_d \\le \\ln D$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Feasibility of the relative polyhedron",
+      "coq": "P115c_VariantPinpoints.abc_relative_polyhedron_feasible_iff",
+      "explain": "For $\\varepsilon \\ge -1$ the relative polyhedron has a point if and only if $\\ln H \\le (1+\\varepsilon)(\\ln R + \\ln D) + \\ln C_0$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Log form of a power bound",
+      "coq": "P115c_VariantPinpoints.log_slope_bound_iff_Rpower",
+      "explain": "For $X, Y, C_0 > 0$ and real $m$: $\\ln X \\le m\\ln Y + \\ln C_0$ if and only if $X \\le C_0 Y^m$.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Relative pinpoint",
+      "coq": "P115c_VariantPinpoints.abc_relative_pinpoint",
+      "explain": "For each $d \\ge 1$ and $\\varepsilon > 0$ there is $C_0 > 0$ such that each admissible (K,t) with $\\deg K = d$ (is_triple K t, $H > 0$, $R \\ge 1$, $D \\ge 1$) has a point in the relative polyhedron with $D = D(K)$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Relative pinpoint as a power inequality",
+      "coq": "P115c_VariantPinpoints.abc_relative_pinpoint_iff",
+      "explain": "The relative pinpoint is equivalent to: for each $d \\ge 1$ and $\\varepsilon > 0$ there is $C_0 > 0$ with $H(K,t) \\le C_0 (R(K,t)\\,D(K))^{1+\\varepsilon}$ whenever $\\deg K = d$ and the admissible conditions hold.",
+      "deps": [
+        "N2",
+        "N3",
+        "N4"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 0,
+      "label": "Vojta pinpoint",
+      "coq": "P115c_VariantPinpoints.vojta_pinpoint",
+      "explain": "For every $\\varepsilon > 0$ there is $C_0$ such that every P on X outside Z has a point of the slope polyhedron with lhs $h(P)$, rhs $N(P)$, slope $1+\\varepsilon$ and offset $C_0$. This is equivalent to $h(P) \\le (1+\\varepsilon)N(P) + C_0$.",
+      "deps": []
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Vojta implies relative ABC",
+      "coq": "P202n_FrontierCrossClosures.vojta_implies_abc_relative",
+      "explain": "The Vojta pinpoint on admissible (K,t) (is_triple, $H > 0$, $R \\ge 1$, $D \\ge 1$, with the empty excluded set), with $h = \\ln H$ and $N = \\ln(RD)$, implies the relative pinpoint.",
+      "deps": [
+        "N4",
+        "N6"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 0,
+      "label": "Domain affine witness record",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "On the admissible set the denominator is positive and $|P| \\le |Q|$ holds, the test of `kuttaka_rebase_is_affine`. Since $Q > 0$ this is $|P| \\le Q$.",
+      "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 1,
+      "label": "Witness gives the bound P at most Q",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_le",
+      "explain": "At each admissible point a DomainAffineWitness gives $|P| \\le Q$, $P \\le Q$, and the rebase value $P/Q$.",
+      "deps": [
+        "N8"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 1,
+      "label": "Witness solver for the relative family",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.abc_relative_usb",
+      "explain": "The solver with numerator $H(K,t)$ and denominator pos_guard of $C_0 (R(K,t)\\,D(K))^{1+\\varepsilon}$.",
+      "deps": []
+    },
+    {
+      "id": "N11",
+      "band": 2,
+      "label": "Witnesses close the relative pinpoint",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_abc_relative_and_fields",
+      "explain": "If for each degree d and $\\varepsilon > 0$ some $C_0 > 0$ makes the relative family a DomainAffineWitness, then the relative pinpoint holds, and for each K with $\\deg K \\ge 1$ and $D(K) \\ge 1$ the field polyhedron has a point for each admissible t.",
+      "deps": [
+        "N4",
+        "N5",
+        "N8",
+        "N10",
+        "N14",
+        "N16"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 2,
+      "label": "Relative ABC with degree one gives ABC",
+      "coq": "P202n_FrontierCrossClosures.n_conj_k2_and_rel_abc_Q_collapse_diophantine",
+      "explain": "Under an encoding (for each coprime triple (a,b,c) some t has $H(1,t) = c$ and $R(1,t) = \\mathrm{rad}(abc)$), a relative pinpoint with constant degree 1, is_triple constantly true and $D = 1$ implies abc_conjecture and abc_polyhedron_pinpoint.",
+      "deps": [
+        "N4",
+        "N5",
+        "N13"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 0,
+      "label": "ABC conjecture over Q",
+      "coq": "P109_ABC.abc_conjecture",
+      "explain": "For every $\\varepsilon > 0$ there is $K > 0$ with $c \\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for every coprime triple of positive integers with $a + b = c$.",
+      "deps": []
+    },
+    {
+      "id": "N14",
+      "band": 2,
+      "label": "Relative pinpoint restricted to one field",
+      "coq": "P202j_Alpoge41StructuralCollapse.abc_relative_implies_abc_fields_at_field",
+      "explain": "If the relative pinpoint holds, then for a fixed K with $\\deg K \\ge 1$ and $D(K) \\ge 1$ the field polyhedron has a point for each admissible t, with a constant depending on $\\varepsilon$.",
+      "deps": [
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "id": "N15",
+      "band": 1,
+      "label": "Monotone powers",
+      "coq": "P115c_VariantPinpoints.rpower_le_mono_exp",
+      "explain": "For $b \\ge 1$ and $x \\le y$ one has $b^x \\le b^y$.",
+      "deps": []
+    },
+    {
+      "id": "N16",
+      "band": 1,
+      "label": "Witness gives the power bound and a polyhedron point",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_log_slope",
+      "explain": "For $m \\ge 0$ and $C_0 > 0$, if the numerator is $X$ and the denominator is $C_0 Y^m$ with $X, Y > 0$ on the admissible set, a DomainAffineWitness gives $X \\le C_0 Y^m$ and a point of the slope polyhedron with lhs $\\ln X$, rhs $\\ln Y$, slope $m$ and offset $\\ln C_0$.",
+      "deps": [
+        "N8"
+      ]
+    }
+  ],
+  "parts": [
+    "Polyhedron and power criteria",
+    "Pinpoint and rebasing",
+    "Witnesses, Vojta and the degree-one case"
+  ],
+  "exercises": [
+    {
+      "id": "3.1",
+      "part": 0,
+      "title": "Feasibility of the relative polyhedron",
+      "coq": [
+        "P115c_VariantPinpoints.abc_relative_polyhedron_feasible_iff",
+        "P115c_VariantPinpoints.abc_relative_polyhedron"
+      ],
+      "node": "N2",
+      "statement": "Let $H, R, D, C_0 > 0$ and $\\varepsilon \\ge -1$. The set of triples $(u_h,u_r,u_d)$ with $u_h - (1+\\varepsilon)(u_r+u_d) \\le \\ln C_0$, $u_h \\ge \\ln H$, $u_r \\le \\ln R$ and $u_d \\le \\ln D$ is nonempty if and only if $\\ln H \\le (1+\\varepsilon)(\\ln R + \\ln D) + \\ln C_0$.",
+      "hint": "Bound $u_r + u_d$ from above, using $1+\\varepsilon \\ge 0$.",
+      "solution": "Forward. Let $(u_h,u_r,u_d)$ be in the set. Then $\\ln H \\le u_h \\le \\ln C_0 + (1+\\varepsilon)(u_r+u_d)$. Since $u_r \\le \\ln R$, $u_d \\le \\ln D$ and $1+\\varepsilon \\ge 0$, we get $(1+\\varepsilon)(u_r+u_d) \\le (1+\\varepsilon)(\\ln R+\\ln D)$. Chaining gives the inequality. Backward. Take $u_h = \\ln H$, $u_r = \\ln R$ and $u_d = \\ln D$. The three constraints $u_h \\ge \\ln H$, $u_r \\le \\ln R$ and $u_d \\le \\ln D$ hold with equality, and the first constraint becomes $\\ln H - (1+\\varepsilon)(\\ln R + \\ln D) \\le \\ln C_0$, which is the hypothesis."
+    },
+    {
+      "id": "3.2",
+      "part": 1,
+      "title": "Relative pinpoint as a power inequality",
+      "coq": [
+        "P115c_VariantPinpoints.abc_relative_pinpoint_iff",
+        "P115c_VariantPinpoints.log_slope_bound_iff_Rpower"
+      ],
+      "node": "N5",
+      "statement": "Show that the relative pinpoint holds if and only if for every $d \\ge 1$ and $\\varepsilon > 0$ there is $C_0 > 0$ such that for every K and t with $\\deg K = d$, is_triple K t, $H > 0$, $R \\ge 1$ and $D \\ge 1$ one has $H \\le C_0 (RD)^{1+\\varepsilon}$, where $H = H(K,t)$, $R = R(K,t)$ and $D = D(K)$.",
+      "hint": "Use $\\ln(RD) = \\ln R + \\ln D$, then the feasibility criterion of the previous exercise, then the logarithmic power criterion with $m = 1+\\varepsilon$.",
+      "solution": "Fix d, $\\varepsilon > 0$, K and t as in the statement. Since $R, D \\ge 1$ are positive, $\\ln(RD) = \\ln R + \\ln D$. By the feasibility criterion (exercise 3.1, which applies because $\\varepsilon \\ge -1$), the relative polyhedron with constant $C_0$ has a point if and only if $\\ln H \\le (1+\\varepsilon)\\ln(RD) + \\ln C_0$. Applying the logarithmic power criterion with $X = H$, $Y = RD$, $m = 1+\\varepsilon \\ge 0$ and the constant $C_0 > 0$, this holds if and only if $H \\le C_0(RD)^{1+\\varepsilon}$. Both the pinpoint and the power form quantify over d, then $\\varepsilon$, then $C_0$, then (K,t), with the same $C_0$, so they are equivalent."
+    },
+    {
+      "id": "3.3",
+      "part": 1,
+      "title": "Relative bound for one field",
+      "coq": [
+        "P115c_VariantPinpoints.abc_relative_pinpoint"
+      ],
+      "node": "N4",
+      "statement": "Assume the relative pinpoint holds. Fix K with $\\deg K = d \\ge 1$ and $D(K) \\ge 1$, and fix $\\varepsilon > 0$. Show that there is $C_0 > 0$ such that every t with is_triple K t, $H > 0$ and $R \\ge 1$ satisfies $H \\le C_0 (R\\,D(K))^{1+\\varepsilon}$.",
+      "hint": "Instantiate the pinpoint at $d = \\deg K$, then convert to the power form with exercise 3.2.",
+      "solution": "Apply the pinpoint with $d = \\deg K \\ge 1$ and $\\varepsilon$. It gives $C_0 > 0$ such that for every admissible (K,t) with $\\deg K = d$ the point lies in the relative polyhedron. Fixing K and restricting to t with is_triple K t, $H > 0$ and $R \\ge 1$, the equivalence of exercise 3.2 converts this into $H \\le C_0(RD)^{1+\\varepsilon}$ with the same $C_0$."
+    },
+    {
+      "id": "3.4",
+      "part": 2,
+      "title": "Witness bound for the relative family",
+      "coq": [
+        "P120_UniversalSolverWitness.usb_affine_witness_le",
+        "P120a_UniversalWitness_AbcAndArtin.abc_relative_usb"
+      ],
+      "node": "N9",
+      "statement": "Let $C_0, \\varepsilon > 0$ and assume DomainAffineWitness holds for abc_relative_usb H R D C0 eps on the admissible pairs (K,t) with $\\deg K = d$, is_triple K t, $H > 0$, $R \\ge 1$ and $D \\ge 1$. Show that $H(K,t) \\le C_0 (R(K,t)\\,D(K))^{1+\\varepsilon}$ for every admissible pair.",
+      "hint": "The denominator is the positive number $C_0(RD)^{1+\\varepsilon}$, which pos_guard returns unchanged.",
+      "solution": "By usb_affine_witness_le, at each admissible pair $P \\le Q$, where $P = H(K,t)$ and Q is the denominator. By the definition of abc_relative_usb, $Q$ is pos_guard applied to $C_0 (RD)^{1+\\varepsilon}$. Since $R, D \\ge 1 > 0$, we have $(RD)^{1+\\varepsilon} > 0$, and $C_0 > 0$, so this number is positive. pos_guard returns a positive number unchanged, so $Q = C_0(RD)^{1+\\varepsilon}$, which gives the bound."
+    },
+    {
+      "id": "3.5",
+      "part": 2,
+      "title": "Vojta bound gives the relative pinpoint",
+      "coq": [
+        "P202n_FrontierCrossClosures.vojta_implies_abc_relative",
+        "P115c_VariantPinpoints.abc_relative_pinpoint_iff"
+      ],
+      "node": "N7",
+      "statement": "Assume that for every $\\varepsilon > 0$ there is $C_0$ such that every admissible pair (K,t) (is_triple K t, $H > 0$, $R \\ge 1$, $D \\ge 1$) satisfies $\\ln H \\le (1+\\varepsilon)\\ln(RD) + C_0$. Show that the relative pinpoint holds.",
+      "hint": "Set the new constant to $\\exp(C_0)$, use $\\ln(\\exp C_0) = C_0$, and apply the logarithmic power criterion.",
+      "solution": "Fix $\\varepsilon > 0$ and take $C_0$ from the hypothesis. Put $C_0' = \\exp(C_0) > 0$. For an admissible pair, $H > 0$ and $RD > 0$, and the hypothesis is $\\ln H \\le (1+\\varepsilon)\\ln(RD) + \\ln C_0'$ because $\\ln(\\exp C_0) = C_0$. The logarithmic power criterion with $X = H$, $Y = RD$, $m = 1+\\varepsilon \\ge 0$ turns this into $H \\le C_0'(RD)^{1+\\varepsilon}$. This is the power form of the relative pinpoint at each $d \\ge 1$ and $\\varepsilon > 0$, and abc_relative_pinpoint_iff gives the pinpoint."
+    },
+    {
+      "id": "3.6",
+      "part": 2,
+      "title": "Degree one with D = 1 gives ABC",
+      "coq": [
+        "P202n_FrontierCrossClosures.n_conj_k2_and_rel_abc_Q_collapse_diophantine",
+        "P115c_VariantPinpoints.abc_relative_pinpoint",
+        "P109_ABC.abc_conjecture"
+      ],
+      "node": "N12",
+      "statement": "Let H_K and R_K be functions of two natural numbers. Assume the encoding: for each coprime triple of positive integers (a,b,c) with $a+b = c$ there is t with $H(1,t) = c$ and $R(1,t) = \\mathrm{rad}(abc)$. Assume also that the relative pinpoint holds with $\\deg = 1$, is_triple always true and $D = 1$. Show that abc_conjecture holds.",
+      "hint": "Apply the relative pinpoint at degree one with $\\varepsilon$ and choose the t given by the encoding.",
+      "solution": "Let $\\varepsilon > 0$. The pinpoint at $d = 1$ gives $C_0 > 0$ such that every admissible pair with $\\deg 1 = 1$ lies in the relative polyhedron, and by exercise 3.2 this means $H(1,t) \\le C_0(R(1,t)\\cdot 1)^{1+\\varepsilon}$ for each admissible t. Given a coprime triple (a,b,c) with $a+b=c$, take t from the encoding. Then $H(1,t) = c > 0$, $R(1,t) = \\mathrm{rad}(abc) \\ge 1$, and $D = 1 \\ge 1$, so the bound gives $c \\le C_0\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$. This is the abc_conjecture bound with constant $K = C_0 > 0$."
+    },
+    {
+      "id": "3.7",
+      "part": 0,
+      "title": "Monotone powers",
+      "coq": [
+        "P115c_VariantPinpoints.rpower_le_mono_exp"
+      ],
+      "node": "N15",
+      "statement": "Let $b \\ge 1$ and $x \\le y$ be real, and write $b^x = \\exp(x\\ln b)$. Show that $b^x \\le b^y$.",
+      "hint": "Use that $\\ln b \\ge 0$.",
+      "solution": "Since $\\ln$ is increasing and $\\ln 1 = 0$, $b \\ge 1$ gives $\\ln b \\ge 0$. Then $(y-x)\\ln b \\ge 0$, so $x\\ln b \\le y\\ln b$. Since exp is increasing, $\\exp(x\\ln b) \\le \\exp(y\\ln b)$."
+    },
+    {
+      "id": "3.8",
+      "part": 0,
+      "title": "Relative polyhedron with discriminant one",
+      "coq": [
+        "P115c_VariantPinpoints.abc_relative_polyhedron_feasible_iff",
+        "P115c_VariantPinpoints.abc_relative_polyhedron"
+      ],
+      "node": "N2",
+      "statement": "Let $H, R, C_0 > 0$ and $\\varepsilon \\ge -1$. Show that the relative polyhedron with $D = 1$ has a point if and only if $\\ln H \\le (1+\\varepsilon)\\ln R + \\ln C_0$.",
+      "hint": "Substitute $D = 1$ into exercise 3.1 and use $\\ln 1 = 0$.",
+      "solution": "Exercise 3.1 with $D = 1$ gives the criterion $\\ln H \\le (1+\\varepsilon)(\\ln R + \\ln 1) + \\ln C_0$. Since $\\ln 1 = 0$, this is $\\ln H \\le (1+\\varepsilon)\\ln R + \\ln C_0$."
+    }
+  ]
+}

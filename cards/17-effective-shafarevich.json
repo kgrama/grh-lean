@@ -1,0 +1,333 @@
+{
+  "index": 17,
+  "id": "EffectiveShafarevich",
+  "slug": "17-effective-shafarevich",
+  "title": "Effective Shafarevich finiteness (genus 1)",
+  "cluster": "Mordell & Faltings",
+  "classical_statement": "Shafarevich's theorem: for every finite set $S$ of primes there are only finitely many elliptic curves over $\\mathbb{Q}$, up to isomorphism, with good reduction outside $S$. The effective version asks for an explicit bound on the coefficients $A,B$ of a model $y^2=x^3+Ax+B$ of such a curve, in terms of $S$.",
+  "coq_summary": "Assuming `abc_conjecture` as an argument, `abc_implies_shafarevich_g1_bounded` proves that for every $R_0 \\ge 1$ there is $M>0$ with $A \\le M$ and $B \\le M$ for all natural numbers $A,B \\ge 1$ with $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)\\le R_0$, where $D=4A^3+27B^2$. The lemma `im_abc_implies_shafarevich_g1` gives the same statement for pairs of `int_master` states.",
+  "status": "conditional",
+  "status_note": "Conditional: the main theorem takes `abc_conjecture` as an explicit hypothesis (P111_MordellShafarevich.v:156), and the int_master lift takes it likewise (P201c_IntMasterMordell.v:29). No bound is proved unconditionally.",
+  "gap": "The engine has no elliptic curves over $\\mathbb{Q}$, only integer pairs $(A,B)$ with the discriminant core $D=4A^3+27B^2$ and the coprimality condition $\\gcd(4A^3,27B^2)=1$. The finiteness input is a bound on the product $\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$ rather than a fixed finite set of bad primes.",
+  "modules": [
+    "P109_ABC",
+    "P111_MordellShafarevich",
+    "P201c_IntMasterMordell",
+    "P02d_IntegerMaster",
+    "N16_RadicalLine"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Discriminant core of a short Weierstrass model",
+      "coq": "P111_MordellShafarevich.weierstrass_disc_core",
+      "explain": "For natural numbers $A,B$ the value $D(A,B)=4A^3+27B^2$. It equals $-\\Delta/16$ for the curve $y^2=x^3+Ax+B$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "ABC triple",
+      "coq": "P109_ABC.abc_triple",
+      "explain": "A triple $(a,b,c)$ with $a\\ge 1$, $b\\ge 1$, $a+b=c$ and $\\gcd(a,b)=1$.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "ABC conjecture (multiplicative form)",
+      "coq": "P109_ABC.abc_conjecture",
+      "explain": "For every $\\varepsilon>0$ there is $K>0$ with $c\\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for every ABC triple $(a,b,c)$.",
+      "deps": [
+        "N2",
+        "N4"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "Radical of an integer",
+      "coq": "N16_RadicalLine.rad",
+      "explain": "$\\mathrm{rad}(n)$ is the product of the distinct primes dividing $n$.",
+      "deps": []
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Radical of a power",
+      "coq": "N16_RadicalLine.rad_pow_le_rad",
+      "explain": "For $a\\ge 1$ and $k\\ge 1$, $\\mathrm{rad}(a^k)\\le \\mathrm{rad}(a)$.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Radical of a product",
+      "coq": "N16_RadicalLine.rad_mul_le",
+      "explain": "For $a,b\\ge 1$, $\\mathrm{rad}(ab)\\le \\mathrm{rad}(a)\\,\\mathrm{rad}(b)$.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Radical of the triple product",
+      "coq": "P111_MordellShafarevich.rad_weierstrass_triple_le",
+      "explain": "For $A,B\\ge 1$: $\\mathrm{rad}(4A^3\\cdot 27B^2\\cdot D)\\le 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$ with $D=D(A,B)$.",
+      "deps": [
+        "N1",
+        "N4",
+        "N5",
+        "N6",
+        "N13"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Radical is at most the integer",
+      "coq": "N16_RadicalLine.rad_le",
+      "explain": "For $n\\ge 1$, $\\mathrm{rad}(n)\\le n$.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Szpiro-type height bound from ABC",
+      "coq": "P111_MordellShafarevich.abc_implies_szpiro_disc_height",
+      "explain": "Assuming ABC, for every $\\varepsilon>0$ there is $K>0$ with $D\\le K\\,(6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D))^{1+\\varepsilon}$ for all $A,B\\ge 1$ with $\\gcd(4A^3,27B^2)=1$.",
+      "deps": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N7",
+        "N14"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 2,
+      "label": "Effective genus 1 bound from ABC",
+      "coq": "P111_MordellShafarevich.abc_implies_shafarevich_g1_bounded",
+      "explain": "Assuming ABC, for every $R_0\\ge 1$ there is $M$ with $A\\le M$ and $B\\le M$ whenever $A,B\\ge 1$, $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}(A)\\mathrm{rad}(B)\\mathrm{rad}(D)\\le R_0$.",
+      "deps": [
+        "N1",
+        "N3",
+        "N4",
+        "N9",
+        "N14"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 2,
+      "label": "Lift to int_master states",
+      "coq": "P201c_IntMasterMordell.im_abc_implies_shafarevich_g1",
+      "explain": "The bound of N10 for pairs of `int_master` states, with $A$ and $B$ read as `im_n`, both at least 1. Assumes ABC; the radical ceiling $R_0$ ranges over naturals at least 1.",
+      "deps": [
+        "N1",
+        "N3",
+        "N4",
+        "N10",
+        "N12"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 0,
+      "label": "Index of an int_master state",
+      "coq": "P02d_IntegerMaster.im_n",
+      "explain": "The natural number stored in an `int_master` state, used as $A$ or $B$.",
+      "deps": []
+    },
+    {
+      "id": "N13",
+      "band": 1,
+      "label": "Radical of a power at most the base",
+      "coq": "N16_RadicalLine.rad_pow_le",
+      "explain": "For $a\\ge 1$ and $k\\ge 1$, $\\mathrm{rad}(a^k)\\le a$.",
+      "deps": [
+        "N4"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 1,
+      "label": "Radical is at least one",
+      "coq": "N16_RadicalLine.rad_pos",
+      "explain": "For every natural number $n$, $1\\le \\mathrm{rad}(n)$.",
+      "deps": [
+        "N4"
+      ]
+    }
+  ],
+  "parts": [
+    "Discriminant and radicals",
+    "Radical bounds",
+    "From ABC to a bound",
+    "Integer master lift"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Lower bound on the discriminant core",
+      "coq": [
+        "P111_MordellShafarevich.weierstrass_disc_core"
+      ],
+      "node": "N1",
+      "statement": "Let $A,B$ be natural numbers with $A\\ge 1$ and $B\\ge 1$. Show that $4A^3+27B^2\\ge 31$.",
+      "hint": "Each of $A^3$ and $B^2$ is at least $1$.",
+      "solution": "Since $A\\ge 1$ we have $A^3\\ge 1$, so $4A^3\\ge 4$. Since $B\\ge 1$ we have $B^2\\ge 1$, so $27B^2\\ge 27$. Adding gives $4A^3+27B^2\\ge 31$."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "The discriminant core dominates A",
+      "coq": [
+        "P111_MordellShafarevich.weierstrass_disc_core"
+      ],
+      "node": "N1",
+      "statement": "Let $A,B$ be natural numbers with $A\\ge 1$ and $B\\ge 1$. Show that $A\\le 4A^3+27B^2$.",
+      "hint": "Compare $A$ with $A^3$.",
+      "solution": "For $A\\ge 1$ we have $A^3-A=A(A-1)(A+1)\\ge 0$, so $A\\le A^3$. Since $27B^2\\ge 0$, we get $4A^3+27B^2\\ge 4A^3\\ge A^3\\ge A$."
+    },
+    {
+      "id": "1.3",
+      "part": 0,
+      "title": "Radical is at most the integer",
+      "coq": [
+        "N16_RadicalLine.rad_le",
+        "N16_RadicalLine.rad"
+      ],
+      "node": "N8",
+      "statement": "Let $n\\ge 1$ be a natural number. Show that $\\mathrm{rad}(n)\\le n$.",
+      "hint": "The radical is a product of distinct prime divisors of $n$.",
+      "solution": "$\\mathrm{rad}(n)$ is the product of the distinct primes dividing $n$, and such a product divides $n$ (standard fact). A positive divisor of $n\\ge 1$ is at most $n$, so $\\mathrm{rad}(n)\\le n$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Radical of 4",
+      "coq": [
+        "N16_RadicalLine.rad_pow_le"
+      ],
+      "node": "N13",
+      "statement": "Show that $\\mathrm{rad}(4)\\le 2$.",
+      "hint": "Write $4=2^2$.",
+      "solution": "$4=2^2$ with $a=2\\ge 1$ and $k=2\\ge 1$, so rad_pow_le gives $\\mathrm{rad}(4)\\le 2$."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Radical of 4A cubed",
+      "coq": [
+        "N16_RadicalLine.rad_mul_le",
+        "N16_RadicalLine.rad_pow_le_rad"
+      ],
+      "node": "N6",
+      "statement": "Let $A\\ge 1$. Show that $\\mathrm{rad}(4A^3)\\le 2\\,\\mathrm{rad}(A)$.",
+      "hint": "Split $4A^3$ into $4$ and $A^3$, then use Exercise 2.1.",
+      "solution": "Both factors are at least $1$, so rad_mul_le gives $\\mathrm{rad}(4A^3)\\le \\mathrm{rad}(4)\\,\\mathrm{rad}(A^3)$. By Exercise 2.1, $\\mathrm{rad}(4)\\le 2$, so this is at most $2\\,\\mathrm{rad}(A^3)$. By rad_pow_le_rad with $k=3$, $\\mathrm{rad}(A^3)\\le \\mathrm{rad}(A)$. Therefore $\\mathrm{rad}(4A^3)\\le 2\\,\\mathrm{rad}(A)$."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Radical of 27 B squared",
+      "coq": [
+        "N16_RadicalLine.rad_mul_le",
+        "N16_RadicalLine.rad_pow_le_rad",
+        "N16_RadicalLine.rad_le"
+      ],
+      "node": "N6",
+      "statement": "Let $B\\ge 1$. Show that $\\mathrm{rad}(27B^2)\\le 3\\,\\mathrm{rad}(B)$.",
+      "hint": "$27=3^3$.",
+      "solution": "$27=3^3$, so rad_pow_le_rad gives $\\mathrm{rad}(27)\\le \\mathrm{rad}(3)\\le 3$, using rad_le for the last step. rad_mul_le gives $\\mathrm{rad}(27B^2)\\le \\mathrm{rad}(27)\\,\\mathrm{rad}(B^2)\\le 3\\,\\mathrm{rad}(B^2)$. Finally rad_pow_le_rad with $k=2$ gives $\\mathrm{rad}(B^2)\\le \\mathrm{rad}(B)$, so $\\mathrm{rad}(27B^2)\\le 3\\,\\mathrm{rad}(B)$."
+    },
+    {
+      "id": "2.4",
+      "part": 1,
+      "title": "Radical of the triple product",
+      "coq": [
+        "P111_MordellShafarevich.rad_weierstrass_triple_le",
+        "N16_RadicalLine.rad_mul_le"
+      ],
+      "node": "N7",
+      "statement": "Let $A,B\\ge 1$ and $D=4A^3+27B^2$. Show that $\\mathrm{rad}(4A^3\\cdot 27B^2\\cdot D)\\le 6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D)$.",
+      "hint": "Apply rad_mul_le twice, then Exercises 2.2 and 2.3.",
+      "solution": "Put $x=4A^3$, $y=27B^2$, $z=D$. All three are at least $1$ (Exercise 1.1 for $z$). rad_mul_le applied to $xy$ and $z$ gives $\\mathrm{rad}(xyz)\\le \\mathrm{rad}(xy)\\mathrm{rad}(z)\\le \\mathrm{rad}(x)\\mathrm{rad}(y)\\mathrm{rad}(z)$. By Exercises 2.2 and 2.3, $\\mathrm{rad}(x)\\le 2\\,\\mathrm{rad}(A)$ and $\\mathrm{rad}(y)\\le 3\\,\\mathrm{rad}(B)$. All quantities are nonnegative, so $\\mathrm{rad}(xyz)\\le 2\\,\\mathrm{rad}(A)\\cdot 3\\,\\mathrm{rad}(B)\\cdot \\mathrm{rad}(D)=6\\,\\mathrm{rad}(A)\\mathrm{rad}(B)\\mathrm{rad}(D)$."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Height bound at a fixed radical ceiling",
+      "coq": [
+        "P111_MordellShafarevich.abc_implies_szpiro_disc_height"
+      ],
+      "node": "N9",
+      "statement": "Let $K>0$. Assume that for all natural numbers $A,B\\ge 1$ with $\\gcd(4A^3,27B^2)=1$ and $D=4A^3+27B^2$ one has $D\\le K\\,(6\\,\\mathrm{rad}(A)\\,\\mathrm{rad}(B)\\,\\mathrm{rad}(D))^{2}$, where the square means the real power with exponent $2$. Let $R_0\\ge 1$ be natural and assume $\\mathrm{rad}(A)\\mathrm{rad}(B)\\mathrm{rad}(D)\\le R_0$. Show that $D\\le K\\,(6R_0)^2$.",
+      "hint": "Put $x=6\\,\\mathrm{rad}(A)\\mathrm{rad}(B)\\mathrm{rad}(D)$ and use $\\mathrm{Rpower}(x,2)=x^2$ for $x>0$.",
+      "solution": "Let $x=6\\,\\mathrm{rad}(A)\\mathrm{rad}(B)\\mathrm{rad}(D)$. It is a natural number with $1\\le x\\le 6R_0$. For $x>0$, $\\mathrm{Rpower}(x,2)=\\exp(2\\ln x)=\\exp(\\ln x)^2=x^2$. Since $0\\le x\\le 6R_0$, we get $x^2\\le (6R_0)^2$. Hence $D\\le K x^2\\le K(6R_0)^2$, using $K>0$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "The explicit bound M",
+      "coq": [
+        "P111_MordellShafarevich.abc_implies_shafarevich_g1_bounded",
+        "P111_MordellShafarevich.weierstrass_disc_core"
+      ],
+      "node": "N10",
+      "statement": "Under the hypotheses of Exercise 3.1, with $M=K(6R_0)^2$, show that every $A,B\\ge 1$ with $\\gcd(4A^3,27B^2)=1$ and $\\mathrm{rad}(A)\\mathrm{rad}(B)\\mathrm{rad}(D)\\le R_0$ satisfy $A\\le M$ and $B\\le M$.",
+      "hint": "Chain $A\\le D$ with Exercise 3.1, and use $B\\le B^2\\le D$.",
+      "solution": "By Exercise 1.2, $A\\le D$. By Exercise 3.1, $D\\le K(6R_0)^2=M$. So $A\\le M$. For $B$: $B\\le B^2\\le 27B^2\\le D$ because $B\\ge 1$; hence $B\\le M$ as well."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "The discriminant triple is an ABC triple",
+      "coq": [
+        "P109_ABC.abc_triple",
+        "P111_MordellShafarevich.weierstrass_disc_core"
+      ],
+      "node": "N2",
+      "statement": "Let $A,B\\ge 1$ with $\\gcd(4A^3,27B^2)=1$ and $D=4A^3+27B^2$. Show that $(4A^3,27B^2,D)$ is an ABC triple.",
+      "hint": "Check the four clauses of the definition of abc_triple.",
+      "solution": "An ABC triple $(a,b,c)$ needs $a\\ge 1$, $b\\ge 1$, $a+b=c$ and $\\gcd(a,b)=1$. Here $a=4A^3\\ge 4$, $b=27B^2\\ge 27$, $a+b=D$ by definition, and $\\gcd(a,b)=1$ is the hypothesis."
+    },
+    {
+      "id": "4.1",
+      "part": 3,
+      "title": "Transfer to int_master states",
+      "coq": [
+        "P201c_IntMasterMordell.im_abc_implies_shafarevich_g1",
+        "P02d_IntegerMaster.im_n"
+      ],
+      "node": "N11",
+      "statement": "Assume abc_conjecture. Let $mA,mB$ be `int_master` states with $\\mathrm{im\\_n}\\,mA\\ge 1$, $\\mathrm{im\\_n}\\,mB\\ge 1$, $\\gcd(4(\\mathrm{im\\_n}\\,mA)^3,27(\\mathrm{im\\_n}\\,mB)^2)=1$ and radical product at most $R_0$. Show that $\\mathrm{im\\_n}\\,mA\\le M$ for the constant $M$ of the lemma.",
+      "hint": "Set $A=\\mathrm{im\\_n}\\,mA$ and $B=\\mathrm{im\\_n}\\,mB$ and reuse the genus 1 bound.",
+      "solution": "Put $A=\\mathrm{im\\_n}\\,mA$ and $B=\\mathrm{im\\_n}\\,mB$. These are natural numbers, and the hypotheses are exactly those of abc_implies_shafarevich_g1_bounded for $(A,B)$. That lemma gives $M$ with $A\\le M$ and $B\\le M$. The lemma im_abc_implies_shafarevich_g1 takes its $M$ from abc_implies_shafarevich_g1_bounded applied to $(\\mathrm{im\\_n}\\,mA,\\mathrm{im\\_n}\\,mB)$, and its conclusion is $\\mathrm{im\\_n}\\,mA\\le M$."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": ["arithmetic geometry (elliptic curves, Shafarevich finiteness)", "Coq formalization"],
+    "items": [
+      "Formalize elliptic curves over $\\mathbb{Q}$ with good reduction outside $S$ and their short Weierstrass models, replacing the bare pairs $(A,B)$ of `weierstrass_disc_core` (P111_MordellShafarevich.v:88-89).",
+      "Discharge the premise `abc_conjecture` of `abc_implies_shafarevich_g1_bounded` (P111_MordellShafarevich.v:156-158).",
+      "Prove finiteness of the curves with good reduction outside $S$; no engine theorem concludes it, and P111_MordellShafarevich.v:156-164 bounds $A,B$ only under ABC."
+    ]
+  }
+}

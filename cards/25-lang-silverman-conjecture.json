@@ -1,0 +1,324 @@
+{
+  "index": 25,
+  "id": "LangSilvermanConjecture",
+  "slug": "25-lang-silverman-conjecture",
+  "title": "Lang-Silverman height lower bound",
+  "cluster": "Heights & Elliptic Curves",
+  "classical_statement": "Lang-Silverman conjecture: for an elliptic curve $E$ over a number field $K$ there are constants $c>0$ and $c'$, depending on $K$ and the degree $[K:\\mathbb{Q}]$, such that every non-torsion point $P\\in E(K)$ satisfies $\\hat h(P)\\ge c\\,\\log|\\Delta_E|-c'$, where $\\Delta_E$ is the minimal discriminant and $\\hat h$ is the canonical height. The normalisation of the constants is stated in the literature and was not checked here.",
+  "coq_summary": "`usb_witness_closes_lang_silverman` proves `lang_silverman_pinpoint` from a DomainAffineWitness family with $c>0$. Part (c) of `cyl_elliptic_weierstrass_szpiro_torsion_lang_silverman` is conditional in the same way. No Lang-Silverman height bound for a specific curve is proved.",
+  "status": "conditional",
+  "status_note": "Conditional: `usb_witness_closes_lang_silverman` (P120d_UniversalWitness_AlpogeRemaining.v:180-199) concludes `lang_silverman_pinpoint` from $\\exists c,c_2$ with $0<c$ and a DomainAffineWitness family, which is equivalent to the bound. Part (c) of `cyl_elliptic_weierstrass_szpiro_torsion_lang_silverman` (P120f_ConcreteCylinderCarriers.v:313-323) is conditional in the same way.",
+  "gap": "`h_hat` and `Delta` are arbitrary functions. The engine has no number field $K$ and no minimal discriminant (P115a_ArithmeticPinpoints.v:151-152 describes a minimal discriminant, but `Delta` is a plain function). The concrete instance uses the naive height $\\ln(1+x^2+y^2)$ on real affine points and $|\\mathrm{ec\\_disc}|$, not the canonical height and the minimal discriminant over $K$. Card 24 has identical Coq; this card keeps the discriminant form $\\ln|\\Delta|$. Part (c) takes as admissible pairs all affine points ($P\\ne$ `ECInf` and on the curve, P120f_ConcreteCylinderCarriers.v:319), so torsion points are included.",
+  "expansion": {
+    "scope": true,
+    "areas": ["arithmetic geometry", "Coq formalization"],
+    "items": [
+      "Replace the abstract `Delta` by the minimal discriminant of E over a number field K (P115a_ArithmeticPinpoints.v:151-152, 185-186).",
+      "Replace the naive height `ec_point_height` (P120f_ConcreteCylinderCarriers.v:278-282) by the canonical height over K.",
+      "Discharge the DomainAffineWitness premise of `usb_witness_closes_lang_silverman` (P120d_UniversalWitness_AlpogeRemaining.v:180-184). The witness is equivalent to the bound (P120d:191-198), so this is the bound itself.",
+      "Restrict the admissible pairs of part (c) to non-torsion points (P120f_ConcreteCylinderCarriers.v:319-321), which currently include torsion points.",
+      "Check the constants c and c' (depending on K and [K:Q]) against a literature source; not checked here (see classical_statement)."
+    ]
+  },
+  "modules": [
+    "P115a_ArithmeticPinpoints",
+    "P120d_UniversalWitness_AlpogeRemaining",
+    "P120f_ConcreteCylinderCarriers",
+    "P120_UniversalSolverWitness",
+    "P03e_HalfSpacePolyhedron",
+    "N30_EllipticLine"
+  ],
+  "bands": [
+    "Definitions",
+    "Polyhedron",
+    "Pinpoint and witness"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 2,
+      "label": "Lang-Silverman pinpoint",
+      "coq": "P115a_ArithmeticPinpoints.lang_silverman_pinpoint",
+      "explain": "There are $c>0$ and $c_2$ such that for every pair $(E,P)$ in `is_non_tors` the polyhedron with data $\\hat h(E,P)$ and $\\Delta(E)$ is feasible.",
+      "deps": [
+        "N3"
+      ]
+    },
+    {
+      "id": "N2",
+      "band": 2,
+      "label": "Pinpoint as a height inequality",
+      "coq": "P115a_ArithmeticPinpoints.lang_silverman_pinpoint_iff_height_lower",
+      "explain": "The pinpoint holds if and only if there are $c>0$ and $c_2$ with $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$ for all non-torsion $(E,P)$.",
+      "deps": [
+        "N1",
+        "N4"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Lang-Silverman half-space polyhedron",
+      "coq": "P115a_ArithmeticPinpoints.lang_silverman_polyhedron",
+      "explain": "Three half-spaces in $(u_h,u_D)$: $-u_h+c\\,u_D\\le -c_2$, $u_h\\le h$, and $u_D\\ge \\ln\\Delta$.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Feasibility of the polyhedron",
+      "coq": "P115a_ArithmeticPinpoints.lang_silverman_polyhedron_feasible_iff",
+      "explain": "For $c\\ge 0$, the polyhedron has a point if and only if $c\\ln\\Delta+c_2\\le h$.",
+      "deps": [
+        "N3"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Closure from a witness",
+      "coq": "P120d_UniversalWitness_AlpogeRemaining.usb_witness_closes_lang_silverman",
+      "explain": "If `lang_silverman_usb` has a `DomainAffineWitness` on the non-torsion pairs, then the pinpoint holds. For the same $c$ and $c_2$ this witness is equivalent to the bound: P120d_UniversalWitness_AlpogeRemaining.v:191-198 gives one direction, and `daw_of_le` gives the other.",
+      "deps": [
+        "N1",
+        "N2",
+        "N6",
+        "N13",
+        "N14",
+        "N16"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Universal solver data for the height bound",
+      "coq": "P120d_UniversalWitness_AlpogeRemaining.lang_silverman_usb",
+      "explain": "The solver base with $P=\\exp(c\\ln\\Delta(E)+c_2)$ and denominator $\\exp(\\hat h(E,P))$, guarded to be positive.",
+      "deps": [
+        "N16"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Naive affine height",
+      "coq": "P120f_ConcreteCylinderCarriers.ec_point_height",
+      "explain": "$0$ at the point at infinity and $\\ln(1+x^2+y^2)$ at an affine point $(x,y)$.",
+      "deps": [
+        "N9"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Naive height is nonnegative",
+      "coq": "P120f_ConcreteCylinderCarriers.ec_point_height_nonneg",
+      "explain": "For every point $P$ of a real Weierstrass curve, $\\mathrm{ec\\_point\\_height}(P)\\ge 0$.",
+      "deps": [
+        "N7"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 0,
+      "label": "Elliptic curve points",
+      "coq": "N30_EllipticLine.ECPoint",
+      "explain": "The inductive type with the point at infinity `ECInf` and affine points `ECAff x y` with real coordinates.",
+      "deps": []
+    },
+    {
+      "id": "N10",
+      "band": 0,
+      "label": "Short Weierstrass curve over R",
+      "coq": "N30_EllipticLine.EllipticCurveR",
+      "explain": "A curve $y^2=x^3+Ax+B$ over $\\mathbb{R}$ with $4A^3+27B^2\\ne 0$.",
+      "deps": []
+    },
+    {
+      "id": "N11",
+      "band": 0,
+      "label": "Point on the curve",
+      "coq": "N30_EllipticLine.ec_on_curve",
+      "explain": "For `ECAff x y`: $y^2=x^3+Ax+B$. The point at infinity is always on the curve.",
+      "deps": [
+        "N9",
+        "N10"
+      ]
+    },
+    {
+      "id": "N12",
+      "band": 0,
+      "label": "Discriminant of a Weierstrass curve",
+      "coq": "N30_EllipticLine.ec_disc",
+      "explain": "$\\Delta=-16\\,(4A^3+27B^2)$.",
+      "deps": [
+        "N10"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 1,
+      "label": "Domain affine witness",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "A record with two fields on the admissible domain: positivity of the denominator and the affinity predicate `kuttaka_rebase_is_affine`.",
+      "deps": []
+    },
+    {
+      "id": "N14",
+      "band": 1,
+      "label": "Domain affine witness from bounds",
+      "coq": "P120_UniversalSolverWitness.daw_of_le",
+      "explain": "If $0\\le P\\le Q$ and $Q>0$ on the admissible set, then the witness holds.",
+      "deps": [
+        "N13"
+      ]
+    },
+    {
+      "id": "N15",
+      "band": 2,
+      "label": "Concrete instance for Weierstrass curves",
+      "coq": "P120f_ConcreteCylinderCarriers.cyl_elliptic_weierstrass_szpiro_torsion_lang_silverman",
+      "explain": "Part (c) instantiates the Lang-Silverman closure with `ec_point_height` and $|\\mathrm{ec\\_disc}|$ over all affine points (torsion included), under a witness hypothesis.",
+      "deps": [
+        "N1",
+        "N6",
+        "N7",
+        "N11",
+        "N12",
+        "N13"
+      ]
+    },
+    {
+      "id": "N16",
+      "band": 1,
+      "label": "Guarded positive value",
+      "coq": "P120_UniversalSolverWitness.pos_guard",
+      "explain": "Returns $v$ if $v>0$ and $1$ otherwise.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Definitions",
+    "Polyhedron",
+    "Pinpoint and witness"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Height of the base points",
+      "coq": [
+        "P120f_ConcreteCylinderCarriers.ec_point_height"
+      ],
+      "node": "N7",
+      "statement": "Show that $\\mathrm{ec\\_point\\_height}(\\mathrm{ECInf})=0$ and $\\mathrm{ec\\_point\\_height}(\\mathrm{ECAff}\\,0\\,0)=0$.",
+      "hint": "Unfold the definition in both cases.",
+      "solution": "For `ECInf` the definition returns $0$. For `ECAff 0 0` it returns $\\ln(1+0\\cdot 0+0\\cdot 0)=\\ln 1=0$."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Naive height is nonnegative",
+      "coq": [
+        "P120f_ConcreteCylinderCarriers.ec_point_height_nonneg",
+        "P120f_ConcreteCylinderCarriers.ec_point_height"
+      ],
+      "node": "N8",
+      "statement": "Show that $\\mathrm{ec\\_point\\_height}(P)\\ge 0$ for every point $P$.",
+      "hint": "For an affine point the argument of the logarithm is at least $1$.",
+      "solution": "For `ECInf` the value is $0$. For `ECAff x y` the argument satisfies $1+x^2+y^2\\ge 1$, and $\\ln$ is increasing with $\\ln 1=0$, so $\\ln(1+x^2+y^2)\\ge 0$."
+    },
+    {
+      "id": "1.3",
+      "part": 0,
+      "title": "The point (0,1) on the curve with A=B=1",
+      "coq": [
+        "N30_EllipticLine.ec_on_curve",
+        "N30_EllipticLine.EllipticCurveR"
+      ],
+      "node": "N11",
+      "statement": "Let $E$ be an `EllipticCurveR` with $A=1$ and $B=1$. Show that `ec_on_curve E (ECAff 0 1)` holds.",
+      "hint": "Substitute $x=0$, $y=1$ into $y^2=x^3+Ax+B$.",
+      "solution": "The condition is $y\\cdot y=x\\cdot x\\cdot x+A\\,x+B$. With $x=0$, $y=1$, $A=1$, $B=1$ the left side is $1$ and the right side is $0+0+1=1$."
+    },
+    {
+      "id": "1.4",
+      "part": 0,
+      "title": "Discriminant of the (1,1) curve",
+      "coq": [
+        "N30_EllipticLine.ec_disc",
+        "N30_EllipticLine.EllipticCurveR"
+      ],
+      "node": "N12",
+      "statement": "Let $E$ be an `EllipticCurveR` with $A=1$ and $B=1$. Show that $\\mathrm{ec\\_disc}(E)=-496$.",
+      "hint": "Use $\\Delta=-16(4A^3+27B^2)$.",
+      "solution": "$4\\cdot 1^3+27\\cdot 1^2=31$, so $\\Delta=-16\\cdot 31=-496$."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Feasibility of the Lang-Silverman polyhedron",
+      "coq": [
+        "P115a_ArithmeticPinpoints.lang_silverman_polyhedron_feasible_iff",
+        "P115a_ArithmeticPinpoints.lang_silverman_polyhedron"
+      ],
+      "node": "N4",
+      "statement": "Let $c\\ge 0$ and let $\\Delta$ be real; no positivity of $\\Delta$ is used. Show that there are real $u_h,u_D$ with $-u_h+c\\,u_D\\le -c_2$, $u_h\\le h$ and $-u_D\\le -\\ln\\Delta$ if and only if $c\\ln\\Delta+c_2\\le h$.",
+      "hint": "For necessity use $c\\ge 0$ and $u_D\\ge \\ln\\Delta$. For sufficiency take $u_h=h$ and $u_D=\\ln\\Delta$.",
+      "solution": "Necessity: $u_D\\ge \\ln\\Delta$ and $c\\ge 0$ give $c\\ln\\Delta\\le c\\,u_D$. From $-u_h+c\\,u_D\\le -c_2$ we get $c\\,u_D\\le u_h-c_2\\le h-c_2$. Hence $c\\ln\\Delta+c_2\\le h$. Sufficiency: take $u_h=h$, $u_D=\\ln\\Delta$. Then $u_h\\le h$ and $-u_D\\le -\\ln\\Delta$ hold with equality, and $-h+c\\ln\\Delta\\le -c_2$ is exactly $c\\ln\\Delta+c_2\\le h$."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Constant c equal to zero",
+      "coq": [
+        "P115a_ArithmeticPinpoints.lang_silverman_polyhedron_feasible_iff"
+      ],
+      "node": "N4",
+      "statement": "With $c=0$, show that the polyhedron of Exercise 2.1 has a point if and only if $c_2\\le h$.",
+      "hint": "Set $c=0$ in Exercise 2.1.",
+      "solution": "With $c=0$ the condition $c\\ln\\Delta+c_2\\le h$ reads $c_2\\le h$. Since $c=0\\ge 0$, Exercise 2.1 applies."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Pinpoint as an inequality",
+      "coq": [
+        "P115a_ArithmeticPinpoints.lang_silverman_pinpoint_iff_height_lower",
+        "P115a_ArithmeticPinpoints.lang_silverman_pinpoint"
+      ],
+      "node": "N2",
+      "statement": "Show that `lang_silverman_pinpoint` holds if and only if there are $c>0$ and $c_2$ with $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$ for every non-torsion pair $(E,P)$.",
+      "hint": "Use Exercise 2.1 pointwise in both directions.",
+      "solution": "If the pinpoint holds with $c,c_2$, then for each non-torsion $(E,P)$ the polyhedron has a point, so Exercise 2.1 gives $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$. Conversely, if the inequality holds, Exercise 2.1 gives a point of the polyhedron for each non-torsion $(E,P)$, which is the pinpoint with the same $c,c_2$."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Weakening the constant c2",
+      "coq": [
+        "P115a_ArithmeticPinpoints.lang_silverman_pinpoint",
+        "P115a_ArithmeticPinpoints.lang_silverman_pinpoint_iff_height_lower"
+      ],
+      "node": "N1",
+      "statement": "Assume `lang_silverman_pinpoint` holds with constants $c>0$ and $c_2$. Show that it holds with $c$ and $c_2-1$.",
+      "hint": "Use the inequality form of Exercise 3.1.",
+      "solution": "By Exercise 3.1, $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$ for all non-torsion $(E,P)$. Then $c\\ln\\Delta(E)+(c_2-1)\\le c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$, and Exercise 3.1 gives the pinpoint with $c$ and $c_2-1$."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "Witness hypothesis from the bound",
+      "coq": [
+        "P120d_UniversalWitness_AlpogeRemaining.usb_witness_closes_lang_silverman",
+        "P120d_UniversalWitness_AlpogeRemaining.lang_silverman_usb",
+        "P120_UniversalSolverWitness.daw_of_le",
+        "P120_UniversalSolverWitness.pos_guard"
+      ],
+      "node": "N5",
+      "statement": "Let $c>0$, $c_2$ be real, and assume $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$ for every non-torsion $(E,P)$. Show that `lang_silverman_usb` has a `DomainAffineWitness` on the non-torsion pairs.",
+      "hint": "Apply daw_of_le. Check $0\\le P$, $0<Q$ and $P\\le Q$ for the numerator $P=\\exp(c\\ln\\Delta+c_2)$ and the denominator $Q=\\mathrm{pos\\_guard}(\\exp\\hat h)$.",
+      "solution": "In `lang_silverman_usb` the numerator is $P=\\exp(c\\ln\\Delta(E)+c_2)>0$ and the denominator is $Q=\\mathrm{pos\\_guard}(\\exp\\hat h(E,P))$. Since $\\exp\\hat h>0$, pos_guard returns $\\exp\\hat h$, so $Q=\\exp\\hat h>0$. Thus $0\\le P$ and $0<Q$. Since $\\exp$ is increasing, $P\\le Q$ is equivalent to $c\\ln\\Delta(E)+c_2\\le \\hat h(E,P)$, which is the hypothesis. daw_of_le then gives the witness."
+    }
+  ]
+}

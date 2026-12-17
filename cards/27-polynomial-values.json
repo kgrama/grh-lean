@@ -1,0 +1,226 @@
+{
+  "index": 27,
+  "id": "PolynomialValues",
+  "slug": "27-polynomial-values",
+  "title": "Radical growth of polynomial values",
+  "cluster": "Diophantine Approximation",
+  "classical_statement": "Granville (1998) and Langevin: for an integer polynomial $f$ with at least two distinct roots, the abc conjecture implies that there is a real exponent $\\theta(f)$, defined in the literature, such that $\\mathrm{rad}(f(n))\\ge c_\\varepsilon\\,n^{\\theta(f)-\\varepsilon}$ for every $\\varepsilon>0$ and all $n$ with $f(n)\\ne0$. For $f(n)=n(n+1)$ the abc conjecture gives exponent $1$.",
+  "coq_summary": "The engine defines the pinpoint `polynomial_values_rad_pinpoint` for an arbitrary function $f$ and a free real exponent `deg_eff`. It is not proved for any $f$. `abc_implies_poly_values_n_Sn` proves from `abc_conjecture` only the case $f(n)=n(n+1)$, in the form $n+1\\le K\\,\\mathrm{rad}(n(n+1))^{1+\\varepsilon}$.",
+  "status": "stated-only",
+  "status_note": "Stated-only: no theorem concludes `polynomial_values_rad_pinpoint` (defined P115a_ArithmeticPinpoints.v:246-250). `abc_implies_poly_values_n_Sn` (P115a:255-271) takes `abc_conjecture` and concludes a bound for $f(n)=n(n+1)$ only.",
+  "gap": "The pinpoint takes `deg_eff` as an unrelated free real parameter, not tied to the degree of $f$. The proved inequality bounds $n+1$ by a power of $\\mathrm{rad}(n(n+1))$, which is an ABC-type inequality rather than a lower bound $C_0 n^{\\mathrm{deg}-\\varepsilon}$ for $\\mathrm{rad}(f(n))$. No other polynomial is treated.",
+  "modules": [
+    "P109_ABC",
+    "N16_RadicalLine",
+    "P115a_ArithmeticPinpoints"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Polynomial-values radical pinpoint",
+      "coq": "P115a_ArithmeticPinpoints.polynomial_values_rad_pinpoint",
+      "explain": "For each $\\varepsilon>0$ there is $C_0>0$ with $C_0\\,n^{\\delta-\\varepsilon}\\le\\mathrm{rad}(f(n))$ for all $n\\ge2$. Here $\\delta$ is a free real parameter `deg_eff`.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N2",
+      "band": 2,
+      "label": "ABC bound for n(n+1)",
+      "coq": "P115a_ArithmeticPinpoints.abc_implies_poly_values_n_Sn",
+      "explain": "Assuming `abc_conjecture`, for each $\\varepsilon>0$ there is $K>0$ with $n+1\\le K\\,\\mathrm{rad}(n(n+1))^{1+\\varepsilon}$ for all $n\\ge1$.",
+      "deps": [
+        "N3",
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "ABC conjecture",
+      "coq": "P109_ABC.abc_conjecture",
+      "explain": "For every $\\varepsilon>0$ there is $K>0$ with $c\\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for all abc triples. The Coq file marks it as an open problem.",
+      "deps": [
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "ABC triple",
+      "coq": "P109_ABC.abc_triple",
+      "explain": "Integers $a,b\\ge1$ with $a+b=c$ and $\\gcd(a,b)=1$.",
+      "deps": []
+    },
+    {
+      "id": "N5",
+      "band": 0,
+      "label": "Radical of an integer",
+      "coq": "N16_RadicalLine.rad",
+      "explain": "$\\mathrm{rad}(n)$ is the product of the distinct primes dividing $n$.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Radical is positive",
+      "coq": "N16_RadicalLine.rad_pos",
+      "explain": "$\\mathrm{rad}(n)\\ge1$ for every natural number $n$.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Radical is at most the integer",
+      "coq": "N16_RadicalLine.rad_le",
+      "explain": "For $n\\ge1$, $\\mathrm{rad}(n)\\le n$.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 1,
+      "label": "Radical of coprime product",
+      "coq": "N16_RadicalLine.rad_coprime_mul",
+      "explain": "If $a,b\\ge1$ and $\\gcd(a,b)=1$ then $\\mathrm{rad}(ab)=\\mathrm{rad}(a)\\,\\mathrm{rad}(b)$.",
+      "deps": [
+        "N5"
+      ]
+    }
+  ],
+  "parts": [
+    "ABC applied to the triple (1, n, n+1)",
+    "Radical facts for n(n+1)",
+    "Consequences for the pinpoint"
+  ],
+  "exercises": [
+    {
+      "id": "4.1",
+      "part": 0,
+      "title": "The triple (1, n, n+1) is an ABC triple",
+      "coq": [
+        "P109_ABC.abc_triple",
+        "P115a_ArithmeticPinpoints.abc_implies_poly_values_n_Sn"
+      ],
+      "node": "N4",
+      "statement": "Let $n\\ge1$ be an integer. Show that `abc_triple` $1$ $n$ $(n+1)$ holds.",
+      "hint": "Check the four conditions of `abc_triple` one by one.",
+      "solution": "The conditions are $1\\ge1$, $n\\ge1$, $1+n=n+1$ and $\\gcd(1,n)=1$. The first three are immediate. The last holds because $1$ divides every integer, so $\\gcd(1,n)=1$."
+    },
+    {
+      "id": "4.2",
+      "part": 0,
+      "title": "The ABC bound for n(n+1)",
+      "coq": [
+        "P109_ABC.abc_conjecture",
+        "P115a_ArithmeticPinpoints.abc_implies_poly_values_n_Sn"
+      ],
+      "node": "N2",
+      "statement": "Assume `abc_conjecture`. Let $\\varepsilon>0$. Show that there is $K>0$ with $\\mathrm{INR}(n+1)\\le K\\cdot\\mathrm{Rpower}(\\mathrm{INR}(\\mathrm{rad}(n(n+1))),1+\\varepsilon)$ for all integers $n\\ge1$.",
+      "hint": "Apply the ABC bound to the triple $(1,n,n+1)$ of Exercise 4.1.",
+      "solution": "Let $K>0$ be the constant of `abc_conjecture` for $\\varepsilon$. For $n\\ge1$, $(1,n,n+1)$ is an abc triple by Exercise 4.1, so $\\mathrm{INR}(n+1)\\le K\\cdot\\mathrm{Rpower}(\\mathrm{INR}(\\mathrm{rad}(1\\cdot n\\cdot(n+1))),1+\\varepsilon)$. Since $1\\cdot n\\cdot(n+1)=n(n+1)$ as natural numbers, this is the claim."
+    },
+    {
+      "id": "4.3",
+      "part": 1,
+      "title": "The radical of n(n+1) splits",
+      "coq": [
+        "N16_RadicalLine.rad_coprime_mul",
+        "N16_RadicalLine.rad"
+      ],
+      "node": "N8",
+      "statement": "For an integer $n\\ge1$, show that $\\mathrm{rad}(n(n+1))=\\mathrm{rad}(n)\\,\\mathrm{rad}(n+1)$.",
+      "hint": "Show $\\gcd(n,n+1)=1$ and apply `rad_coprime_mul`.",
+      "solution": "Any common divisor $d$ of $n$ and $n+1$ divides $(n+1)-n=1$, so $d=1$. Hence $\\gcd(n,n+1)=1$. Apply `rad_coprime_mul` with $a=n\\ge1$ and $b=n+1\\ge1$ to get $\\mathrm{rad}(n(n+1))=\\mathrm{rad}(n)\\,\\mathrm{rad}(n+1)$."
+    },
+    {
+      "id": "4.4",
+      "part": 1,
+      "title": "Two-sided bound on rad(n(n+1))",
+      "coq": [
+        "N16_RadicalLine.rad_pos",
+        "N16_RadicalLine.rad_le"
+      ],
+      "node": "N6",
+      "statement": "For an integer $n\\ge1$ show $1\\le\\mathrm{rad}(n(n+1))\\le n(n+1)$.",
+      "hint": "Use `rad_pos` for the lower bound and `rad_le` for the upper bound.",
+      "solution": "The lower bound is `rad_pos`. For the upper bound, $m=n(n+1)\\ge1$, and `rad_le` gives $\\mathrm{rad}(m)\\le m$."
+    },
+    {
+      "id": "4.5",
+      "part": 2,
+      "title": "The pinpoint fails for degree above 2 when f(n)=n(n+1)",
+      "coq": [
+        "P115a_ArithmeticPinpoints.polynomial_values_rad_pinpoint",
+        "N16_RadicalLine.rad_le"
+      ],
+      "node": "N1",
+      "statement": "Let $\\delta>2$ be real and let $f(n)=n(n+1)$. Show that `polynomial_values_rad_pinpoint` $f$ $\\delta$ does not hold.",
+      "hint": "Choose $\\varepsilon=(\\delta-2)/2$ and compare the power of $n$ with $n^2$.",
+      "solution": "Suppose the pinpoint holds. Put $\\eta=(\\delta-2)/2>0$. Then $\\delta-\\eta=2+\\eta$, and there is $C_0>0$ with $C_0\\,n^{2+\\eta}\\le\\mathrm{rad}(n(n+1))$ for all $n\\ge2$. By `rad_le` and $n+1\\le2n$ for $n\\ge1$, $\\mathrm{rad}(n(n+1))\\le n(n+1)\\le2n^2$. Hence $C_0\\,n^2n^{\\eta}\\le2n^2$, i.e. $C_0\\,n^{\\eta}\\le2$ for all $n\\ge2$. This fails for large $n$ because $n^{\\eta}\\to\\infty$ when $\\eta>0$. Contradiction."
+    },
+    {
+      "id": "4.6",
+      "part": 2,
+      "title": "Lowering the exponent preserves the pinpoint",
+      "coq": [
+        "P115a_ArithmeticPinpoints.polynomial_values_rad_pinpoint"
+      ],
+      "node": "N1",
+      "statement": "Let $f:\\mathbb{N}\\to\\mathbb{N}$ and $\\delta'\\le\\delta$ be real. Show that if `polynomial_values_rad_pinpoint` $f$ $\\delta$ holds, then `polynomial_values_rad_pinpoint` $f$ $\\delta'$ holds with the same constants.",
+      "hint": "Compare $n^{\\delta'-\\varepsilon}$ with $n^{\\delta-\\varepsilon}$ using $\\ln n\\ge0$.",
+      "solution": "Let $\\varepsilon>0$ and take $C_0$ from the hypothesis. For $n\\ge2$, $\\ln n\\ge0$ and $\\delta'-\\varepsilon\\le\\delta-\\varepsilon$, so $n^{\\delta'-\\varepsilon}=\\exp((\\delta'-\\varepsilon)\\ln n)\\le\\exp((\\delta-\\varepsilon)\\ln n)=n^{\\delta-\\varepsilon}$. Since $C_0>0$, $C_0\\,n^{\\delta'-\\varepsilon}\\le C_0\\,n^{\\delta-\\varepsilon}\\le\\mathrm{rad}(f(n))$."
+    },
+    {
+      "id": "4.7",
+      "part": 2,
+      "title": "ABC gives the pinpoint with exponent 1 for n(n+1)",
+      "coq": [
+        "P115a_ArithmeticPinpoints.polynomial_values_rad_pinpoint",
+        "P115a_ArithmeticPinpoints.abc_implies_poly_values_n_Sn",
+        "P109_ABC.abc_conjecture"
+      ],
+      "node": "N2",
+      "statement": "Assume `abc_conjecture`. Show that `polynomial_values_rad_pinpoint` $f$ $1$ holds for $f(n)=n(n+1)$, i.e. for every $\\varepsilon>0$ there is $C_0>0$ with $C_0\\,n^{1-\\varepsilon}\\le\\mathrm{rad}(n(n+1))$ for all $n\\ge2$.",
+      "hint": "Use Exercise 4.2 with $\\eta=\\varepsilon/(1-\\varepsilon)$ when $\\varepsilon<1$, and the trivial bound when $\\varepsilon\\ge1$.",
+      "solution": "Let $\\varepsilon>0$. Case $\\varepsilon\\ge1$: take $C_0=1$. For $n\\ge2$, $1-\\varepsilon\\le0$ and $\\ln n\\ge0$, so $n^{1-\\varepsilon}\\le1\\le\\mathrm{rad}(n(n+1))$ by `rad_pos`. Case $0<\\varepsilon<1$: put $\\eta=\\varepsilon/(1-\\varepsilon)>0$, so that $(1+\\eta)(1-\\varepsilon)=1$. Exercise 4.2 with $\\eta$ gives $K>0$ with $n+1\\le K R_n^{1+\\eta}$ for all $n\\ge1$, where $R_n=\\mathrm{rad}(n(n+1))\\ge1$. Hence $R_n^{1+\\eta}\\ge(n+1)/K>n/K>0$. The map $x\\mapsto x^{1-\\varepsilon}$ is increasing on positive reals, so $R_n=(R_n^{1+\\eta})^{1-\\varepsilon}\\ge(n/K)^{1-\\varepsilon}=K^{-(1-\\varepsilon)}\\,n^{1-\\varepsilon}$. So $C_0=K^{-(1-\\varepsilon)}>0$ works for all $n\\ge2$."
+    },
+    {
+      "id": "4.8",
+      "part": 2,
+      "title": "Exponent zero is trivial",
+      "coq": [
+        "P115a_ArithmeticPinpoints.polynomial_values_rad_pinpoint",
+        "N16_RadicalLine.rad_pos"
+      ],
+      "node": "N6",
+      "statement": "Show that `polynomial_values_rad_pinpoint` $f$ $0$ holds for every function $f:\\mathbb{N}\\to\\mathbb{N}$.",
+      "hint": "Take $C_0=1$ and use $\\mathrm{rad}\\ge1$.",
+      "solution": "Let $\\varepsilon>0$ and take $C_0=1$. For $n\\ge2$, $\\ln n\\ge0$, so $n^{0-\\varepsilon}=\\exp(-\\varepsilon\\ln n)\\le1$. By `rad_pos`, $\\mathrm{rad}(f(n))\\ge1$. Hence $C_0\\,n^{0-\\varepsilon}\\le1\\le\\mathrm{rad}(f(n))$."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "analytic number theory",
+      "Coq formalization"
+    ],
+    "items": [
+      "Prove `polynomial_values_rad_pinpoint` from abc for an integer polynomial with at least two distinct roots (P115a_ArithmeticPinpoints.v:246-250); no theorem concludes it for any f.",
+      "Turn exercise 4.7 (pinpoint for n(n+1) with deg_eff 1, from abc) into a Coq theorem next to P115a_ArithmeticPinpoints.v:255-271; it is currently a written argument only.",
+      "Check the Granville (1998) and Langevin attributions and the exponent theta(f) in classical_statement against a literature source."
+    ]
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "index": 32,
+  "id": "SkolemProblem",
+  "slug": "32-skolem-problem",
+  "title": "Skolem problem for linear recurrences",
+  "cluster": "Skolem & Combinatorics",
+  "classical_statement": "Given a linear recurrence $u_{n+d}=a_1u_{n+d-1}+\\dots+a_du_n$ with integer coefficients and integer initial values, decide whether there exists $n\\ge 0$ with $u_n=0$. The general decision problem is open. Decidability for order at most 4 (Vereshchagin, 1985) is a literature fact not checked against a source in this review.",
+  "coq_summary": "The engine defines the residue-level step `kuttaka_rec_step_mod` and its inverse `kuttaka_rec_step_inv_mod` (both Definitions). It proves that the inverse undoes the step on residues (`kuttaka_rec_mod_roundtrip`), that iterates of the residue step equal reductions of the integer iterates (`kuttaka_rec_iter_mod_compat`), and that a repeated residue pair forces a period (`kuttaka_rec_mod_cancel_iter`). Pigeonhole on residue pairs (`pair_code_bound`) gives `kuttaka_skolem_mod_p_periodic`: for all integers $q,u_0,u_1$ and every $p\\ge 1$, there is $T$ with $1\\le T\\le p^2$ such that the residues and the zero set modulo $p$ are $T$-periodic. `im_kuttaka_skolem_periodic` gives the same for integer master states. Zero-freeness for positive data comes from `kuttaka_skolem_positivity`.",
+  "status": "special-case",
+  "status_note": "Special case: `kuttaka_skolem_positivity` (P202f_KuttakaSkolem.v:61-64) gives $u_n\\ne 0$ for the rank-2 family $u_{n+2}=q\\,u_{n+1}+u_n$ with $0\\le q$ and positive initial data, with no further hypothesis. No decision procedure for the zero problem is in the engine.",
+  "gap": "The engine has no algorithm deciding whether a general linear recurrence has a zero term. The modular periodicity result gives a finite test modulo $p$ for each $p$ but does not determine the existence of a zero in $\\mathbb{Z}$. The zero-freeness result covers only $q\\ge 0$ with positive initial data.",
+  "modules": [
+    "P202f_KuttakaSkolem",
+    "P202j_Alpoge41StructuralCollapse"
+  ],
+  "bands": [
+    "Modular step",
+    "Pairing code and periodicity",
+    "Zero-freeness"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Residue step",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_step_mod",
+      "explain": "A Definition: the map $(a,b)\\mapsto(b\\bmod p,\\,(qb+a)\\bmod p)$ on pairs of integers.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Inverse residue step",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_step_inv_mod",
+      "explain": "A Definition: the map $(x,y)\\mapsto((y-qx)\\bmod p,\\,x\\bmod p)$, the candidate inverse of N1.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Round trip modulo p",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_mod_roundtrip",
+      "explain": "For $0<p$: applying N2 after N1 to $(a,b)$ gives $(a\\bmod p,\\,b\\bmod p)$.",
+      "deps": [
+        "N1",
+        "N2"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Iterates compatible with residues",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_iter_mod_compat",
+      "explain": "For $0<p$: the $n$-fold iterate of N1 starting from $(u_0\\bmod p,\\,u_1\\bmod p)$ equals the reduction mod $p$ of the $n$-fold iterate of the integer step starting from $(u_0,u_1)$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Cancellation of iterates modulo p",
+      "coq": "P202f_KuttakaSkolem.kuttaka_rec_mod_cancel_iter",
+      "explain": "For $0<p$: if the $i$-fold and the $(i+j)$-fold iterates of N1 from the state $s_0=(u_0\\bmod p,\\,u_1\\bmod p)$ agree, then $s_0$ equals the $j$-fold iterate from $s_0$.",
+      "deps": [
+        "N1",
+        "N3"
+      ]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Pair code bound",
+      "coq": "P202f_KuttakaSkolem.pair_code_bound",
+      "explain": "For $0<p$ and residues $x,y\\in[0,p)$: the code $\\mathrm{pair\\_code}(p)(x,y)=xp+y$ is less than $p\\cdot p$. This gives $p^2$ possible codes for the pigeonhole argument.",
+      "deps": []
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Modular periodicity of the rank-2 family",
+      "coq": "P202f_KuttakaSkolem.kuttaka_skolem_mod_p_periodic",
+      "explain": "For all integers $q,u_0,u_1$ and $p\\ge 1$ there is a natural $T$ with $1\\le T\\le p^2$ such that $u_{n+T}\\equiv u_n \\pmod p$ for all $n$, and $u_{n+T}\\equiv 0 \\pmod p$ iff $u_n\\equiv 0 \\pmod p$ for all $n$. The proof is by pigeonhole on residue pairs.",
+      "deps": [
+        "N4",
+        "N5",
+        "N6"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Periodicity on master states",
+      "coq": "P202f_KuttakaSkolem.im_kuttaka_skolem_periodic",
+      "explain": "For an integer master state $m$ with $1\\le \\mathrm{im\\_p}(m)$: N7 holds for `kuttaka_rec (im_w m) 1 (im_signed m)` with modulus $\\mathrm{im\\_p}(m)$, so the initial state is $(1,\\mathrm{im\\_signed}(m))$ and $q=\\mathrm{im\\_w}(m)$.",
+      "deps": [
+        "N7"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Zero-freeness for positive data",
+      "coq": "P202f_KuttakaSkolem.kuttaka_skolem_positivity",
+      "explain": "For $0\\le q$, $0<u_0$, $0<u_1$: every term is positive and in particular nonzero.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Residue dynamics",
+    "Pigeonhole and periodicity",
+    "Zero-freeness"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "The residue step is invertible",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_rec_step_inv_mod",
+        "P202f_KuttakaSkolem.kuttaka_rec_mod_roundtrip"
+      ],
+      "node": "N2",
+      "statement": "Let $p\\ge 1$, $q\\in\\mathbb{Z}$. Show that $S(a,b)=(b,\\,qb+a)$ and $T(x,y)=(y-qx,\\,x)$ satisfy $T\\circ S=\\mathrm{id}$ and $S\\circ T=\\mathrm{id}$ on pairs of integers. Reduce both sides modulo $p$ to get the residue statement.",
+      "hint": "Compute both composites.",
+      "solution": "$T(S(a,b))=T(b,qb+a)=(qb+a-qb,\\,b)=(a,b)$. And $S(T(x,y))=S(y-qx,x)=(x,\\,qx+y-qx)=(x,y)$. These identities hold in $\\mathbb{Z}$, so they hold after reduction modulo $p$. The Coq lemma `kuttaka_rec_mod_roundtrip` proves the first identity in residue form for $0<p$."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Bijectivity on residue pairs",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_rec_mod_roundtrip",
+        "P202f_KuttakaSkolem.kuttaka_rec_step_mod"
+      ],
+      "node": "N3",
+      "statement": "Deduce from Exercise 1.1 that the map $S$ modulo $p$ (the map of N1) is a bijection of $(\\mathbb{Z}/p)^2$.",
+      "hint": "A map with a two-sided inverse is bijective.",
+      "solution": "By Exercise 1.1, the map of N2 is a two-sided inverse of N1 on $(\\mathbb{Z}/p)^2$, and N3 is the residue form of the first identity. A map with a two-sided inverse is a bijection."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Pigeonhole on pairs",
+      "coq": [
+        "P202f_KuttakaSkolem.pair_code_bound",
+        "P202f_KuttakaSkolem.kuttaka_skolem_mod_p_periodic"
+      ],
+      "node": "N6",
+      "statement": "Let $p\\ge 1$. Show that among the $p^2+1$ pairs $(u_n \\bmod p,\\,u_{n+1}\\bmod p)$ for $n=0,\\dots,p^2$, two coincide.",
+      "hint": "There are only $p^2$ possible pairs of residues.",
+      "solution": "Each pair lies in $(\\mathbb{Z}/p)^2$, which has $p^2$ elements. With $p^2+1$ indices the pigeonhole principle gives $i<j\\le p^2$ with equal pairs. The Coq bound `pair_code_bound` is the counting fact that the codes lie below $p\\cdot p$."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "A repeated pair gives a period",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_rec_mod_cancel_iter",
+        "P202f_KuttakaSkolem.kuttaka_skolem_mod_p_periodic"
+      ],
+      "node": "N5",
+      "statement": "Suppose the residue pairs at $i<j$ coincide. Show that the residue pairs satisfy $P_{n+T}=P_n$ for all $n\\ge i$, where $T=j-i$.",
+      "hint": "The step is a function on residue pairs, so equal inputs give equal outputs.",
+      "solution": "Let $P_n$ be the residue pair at index $n$, so $P_{n+1}=S(P_n)$. From $P_i=P_j$ we get $P_{i+1}=S(P_i)=S(P_j)=P_{j+1}$, and by induction $P_{i+k}=P_{j+k}$ for all $k\\ge 0$. This is $P_{n+T}=P_n$ for $n\\ge i$. The Coq lemma `kuttaka_rec_mod_cancel_iter` (P202f:152-165) does not state this forward form. It runs the injectivity argument of `kuttaka_rec_mod_cancel_step` (P202f:136-150) from index $0$: from $\\mathrm{Nat.iter}\\,i\\,F\\,s_0=\\mathrm{Nat.iter}\\,(i+j)\\,F\\,s_0$ with $s_0=(u_0\\bmod p,u_1\\bmod p)$ it gets $s_0=\\mathrm{Nat.iter}\\,j\\,F\\,s_0$. The forward argument above is a separate proof of the same periodicity."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Purely periodic residues",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_rec_step_inv_mod",
+        "P202f_KuttakaSkolem.kuttaka_skolem_mod_p_periodic"
+      ],
+      "node": "N2",
+      "statement": "Under the hypothesis of Exercise 2.2, show that $P_{n+T}=P_n$ also for $0\\le n<i$.",
+      "hint": "Apply the inverse of Exercise 1.1 repeatedly.",
+      "solution": "For $n<i$, $P_{n+T}$ is defined and by Exercise 2.2 with $m=i$ we have $P_{i+T}=P_i$. Applying the inverse map of N2 to $P_{i+T}=P_i$ gives $P_{i-1+T}=P_{i-1}$, provided $i\\ge 1$. Repeating this down to $n$ gives $P_{n+T}=P_n$."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "Zero set is periodic",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_mod_p_periodic"
+      ],
+      "node": "N7",
+      "statement": "Show that if the residue pairs are $T$-periodic, then the zero set $\\{n: u_n\\equiv 0 \\bmod p\\}$ is invariant under $n\\mapsto n+T$.",
+      "hint": "The zero condition depends only on the first component of the pair.",
+      "solution": "$u_n\\equiv 0$ is a condition on the first component of $P_n$. Since $P_{n+T}=P_n$, the first components agree, so $u_{n+T}\\equiv 0$ if and only if $u_n\\equiv 0$. The Coq conclusion of N7 states this iff clause directly."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Zero-freeness for positive data",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_positivity"
+      ],
+      "node": "N9",
+      "statement": "Let $q\\ge 0$, $u_0>0$, $u_1>0$. Show that no term of the sequence is zero.",
+      "hint": "Use the positivity conclusion.",
+      "solution": "By `kuttaka_skolem_positivity` every term is positive, hence nonzero. So the zero set over $\\mathbb{Z}$ is empty in this family, and the zero problem is trivial there."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "Gap to the classical problem",
+      "coq": [
+        "P202f_KuttakaSkolem.kuttaka_skolem_mod_p_periodic",
+        "P202f_KuttakaSkolem.im_kuttaka_skolem_periodic"
+      ],
+      "node": "N8",
+      "statement": "Explain why periodicity modulo $p$ for each $p$ does not decide whether a zero exists in $\\mathbb{Z}$.",
+      "hint": "A zero mod $p$ for each $p$ does not give an integer zero.",
+      "solution": "Exercises 2.2 and 3.1 locate zeros modulo $p$ for each fixed $p$. `kuttaka_skolem_mod_p_periodic` (P202f:203-208) concludes only residue statements. It gives no bound that turns the residue test into a finite search over integers, so it does not decide whether an integer zero term exists."
+    }
+  ],
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "Skolem problem",
+      "Coq formalization"
+    ],
+    "items": [
+      "Decidability of the zero problem for linear recurrences of order at most 4 (Vereshchagin, 1985) is a literature attribution in the classical statement, not checked against a source.",
+      "No engine declaration decides the integer zero problem for general linear recurrences (kuttaka_skolem_mod_p_periodic, P202f_KuttakaSkolem.v:203-208, concludes residue statements only)."
+    ]
+  }
+}

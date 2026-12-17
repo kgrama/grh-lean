@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Effective Faltings cosets for Mordell-Lang}\\[2pt]
+{\small Card \#12 \textperiodcentered{} Mordell \& Faltings \textperiodcentered{} Stated only}
+
+\section*{Classical statement}
+Let $A$ be a semiabelian variety over a number field, $\Gamma \subseteq A$ a subgroup of finite rank and $X \subseteq A$ a closed subvariety. The Mordell-Lang theorem (proved for abelian varieties by Faltings, 1991) says that $X \cap \Gamma$ is a finite union of cosets $a + H$ with $a + H \subseteq X$ and $H$ an algebraic subgroup. The effective version asks for a bound on the number of cosets that is computable from $X$ and $\Gamma$. This bound is not known in general.
+\section*{What the Coq engine proves}
+The engine defines \texttt{effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint} on abstract predicates \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma} and \texttt{in\_\allowbreak{}coset} and an abstract count function \texttt{M\_\allowbreak{}of}. No theorem in the \texttt{engine/*.v} files proves or uses it, so the card states the definition and nothing more.
+
+Stated-only: the pinpoint is only defined (P115b\_\allowbreak{}HigherAGPinpoints.v:204-211), and no theorem concludes it.
+\paragraph{Difference from the classical statement.} The definition has no group structure, no finite-rank hypothesis on $\Gamma$, no subvariety structure and no containment of cosets in $X$. The predicates and the count function are arbitrary. The docstring says the cosets lie in $X$, but the definition does not require it.
+\paragraph{Scope for specialist expansion.} Areas: arithmetic geometry, Coq formalization.
+\begin{itemize}
+\item (d) No theorem concludes effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint; prove it for a concrete semiabelian variety, finite-rank subgroup and subvariety (P115b\_\allowbreak{}HigherAGPinpoints.v:204-211).
+\item (a) Add a group structure, a finite-rank subgroup and a closed subvariety in place of the abstract predicates in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma and in\_\allowbreak{}coset (P115b\_\allowbreak{}HigherAGPinpoints.v:204-211).
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.v}
+\section*{Dependency chain}
+\subsection*{1. Definitions}
+\textbf{N1 Cosets pinpoint predicate.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:204; no axioms). Uses: none.
+
+For every $X$ there is a list \texttt{cosets} of length at most $M(X)$ such that each $P$ with \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma X P} satisfies \texttt{in\_\allowbreak{}coset c P} for some $c$ in the list.
+\begin{lstlisting}
+Definition effective_faltings_cosets_pinpoint
+  {Pt : Type} (in_X_cap_Gamma : nat -> Pt -> Prop)
+  (in_coset : nat -> Pt -> Prop) (M_of : nat -> nat) : Prop :=
+  forall X : nat,
+    exists cosets : list nat,
+      (length cosets <= M_of X)%nat /\
+      forall P : Pt, in_X_cap_Gamma X P ->
+        Exists (fun c => in_coset c P) cosets.
+\end{lstlisting}
+\subsection*{2. Context from P115b}
+\textbf{N2 Context: Faltings height pinpoint.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:179; stdlib axioms only). Uses: none.
+
+Context only, not used by this card. For curves of genus at least 2, the height ceiling polyhedron for $h(P)$ and $B(C)$ is feasible at every point, that is $h(P) \le B(C)$.
+\begin{lstlisting}
+Definition effective_faltings_pinpoint
+  {Pt : Type} (genus : nat -> nat) (on_C : nat -> Pt -> Prop)
+  (h_pt : Pt -> R) (B_of : nat -> R) : Prop :=
+  forall C : nat, (2 <= genus C)%nat ->
+    forall P : Pt, on_C C P ->
+      exists u, in_polyhedron (height_ceiling_polyhedron (h_pt P) (B_of C)) [u].
+\end{lstlisting}
+\textbf{N3 Context: Shafarevich pinpoint.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.shafarevich\_\allowbreak{}varieties\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:221; no axioms). Uses: none.
+
+Context only, not used by this card. For each finite set $S$ and each $d$ there is a finite list containing every $V$ with \texttt{good\_\allowbreak{}outside S d V}.
+\begin{lstlisting}
+Definition shafarevich_varieties_pinpoint
+  (good_outside : list nat -> nat -> nat -> Prop) : Prop :=
+  forall (S : list nat) (d : nat),
+    exists classes : list nat,
+      forall V : nat, good_outside S d V -> In V classes.
+\end{lstlisting}
+\textbf{N4 Context: Zilber-Pink covering.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.zilber\_\allowbreak{}pink\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:240; no axioms). Uses: none.
+
+Context only, not used by this card. For each $X$ there is a list of proper special predicates covering the atypical points of $X$.
+\begin{lstlisting}
+Definition zilber_pink_pinpoint
+  {Pt : Type} (in_atypical : nat -> Pt -> Prop)
+  (is_proper_special : nat -> (Pt -> Prop) -> Prop) : Prop :=
+  forall X : nat,
+    exists specials : list (Pt -> Prop),
+      Forall (is_proper_special X) specials /\
+      forall P : Pt, in_atypical X P -> Exists (fun S => S P) specials.
+\end{lstlisting}
+\textbf{N5 Context: Zilber-Pink heights.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.zilber\_\allowbreak{}pink\_\allowbreak{}heights\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:250; stdlib axioms only). Uses: none.
+
+Context only, not used by this card. For each $X$ there is a bound $B$ with $h(P) \le B$ on the atypical points of $X$.
+\begin{lstlisting}
+Definition zilber_pink_heights_pinpoint
+  {Pt : Type} (in_atypical : nat -> Pt -> Prop) (h_pt : Pt -> R) : Prop :=
+  forall X : nat,
+    exists B : R,
+      forall P : Pt, in_atypical X P ->
+        exists u, in_polyhedron (height_ceiling_polyhedron (h_pt P) B) [u].
+\end{lstlisting}
+\textbf{N6 Context: Bombieri-Lang pinpoint.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:79; no axioms). Uses: none.
+
+Context only, not used by this card. For each $X$ of general type there is a proper locus \texttt{in\_\allowbreak{}Z} and a finite list \texttt{exc} containing every point of $X$ off \texttt{in\_\allowbreak{}Z}.
+\begin{lstlisting}
+Definition bombieri_lang_pinpoint
+  {Pt : Type} (is_general_type : nat -> Prop) (on_X : nat -> Pt -> Prop)
+  (is_proper_locus : nat -> (Pt -> Prop) -> Prop) : Prop :=
+  forall X : nat, is_general_type X ->
+    exists (in_Z : Pt -> Prop) (exc : list Pt),
+      is_proper_locus X in_Z /\
+      forall P : Pt, on_X X P -> ~ in_Z P -> In P exc.
+\end{lstlisting}
+\textbf{N7 Context: uniform Bombieri-Lang pinpoint.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.uniform\_\allowbreak{}bombieri\_\allowbreak{}lang\_\allowbreak{}pinpoint} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:150; no axioms). Uses: none.
+
+There is one bound $N_0$ such that for every $X$ with \texttt{is\_\allowbreak{}gt X} there is a proper locus \texttt{in\_\allowbreak{}Z} and a list \texttt{exc} of length at most $N_0$ containing every point of $X$ off \texttt{in\_\allowbreak{}Z}.
+\begin{lstlisting}
+Definition uniform_bombieri_lang_pinpoint
+  {Pt : Type} (is_gt : nat -> Prop) (on_X : nat -> Pt -> Prop)
+  (is_proper : nat -> (Pt -> Prop) -> Prop) : Prop :=
+  exists N0 : nat,
+    forall X : nat, is_gt X ->
+      exists (in_Z : Pt -> Prop) (exc : list Pt),
+        is_proper X in_Z /\
+        (length exc <= N0)%nat /\
+        forall P : Pt, on_X X P -> ~ in_Z P -> In P exc.
+\end{lstlisting}
+\textbf{N8 Context: atypical dimension test.} \texttt{P115b\_\allowbreak{}HigherAGPinpoints.is\_\allowbreak{}atypical\_\allowbreak{}dim} (\texttt{engine/P115b\_\allowbreak{}HigherAGPinpoints.v}:234; no axioms). Uses: none.
+
+Context only, not used by this card. In natural numbers, \texttt{is\_\allowbreak{}atypical\_\allowbreak{}dim} $a\,x\,h\,i$ means $x + h < a + i$.
+\begin{lstlisting}
+Definition is_atypical_dim (amb_dim dim_X dim_H dim_inter : nat) : Prop :=
+  (dim_X + dim_H < amb_dim + dim_inter)%nat.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Unfolding the definition}
+\paragraph{1.1 Empty intersection needs no cosets.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint})}
+
+Let $X$ be such that no $P$ satisfies \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma X P}. Show that the cosets predicate holds for $X$ with the empty list, for every value of $M(X)$.
+
+\emph{Hint.} The empty list has length 0, and the implication has a false premise.
+
+\emph{Solution.} Take \texttt{cosets = []}. Its length $0$ is at most $M(X)$, because $M(X)$ is a natural number. For each $P$ the hypothesis \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma X P} is false by assumption, so the implication holds. Hence the predicate holds for $X$.
+
+\paragraph{1.2 Zero count forces an empty intersection.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint})}
+
+Suppose the cosets predicate holds for $X$ with $M(X) = 0$. Show that no $P$ satisfies \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma X P}.
+
+\emph{Hint.} A list of length at most 0 is empty.
+
+\emph{Solution.} The list has length at most 0, so it is empty. If some $P$ satisfied \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma X P}, the predicate would give an \texttt{Exists} over the empty list, which is false. So no such $P$ exists.
+
+\paragraph{1.3 Constant coset predicate.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint})}
+
+Let \texttt{in\_\allowbreak{}coset c P} be the constant predicate True and let $M(X) = 1$ for every $X$. Show that the cosets predicate holds for every $X$, whatever \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma} is.
+
+\emph{Hint.} Take a one-element list.
+
+\emph{Solution.} Take \texttt{cosets = [0]}. Its length is $1 \le 1 = M(X)$. For every $P$, the \texttt{Exists} clause over \texttt{[0]} with the predicate True holds. So the predicate holds for every $X$.
+
+\subsection*{Part 2. Covering content}
+\paragraph{2.1 Infinitely many points need more cosets.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint})}
+
+Let the point type be $\mathbb{N}$, let \texttt{in\_\allowbreak{}X\_\allowbreak{}cap\_\allowbreak{}Gamma X P} be True for all $X, P$, let \texttt{in\_\allowbreak{}coset c P} mean $P = c$, and let $M(X) = 5$. Show that the cosets predicate fails for every $X$.
+
+\emph{Hint.} A list of at most five natural numbers misses some $P$.
+
+\emph{Solution.} Suppose a list \texttt{cosets} of length at most 5 works. Let $P$ be one more than the largest element of the list, or $P = 0$ if the list is empty. Then $P \ne c$ for every $c$ in the list, so the \texttt{Exists} clause, which asks for some $c$ in \texttt{cosets} with $c = P$, fails. This contradicts the predicate, so it fails for every $X$.
+
+\paragraph{2.2 The count bound is monotone.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.effective\_\allowbreak{}faltings\_\allowbreak{}cosets\_\allowbreak{}pinpoint})}
+
+Show that if the cosets predicate holds for $X$ with bound $M$, and $M \le M'$, then it holds for $X$ with bound $M'$.
+
+\emph{Hint.} Use the same list.
+
+\emph{Solution.} The same list has length at most $M \le M'$. Every other clause of the definition is unchanged. So the predicate holds with $M'$.
+
+\paragraph{2.3 Atypical dimension test.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.is\_\allowbreak{}atypical\_\allowbreak{}dim})}
+
+Decide whether \texttt{is\_\allowbreak{}atypical\_\allowbreak{}dim 3 1 1 1} holds, with ambient dimension $3$ and $\dim X = \dim H = \dim(X \cap H) = 1$.
+
+\emph{Hint.} Substitute into $x + h < a + i$.
+
+\emph{Solution.} The definition is $\dim X + \dim H < \dim A + \dim(X \cap H)$. Here this reads $1 + 1 < 3 + 1$, that is $2 < 4$. This holds, so the intersection is atypical.
+
+\subsection*{Part 3. Context from P115b}
+\paragraph{3.1 No atypical points gives empty specials.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.zilber\_\allowbreak{}pink\_\allowbreak{}pinpoint})}
+
+Suppose \texttt{in\_\allowbreak{}atypical X P} is false for every $X$ and $P$. Show that \texttt{zilber\_\allowbreak{}pink\_\allowbreak{}pinpoint} holds with an empty list of special predicates.
+
+\emph{Hint.} Both clauses are vacuous.
+
+\emph{Solution.} Take \texttt{specials = []}. The clause \texttt{Forall (is\_\allowbreak{}proper\_\allowbreak{}special X) []} holds trivially. For each $P$ the premise \texttt{in\_\allowbreak{}atypical X P} is false, so the implication holds.
+
+\paragraph{3.2 Atypical dimension is strict.} {\small (Coq: \texttt{P115b\_\allowbreak{}HigherAGPinpoints.is\_\allowbreak{}atypical\_\allowbreak{}dim})}
+
+Show that \texttt{is\_\allowbreak{}atypical\_\allowbreak{}dim a x h i} is false whenever $x + h = a + i$.
+
+\emph{Hint.} The definition is a strict inequality.
+
+\emph{Solution.} The definition requires $x + h < a + i$. If $x + h = a + i$, the strict inequality fails, so \texttt{is\_\allowbreak{}atypical\_\allowbreak{}dim} is false.
+
+\end{document}

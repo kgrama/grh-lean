@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Extended Riemann hypothesis}\\[2pt]
+{\small Card \#20 \textperiodcentered{} Zeta \& L-Functions \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+Every nontrivial zero of the Dedekind zeta function of a number field $K$, or of a Dirichlet or Hecke L-function, has real part $1/2$. For $K=\mathbb{Q}$ and the zeta function this is the Riemann hypothesis. The statement is open in general.
+\section*{What the Coq engine proves}
+\texttt{riemann\_\allowbreak{}holds\_\allowbreak{}on\_\allowbreak{}real\_\allowbreak{}segment} proves the strip statement with no named hypothesis, but only on the real segment $t=0$, where no eta zero exists. The general \texttt{riemann\_\allowbreak{}hypothesis} is reached only from \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} (\texttt{critical\_\allowbreak{}line\_\allowbreak{}implies\_\allowbreak{}sbp\_\allowbreak{}rh}) or from the frontier and comparison records.
+
+Special case: \texttt{riemann\_\allowbreak{}holds\_\allowbreak{}on\_\allowbreak{}real\_\allowbreak{}segment} (P108a1\_\allowbreak{}EtaStripRealMirror.v:161-165) has no named hypothesis, but it covers only the real segment $t=0$, where no eta zero exists (P108a1:150-151), so it is vacuous. The general \texttt{riemann\_\allowbreak{}hypothesis} is conditional on the named hypothesis \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} in \texttt{critical\_\allowbreak{}line\_\allowbreak{}implies\_\allowbreak{}sbp\_\allowbreak{}rh} (P108g\_\allowbreak{}ErhComparisonBridge.v:54-71), and on the frontier record of P108p\_\allowbreak{}ErhUnifiedFrontier.v:150-213.
+\paragraph{Difference from the classical statement.} The Coq states the eta-zero form of the Riemann hypothesis for the zeta function (\texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}). It does not state ERH for general Hecke L-functions. The Dirichlet and Dedekind strip statements are for specific families (principal characters, the Eisenstein and quadratic Dedekind series), and each is reached only through a hypothesis. Instantiation: real segment $t=0$ only.
+\paragraph{Scope for specialist expansion.} Areas: analytic number theory, Coq formalization.
+\begin{itemize}
+\item Discharge the frontier premise \texttt{ErhPrimeGainUpperFrontier} of \texttt{erh\_\allowbreak{}prime\_\allowbreak{}gain\_\allowbreak{}frontier\_\allowbreak{}closes\_\allowbreak{}oai\_\allowbreak{}full\_\allowbreak{}comparison\_\allowbreak{}rh\_\allowbreak{}and\_\allowbreak{}hp} (P108p\_\allowbreak{}ErhUnifiedFrontier.v:150-213).
+\item Discharge the continued-fraction hypothesis at $q=3$ of \texttt{eis\_\allowbreak{}dedekind\_\allowbreak{}erh\_\allowbreak{}and\_\allowbreak{}hp\_\allowbreak{}closure\_\allowbreak{}via\_\allowbreak{}cf\_\allowbreak{}frontier} (P108u\_\allowbreak{}EisensteinDedekindZetaErh.v:313).
+\item Prove the no-blow-up hypothesis of \texttt{prime\_\allowbreak{}blowup\_\allowbreak{}filter\_\allowbreak{}all\_\allowbreak{}primitive\_\allowbreak{}closes\_\allowbreak{}full\_\allowbreak{}erh} for every $q>1$ (P108w\_\allowbreak{}PrimeBlowupFilterErh.v:301).
+\item Prove \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} unconditionally; no engine theorem concludes it, and \texttt{critical\_\allowbreak{}line\_\allowbreak{}of\_\allowbreak{}comparison} (P108g\_\allowbreak{}ErhComparisonBridge.v:38-52) takes an \texttt{ErhComparisonSimple} instance as input.
+\item Formalize Hecke L-functions beyond the Dirichlet and Dedekind families of the strip statements in \texttt{usb\_\allowbreak{}erh\_\allowbreak{}witness\_\allowbreak{}iff\_\allowbreak{}unforced\_\allowbreak{}ns\_\allowbreak{}and\_\allowbreak{}closes\_\allowbreak{}full\_\allowbreak{}erh} (P120b\_\allowbreak{}UniversalWitness\_\allowbreak{}OpenAiAnalyticErhNs.v:128).
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P85f1\_\allowbreak{}ComplexSeriesCore.v}, \texttt{P108a1\_\allowbreak{}EtaStripRealMirror.v}, \texttt{P108g\_\allowbreak{}ErhComparisonBridge.v}, \texttt{P108o\_\allowbreak{}ZeroToPrimeOscillation.v}, \texttt{P108p\_\allowbreak{}ErhUnifiedFrontier.v}, \texttt{P108u\_\allowbreak{}EisensteinDedekindZetaErh.v}, \texttt{P108w\_\allowbreak{}PrimeBlowupFilterErh.v}, \texttt{P120b\_\allowbreak{}UniversalWitness\_\allowbreak{}OpenAiAnalyticErhNs.v}, \texttt{N05a\_\allowbreak{}ContinuousCore.v}
+\section*{Dependency chain}
+\subsection*{1. Definitions}
+\textbf{N1 Eta zero in the strip.} \texttt{P108a1\_\allowbreak{}EtaStripRealMirror.eta\_\allowbreak{}zero} (\texttt{engine/P108a1\_\allowbreak{}EtaStripRealMirror.v}:104; stdlib axioms only). Uses: none.
+
+$s$ is an eta-zero if the partial sums of the eta series at $s$ converge to a limit $E$ with \texttt{c\_\allowbreak{}is\_\allowbreak{}zero E}.
+\begin{lstlisting}
+Definition eta_zero (s : C) : Prop :=
+  exists E : C, c_lim (eta_partial s) E /\ c_is_zero E.
+\end{lstlisting}
+\textbf{N2 Riemann hypothesis in eta form.} \texttt{P108a1\_\allowbreak{}EtaStripRealMirror.riemann\_\allowbreak{}hypothesis} (\texttt{engine/P108a1\_\allowbreak{}EtaStripRealMirror.v}:107; stdlib axioms only). Uses: N1.
+
+For every $s$ in the critical strip that is an eta-zero, the real part of $s$ equals \texttt{u\_\allowbreak{}sign\_\allowbreak{}mirror}, which is $1/2$.
+\begin{lstlisting}
+Definition riemann_hypothesis : Prop :=
+  forall s, in_critical_strip s -> eta_zero s -> fst s = u_sign_mirror.
+\end{lstlisting}
+\textbf{N3 Critical line for eta zeros.} \texttt{P108g\_\allowbreak{}ErhComparisonBridge.critical\_\allowbreak{}line\_\allowbreak{}eta} (\texttt{engine/P108g\_\allowbreak{}ErhComparisonBridge.v}:22; stdlib axioms only). Uses: N1.
+
+The same statement as \texttt{riemann\_\allowbreak{}hypothesis}, with the literal $1/2$ in place of \texttt{u\_\allowbreak{}sign\_\allowbreak{}mirror}.
+\begin{lstlisting}
+Definition critical_line_eta : Prop :=
+  forall s : C, in_critical_strip s -> eta_zero s -> fst s = 1 / 2.
+\end{lstlisting}
+\textbf{N4 Comparison record.} \texttt{P108g\_\allowbreak{}ErhComparisonBridge.ErhComparisonSimple} (\texttt{engine/P108g\_\allowbreak{}ErhComparisonBridge.v}:25; stdlib axioms only). Uses: none.
+
+A record over a type \texttt{Data}, with predicates \texttt{erh\_\allowbreak{}admissible} and \texttt{erh\_\allowbreak{}bounded\_\allowbreak{}excess} and a gain function \texttt{erh\_\allowbreak{}gain}. Its two fields are each premised on $\neg$\texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}: an upper bound on the gain over admissible data with bounded excess, and a lower clause saying that for every bound some admissible datum has gain above it.
+\begin{lstlisting}
+Record ErhComparisonSimple
+    (Data : Type)
+    (erh_admissible     : Data -> Prop)
+    (erh_bounded_excess : Data -> Prop)
+    (erh_gain           : Data -> R) : Prop := mk_erh_comparison_simple {
+  erh_s_upper :
+    (~ critical_line_eta) ->
+    exists B : R, forall d : Data, erh_bounded_excess d -> erh_admissible d -> erh_gain d <= B;
+  erh_s_lower :
+    (~ critical_line_eta) ->
+    forall R_bnd : R, exists d : Data, erh_admissible d /\ erh_bounded_excess d /\ R_bnd < erh_gain d
+}.
+\end{lstlisting}
+\textbf{N9 Sign-mirror value.} \texttt{N05a\_\allowbreak{}ContinuousCore.u\_\allowbreak{}sign\_\allowbreak{}mirror} (\texttt{engine/N05a\_\allowbreak{}ContinuousCore.v}:299; stdlib axioms only). Uses: none.
+
+The constant $1/2$, the fixed point of the map $u\mapsto 1-u$.
+\begin{lstlisting}
+Definition u_sign_mirror : R := 1 / 2.
+\end{lstlisting}
+\textbf{N10 Real mirror $u\mapsto 1-u$.} \texttt{N05a\_\allowbreak{}ContinuousCore.u\_\allowbreak{}not\_\allowbreak{}sign} (\texttt{engine/N05a\_\allowbreak{}ContinuousCore.v}:303; stdlib axioms only). Uses: none.
+
+The map $u\mapsto 1-u$ on the real line.
+\begin{lstlisting}
+Definition u_not_sign (u : R) : R := 1 - u.
+\end{lstlisting}
+\subsection*{2. Core lemmas}
+\textbf{N5 Comparison implies critical line.} \texttt{P108g\_\allowbreak{}ErhComparisonBridge.critical\_\allowbreak{}line\_\allowbreak{}of\_\allowbreak{}comparison} (\texttt{engine/P108g\_\allowbreak{}ErhComparisonBridge.v}:38; stdlib axioms only). Uses: N3, N4.
+
+Implication: given an instance of \texttt{ErhComparisonSimple}, \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} holds. The record is an argument, so the theorem is not an unconditional proof.
+\begin{lstlisting}
+Theorem critical_line_of_comparison :
+  forall (Data : Type)
+         (erh_admissible erh_bounded_excess : Data -> Prop)
+         (erh_gain : Data -> R),
+    ErhComparisonSimple Data erh_admissible erh_bounded_excess erh_gain ->
+    critical_line_eta.
+\end{lstlisting}
+\textbf{N6 Off the line forces a bounded prime gain.} \texttt{P108p\_\allowbreak{}ErhUnifiedFrontier.ErhPrimeGainUpperFrontier} (\texttt{engine/P108p\_\allowbreak{}ErhUnifiedFrontier.v}:107; stdlib axioms only). Uses: N3.
+
+The proposition: if not \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}, then there is $B$ with \texttt{prime\_\allowbreak{}erh\_\allowbreak{}gain q c\_\allowbreak{}q X} at most $B$ for all $X\ge1$. This is the frontier hypothesis.
+\begin{lstlisting}
+Definition ErhPrimeGainUpperFrontier (q : Z) (c_q : R) : Prop :=
+  (~ critical_line_eta) ->
+  exists B : R, forall X : nat, (1 <= X)%nat -> prime_erh_gain q c_q X <= B.
+\end{lstlisting}
+\subsection*{3. Main results}
+\textbf{N7 Frontier closes the comparison RH.} \texttt{P108p\_\allowbreak{}ErhUnifiedFrontier.erh\_\allowbreak{}prime\_\allowbreak{}gain\_\allowbreak{}frontier\_\allowbreak{}closes\_\allowbreak{}oai\_\allowbreak{}full\_\allowbreak{}comparison\_\allowbreak{}rh\_\allowbreak{}and\_\allowbreak{}hp} (\texttt{engine/P108p\_\allowbreak{}ErhUnifiedFrontier.v}:150; stdlib axioms only). Uses: N5, N6, N2, N3.
+
+Hypotheses: $1<q$, a primitive phase character \texttt{phi} for $q$, $1\le W$, \texttt{gs} nonempty, and \texttt{ErhPrimeGainUpperFrontier q c\_\allowbreak{}q}. Conclusions include \texttt{ErhComparisonSimple}, \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}, \texttt{riemann\_\allowbreak{}hypothesis}, and an HP circle item.
+\begin{lstlisting}
+Theorem erh_prime_gain_frontier_closes_oai_full_comparison_rh_and_hp :
+  forall (q : Z) (phi : Z -> R) (c_q : R)
+         (W : Z) (gs : list Z) (alpha : R),
+    (1 < q)%Z ->
+    is_primitive_phase_char q phi ->
+    (1 <= W)%Z ->
+    gs <> [] ->
+    ErhPrimeGainUpperFrontier q c_q ->
+    ErhComparisonSimple nat (fun X => (1 <= X)%nat) (fun _ => True) (prime_erh_gain q c_q) /\
+    inhabited (OaiErhFullComparison
+                 (~ critical_line_eta) unit unit unit nat
+                 (fun X => (1 <= X)%nat) (fun _ _ => True) (prime_erh_gain q c_q)) /\
+    critical_line_eta /\
+    riemann_hypothesis /\
+    (forall zeta_full : C -> C,
+       (forall s, in_critical_strip s -> (c_is_zero (zeta_full s) <-> eta_zero s)) ->
+       (forall s, ~ in_critical_strip s ->
+          (~ exists n : nat, s = (- 2 * INR (S n), 0)) ->
+          s <> (1, 0) ->
+          ~ c_is_zero (zeta_full s)) ->
+       riemann_hypothesis_mathlib_form zeta_full) /\
+    (forall s : C, in_critical_strip s -> eta_zero s ->
+       u_closed_to_S1 (fst s) = (-1, 0) /\
+       c_norm2 (cayley_S1 (snd s, u_sign_mirror - fst s)) = 1 /\
+       exists (V_op : Z -> R) (f : Z -> C) (lam : C),
+         is_hermitian (gray_mirror_grid W gs) (cf_kuttaka_op W alpha V_op) /\
+         (forall g, cf_kuttaka_op W alpha V_op f g = c_mul lam (f g)) /\
+         0 < fst (c_inner_sum (gray_mirror_grid W gs) f f) /\
+         snd lam = 0 /\
+         s = (u_sign_mirror, fst lam)).
+\end{lstlisting}
+\textbf{N8 Witness families and the ERH statements.} \texttt{P120b\_\allowbreak{}UniversalWitness\_\allowbreak{}OpenAiAnalyticErhNs.usb\_\allowbreak{}erh\_\allowbreak{}witness\_\allowbreak{}iff\_\allowbreak{}unforced\_\allowbreak{}ns\_\allowbreak{}and\_\allowbreak{}closes\_\allowbreak{}full\_\allowbreak{}erh} (\texttt{engine/P120b\_\allowbreak{}UniversalWitness\_\allowbreak{}OpenAiAnalyticErhNs.v}:128; stdlib axioms only). Uses: N2, N3.
+
+A conjunction of three parts, not an equivalence (P120b:128). Part 1 assumes: for every $q>1$ there is $c_q$ such that for every $\varepsilon>0$ there are $\nu,\lambda_1,C_S>0$ with a \texttt{DomainAffineWitness} for \texttt{erh\_\allowbreak{}prime\_\allowbreak{}usb q c\_\allowbreak{}q eps nu lam1 C\_\allowbreak{}S} on $X\ge1$. By \texttt{erh\_\allowbreak{}prime\_\allowbreak{}usb\_\allowbreak{}witness\_\allowbreak{}iff\_\allowbreak{}omega} (P120b:93-98) that witness is equivalent to \texttt{prime\_\allowbreak{}unforced\_\allowbreak{}omega} $\le$ \texttt{ns\_\allowbreak{}instability\_\allowbreak{}omega} for all $X\ge1$. Part 1 concludes \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}, \texttt{riemann\_\allowbreak{}hypothesis}, and the Dirichlet, Eisenstein, quadratic and abelian strip statements. Part 2 assumes the same witness for one primitive phase character at modulus $q$ and concludes, for each eta zero in the strip, the Hilbert-Polya circle form with a Hermitian \texttt{cf\_\allowbreak{}kuttaka\_\allowbreak{}op} eigenvector. Part 3 assumes $\neg$\texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} for a primitive phase character and gives $\varepsilon$ such that for all $\nu,\lambda_1,C_S>0$ some $X\ge1$ leaves the affine chart.
+\begin{lstlisting}
+Theorem usb_erh_witness_iff_unforced_ns_and_closes_full_erh :
+  (* Forward: DomainAffineWitness on erh_prime_usb across all primitive moduli closes full ERH & HP *)
+  ((forall (W_op : Z) (gs : list Z) (alpha : R),
+      (1 <= W_op)%Z -> gs <> [] ->
+      (forall q : Z, (1 < q)%Z -> exists c_q : R, forall eps : R, 0 < eps ->
+         exists nu lam1 C_S : R, 0 < nu /\ 0 < lam1 /\ 0 < C_S /\
+           DomainAffineWitness (erh_prime_usb q c_q eps nu lam1 C_S) (fun X => (1 <= X)%nat)) ->
+      critical_line_eta /\
+      riemann_hypothesis /\
+      (forall (M : nat) (chi : nat -> cyl_val), coprime_supported M chi ->
+         (exists phi : nat -> cyl_val, is_primitive_mod 1%nat phi /\
+            forall s L, 0 < fst s -> c_lim (dirichlet_L_partial chi s) L -> ~ c_is_zero L) \/
+         (forall s L, in_critical_strip s ->
+            c_lim (dirichlet_L_partial chi s) L -> c_is_zero L -> fst s = 1 / 2)) /\
+      (forall s : C, eis_dedekind_strip_zero s -> fst s = 1 / 2) /\
+      (forall (p : Z), Z.prime p -> (2 < p)%Z ->
+         forall s : C, quad_dedekind_strip_zero p s -> fst s = 1 / 2) /\
+      (forall (p0 : Z) (ps : list Z),
+         Forall (fun p => Z.prime p /\ (2 < p)%Z) (p0 :: ps) ->
+         forall s : C, abelian_dedekind_strip_zero (quad_char_list (p0 :: ps)) s -> fst s = 1 / 2)) /\
+   (forall (q : Z) (phi : Z -> R) (c_q : R) (W_op : Z) (gs : list Z) (alpha : R),
+      (1 < q)%Z -> is_primitive_phase_char q phi -> (1 <= W_op)%Z -> gs <> [] ->
+      (forall eps : R, 0 < eps ->
+         exists nu lam1 C_S : R, 0 < nu /\ 0 < lam1 /\ 0 < C_S /\
+           DomainAffineWitness (erh_prime_usb q c_q eps nu lam1 C_S) (fun X => (1 <= X)%nat)) ->
+      forall s : C, in_critical_strip s -> eta_zero s ->
+        u_closed_to_S1 (fst s) = (-1, 0) /\
+        c_norm2 (cayley_S1 (snd s, u_sign_mirror - fst s)) = 1 /\
+        exists (V_op : Z -> R) (f : Z -> C) (lam : C),
+          is_hermitian (gray_mirror_grid W_op gs) (cf_kuttaka_op W_op alpha V_op) /\
+  (* ... truncated ... *)
+\end{lstlisting}
+\textbf{N11 Real-axis eta limit is nonzero.} \texttt{P85f1\_\allowbreak{}ComplexSeriesCore.eta\_\allowbreak{}real\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}nonzero\_\allowbreak{}in\_\allowbreak{}critical\_\allowbreak{}strip} (\texttt{engine/P85f1\_\allowbreak{}ComplexSeriesCore.v}:603; stdlib axioms only). Uses: N1.
+
+For real $0<\sigma<1$, the eta partial sums at $(\sigma,0)$ converge to some $E$ with $1-2^{-\sigma}\le \mathrm{Re}\,E\le 1$, $\mathrm{Im}\,E=0$, and $E$ not \texttt{c\_\allowbreak{}is\_\allowbreak{}zero}. The lower bound is positive.
+\begin{lstlisting}
+Theorem eta_real_converges_and_nonzero_in_critical_strip : forall sg,
+  0 < sg -> sg < 1 ->
+  exists E : C,
+    c_lim (eta_partial (sg, 0)) E /\
+    0 < 1 - exp (- sg * ln 2) /\
+    1 - exp (- sg * ln 2) <= fst E <= 1 /\
+    snd E = 0 /\
+    ~ c_is_zero E.
+\end{lstlisting}
+\textbf{N12 Eisenstein closure from a CF decay bound.} \texttt{P108u\_\allowbreak{}EisensteinDedekindZetaErh.eis\_\allowbreak{}dedekind\_\allowbreak{}erh\_\allowbreak{}and\_\allowbreak{}hp\_\allowbreak{}closure\_\allowbreak{}via\_\allowbreak{}cf\_\allowbreak{}frontier} (\texttt{engine/P108u\_\allowbreak{}EisensteinDedekindZetaErh.v}:313; stdlib axioms only). Uses: N2, N3.
+
+Hypotheses: $1\le W_{op}$, \texttt{gs} nonempty, and a continued-fraction hypothesis at $q=3$: for each $\varepsilon>0$ there is $C_0\ge0$ such that, for each $X\ge1$, some \texttt{CfPrimeStepWitness} makes $\exp(\ln X/2)$ times the CF scale times the CF step error at most $C_0\exp(\varepsilon\ln X)$. Conclusions include that the Eisenstein Dedekind strip zeros have real part $1/2$, together with \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} and \texttt{riemann\_\allowbreak{}hypothesis}.
+\begin{lstlisting}
+Theorem eis_dedekind_erh_and_hp_closure_via_cf_frontier :
+  forall (c_3 : R) (W_op : Z) (gs : list Z) (alpha : R),
+    (1 <= W_op)%Z ->
+    gs <> [] ->
+    (forall eps : R, 0 < eps ->
+       exists C0 : R, 0 <= C0 /\
+         forall X : nat, (1 <= X)%nat ->
+           exists W : CfPrimeStepWitness 3%Z c_3 X,
+             exp (ln (INR X) / 2) *
+             (cf_scale 3%Z c_3 X W *
+              cf_step_err (cf_a 3%Z c_3 X W) (cf_b 3%Z c_3 X W) (cf_K 3%Z c_3 X W)) <=
+             C0 * exp (eps * ln (INR X))) ->
+    (forall s, eis_dedekind_strip_zero s -> fst s = 1 / 2) /\
+    (forall s L, in_critical_strip s ->
+       c_lim (dirichlet_L_partial (phase_char_cyl 3%Z chi3_phase) s) L ->
+       c_is_zero L -> fst s = 1 / 2) /\
+    ErhComparisonSimple nat (fun X => (1 <= X)%nat) (fun _ => True) (prime_erh_gain 3%Z c_3) /\
+    inhabited (OaiErhFullComparison (~ critical_line_eta) unit unit unit
+      nat (fun X => (1 <= X)%nat) (fun _ _ => True) (prime_erh_gain 3%Z c_3)) /\
+    critical_line_eta /\
+    riemann_hypothesis /\
+    (forall zeta_full : C -> C,
+       (forall s, in_critical_strip s -> (c_is_zero (zeta_full s) <-> eta_zero s)) ->
+       (forall s, ~ in_critical_strip s ->
+          (~ exists n : nat, s = (- 2 * INR (S n), 0)) ->
+          s <> (1, 0) ->
+          ~ c_is_zero (zeta_full s)) ->
+       riemann_hypothesis_mathlib_form zeta_full) /\
+    (forall s : C, in_critical_strip s -> eta_zero s ->
+       u_closed_to_S1 (fst s) = (-1, 0) /\
+  (* ... truncated ... *)
+\end{lstlisting}
+\textbf{N13 No-blow-up family closes full ERH.} \texttt{P108w\_\allowbreak{}PrimeBlowupFilterErh.prime\_\allowbreak{}blowup\_\allowbreak{}filter\_\allowbreak{}all\_\allowbreak{}primitive\_\allowbreak{}closes\_\allowbreak{}full\_\allowbreak{}erh} (\texttt{engine/P108w\_\allowbreak{}PrimeBlowupFilterErh.v}:301; stdlib axioms only). Uses: N2, N3.
+
+Hypothesis: for every $q>1$ some $c_q$ gives no blow-up of \texttt{prime\_\allowbreak{}compact\_\allowbreak{}field\_\allowbreak{}eps q c\_\allowbreak{}q eps} for every $\varepsilon>0$. Conclusions: \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}, \texttt{riemann\_\allowbreak{}hypothesis}, and strip statements for the Dirichlet, Eisenstein, odd-prime quadratic and abelian Dedekind families over all the moduli they quantify over.
+\begin{lstlisting}
+Theorem prime_blowup_filter_all_primitive_closes_full_erh :
+  forall (W_op : Z) (gs : list Z) (alpha : R),
+    (1 <= W_op)%Z -> gs <> [] ->
+    (forall q : Z, (1 < q)%Z ->
+       exists c_q : R, forall eps : R, 0 < eps ->
+         ~ ns_blowup_dual_pinpoint (prime_compact_field_eps q c_q eps)) ->
+    critical_line_eta /\
+    riemann_hypothesis /\
+    (forall (M : nat) (chi : nat -> cyl_val), coprime_supported M chi ->
+       (exists phi : nat -> cyl_val, is_primitive_mod 1%nat phi /\
+          forall s L, 0 < fst s -> c_lim (dirichlet_L_partial chi s) L -> ~ c_is_zero L) \/
+       (forall s L, in_critical_strip s ->
+          c_lim (dirichlet_L_partial chi s) L -> c_is_zero L -> fst s = 1 / 2)) /\
+    (forall s : C, eis_dedekind_strip_zero s -> fst s = 1 / 2) /\
+    (forall (p : Z), Z.prime p -> (2 < p)%Z ->
+       forall s : C, quad_dedekind_strip_zero p s -> fst s = 1 / 2) /\
+    (forall (p0 : Z) (ps : list Z),
+       Forall (fun p => Z.prime p /\ (2 < p)%Z) (p0 :: ps) ->
+       forall s : C, abelian_dedekind_strip_zero (quad_char_list (p0 :: ps)) s -> fst s = 1 / 2).
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Definitions and the zeta-zero form}
+\paragraph{1.1 Mirror fixes the critical line.} {\small (Coq: \texttt{P108a1\_\allowbreak{}EtaStripRealMirror.riemann\_\allowbreak{}hypothesis}, \texttt{N05a\_\allowbreak{}ContinuousCore.u\_\allowbreak{}sign\_\allowbreak{}mirror}, \texttt{N05a\_\allowbreak{}ContinuousCore.u\_\allowbreak{}not\_\allowbreak{}sign})}
+
+The mirror map is $u\mapsto 1-u$ (\texttt{u\_\allowbreak{}not\_\allowbreak{}sign}). Show that $1/2$ is its only fixed point, so the target value \texttt{u\_\allowbreak{}sign\_\allowbreak{}mirror} in \texttt{riemann\_\allowbreak{}hypothesis} is the mirror-fixed value.
+
+\emph{Hint.} Solve $1-u=u$.
+
+\emph{Solution.} $1-u=u$ holds exactly when $u=1/2$. \texttt{u\_\allowbreak{}sign\_\allowbreak{}mirror} is $1/2$ by definition (N05a\_\allowbreak{}ContinuousCore.v:299), and \texttt{u\_\allowbreak{}not\_\allowbreak{}sign u} is $1-u$ (N05a\_\allowbreak{}ContinuousCore.v:303). So the conclusion of \texttt{riemann\_\allowbreak{}hypothesis}, $\mathrm{fst}\,s=\mathrm{u\_sign\_mirror}$, says that the real part is fixed by \texttt{u\_\allowbreak{}not\_\allowbreak{}sign}.
+
+\paragraph{1.2 Two forms of the same statement.} {\small (Coq: \texttt{P108a1\_\allowbreak{}EtaStripRealMirror.riemann\_\allowbreak{}hypothesis}, \texttt{P108g\_\allowbreak{}ErhComparisonBridge.critical\_\allowbreak{}line\_\allowbreak{}eta})}
+
+Show that \texttt{riemann\_\allowbreak{}hypothesis} and \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} are the same proposition once \texttt{u\_\allowbreak{}sign\_\allowbreak{}mirror} is unfolded.
+
+\emph{Hint.} Unfold \texttt{u\_\allowbreak{}sign\_\allowbreak{}mirror} on both sides.
+
+\emph{Solution.} \texttt{riemann\_\allowbreak{}hypothesis} concludes \texttt{fst s = u\_\allowbreak{}sign\_\allowbreak{}mirror}, and \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} concludes \texttt{fst s = 1/2}. Since \texttt{u\_\allowbreak{}sign\_\allowbreak{}mirror} is by definition $1/2$, the two conclusions are identical. The hypotheses (\texttt{in\_\allowbreak{}critical\_\allowbreak{}strip s} and \texttt{eta\_\allowbreak{}zero s}) are also identical.
+
+\paragraph{1.3 Failure of the statement.} {\small (Coq: \texttt{P108a1\_\allowbreak{}EtaStripRealMirror.riemann\_\allowbreak{}hypothesis}, \texttt{P108a1\_\allowbreak{}EtaStripRealMirror.eta\_\allowbreak{}zero})}
+
+Write the negation of \texttt{riemann\_\allowbreak{}hypothesis} as an existential statement about $s$.
+
+\emph{Hint.} Negate the universal quantifier and the implication.
+
+\emph{Solution.} The negation is: there exists $s$ with \texttt{in\_\allowbreak{}critical\_\allowbreak{}strip s}, \texttt{eta\_\allowbreak{}zero s}, and \texttt{fst s} $\ne 1/2$. This follows by negating $\forall s,\ P(s)\to Q(s)$ to $\exists s,\ P(s)\wedge\neg Q(s)$.
+
+\subsection*{Part 2. Comparison and frontier}
+\paragraph{2.1 Contrapositive of the frontier.} {\small (Coq: \texttt{P108p\_\allowbreak{}ErhUnifiedFrontier.ErhPrimeGainUpperFrontier}, \texttt{P108g\_\allowbreak{}ErhComparisonBridge.critical\_\allowbreak{}line\_\allowbreak{}eta})}
+
+The frontier hypothesis is \texttt{(\textasciitilde{}critical\_\allowbreak{}line\_\allowbreak{}eta) -\textgreater{} exists B, forall X \textgreater{}= 1, prime\_\allowbreak{}erh\_\allowbreak{}gain \textless{}= B}. State its contrapositive.
+
+\emph{Hint.} Negate both the premise and the conclusion of the implication.
+
+\emph{Solution.} The contrapositive is: if for every $B$ there is $X\ge1$ with $\mathrm{prime\_erh\_gain}(X)>B$, then \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} holds. Proof: if \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta} failed, the frontier would give a bound $B$ on the gain for all $X\ge1$, contradicting the assumed unboundedness.
+
+\paragraph{2.2 Comparison record gives the line.} {\small (Coq: \texttt{P108g\_\allowbreak{}ErhComparisonBridge.critical\_\allowbreak{}line\_\allowbreak{}of\_\allowbreak{}comparison}, \texttt{P108g\_\allowbreak{}ErhComparisonBridge.ErhComparisonSimple})}
+
+Explain why \texttt{critical\_\allowbreak{}line\_\allowbreak{}of\_\allowbreak{}comparison} is an implication from the record and not an unconditional proof of RH.
+
+\emph{Hint.} Look at the type of the record argument.
+
+\emph{Solution.} The theorem takes an element of \texttt{ErhComparisonSimple} as an argument and returns \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}. Without an instance of the record there is no conclusion, so the Coq proves the implication only. The record is where the open content sits.
+
+\paragraph{2.3 Frontier closes comparison RH.} {\small (Coq: \texttt{P108p\_\allowbreak{}ErhUnifiedFrontier.erh\_\allowbreak{}prime\_\allowbreak{}gain\_\allowbreak{}frontier\_\allowbreak{}closes\_\allowbreak{}oai\_\allowbreak{}full\_\allowbreak{}comparison\_\allowbreak{}rh\_\allowbreak{}and\_\allowbreak{}hp}, \texttt{P108p\_\allowbreak{}ErhUnifiedFrontier.ErhPrimeGainUpperFrontier})}
+
+Assume the frontier hypothesis \texttt{ErhPrimeGainUpperFrontier q c\_\allowbreak{}q} for a given $q$ and $c_q$, together with $1<q$, a primitive phase character for $q$, $1\le W$ and \texttt{gs} nonempty. Say which conclusions the theorem \texttt{erh\_\allowbreak{}prime\_\allowbreak{}gain\_\allowbreak{}frontier\_\allowbreak{}closes\_\allowbreak{}oai\_\allowbreak{}full\_\allowbreak{}comparison\_\allowbreak{}rh\_\allowbreak{}and\_\allowbreak{}hp} draws from it, and whether they are unconditional.
+
+\emph{Hint.} The theorem is an implication with the frontier and the other hypotheses as premises.
+
+\emph{Solution.} The theorem concludes \texttt{ErhComparisonSimple} for \texttt{prime\_\allowbreak{}erh\_\allowbreak{}gain q c\_\allowbreak{}q}, an inhabited \texttt{OaiErhFullComparison}, \texttt{critical\_\allowbreak{}line\_\allowbreak{}eta}, \texttt{riemann\_\allowbreak{}hypothesis}, a mathlib-form statement, and an HP circle item. Every conclusion depends on the frontier and the other premises, so none is unconditional.
+
+\subsection*{Part 3. Witness and closure}
+\paragraph{3.1 Real-axis nonvanishing.} {\small (Coq: \texttt{P85f1\_\allowbreak{}ComplexSeriesCore.eta\_\allowbreak{}real\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}nonzero\_\allowbreak{}in\_\allowbreak{}critical\_\allowbreak{}strip})}
+
+For real $0<\sigma<1$, state what \texttt{eta\_\allowbreak{}real\_\allowbreak{}converges\_\allowbreak{}and\_\allowbreak{}nonzero\_\allowbreak{}in\_\allowbreak{}critical\_\allowbreak{}strip} asserts about the limit $E$ of the eta partial sums at $(\sigma,0)$.
+
+\emph{Hint.} Read the conclusion of the lemma as a conjunction.
+
+\emph{Solution.} The lemma asserts that the eta partial sums at $(\sigma,0)$ converge to some $E$ with $0<1-2^{-\sigma}\le\mathrm{Re}\,E\le 1$, $\mathrm{Im}\,E=0$, and $E$ is not \texttt{c\_\allowbreak{}is\_\allowbreak{}zero}. So real points of the strip are not eta-zeros on the real axis. This concerns real $s$ only and does not reach the complex line.
+
+\paragraph{3.2 Hypothesis dependence of the Dedekind-family closure.} {\small (Coq: \texttt{P108u\_\allowbreak{}EisensteinDedekindZetaErh.eis\_\allowbreak{}dedekind\_\allowbreak{}erh\_\allowbreak{}and\_\allowbreak{}hp\_\allowbreak{}closure\_\allowbreak{}via\_\allowbreak{}cf\_\allowbreak{}frontier})}
+
+The theorem \texttt{eis\_\allowbreak{}dedekind\_\allowbreak{}erh\_\allowbreak{}and\_\allowbreak{}hp\_\allowbreak{}closure\_\allowbreak{}via\_\allowbreak{}cf\_\allowbreak{}frontier} takes a continued-fraction bound at $q=3$ as a hypothesis. State in one sentence what would have to be proved to remove that hypothesis.
+
+\emph{Hint.} The hypothesis is a bound on the CF step error; removing it means proving such a bound.
+
+\emph{Solution.} One would have to prove the continued-fraction step-error bound at $q=3$ in the form stated in the hypothesis, namely that for each $\varepsilon>0$ and each $X\ge1$ a \texttt{CfPrimeStepWitness} for $q=3$ makes $\exp(\ln X/2)$ times the CF scale times the CF step error at most $C_0\exp(\varepsilon\ln X)$, for some $C_0\ge0$ depending on $\varepsilon$. Until then the closure is conditional.
+
+\paragraph{3.3 No-blow-up family over all moduli.} {\small (Coq: \texttt{P108w\_\allowbreak{}PrimeBlowupFilterErh.prime\_\allowbreak{}blowup\_\allowbreak{}filter\_\allowbreak{}all\_\allowbreak{}primitive\_\allowbreak{}closes\_\allowbreak{}full\_\allowbreak{}erh})}
+
+The theorem \texttt{prime\_\allowbreak{}blowup\_\allowbreak{}filter\_\allowbreak{}all\_\allowbreak{}primitive\_\allowbreak{}closes\_\allowbreak{}full\_\allowbreak{}erh} takes a hypothesis that, for every $q>1$, gives a constant $c_q$ with no blow-up for all $\varepsilon>0$. Explain why the hypothesis is stated for all $q>1$, and which conclusions use that range.
+
+\emph{Hint.} Compare the quantifiers over $q$ in the hypothesis with those in the conclusion.
+
+\emph{Solution.} The conclusion includes strip statements for the Dirichlet, Eisenstein, odd-prime quadratic and abelian Dedekind families, and these quantify over several moduli. The hypothesis supplies one constant $c_q$ for each $q>1$, which is what those conclusions use. The hypothesis is therefore stated for every $q>1$, not for one modulus.
+
+\end{document}

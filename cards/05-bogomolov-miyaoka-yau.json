@@ -1,0 +1,303 @@
+{
+  "index": 5,
+  "id": "BogomolovMiyaokaYau",
+  "slug": "05-bogomolov-miyaoka-yau",
+  "title": "Bogomolov-Miyaoka-Yau inequality",
+  "cluster": "ABC & Szpiro",
+  "classical_statement": "For a minimal complex surface $S$ of general type, the Bogomolov-Miyaoka-Yau inequality says $c_1(S)^2 \\le 3\\,c_2(S)$. Here $c_1(S)^2 = K_S^2$ is the self-intersection of the canonical class and $c_2(S)$ is the topological Euler number. Miyaoka (1977) and Yau (1977) proved it, so it is a theorem and not a conjecture.",
+  "coq_summary": "The engine states the inequality as a feasibility condition for a three-half-space polyhedron (`bmy_polyhedron_feasible_iff`) and as the pinpoint `bmy_pinpoint`. `usb_witness_closes_bmy` derives `bmy_pinpoint` and the inequality for an abstract family, from $c_2>0$ on `is_gt` and a `DomainAffineWitness` hypothesis. The two hypothesis-free results, `smooth_surface_d_ge_5_bmy_unconditional` and `usb_bmy_smooth_hypersurface_d_ge_5`, check the inequality for the formulas $c_1^2=d(d-4)^2$ and $c_2=d(d^2-4d+6)$ with $d\\ge 5$.",
+  "status": "special-case",
+  "status_note": "Special case: `smooth_surface_d_ge_5_bmy_unconditional` (P202n_FrontierCrossClosures.v:336-349) concludes `bmy_pinpoint` for $c_1^2=d(d-4)^2$, $c_2=d(d^2-4d+6)$ and $d\\ge 5$ with no hypotheses. The general pinpoint is conditional on the DomainAffineWitness family of `usb_witness_closes_bmy` (P120a_UniversalWitness_AbcAndArtin.v:299-314).",
+  "gap": "The Coq quantities are real-valued functions of `nat` with an arbitrary predicate `is_gt`; surfaces, minimality and Chern numbers are not defined. The hypothesis-free theorem is for the real formulas $c_1^2(d)=d(d-4)^2$ and $c_2(d)=d(d^2-4d+6)$ with `is_gt` $:= (5\\le d)$, and the classical inequality for all minimal surfaces of general type is not proved in the engine. Instantiation: $c_1^2=d(d-4)^2$, $c_2=d(d^2-4d+6)$ and $d\\ge 5$.",
+  "expansion": {
+    "scope": true,
+    "areas": ["arithmetic geometry", "Coq formalization"],
+    "items": [
+      "(a) Add minimal complex surfaces of general type with K_S^2 and c_2 as Chern numbers; bmy_chern_polyhedron (P115b_HigherAGPinpoints.v:31) takes real c1_sq and c2 as parameters.",
+      "(b) Discharge the DomainAffineWitness hypothesis of usb_witness_closes_bmy (P120a_UniversalWitness_AbcAndArtin.v:299-302).",
+      "(c) Check the Miyaoka 1977 and Yau 1977 attributions and the form $c_1^2 \\le 3c_2$ against a literature source (AUDIT 05 Unverified)."
+    ]
+  },
+  "modules": [
+    "P115b_HigherAGPinpoints",
+    "P202n_FrontierCrossClosures",
+    "P120a_UniversalWitness_AbcAndArtin",
+    "P120_UniversalSolverWitness",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Definitions",
+    "Core lemmas",
+    "Main results"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Three-half-space Chern polyhedron",
+      "coq": "P115b_HigherAGPinpoints.bmy_chern_polyhedron",
+      "explain": "A list of three half-spaces in $(u_1,u_2)$: $u_1-3u_2\\le 0$, $u_1\\ge c_1^2$ and $u_2\\le c_2$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Polyhedron feasible iff $c_1^2\\le 3c_2$",
+      "coq": "P115b_HigherAGPinpoints.bmy_polyhedron_feasible_iff",
+      "explain": "Some point $(u_1,u_2)$ lies in the polyhedron if and only if $c_1^2\\le 3c_2$.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "BMY pinpoint for a family",
+      "coq": "P115b_HigherAGPinpoints.bmy_pinpoint",
+      "explain": "For every $S$ with `is_gt S`, the polyhedron built from $(c_1^2(S), c_2(S))$ is nonempty.",
+      "deps": [
+        "N1"
+      ]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Pinpoint equals the inequality",
+      "coq": "P115b_HigherAGPinpoints.bmy_pinpoint_iff_inequality",
+      "explain": "`bmy_pinpoint` holds if and only if $c_1^2(S)\\le 3c_2(S)$ for every $S$ with `is_gt S`.",
+      "deps": [
+        "N3",
+        "N2"
+      ]
+    },
+    {
+      "id": "N5",
+      "band": 0,
+      "label": "Canonical degree of a hypersurface",
+      "coq": "P115b_HigherAGPinpoints.hypersurface_canonical_deg",
+      "explain": "The integer $d-n-2$ (Coq definition). For a smooth hypersurface of degree $d$ in $\\mathbb{P}^{n+1}$ the canonical bundle is $\\mathcal{O}(d-n-2)$ by adjunction (textbook fact).",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "General type iff $n+3\\le d$",
+      "coq": "P115b_HigherAGPinpoints.hypersurface_general_type_iff",
+      "explain": "The canonical degree $d-n-2$ is positive if and only if $n+3\\le d$.",
+      "deps": [
+        "N5"
+      ]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Hypothesis-free BMY for degree $d\\ge 5$",
+      "coq": "P202n_FrontierCrossClosures.smooth_surface_d_ge_5_bmy_unconditional",
+      "explain": "The first conjunct says $d-2-2>0$ exactly when $5\\le d$. The second says `bmy_pinpoint` holds for $c_1^2=d(d-4)^2$ and $c_2=d(d^2-4d+6)$ on $d\\ge 5$.",
+      "deps": [
+        "N3",
+        "N4",
+        "N5",
+        "N6"
+      ]
+    },
+    {
+      "id": "N8",
+      "band": 0,
+      "label": "Universal solver record for BMY",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.bmy_usb",
+      "explain": "A `UniversalSolverBase` record with numerator $c_1^2(S)$ and denominator `pos_guard` of $3c_2(S)$.",
+      "deps": [
+        "N15"
+      ]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Witness closes BMY",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_bmy",
+      "explain": "If $c_2>0$ on `is_gt` and `DomainAffineWitness (bmy_usb c1_sq c2) is_gt` holds, then `bmy_pinpoint` holds and $c_1^2\\le 3c_2$ on `is_gt`.",
+      "deps": [
+        "N3",
+        "N4",
+        "N8",
+        "N11",
+        "N12",
+        "N13"
+      ]
+    },
+    {
+      "id": "N10",
+      "band": 2,
+      "label": "BMY witness for degree $d\\ge 5$",
+      "coq": "P120a_UniversalWitness_AbcAndArtin.usb_bmy_smooth_hypersurface_d_ge_5",
+      "explain": "For the degree formulas, `DomainAffineWitness` holds on $d\\ge 5$, and `bmy_pinpoint` holds on the same range.",
+      "deps": [
+        "N3",
+        "N4",
+        "N7",
+        "N8",
+        "N11",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "id": "N11",
+      "band": 0,
+      "label": "Domain affine witness record",
+      "coq": "P120_UniversalSolverWitness.DomainAffineWitness",
+      "explain": "A record with two conditions on admissible points: the denominator is positive, and the rebase chart is affine.",
+      "deps": []
+    },
+    {
+      "id": "N12",
+      "band": 1,
+      "label": "Witness gives the bound",
+      "coq": "P120_UniversalSolverWitness.usb_affine_witness_le",
+      "explain": "On admissible points, a `DomainAffineWitness` gives $|P|\\le Q$ and $P\\le Q$, with rebase value $P/Q$.",
+      "deps": [
+        "N11"
+      ]
+    },
+    {
+      "id": "N13",
+      "band": 1,
+      "label": "`pos_guard` of a positive value",
+      "coq": "P120_UniversalSolverWitness.pos_guard_eq",
+      "explain": "If $v>0$ then `pos_guard` $v$ equals $v$.",
+      "deps": [
+        "N15"
+      ]
+    },
+    {
+      "id": "N14",
+      "band": 1,
+      "label": "Witness from a pointwise bound",
+      "coq": "P120_UniversalSolverWitness.daw_of_le",
+      "explain": "If on admissible points $0\\le P$, $0<Q$ and $P\\le Q$, then `DomainAffineWitness` holds.",
+      "deps": [
+        "N11"
+      ]
+    },
+    {
+      "id": "N15",
+      "band": 0,
+      "label": "Positive guard",
+      "coq": "P120_UniversalSolverWitness.pos_guard",
+      "explain": "Returns $v$ when $0<v$ and returns $1$ otherwise.",
+      "deps": []
+    }
+  ],
+  "parts": [
+    "Polyhedron and pinpoint",
+    "Surfaces of degree d in $\\mathbb{P}^3$",
+    "Witness closure"
+  ],
+  "exercises": [
+    {
+      "id": "1.1",
+      "part": 0,
+      "title": "Chern polyhedron feasibility",
+      "coq": [
+        "P115b_HigherAGPinpoints.bmy_chern_polyhedron",
+        "P115b_HigherAGPinpoints.bmy_polyhedron_feasible_iff"
+      ],
+      "node": "N2",
+      "statement": "Let $c_1,c_2$ be real numbers. Show that there exist real numbers $u_1,u_2$ with $u_1-3u_2\\le 0$, $-u_1\\le -c_1$ and $u_2\\le c_2$ if and only if $c_1\\le 3c_2$.",
+      "hint": "For one direction chain $c_1\\le u_1\\le 3u_2\\le 3c_2$. For the other, take $u_1=c_1$ and $u_2=c_2$.",
+      "solution": "(Only if.) From $-u_1\\le -c_1$ we get $c_1\\le u_1$. From $u_1-3u_2\\le 0$ we get $u_1\\le 3u_2$. From $u_2\\le c_2$ we get $3u_2\\le 3c_2$. Chaining gives $c_1\\le 3c_2$. (If.) Assume $c_1\\le 3c_2$ and take $u_1=c_1$, $u_2=c_2$. Then $u_1-3u_2=c_1-3c_2\\le 0$, $-u_1=-c_1$ so $-u_1\\le -c_1$, and $u_2=c_2\\le c_2$. This is the witness pair used in the Coq proof."
+    },
+    {
+      "id": "1.2",
+      "part": 0,
+      "title": "Pinpoint as an inequality",
+      "coq": [
+        "P115b_HigherAGPinpoints.bmy_pinpoint",
+        "P115b_HigherAGPinpoints.bmy_pinpoint_iff_inequality",
+        "P115b_HigherAGPinpoints.bmy_polyhedron_feasible_iff"
+      ],
+      "node": "N4",
+      "statement": "Let `is_gt` be a predicate on $\\mathbb{N}$ and let $c_1,c_2:\\mathbb{N}\\to\\mathbb{R}$. Show that `bmy_pinpoint is_gt c1 c2` holds if and only if $c_1(S)\\le 3c_2(S)$ for every $S$ with `is_gt S`.",
+      "hint": "Apply the feasibility equivalence for each $S$ separately.",
+      "solution": "By definition, `bmy_pinpoint` asks that for each $S$ with `is_gt S` there exist $u_1,u_2$ with the three half-space conditions for $(c_1(S),c_2(S))$. For a fixed $S$, exercise 1.1 says such $u_1,u_2$ exist if and only if $c_1(S)\\le 3c_2(S)$. Both sides of the claimed equivalence quantify over $S$ in the same way and the per-$S$ equivalence does not depend on other values of $S$, so the universal quantifier transfers in both directions. This is the Coq proof of `bmy_pinpoint_iff_inequality`."
+    },
+    {
+      "id": "2.1",
+      "part": 1,
+      "title": "Canonical degree of a surface in $\\mathbb{P}^3$",
+      "coq": [
+        "P115b_HigherAGPinpoints.hypersurface_canonical_deg",
+        "P115b_HigherAGPinpoints.hypersurface_general_type_iff"
+      ],
+      "node": "N6",
+      "statement": "Let $d$ be a natural number. Show that the integer $d-4$ is positive if and only if $d\\ge 5$. Explain why this is the general type condition for a surface of degree $d$ in $\\mathbb{P}^3$ (where $n=2$).",
+      "hint": "Over the integers, $d-4>0$ means $d-4\\ge 1$.",
+      "solution": "With $n=2$ the Coq value `hypersurface_canonical_deg d 2` is $d-2-2=d-4$, the degree of $K_S=\\mathcal{O}(d-4)$ for a smooth surface of degree $d$ in $\\mathbb{P}^3$ (adjunction, textbook fact). Over the integers $d-4>0$ is the same as $d-4\\ge 1$, which is $d\\ge 5$. Conversely, $d\\ge 5$ gives $d-4\\ge 1>0$. This matches `hypersurface_general_type_iff` with $n+3=5$."
+    },
+    {
+      "id": "2.2",
+      "part": 1,
+      "title": "Chern inequality for degree d formulas",
+      "coq": [
+        "P202n_FrontierCrossClosures.smooth_surface_d_ge_5_bmy_unconditional"
+      ],
+      "node": "N7",
+      "statement": "For integers $d\\ge 5$ put $c_1=d(d-4)^2$ and $c_2=d(d^2-4d+6)$. Show that $3c_2-c_1=2d(d-1)^2$, and deduce $c_1\\le 3c_2$.",
+      "hint": "Expand both sides as polynomials in $d$ and compare coefficients.",
+      "solution": "We have $3c_2=3d^3-12d^2+18d$ and $c_1=d(d^2-8d+16)=d^3-8d^2+16d$. Subtracting gives $3c_2-c_1=2d^3-4d^2+2d=2d(d^2-2d+1)=2d(d-1)^2$. For $d\\ge 5$ we have $d>0$ and $(d-1)^2\\ge 0$, so $3c_2-c_1\\ge 0$, i.e. $c_1\\le 3c_2$. The Coq proof checks the same inequality with `nra`."
+    },
+    {
+      "id": "2.3",
+      "part": 1,
+      "title": "Numerical instance at d = 5",
+      "coq": [
+        "P202n_FrontierCrossClosures.smooth_surface_d_ge_5_bmy_unconditional"
+      ],
+      "node": "N7",
+      "statement": "For $d=5$ compute $c_1=d(d-4)^2$ and $c_2=d(d^2-4d+6)$, and check $3c_2-c_1=2d(d-1)^2$.",
+      "hint": "Substitute $d=5$ directly.",
+      "solution": "For $d=5$: $(d-4)^2=1$, so $c_1=5$. Also $d^2-4d+6=25-20+6=11$, so $c_2=55$. Then $3c_2-c_1=165-5=160$. The formula gives $2\\cdot 5\\cdot(5-1)^2=2\\cdot 5\\cdot 16=160$. The two values agree."
+    },
+    {
+      "id": "3.1",
+      "part": 2,
+      "title": "pos_guard of a positive value",
+      "coq": [
+        "P120_UniversalSolverWitness.pos_guard",
+        "P120_UniversalSolverWitness.pos_guard_eq"
+      ],
+      "node": "N13",
+      "statement": "Let $v$ be a real number with $v>0$. Show that `pos_guard` $v$ equals $v$.",
+      "hint": "Unfold the definition, which tests whether $0<v$.",
+      "solution": "The definition of `pos_guard` returns $v$ when $0<v$ and returns $1$ otherwise. Since $0<v$ holds, the first branch is taken and the value is $v$. This is the content of `pos_guard_eq`."
+    },
+    {
+      "id": "3.2",
+      "part": 2,
+      "title": "Witness gives the inequality",
+      "coq": [
+        "P120a_UniversalWitness_AbcAndArtin.usb_witness_closes_bmy",
+        "P120_UniversalSolverWitness.usb_affine_witness_le",
+        "P120_UniversalSolverWitness.pos_guard_eq"
+      ],
+      "node": "N9",
+      "statement": "Let `is_gt` be a predicate on $\\mathbb{N}$ and let $c_1,c_2:\\mathbb{N}\\to\\mathbb{R}$ with $c_2(S)>0$ whenever `is_gt S`. Suppose `DomainAffineWitness (bmy_usb c1 c2) is_gt` holds. Show that $c_1(S)\\le 3c_2(S)$ for every $S$ with `is_gt S`.",
+      "hint": "Use the bound from the witness and then remove `pos_guard` using positivity of $3c_2(S)$.",
+      "solution": "The witness gives $P\\le Q$ on admissible points, where $P=c_1(S)$ and $Q=$ `pos_guard` $(3c_2(S))$. Since $3c_2(S)>0$, `pos_guard_eq` gives $Q=3c_2(S)$. Hence $c_1(S)\\le 3c_2(S)$. The Coq proof uses the same chain of `usb_affine_witness_le` and `pos_guard_eq`, and then `bmy_pinpoint_iff_inequality` for the pinpoint."
+    },
+    {
+      "id": "3.3",
+      "part": 2,
+      "title": "Witness for degree d at least 5",
+      "coq": [
+        "P120a_UniversalWitness_AbcAndArtin.usb_bmy_smooth_hypersurface_d_ge_5",
+        "P120_UniversalSolverWitness.daw_of_le"
+      ],
+      "node": "N10",
+      "statement": "Let $d\\ge 5$, $c_1=d(d-4)^2$ and $c_2=d(d^2-4d+6)$. Show that the three conditions of `daw_of_le` hold for the formulas, with denominator `pos_guard` $(3c_2)$, and conclude that `DomainAffineWitness` holds for the degree $d$ family.",
+      "hint": "Use $d^2-4d+6=(d-2)^2+2$ for positivity and exercise 2.2 for the last condition.",
+      "solution": "(i) $c_1=d(d-4)^2\\ge 0$ because $d\\ge 0$ and squares are nonnegative. (ii) $c_2=d((d-2)^2+2)>0$ because $d>0$. So $Q=$ `pos_guard` $(3c_2)=3c_2>0$ by `pos_guard_eq`. (iii) $c_1\\le 3c_2$ by exercise 2.2. These are the three hypotheses of `daw_of_le`, which then gives `DomainAffineWitness`."
+    }
+  ]
+}
