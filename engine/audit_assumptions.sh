@@ -16,6 +16,7 @@ MODS = [
     "P120d_UniversalWitness_AlpogeRemaining",
     "P120e_UniversalWitness_ChainedClosures",
     "P120f_ConcreteCylinderCarriers",
+    "P120g_UniversalWitness_TensorGeometry",
 ]
 
 ALLOWED = {
@@ -37,7 +38,7 @@ for mod in MODS:
         cmds.append(f'Check ("===THM:{fq}==="%string).')
         cmds.append(f"Print Assumptions {fq}.")
 
-assert len(decls) == 67, f"Expected 67 declarations across P120..P120f, got {len(decls)}"
+assert len(decls) == 86, f"Expected 86 declarations across P120..P120g, got {len(decls)}"
 
 res = subprocess.run(
     ["coqtop", "-q", "-R", ".", "SBP"],
@@ -85,5 +86,5 @@ if bad:
     print("Unexpected / disallowed transitive assumptions found:", bad, file=sys.stderr)
     sys.exit(1)
 
-print(f"OK: Audited {seen} / {len(decls)} declarations across P120..P120f — 0 custom / Admitted / unexpected axioms.")
+print(f"OK: Audited {seen} / {len(decls)} declarations across P120..P120g — 0 custom / Admitted / unexpected axioms.")
 PY

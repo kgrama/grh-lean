@@ -59,6 +59,7 @@ N30_EllipticLine.v
 N31_ShtukaLine.v
 N31a_ShtukaEntropyLine.v
 N32_TwoReadingsSolversLine.v
+N33_TensorGeometryLine.v
 P00H_SignMirrorPlane.v
 P00I_MirrorIntersections.v
 P00J_PolarMirrorCylinder.v
@@ -80,6 +81,7 @@ P00U_KuttakaNumberField.v
 P00V_SelmerCylinder.v
 P00V1_CohomologyBaseChange.v
 P00W_HeterodyneSeesaw.v
+P00X_TensorGeometryCylinder.v
 P00Z_ShtukaCylinder.v
 P01_BaseVariantCylinder.v
 P01a_EulerBaseStep.v
@@ -312,5 +314,6 @@ P120c_UniversalWitness_BombieriLangToMordell.v
 P120d_UniversalWitness_AlpogeRemaining.v
 P120e_UniversalWitness_ChainedClosures.v
 P120f_ConcreteCylinderCarriers.v
+P120g_UniversalWitness_TensorGeometry.v
 P203_ExplicitCardClosures.v
 P204_ClassicalHandSolved.v

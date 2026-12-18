@@ -7,7 +7,8 @@ P120_VOS := \
 	P120c_UniversalWitness_BombieriLangToMordell.vo \
 	P120d_UniversalWitness_AlpogeRemaining.vo \
 	P120e_UniversalWitness_ChainedClosures.vo \
-	P120f_ConcreteCylinderCarriers.vo
+	P120f_ConcreteCylinderCarriers.vo \
+	P120g_UniversalWitness_TensorGeometry.vo
 
 all: Makefile.coq
 	$(MAKE) -f Makefile.coq
