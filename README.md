@@ -1,18 +1,27 @@
-# A skeleton map of the GRH proof in Lean 4
+# SBP Coq / Rocq 9.1.1 Proof Engine Documentation
 
-`index.html` is one self-contained page. It shows the readable edition of
-[grh-lean](https://github.com/lsernau/grh-lean) as a skeleton: each bone is one part of the
-argument, and each bone rests on the bones below it. The other tabs list every file with its
-imports, the glossary of `GUIDE.md` and the results table of `INDEX.md`.
+This repository is a static documentation site and statement-card index for the **SBP Universal Solver formal proof engine** in **Coq / Rocq 9.1.1** (`engine/`). Every statement card, dependency flowchart, interactive workbook, and printable PDF is mechanically verified against the compiled Coq modules using `coqtop` (`About` and `Print Assumptions`).
 
-To host it, enable GitHub Pages for this folder. To rebuild it:
+## Repository Layout
 
-    git clone https://github.com/lsernau/grh-lean
-    python3 build.py grh-lean
+- `engine/` — **315 pure-math `.v` modules** (`engine/_CoqProject`, `engine/README.md`): 1D number lines (`N01`–`N33`), core cylinders (`P00*`, including `P00X_TensorGeometryCylinder`), master cylinders and polyhedra (`P01`–`P03`), analytic/spectral core (`P85*`, `P87*`), conjecture pinpoints (`P108`–`P119`), universal solver witnesses (`P120`–`P120g`, 86 declarations audited by `engine/audit_assumptions.sh`), and explicit card closures (`P201`–`P204`). Zero `Admitted`, zero custom `Axiom`, zero `Parameter`, zero `Conjecture`.
+- `cards/` — **42 numbered statement cards** (`01`–`42`, including `#42` Tensor Geometry) plus the standalone NS-ERH monograph (`cards/special-ns-erh.json`), authored to `cards/SCHEMA.md` and validated by `build_cards.py`.
+- `papers/` and `papers/cards/` — Generated per-card workbooks (`*-workbook.html`), dependency flowcharts (`*-flowchart.html`), LaTeX sources (`*.tex`), compiled PDFs (`*.pdf`), and companion papers/monographs.
+- `index.html` — Static GitHub Pages entry point built from `map_template.html` by `build_index.py`, listing all 42 statements, 1 standalone monograph, cited Coq declarations with `Print Assumptions` status, and all 315 engine modules. All internal links are relative (`.nojekyll` is present for static hosting).
+- `archive/` — Historical Lean 4 `grh-lean` skeleton map (`archive/index-lean-map.html`, plus legacy `build.py` / `template.html`; text from [grh-lean](https://github.com/lsernau/grh-lean) is Apache 2.0, Copyright 2026 Anthropic, PBC).
 
-`build.py` reads `grh/CONTENTS.md`, `grh/GUIDE.md`, `grh/INDEX.md` and the import lines of the
-Lean files, and fills `template.html`. File titles, glossary and results are text of that
-repository (Apache 2.0, Copyright 2026 Anthropic, PBC).
+## Hosting & Rebuilding
+
+To host on GitHub Pages, enable GitHub Pages from the repository root (`/`).
+
+To rebuild the Coq engine, audit assumptions, regenerate cards/PDFs, and rebuild `index.html`:
+
+```bash
+cd engine && make -j12 && make audit
+cd .. && python3 build_cards.py && python3 build_index.py
+```
+
+Pass `--no-pdf` to `build_cards.py` to skip the Docker `texlive/texlive` (`--user 1000:1000`) PDF build and emit HTML/TeX only.
 
 ## License
 
