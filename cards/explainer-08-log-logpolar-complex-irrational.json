@@ -1,0 +1,191 @@
+{
+  "index": 8,
+  "explainer": true,
+  "badge": "SBP Explainer 08",
+  "id": "SbpLogPolarComplexIrrational",
+  "slug": "explainer-08-log-logpolar-complex-irrational",
+  "title": "Log, Log-Polar, Complex, and Irrational Number Lines: Four 1D SBP Axes",
+  "cluster": "SBP Explainers",
+  "classical_statement": "Real magnitudes $|z| > 0$, base changes $\\ln(B)/\\ln(B_0)$, log-polar pairs $(\\rho, \\theta)$, punctured complex numbers $z \\in \\mathbb{C} \\setminus \\{0\\}$, and quadratic or higher-degree algebraic irrationals ($\\sqrt{2}$ and real roots of $x^d - x - 1 = 0$) are classically treated across four separate arithmetic and analytic frameworks. In the SBP Coq engine, all four sit natively on composable 1D number lines (`N02`, `N06`, `N03`, `N07`, `N18`, `N13`, `N13d`, `N13e`) with exact half-integer virtual mirrors, bitwise NOT symmetries, and constructive irrationality witnesses.",
+  "coq_summary": "Composes `N02_RadialLogLine` (`rad_unit_circle_virtual`, `rad_not_exact_reciprocal`), `N06_RebaseLine` (`not_rebase_is_exact_inverse`), `N03_PhaseCircleLine` (`phase_not_conj_trig`), `P00J_PolarMirrorCylinder` (`pack_polar_not_is_recip`, `cyl_not_boolean_group8`), `N07_ComplexLine` (`cx_recip_exact`, `cx_gray_1bit_spiral_step`), `N18_LiouvilleLine` (`effective_liouville_quadratic`), `N13d_CubicKuttakaLine` (`plastic_root_irrational`), and `N13e_DTupleKuttakaLine` (`gen_plastic_root_irrational`) into one four-axis guide covering the log, log-polar, complex, and irrational number lines.",
+  "status": "proved",
+  "status_note": "Proved unconditionally in Coq: all eleven declarations across `N02_RadialLogLine`, `N06_RebaseLine`, `N03_PhaseCircleLine`, `P00J_PolarMirrorCylinder`, `N07_ComplexLine`, `N18_LiouvilleLine`, `N13d_CubicKuttakaLine`, and `N13e_DTupleKuttakaLine` compile cleanly with zero custom axioms (`gen_plastic_root_irrational` at N13e:808, `effective_liouville_quadratic` at N18:64).",
+  "gap": "Explainer overview card: synthesizes the four core SBP 1D number-line families (radial/rebase log lines, log-polar cylinder words, complex spiral words, and irrational Liouville/Kuttaka axes) tested interactively via OCaml extraction.",
+  "detailed_overview": [
+    "1. Log and Rebase Number Lines (`N02_RadialLogLine`, `N06_RebaseLine`): On the $W_r$-bit radial log line $L_\\rho$, positive magnitudes $|z| > 0$ are indexed by logarithmic position relative to a virtual unit-circle mirror $|z| = 1$ placed at half-integer offset $H_r - 1/2$ (`rad_unit_circle_virtual`). Because every magnitude step is exponential, bitwise NOT `not_sign Wr r` reflects across the virtual mirror and computes the exact multiplicative reciprocal $|z| \\mapsto 1/|z|$ (`rad_not_exact_reciprocal`). The companion standalone rebase line `N06_RebaseLine` places base-change multipliers $\\alpha(\\beta) = \\exp(\\mathrm{offset}/Q_b \\cdot \\ln B_b)$ around $\\alpha = 1$, where bitwise NOT `not_rebase` inverts the log base $\\alpha \\mapsto 1/\\alpha$ (`not_rebase_is_exact_inverse`).",
+    "2. Log-Polar Number Line and Cylinder (`N03_PhaseCircleLine`, `P00J_PolarMirrorCylinder`): Pairing radial log coordinates $\\rho \\in [0, 2^{W_r})$ with the wrapped $W_t$-bit phase circle $S^1_\\theta$ places angular real-axis conjugation on bitwise NOT (`phase_not_conj_trig`: $\\cos \\mapsto \\cos$, $\\sin \\mapsto -\\sin$). Packing $(\\rho, \\theta)$ into a single integer turns full-word complementation into the exact complex reciprocal `pack_polar_not_is_recip`, while radial/angular flips generate an 8-element commuting Boolean group `cyl_not_boolean_group8`.",
+    "3. 1D Complex Number Line (`N07_ComplexLine`):Flattening `(rho, theta)` via `w = rho * 2^Wt + theta` orders $\\mathbb{C} \\setminus \\{0\\}$ onto one Archimedean-logarithmic spiral line $L_{\\mathbb{C}}$. Full-word bitwise NOT delivers exact zero-ULP complex inversion $z \\mapsto 1/z$ (`cx_recip_exact`), and under single-word Gray encoding every `+1` spiral increment flips strictly one bit even across the $|z|=1$ mirror boundary (`cx_gray_1bit_spiral_step`).",
+    "4. Irrational Number Lines (`N18_LiouvilleLine`, `N13d_CubicKuttakaLine`, `N13e_DTupleKuttakaLine`): The irrational axis formalizes metric rational-approximation barriers (`effective_liouville_quadratic`: $C/q^2 \\le |\\alpha - p/q|$ together with constructive irrationality of $\\sqrt{2}$) alongside signed Kuttaka transfer matrices whose Perron-Frobenius eigenvectors generate cubic plastic ratios (`plastic_root_irrational`: $x^3 - x - 1 = 0$) and generalized degree-$d$ irrational number lines (`gen_plastic_root_irrational`: $x^d - x - 1 = 0$ for every $d \\ge 2$)."
+  ],
+  "modules": [
+    "N02_RadialLogLine",
+    "N06_RebaseLine",
+    "N03_PhaseCircleLine",
+    "P00J_PolarMirrorCylinder",
+    "N07_ComplexLine",
+    "N18_LiouvilleLine",
+    "N13_SignedCFLine",
+    "N13d_CubicKuttakaLine",
+    "N13e_DTupleKuttakaLine"
+  ],
+  "bands": [
+    "Log & Rebase Number Lines (N02, N06)",
+    "Log-Polar Number Line & Mirror Cylinder (N03, P00J)",
+    "1D Complex Number Line & Gray Spiral (N07)",
+    "Irrational Number Lines: Liouville & Kuttaka CF (N18, N13d, N13e)"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Log line virtual unit mirror",
+      "coq": "N02_RadialLogLine.rad_unit_circle_virtual",
+      "explain": "Proves the centered displacement `disp2 Hr r` on the radial log line is always odd and nonzero, placing $|z| = 1$ strictly between bit patterns.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Log line exact NOT reciprocal",
+      "coq": "N02_RadialLogLine.rad_not_exact_reciprocal",
+      "explain": "Proves bitwise NOT on the radial log word computes the exact reciprocal magnitude `cyl_mag (not_sign Wr r) = / cyl_mag r`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Rebase line exact inverse",
+      "coq": "N06_RebaseLine.not_rebase_is_exact_inverse",
+      "explain": "Proves `rebase_alpha (not_rebase Wb beta) = / rebase_alpha beta`, making log-base inversion a carry-free complement.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Phase circle NOT conjugation",
+      "coq": "N03_PhaseCircleLine.phase_not_conj_trig",
+      "explain": "Proves bitwise NOT on wrapped angular code `t` satisfies `cos (cyl_ang (~t)) = cos (cyl_ang t)` and `sin (cyl_ang (~t)) = - sin (cyl_ang t)`.",
+      "deps": []
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Log-polar packed NOT reciprocal",
+      "coq": "P00J_PolarMirrorCylinder.pack_polar_not_is_recip",
+      "explain": "Proves packing radial log-magnitude and wrapped phase into a single log-polar word maps full-word bitwise NOT directly to `cyl_not_recip`.",
+      "deps": ["N2", "N4"]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Log-polar (Z_2)^3 bitmask group",
+      "coq": "P00J_PolarMirrorCylinder.cyl_not_boolean_group8",
+      "explain": "Proves `{id, rad, conj, recip, neg, imag, ...}` form an 8-element commuting involution group on log-polar `(rho, theta)` coordinates.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Complex line 0-ULP z -> 1/z",
+      "coq": "N07_ComplexLine.cx_recip_exact",
+      "explain": "Proves full-word bitwise NOT on the 1D complex number line $L_{\\mathbb{C}}$ computes exact $(\\operatorname{Re}(1/z), \\operatorname{Im}(1/z))$ with zero rounding error.",
+      "deps": ["N5", "N6"]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Complex line 1-bit Gray spiral",
+      "coq": "N07_ComplexLine.cx_gray_1bit_spiral_step",
+      "explain": "Proves every `+1` step along the Gray-encoded 1D complex number line flips exactly one bit, including across $|z| = 1$.",
+      "deps": ["N7"]
+    },
+    {
+      "id": "N9",
+      "band": 3,
+      "label": "Effective quadratic Liouville gap",
+      "coq": "N18_LiouvilleLine.effective_liouville_quadratic",
+      "explain": "Proves an explicit constant $C > 0$ such that every rational $p/q$ obeys $C / q^2 \\le |\\alpha - p/q|$ for quadratic algebraic irrationals.",
+      "deps": []
+    },
+    {
+      "id": "N10",
+      "band": 3,
+      "label": "Cubic plastic root irrationality",
+      "coq": "N13d_CubicKuttakaLine.plastic_root_irrational",
+      "explain": "Proves via Gauss rational-root divisibility that the cubic Kuttaka / Padovan plastic constant ($x^3 - x - 1 = 0$) is irrational.",
+      "deps": ["N9"]
+    },
+    {
+      "id": "N11",
+      "band": 3,
+      "label": "Degree-d irrational number lines",
+      "coq": "N13e_DTupleKuttakaLine.gen_plastic_root_irrational",
+      "explain": "Proves for every integer degree $d \\ge 2$ that no rational $p/q$ satisfies $x^d - x - 1 = 0$, establishing an infinite family of constructive algebraic irrational axes.",
+      "deps": ["N10"]
+    }
+  ],
+  "main_node": "N11",
+  "parts": [
+    "Log and Rebase Number Lines",
+    "Log-Polar Coordinates and Symmetries",
+    "1D Complex Number Line",
+    "Irrational Number Lines (Liouville and Kuttaka CF)"
+  ],
+  "exercises": [
+    {
+      "id": "E08.1",
+      "part": 0,
+      "title": "Exact reciprocal and base inversion on logarithmic lines",
+      "coq": [
+        "N02_RadialLogLine.rad_unit_circle_virtual",
+        "N02_RadialLogLine.rad_not_exact_reciprocal",
+        "N06_RebaseLine.not_rebase_is_exact_inverse"
+      ],
+      "node": "N2",
+      "statement": "Show how reflecting an integer index `r` via `not_sign Wr r = 2^Wr - 1 - r` negates the signed half-integer offset `r - Hr + 1/2` on `N02_RadialLogLine`, yielding `cyl_mag (~r) = 1 / cyl_mag r`.",
+      "hint": "Rewrite `(2^Wr - 1 - r) - Hr + 1/2` using `2^Wr = 2 * Hr`.",
+      "solution": "Substituting `2^Wr = 2 * Hr` gives `2*Hr - 1 - r - Hr + 1/2 = -(r - Hr + 1/2)`. Since `cyl_mag rho = exp((rho - Hr + 1/2) * lnB / Q)`, negating the displacement sends `exp(x)` to `exp(-x) = 1 / exp(x)`. The identical symmetry holds on `N06_RebaseLine` for `rebase_alpha`."
+    },
+    {
+      "id": "E08.2",
+      "part": 1,
+      "title": "Separating radial reciprocal and phase conjugation in log-polar words",
+      "coq": [
+        "N03_PhaseCircleLine.phase_not_conj_trig",
+        "P00J_PolarMirrorCylinder.pack_polar_not_is_recip",
+        "P00J_PolarMirrorCylinder.cyl_not_boolean_group8"
+      ],
+      "node": "N5",
+      "statement": "Explain why inverting all bits of `pack_polar Wt (rho, t)` computes `z -> 1/z` rather than `z -> 1 / conj(z)`.",
+      "hint": "In polar form, `1 / (r * e^(i*theta)) = (1/r) * e^(-i*theta)`.",
+      "solution": "Bitwise NOT on the high radial field negates `ln |z|`, sending `|z|` to `1/|z|` (`rad_not_exact_reciprocal`). Bitwise NOT on the low angular field negates `theta`, sending `e^(i*theta)` to `e^(-i*theta)` (`phase_not_conj_trig`). Simultaneously complementing both fields therefore computes `(1/|z|) * e^(-i*theta) = 1/z`, while complementing only one field yields `z/|z|^2` or `conj(z)` inside the `(Z_2)^3` group `cyl_not_boolean_group8`."
+    },
+    {
+      "id": "E08.3",
+      "part": 2,
+      "title": "Zero-ULP inversion and 1-bit Gray spiral traversal on L_C",
+      "coq": [
+        "N07_ComplexLine.cx_recip_exact",
+        "N07_ComplexLine.cx_gray_1bit_spiral_step"
+      ],
+      "node": "N7",
+      "statement": "Compare the bit-level cost of inverting and stepping along the punctured complex plane in `L_C` versus IEEE-754 Cartesian pairs `(x, y)`.",
+      "hint": "In Cartesian IEEE-754, `1/(x+iy) = (x - iy)/(x^2 + y^2)` requires squaring, addition, and two divisions; what does `cx_recip` use?",
+      "solution": "On `N07_ComplexLine`, `cx_recip` is a single bitwise XOR (`not_sign (Wr + Wt) w`) that achieves exact `0-ULP` complex division `cx_recip_exact`, with no overflow from `x^2 + y^2`. When stored in single-word Gray code, `cx_gray_1bit_spiral_step` guarantees every spiral `+1` step—even across $|z| = 1$—changes only 1 bit."
+    },
+    {
+      "id": "E08.4",
+      "part": 3,
+      "title": "Diophantine separation and Gauss irrationality across degrees d >= 2",
+      "coq": [
+        "N18_LiouvilleLine.effective_liouville_quadratic",
+        "N13d_CubicKuttakaLine.plastic_root_irrational",
+        "N13e_DTupleKuttakaLine.gen_plastic_root_irrational"
+      ],
+      "node": "N11",
+      "statement": "How do `N18_LiouvilleLine` and `N13d`/`N13e` prove irrationality cleanly without classical limit compactness?",
+      "hint": "Clear denominators in $P(p/q) = 0$ with $\\gcd(p, q) = 1$, and inspect divisibility at the two extreme terms.",
+      "solution": "For any degree-$d$ generalized plastic equation $p^d - p q^{d-1} - q^d = 0$ with $\\gcd(p, q) = 1$, any prime factor of $q$ divides $p^d$ (contradicting coprimality), forcing $q = 1$, leaving $p(p^{d-1} - 1) = 1$ which has no integer solutions (`gen_plastic_root_irrational`). Meanwhile `effective_liouville_quadratic` converts non-vanishing integer discriminants into an explicit lower bound $C/q^2 \\le |\\alpha - p/q|$."
+    }
+  ]
+}

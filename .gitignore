@@ -55,6 +55,11 @@ cards/index.json
 cards/.coq_cache.json
 cards/special.json
 cards/explainers.json
+papers/hardware/*.cmi
+papers/hardware/*.cmx
+papers/hardware/*.o
+papers/hardware/*.mli
+papers/hardware/*.bin
 blurb.png
 
 # AI workflow artifacts (agent briefs, audit logs, engine primer)

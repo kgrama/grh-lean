@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P00 to Navier-Stokes to ERH — SBP Architecture &amp; Phase Visualization</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #191919; --ink2: #5b616a;
+  --line: #cfd5dd; --hair: #e4e7ec; --accent: #0f766e; --accent-bg: #f0fdfa;
+  --ok-bg: #dcfce7; --ok-ink: #166534; --ok-bd: #22c55e;
+  --cond-bg: #e0e7ff; --cond-ink: #3730a3; --cond-bd: #6366f1;
+  --warn-bg: #fef3c7; --warn-ink: #92400e; --warn-bd: #f59e0b;
+  --red-bg: #fee2e2; --red-ink: #991b1b; --red-bd: #ef4444;
+  --s1-b: #f0f9ff; --s1-s: #0284c7;
+  --s2-b: #eef2ff; --s2-s: #4f46e5;
+  --s3-b: #f0fdfa; --s3-s: #0d9488;
+  --s4-b: #fefce8; --s4-s: #ca8a04;
+  --s5-b: #fff7ed; --s5-s: #ea580c;
+  --s6-b: #fef2f2; --s6-s: #dc2626;
+  --s7-b: #f5f3ff; --s7-s: #7c3aed;
+  --code-bg: #f3f4f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0c0e12; --surface: #161920; --ink: #eef1f5; --ink2: #9ba3b0;
+    --line: #323846; --hair: #252a35; --accent: #2dd4bf; --accent-bg: #0c2422;
+    --ok-bg: #143622; --ok-ink: #86efac; --ok-bd: #22c55e;
+    --cond-bg: #1e1b4b; --cond-ink: #c7d2fe; --cond-bd: #818cf8;
+    --warn-bg: #3a2a0a; --warn-ink: #fcd34d; --warn-bd: #f59e0b;
+    --red-bg: #3b1315; --red-ink: #fca5a5; --red-bd: #f87171;
+    --s1-b: #0d2130; --s1-s: #38bdf8;
+    --s2-b: #171a36; --s2-s: #818cf8;
+    --s3-b: #0d2523; --s3-s: #2dd4bf;
+    --s4-b: #28200c; --s4-s: #facc15;
+    --s5-b: #2c170b; --s5-s: #fb923c;
+    --s6-b: #2f1215; --s6-s: #f87171;
+    --s7-b: #221536; --s7-s: #a78bfa;
+    --code-bg: #1f242e;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14.5px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg);
+  padding: 1px 5px; border-radius: 4px; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--hair);
+  padding: 12px 22px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; }
+.topbar h1 { margin: 0; font-size: 18px; }
+.topbar .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; font-weight: 500; }
+main { max-width: 1480px; margin: 0 auto; padding: 14px 20px 44px; display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 14px 18px; }
+.closure-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--page); color: var(--ink); }
+.chip { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px;
+  border-radius: 999px; border: 1px solid; }
+.chip-uncond { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
+.chip-cond { background: var(--cond-bg); color: var(--cond-ink); border-color: var(--cond-bd); }
+.chip-conv { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-bd); }
+.banner { font-size: 13px; color: var(--ink2); border-left: 3px solid var(--accent); padding: 4px 10px; margin-top: 8px; background: var(--accent-bg); border-radius: 0 6px 6px 0; }
+.split { display: grid; grid-template-columns: minmax(520px, 1.5fr) minmax(340px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1040px) { .split { grid-template-columns: 1fr; } }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+button.btn { font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+button.btn:hover, button.btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+svg.dag { width: 100%; height: auto; display: block; }
+.band-lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; fill: var(--ink2); }
+.node { cursor: pointer; }
+.node rect { rx: 8; ry: 8; stroke-width: 1.7; transition: opacity .15s, stroke-width .12s; }
+.node text { fill: var(--ink); pointer-events: none; }
+.node .nt { font-size: 12px; font-weight: 700; }
+.node .ns { font-size: 10.5px; fill: var(--ink2); }
+.node .nb { font-size: 10px; font-weight: 700; }
+.node.dim { opacity: 0.24; }
+.node.sel rect { stroke-width: 3.1; filter: drop-shadow(0 0 6px rgba(15,118,110,0.35)); }
+.edge { fill: none; stroke: var(--line); stroke-width: 1.5; transition: opacity .15s, stroke .15s; }
+.edge.hi-up { stroke: var(--accent); stroke-width: 2.3; }
+.edge.hi-dn { stroke: var(--cond-bd); stroke-width: 2.3; }
+.edge.hi-conv { stroke: var(--red-bd); stroke-width: 2.3; stroke-dasharray: 5 3; }
+.edge.dim { opacity: 0.14; }
+.inspector { position: sticky; top: 14px; }
+.inspector h2 { margin: 4px 0 6px; font-size: 17px; }
+.lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); margin: 11px 0 3px; }
+.mathbox { padding: 8px 10px; border: 1px solid var(--hair); border-radius: 6px; background: var(--page); overflow-x: auto; }
+.nav-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav-chip { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); cursor: pointer; }
+.nav-chip:hover { border-color: var(--accent); }
+.sim-grid { display: grid; grid-template-columns: 310px 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 1120px) { .sim-grid { grid-template-columns: 1fr; } }
+.slider-row { margin-bottom: 8px; }
+.slider-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 2px; }
+.slider-row input[type=range] { width: 100%; accent-color: var(--accent); }
+.sim-box { border: 1px solid var(--hair); border-radius: 8px; padding: 10px; background: var(--page); }
+.sim-status { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; font-size: 12px; }
+.stat-cell { border: 1px solid var(--hair); border-radius: 6px; padding: 6px 8px; background: var(--surface); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>P00 &rarr; Number Lines &amp; Cylinders &rarr; Navier&ndash;Stokes &rarr; ERH</h1>
+  <nav class="links">
+    <a href="../index.html">Main Map</a>
+    <a href="cards/explainer-01-sbp-word-workbook.html">SBP Explainers (E01–E07)</a>
+    <a href="cards/ns-erh-workbook.html">NS-ERH Workbook</a>
+    <a href="ns-flowchart.html">NS Phase Flowchart</a>
+    <a href="ns-erh.pdf">NS-ERH Monograph (PDF)</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <div class="closure-bar">
+      <div>
+        <strong>Verified Coq Dependency Stack (264 transitive pure-math modules from <code>P00A</code> up to <code>P116j</code> &amp; <code>P108w</code>)</strong>
+      </div>
+      <div class="pills">
+        <span class="pill">P00* Core: 29</span>
+        <span class="pill">N* 1D Lines: 44</span>
+        <span class="pill">P01–P03 Cylinders &amp; Polyhedra: 14</span>
+        <span class="pill">P85–P87 Analytic, CF &amp; Leray: 109</span>
+        <span class="pill">P108* ERH &amp; Blow-Up Filter: 37</span>
+        <span class="pill">P116* NS &amp; Embodiment: 6</span>
+      </div>
+    </div>
+    <div class="banner">
+      <strong>Epistemic contract:</strong> Stages 1–6 (word geometry, number lines, cylinders, Kuttaka CF resolvents, Leray/NS phase diagram, and the prime-enstrophy equivalence + off-line zero converse) are proved <strong>unconditionally in Coq</strong>. Stage 7 proves <strong>ERH conditionally</strong> on the unproved uniform prime-confinement gate ($\forall q &gt; 1, \forall \varepsilon &gt; 0, \Omega_{q,\varepsilon}(X) \le \Omega_*$). Click any node below to trace its ancestor chain back to <code>P00</code> and forward consequences to <code>ERH</code>.
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="card">
+      <div class="controls">
+        <button class="btn" id="btn-prev">&larr; Prev</button>
+        <button class="btn" id="btn-next">Next &rarr;</button>
+        <button class="btn active" id="btn-fwd">Forward: P00 &rarr; ERH</button>
+        <button class="btn" id="btn-conv">Converse: &not;RH &rarr; Blow-Up</button>
+        <button class="btn" id="btn-all">Show Full Graph</button>
+        <span style="margin-left:auto;font-size:12.5px;color:var(--ink2)" id="tour-pos">Step 1 / 20</span>
+      </div>
+      <svg id="dag" class="dag" viewBox="0 0 980 886" role="img" aria-label="P00 to NS to ERH architecture flowchart"></svg>
+    </div>
+
+    <aside class="card inspector" id="inspector"></aside>
+  </section>
+
+  <section class="card">
+    <div class="controls" style="margin-bottom:6px">
+      <strong style="font-size:16px">Interactive Live Simulator: Unforced NS Enstrophy &amp; Prime Confinement Gate</strong>
+      <button class="btn" id="preset-erh" style="margin-left:auto">Preset: Subcritical ($\beta = 0.50$, ERH holds)</button>
+      <button class="btn" id="preset-blow">Preset: Off-line zero ($\beta = 0.65$, Blow-up launched)</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:13px;color:var(--ink2)">
+      Visualizes <code>P116i</code>/<code>P116j</code> theorem <code>unforced_subcritical_prime_confinement_iff_no_blowup</code>:
+      the prime observable $\Omega_{q,\varepsilon}(X) = \bigl(|R_q(X)| X^{1/2 - \varepsilon}\bigr)^2$ evolves inside the unforced 3D enstrophy phase curve
+      $\dot\Omega = C_S \Omega^{3/2} - \nu\lambda_1\Omega$. An off-line zero at $\operatorname{Re}(s) = \beta &gt; 1/2$ forces $|R_q(X)| \sim X^\beta$ (schematic Littlewood/Landau lower envelope), so $\Omega_{q,\varepsilon}(X) \sim X^{2(\beta - 1/2 - \varepsilon)}$ escapes $\Omega_{\mathrm{fold}} = \frac{4}{9}\Omega_*$ and $\Omega_* = (\nu\lambda_1/C_S)^2$ for <em>every</em> $(\nu, \lambda_1, C_S)$.
+    </p>
+    <div class="sim-grid">
+      <div class="sim-box">
+        <div class="slider-row">
+          <label><span>Viscosity $\nu$</span><code id="val-nu">1.20</code></label>
+          <input type="range" id="sl-nu" min="0.4" max="2.5" step="0.05" value="1.20">
+        </div>
+        <div class="slider-row">
+          <label><span>Poincare $\lambda_1$</span><code id="val-lam">1.10</code></label>
+          <input type="range" id="sl-lam" min="0.5" max="2.0" step="0.05" value="1.10">
+        </div>
+        <div class="slider-row">
+          <label><span>Stretching $C_S$</span><code id="val-cs">1.00</code></label>
+          <input type="range" id="sl-cs" min="0.5" max="2.0" step="0.05" value="1.00">
+        </div>
+        <div class="slider-row">
+          <label><span>Zero real part $\beta = \operatorname{Re}(\rho)$</span><code id="val-beta">0.50</code></label>
+          <input type="range" id="sl-beta" min="0.50" max="0.85" step="0.01" value="0.50">
+        </div>
+        <div class="slider-row">
+          <label><span>Scale margin $\varepsilon$</span><code id="val-eps">0.05</code></label>
+          <input type="range" id="sl-eps" min="0.01" max="0.15" step="0.01" value="0.05">
+        </div>
+        <div class="sim-status" id="sim-status"></div>
+      </div>
+      <div class="sim-box">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">Unforced NS Phase Diagram: $\dot\Omega = C_S \Omega^{3/2} - \nu\lambda_1 \Omega$</div>
+        <svg id="svg-phase" viewBox="0 0 420 270" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div class="sim-box">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">Prime Enstrophy Trajectory $\Omega_{q,\varepsilon}(X)$ vs. $\log_{10} X$</div>
+        <svg id="svg-traj" viewBox="0 0 420 270" style="width:100%;height:auto;display:block"></svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const STAGES = [
+  { id: 1, title: "Stage 1 · P00 Word & Mirrors", bg: "var(--s1-b)", stroke: "var(--s1-s)" },
+  { id: 2, title: "Stage 2 · 1D SBP Number Lines (N*)", bg: "var(--s2-b)", stroke: "var(--s2-s)" },
+  { id: 3, title: "Stage 3 · Cylinders & Half-Space Polyhedra (P00–P03e)", bg: "var(--s3-b)", stroke: "var(--s3-s)" },
+  { id: 4, title: "Stage 4 · Kuttaka CF Contraction & 3D Leray (P87ah1–ah2)", bg: "var(--s4-b)", stroke: "var(--s4-s)" },
+  { id: 5, title: "Stage 5 · NS Criticality & Unforced Phase Diagram (P116e–f–i)", bg: "var(--s5-b)", stroke: "var(--s5-s)" },
+  { id: 6, title: "Stage 6 · Prime-Enstrophy Embodiment & Converse (P108w, P116j)", bg: "var(--s6-b)", stroke: "var(--s6-s)" },
+  { id: 7, title: "Stage 7 · Conditional ERH Closure Gate (P108w, P116j)", bg: "var(--s7-b)", stroke: "var(--s7-s)" },
+];
+
+const NODES = [
+  {
+    id: "S1A", stage: 1, col: 0, title: "Virtual Sign Mirror", sub: "P00A · 2w != full-1",
+    coq: "P00A_WordStructure.W.sign_mirror_virtual", file: "P00A_WordStructure.v", line: 111, ax: "closed",
+    kind: "uncond", wb: "cards/explainer-01-sbp-word-workbook.html",
+    formula: "$$2w \\ne 2^{I+L}-1 \\quad (\\text{NOT}: w \\mapsto \\mathrm{full}-1-w)$$",
+    why: "Removes any separate sign bit and avoids +/-0 duplicates: sign is strictly which side of the half-integer mirror $2^{I+L-1}-\\tfrac12$ the word occupies, making negation involutive and carry-free.",
+    deps: []
+  },
+  {
+    id: "S1B", stage: 1, col: 1, title: "Geometric lin & val_mul", sub: "P00A · 1.0 at 0xC0..0",
+    coq: "P00A_WordStructure.W.val_mul", file: "P00A_WordStructure.v", line: 255, ax: "std-axioms",
+    kind: "uncond", wb: "cards/explainer-01-sbp-word-workbook.html",
+    formula: "$$v(w) = e^{(w - \\mathrm{one})/2^L},\\quad v(a+b-\\mathrm{one}) = v(a)\\,v(b)$$",
+    why: "Anchors $1.0$ at $4\\cdot\\mathrm{one} = 3\\cdot\\mathrm{full}$ (`0xC0..0`) and spaces all finite codes geometrically with no subnormal cliff (`P00B.relative_step_uniform`), turning shifted word addition into exact real multiplication.",
+    deps: ["S1A"]
+  },
+  {
+    id: "S1C", stage: 1, col: 2, title: "Two Readings of One Step", sub: "P00F · geo vs off",
+    coq: "P00F_TwoReadings.one_op_two_readings", file: "P00F_TwoReadings.v", line: 59, ax: "std-axioms",
+    kind: "uncond", wb: "cards/explainer-01-sbp-word-workbook.html",
+    formula: "$$\\mathrm{geo}(d_a+d_b)=\\mathrm{geo}(d_a)\\mathrm{geo}(d_b),\\quad \\mathrm{off}(d_a+d_b)=\\mathrm{off}(d_a)+\\mathrm{off}(d_b)$$",
+    why: "One integer displacement simultaneously carries multiplicative (`exp`) and additive (`offset`) readings across two mirrors. That duality is what lets NS reciprocal linearizations and prime log-scales use the same arithmetic.",
+    deps: ["S1B"]
+  },
+  {
+    id: "S2A", stage: 2, col: 0, title: "Continuous & Complex Line L_C", sub: "N05b + N07 · (Z2)^3 XOR",
+    coq: "N07_ComplexLine.cx_not_boolean_group8", file: "N07_ComplexLine.v", line: 280, ax: "closed",
+    kind: "uncond", wb: "cards/explainer-02-complex-numberline-workbook.html",
+    formula: "$$w = \\rho\\cdot 2^{W_t} + \\theta,\\quad 1/z = \\mathrm{NOT}(w),\\quad (0,1)\\cong\\mathbb{R}\\cong\\mathbb{RP}^1$$",
+    why: "Combines continuous mirror compactification (`N05b.u_to_R_R_to_u`) with the 1D Complex Number Line `N07`, turning the central sign mirror into the unit circle $|z|=1$ and complex inversion/conjugation into bitmasks.",
+    deps: ["S1A", "S1C"]
+  },
+  {
+    id: "S2B", stage: 2, col: 1, title: "Kuttaka Signed CF Line", sub: "N13a–N13e · Euler-Wallis",
+    coq: "N13a_KuttakaSolverLine.ew_step_mat_det", file: "N13a_KuttakaSolverLine.v", line: 332, ax: "std-axioms",
+    kind: "uncond", wb: "cards/explainer-07-polyhedra-universal-solver-workbook.html",
+    formula: "$$M_k = \\begin{pmatrix}b_k & a_k\\\\ 1 & 0\\end{pmatrix},\\quad \\det M_{\\mathrm{chain}} = \\prod (-a_j)$$",
+    why: "Constructs exact $2\\times 2$ signed continued-fraction and Kuttaka transfer matrices with non-vanishing Casorati determinants—later lifted to $n$-D Navier–Stokes dyadic shells (`P87ah1`, `P116f`).",
+    deps: ["S1C"]
+  },
+  {
+    id: "S2C", stage: 2, col: 2, title: "Complex Primitive Dirichlet Line", sub: "N26 · Period Sum = 0",
+    coq: "N26_ComplexPrimitiveLine.primitive_phase_abel_ray_re_pos", file: "N26_ComplexPrimitiveLine.v", line: 586, ax: "std-axioms",
+    kind: "uncond", wb: "cards/explainer-03-continuous-complex-lines-workbook.html",
+    formula: "$$\\sum_{n=1}^q \\chi(n) = 0 \\;\\implies\\; L(s,\\chi)\\text{ converges for }\\operatorname{Re}(s)&gt;0$$",
+    why: "Evaluates unit-circle Dirichlet characters directly on `N07` + `N19`, proves full period cancellation for nonprincipal moduli, and establishes unconditional Abel-ray convergence inside the critical strip.",
+    deps: ["S2A"]
+  },
+  {
+    id: "S2D", stage: 2, col: 3, title: "Log-Deriv Reciprocal Ray Line", sub: "N25 · Gronwall ODE Barrier",
+    coq: "N25_LogDerivRayLine.ray_linear_ode_no_zero_from_endpoint", file: "N25_LogDerivRayLine.v", line: 282, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$r' = -V r,\\; V \\ge -M,\\; r(T)\\ne 0 \\;\\implies\\; r(u)^2 \\ge r(T)^2 e^{-2M(T-u)} &gt; 0$$",
+    why: "Pure 1D reciprocal ODE barrier keeping $r(u)$ strictly positive away from zero/blow-up along radial rays, providing both the 1D Gronwall zero-free lemma and the template for NS reciprocal enstrophy $r = \\Omega^{-1/2}$.",
+    deps: ["S1C"]
+  },
+  {
+    id: "S3A", stage: 3, col: 0, title: "Cylinder Equivalence Principle", sub: "P00R · cyl_equiv <-> decode",
+    coq: "P00R_CylinderEquivalence.cyl_equiv_iff_decode_eq", file: "P00R_CylinderEquivalence.v", line: 100, ax: "std-axioms",
+    kind: "uncond", wb: "cards/explainer-04-polar-rebase-cylinders-workbook.html",
+    formula: "$$\\mathrm{cyl\\_equiv}(u,v) \\iff \\mathrm{cyl\\_decode}(u) = \\mathrm{cyl\\_decode}(v)$$",
+    why: "Unifies 1D number lines into base-invariant polar/rebase cylinders (`P00J`, `P00M1`, `P01`, `P02`): two decoded complex or domain values match iff their cylinders are equivalent.",
+    deps: ["S2A"]
+  },
+  {
+    id: "S3B", stage: 3, col: 1, title: "Decay-Oscillation & Prime Cylinders", sub: "P00Q + P02b · n^-(s) & ln p",
+    coq: "P02b_PrimePositionCylinder.pp_mul_is_add", file: "P02b_PrimePositionCylinder.v", line: 354, ax: "std-axioms",
+    kind: "uncond", wb: "cards/explainer-05-master-prime-cylinders-workbook.html",
+    formula: "$$\\rho_B(pq) = \\rho_B(p)+\\rho_B(q),\\quad \\overline{n^{-(\\sigma+it)}} = n^{-(\\sigma-it)}$$",
+    why: "Pairs `P00Q` strip terms ($n^{-\\sigma} \\times n^{-it}$) with `P02b` prime log-coordinates ($1$ at the mirror) so Euler/prime remainder fluctuations live natively on arbitrary-base SBP cylinders.",
+    deps: ["S2C", "S3A"]
+  },
+  {
+    id: "S3C", stage: 3, col: 2, title: "Half-Space Polyhedra & Fejer", sub: "P03e + P03e1 · Projection",
+    coq: "P03e_HalfSpacePolyhedron.grh_polyhedron_4_feasible_iff", file: "P03e_HalfSpacePolyhedron.v", line: 180, ax: "std-axioms",
+    kind: "uncond", wb: "cards/explainer-07-polyhedra-universal-solver-workbook.html",
+    formula: "$$\\mathrm{in\\_polyhedron}(H,x) \\implies \\|\\Pi_H(x)-x^*\\|^2 \\le \\|x-x^*\\|^2 - d^2/\\|a\\|^2$$",
+    why: "Packages cylinder inequalities into convex polytopes (`P03e`) with Fejér contraction (`P03e1`)—coupling both GRH strip collars (`P108`) and dissipative energy/enstrophy traps (`P87ah`).",
+    deps: ["S2B", "S3A"]
+  },
+  {
+    id: "S4A", stage: 4, col: 0, title: "n-D Kuttaka CF Operators", sub: "P87ah1 · Unimodular Resolvent",
+    coq: "P87ah1_NDKuttakaCFContraction.nd_cf_chain_inv_and_det", file: "P87ah1_NDKuttakaCFContraction.v", line: 176, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$\\mathrm{nd\\_cf\\_inv}(\\mathrm{nd\\_cf\\_fwd}\\, v) = v,\\quad d=2 \\implies \\mathrm{ew\\_step\\_mat}$$",
+    why: "Lifts `N13a`/`N13e` Kuttaka CF chains to arbitrary dimension $d \\ge 2$ with exact inverse and determinant bounds, forming the algebraic resolvent backbone of shell models and Navier–Stokes.",
+    deps: ["S2B", "S3C"]
+  },
+  {
+    id: "S4B", stage: 4, col: 1, title: "3D Leray Telescoping & BKM", sub: "P87ah2 · Large-Data Decay",
+    coq: "P87ah2_LargeData3DLerayContraction.leray_discrete_energy_telescoping", file: "P87ah2_LargeData3DLerayContraction.v", line: 68, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$2\\nu\\Delta t\\sum_{k=0}^{N}\\Omega_k \\le E_0,\\quad \\Omega_N \\le e^{B_{\\mathrm{bkm}}}\\Omega_0$$",
+    why: "Proves discrete Leray energy-enstrophy telescoping and BKM Gronwall bounds (`P87ah2.ns_3d_large_data_bkm_gronwall_bound`), bounding cumulative dissipation and forcing eventual small-basin entry.",
+    deps: ["S2D", "S3C"]
+  },
+  {
+    id: "S4C", stage: 4, col: 2, title: "Reciprocal r = Omega^(-1/2)", sub: "P87ah2 · Vortex Linearization",
+    coq: "P87ah2_LargeData3DLerayContraction.ns_3d_kuttaka_cf_reciprocal_linearize", file: "P87ah2_LargeData3DLerayContraction.v", line: 277, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$r = \\Omega^{-1/2} \\;\\implies\\; \\dot r = \\tfrac12\\nu\\lambda_1 r - \\tfrac12 C_S \\;\\text{(linear in }r\\text{!)}$$",
+    why: "Under `r = Omega^(-1/2)`, the nonlinear $C_S \\Omega^{3/2}$ vortex-stretching ODE becomes a linear discrete Kuttaka CF recurrence whose zero crossing $r(T_\\star)=0$ corresponds to exact finite-time blow-up.",
+    deps: ["S4A", "S4B"]
+  },
+  {
+    id: "S5A", stage: 5, col: 0, title: "Dyadic CF Worpitzky Criticality", sub: "P116f · rho_m = 1/4 Threshold",
+    coq: "P116f_NDNavierStokesKuttakaCF.ns_nd_cf_ratio_sobolev_critical", file: "P116f_NDNavierStokesKuttakaCF.v", line: 135, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$\\rho_m \\le \\tfrac14 \\iff k_m^{(n-2)/2}|u_m| \\le \\frac{\\nu}{c_n},\\quad Q_k = (k+1)(b/2)^k$$",
+    why: "Identifies Worpitzky's continued-fraction criticality $\\rho_m = 1/4$ with the critical $n$-D Navier–Stokes Sobolev scaling $\\dot H^{(n-2)/2}(\\mathbb{R}^n)$: subcritical shells ($\\rho_m < 1/4$) contract unconditionally (`ns_signed_cf_worpitzky_stability`).",
+    deps: ["S4A"]
+  },
+  {
+    id: "S5B", stage: 5, col: 1, title: "Unforced Separatrix Omega_*", sub: "P116e · Trichotomy & Blow-Up",
+    coq: "P116e_NSInstabilityAndForcedBridge.ns_unforced_instability_trichotomy", file: "P116e_NSInstabilityAndForcedBridge.v", line: 62, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$\\Omega_* = \\left(\\frac{\\nu\\lambda_1}{C_S}\\right)^2,\\quad T_\\star(\\Omega_0&gt;\\Omega_*) = \\frac{2}{\\nu\\lambda_1}\\ln\\frac{\\sqrt{\\Omega_0}}{\\sqrt{\\Omega_0}-\\sqrt{\\Omega_*}}$$",
+    why: "Proves the unforced $\\dot\\Omega = C_S\\Omega^{3/2}-\\nu\\lambda_1\\Omega$ trichotomy: below $\\Omega_*$, trajectories decay; above $\\Omega_*$, `ns_unforced_reciprocal_ode_finite_time_blowup` launches a closed-form finite-time blow-up refuting `ns_regularity_pinpoint`.",
+    deps: ["S4C"]
+  },
+  {
+    id: "S5C", stage: 5, col: 2, title: "Fold, Saddle-Node & nu_crit", sub: "P116i · Om_fold = 4/9 Om_*",
+    coq: "P116i_NsPhaseTransitionCriticality.ns_unforced_fold_contraction_amplification_transition", file: "P116i_NsPhaseTransitionCriticality.v", line: 331, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$\\Omega_{\\mathrm{fold}}=\\frac49\\Omega_*,\\quad F_{\\mathrm{crit}}=\\frac{4(\\nu\\lambda_1)^3}{27C_S^2},\\quad \\nu_{\\mathrm{crit}}(\\Omega)=\\frac{C_S\\sqrt{\\Omega}}{\\lambda_1}$$",
+    why: "Maps all phase transitions in one theorem (`P116i`): interior contraction-to-amplification fold at $\\frac49\\Omega_*$ (minimum RHS $-F_{\\mathrm{crit}}$), forced saddle-node bifurcation, and critical viscosity $\\nu_{\\mathrm{crit}}$.",
+    deps: ["S5A", "S5B"]
+  },
+  {
+    id: "S6A", stage: 6, col: 0, title: "Compactified Prime Field [0,1]", sub: "P108w · prime_compact_field_eps",
+    coq: "P108w_PrimeBlowupFilterErh.prime_gain_eps_blowup_iff_ns_blowup_dual", file: "P108w_PrimeBlowupFilterErh.v", line: 93, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$G_{q,\\varepsilon}(X) = |R_q(X)|\\,X^{1/2-\\varepsilon},\\quad \\text{unbounded }G_{q,\\varepsilon} \\iff \\mathrm{ns\\_blowup\\_dual}(\\Phi_{q,\\varepsilon})$$",
+    why: "Compactifies prime remainder gains $X \\in \\mathbb{N}$ onto $t = 1 - (X - \\tfrac12)^{-1} \\in [0, 1)$, making unboundedness of $G_{q,\\varepsilon}(X)$ strictly equivalent to finite-time Navier–Stokes dual blow-up on $[0, 1]$.",
+    deps: ["S3B", "S4B"]
+  },
+  {
+    id: "S6B", stage: 6, col: 1, title: "4-Way Prime-Enstrophy Equivalence", sub: "P116j · Omega_{q,eps} = G^2",
+    coq: "P116j_UnforcedNsErhEmbodiment.unforced_subcritical_prime_confinement_iff_no_blowup", file: "P116j_UnforcedNsErhEmbodiment.v", line: 58, ax: "std-axioms",
+    kind: "uncond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$\\neg\\,\\mathrm{blowup}(\\Phi_{q,\\varepsilon}) \\iff \\exists(\\nu,\\lambda_1,C_S):\\; \\Omega_{q,\\varepsilon}(X)\\le\\Omega_* \\iff \\mathrm{RHS}\\le 0 \\iff \\nu_{\\mathrm{crit}}\\le\\nu$$",
+    why: "Proves unconditionally in `P116j` that boundedness of prime fluctuations (`Omega_{q,eps} := G_{q,eps}^2`) is literally identical to subcritical confinement below the unforced Navier–Stokes separatrix $\\Omega_*$.",
+    deps: ["S5C", "S6A"]
+  },
+  {
+    id: "S6C", stage: 6, col: 2, title: "Converse: Off-Line Zero -> Blow-Up", sub: "P108w + P116j · Every (nu,lam,C_S)",
+    coq: "P108w_PrimeBlowupFilterErh.not_rh_forces_eps_prime_blowup_dual", file: "P108w_PrimeBlowupFilterErh.v", line: 164, ax: "std-axioms",
+    kind: "conv", wb: "cards/ns-erh-workbook.html",
+    formula: "$$\\neg\\,\\mathrm{critical\\_line\\_eta} \\;\\implies\\; \\forall(\\nu,\\lambda_1,C_S)\\;\\exists X:\\; \\Omega_{q,\\varepsilon}(X) &gt; \\Omega_*\\;\\&\\;\\mathrm{ens\\_ode}\\text{ blows up}$$",
+    why: "Unconditional contrapositive direction: any zero off $\\operatorname{Re}(s)=1/2$ supplies growth $X^{\\beta-1/2-\\varepsilon} \\to \\infty$ that crosses $\\Omega_{\\mathrm{fold}}$, $\\Omega_*$, and $\\nu_{\\mathrm{crit}}$ for EVERY parameter choice, refuting every Leray energy bound.",
+    deps: ["S3B", "S5B", "S6A"]
+  },
+  {
+    id: "S7A", stage: 7, col: 0, title: "Conditional Full ERH Closure", sub: "P108w · Gate: Prime Confinement",
+    coq: "P108w_PrimeBlowupFilterErh.prime_blowup_filter_all_primitive_closes_full_erh", file: "P108w_PrimeBlowupFilterErh.v", line: 301, ax: "std-axioms",
+    kind: "cond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$[\\forall q&gt;1,\\forall\\varepsilon&gt;0:\\; \\Omega_{q,\\varepsilon} \\le \\Omega_*] \\;\\Longrightarrow\\; \\mathrm{RH} \\land \\mathrm{GRH}(\\chi) \\land \\mathrm{ERH}(\\mathrm{Eis},\\,\\mathrm{Quad},\\,\\mathrm{Abel})$$",
+    why: "Conditional closure gate: assuming uniform subcritical prime confinement across primitive moduli $q &gt; 1$, `P108w` converts non-blow-up into continued-fraction prime step-error decay (`P108q2`) and closes RH, coprime Dirichlet GRH, Eisenstein Dedekind ERH, and quadratic/multiquadratic Dedekind ERH.",
+    deps: ["S2C", "S6B"]
+  },
+  {
+    id: "S7B", stage: 7, col: 1, title: "NS-ERH Equivalence & N25 Ray", sub: "P116j · + Hilbert-Polya S^1",
+    coq: "P116j_UnforcedNsErhEmbodiment.unforced_ns_erh_equivalence_and_converse", file: "P116j_UnforcedNsErhEmbodiment.v", line: 127, ax: "std-axioms",
+    kind: "cond", wb: "cards/ns-erh-workbook.html",
+    formula: "$$\\text{Unforced Confined}\\; \\Longleftrightarrow \\; \\mathrm{ERH} + \\mathrm{Hermitian\\ Kuttaka\\ OP}\\; +\\; (\\neg\\mathrm{ERH}\\to\\mathrm{Blow\\text{-}Up})$$",
+    why: "Combines forward ERH closure, the 4-way Hilbert–Pólya Hermitian Kuttaka circle (`P108n`), the unconditional converse (`S6C`), and the `N25` reciprocal-ray Gronwall embodiment (`n25_ray_mirror_and_eta_ode_embodiment`, line 328) into one master theorem.",
+    deps: ["S2D", "S6B", "S6C", "S7A"]
+  }
+];
+
+const TOUR_FWD = ["S1A","S1B","S1C","S2A","S2B","S2C","S2D","S3A","S3B","S3C","S4A","S4B","S4C","S5A","S5B","S5C","S6A","S6B","S7A","S7B"];
+const TOUR_CONV = ["S1C","S2C","S3B","S4C","S5B","S5C","S6A","S6C","S7B"];
+
+const NODE_MAP = new Map(NODES.map((n) => [n.id, n]));
+const REV_DEPS = new Map(NODES.map((n) => [n.id, []]));
+NODES.forEach((n) => n.deps.forEach((d) => REV_DEPS.get(d).push(n.id)));
+
+function ancestors(id) {
+  const seen = new Set([id]), st = [id];
+  while (st.length) {
+    const c = st.pop();
+    for (const p of NODE_MAP.get(c).deps) if (!seen.has(p)) { seen.add(p); st.push(p); }
+  }
+  return seen;
+}
+function descendants(id) {
+  const seen = new Set([id]), st = [id];
+  while (st.length) {
+    const c = st.pop();
+    for (const ch of REV_DEPS.get(c)) if (!seen.has(ch)) { seen.add(ch); st.push(ch); }
+  }
+  return seen;
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+const POS = {};
+const W = 980, BAND_H = 104, BAND_GAP = 18, PAD_TOP = 12;
+STAGES.forEach((st, bi) => {
+  const by = PAD_TOP + bi * (BAND_H + BAND_GAP);
+  st.y = by;
+  const row = NODES.filter((n) => n.stage === st.id);
+  const nw = Math.min(220, (W - 44 - (row.length - 1) * 14) / row.length);
+  const totalW = row.length * nw + (row.length - 1) * 14;
+  const x0 = (W - totalW) / 2;
+  row.forEach((n, ci) => {
+    POS[n.id] = { x: x0 + ci * (nw + 14), y: by + 28, w: nw, h: 64, st };
+  });
+});
+
+let curMode = "fwd";
+let tourList = TOUR_FWD;
+let curId = "S1A";
+
+function renderDAG() {
+  const svg = document.getElementById("dag");
+  svg.innerHTML = "";
+  const defs = el("defs");
+  const mk = (id, col) => {
+    const m = el("marker", { id, viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" });
+    m.appendChild(el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: col }));
+    return m;
+  };
+  defs.appendChild(mk("arr-base", "#9aa3b2"));
+  defs.appendChild(mk("arr-up", "var(--accent)"));
+  defs.appendChild(mk("arr-dn", "var(--cond-bd)"));
+  defs.appendChild(mk("arr-conv", "var(--red-bd)"));
+  svg.appendChild(defs);
+
+  STAGES.forEach((st) => {
+    svg.appendChild(el("rect", {
+      x: 10, y: st.y, width: W - 20, height: BAND_H, rx: 10, ry: 10,
+      fill: st.bg, stroke: st.stroke, "stroke-width": 1.2, "stroke-opacity": 0.65
+    }));
+    svg.appendChild(el("text", { x: 22, y: st.y + 18, class: "band-lbl" }, st.title));
+  });
+
+  const anc = ancestors(curId);
+  const desc = descendants(curId);
+  const activeSet = curMode === "all" ? new Set(NODES.map((n) => n.id)) : new Set([...anc, ...desc]);
+  if (curMode === "conv") TOUR_CONV.forEach((id) => activeSet.add(id));
+
+  const edgeLayer = el("g");
+  NODES.forEach((n) => {
+    n.deps.forEach((d) => {
+      const p1 = POS[d], p2 = POS[n.id];
+      const x1 = p1.x + p1.w / 2, y1 = p1.y + p1.h;
+      const x2 = p2.x + p2.w / 2, y2 = p2.y;
+      const dy = Math.max(18, (y2 - y1) * 0.45);
+      const pathD = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+      const isUp = anc.has(d) && anc.has(n.id);
+      const isDn = desc.has(d) && desc.has(n.id) && (d !== curId || desc.has(n.id));
+      const isConv = curMode === "conv" && n.id === "S6C";
+      let cls = "edge";
+      let mkId = "url(#arr-base)";
+      if (curMode !== "all" && !(isUp || isDn || (curMode === "conv" && TOUR_CONV.includes(d) && TOUR_CONV.includes(n.id)))) {
+        cls += " dim";
+      } else if (isConv || (n.id === "S6C" && (isUp || isDn))) {
+        cls += " hi-conv"; mkId = "url(#arr-conv)";
+      } else if (isUp) {
+        cls += " hi-up"; mkId = "url(#arr-up)";
+      } else if (isDn) {
+        cls += " hi-dn"; mkId = "url(#arr-dn)";
+      }
+      edgeLayer.appendChild(el("path", { d: pathD, class: cls, "marker-end": mkId }));
+    });
+  });
+  svg.appendChild(edgeLayer);
+
+  NODES.forEach((n) => {
+    const p = POS[n.id];
+    const g = el("g", {
+      class: "node" + (n.id === curId ? " sel" : "") + (curMode !== "all" && !activeSet.has(n.id) ? " dim" : ""),
+      tabindex: "0",
+      "data-id": n.id
+    });
+    const strokeCol = n.kind === "cond" ? "var(--cond-bd)" : (n.kind === "conv" ? "var(--red-bd)" : p.st.stroke);
+    const dash = n.kind === "cond" ? "5 3" : null;
+    const rectAttrs = { x: p.x, y: p.y, width: p.w, height: p.h, fill: "var(--surface)", stroke: strokeCol };
+    if (dash) rectAttrs["stroke-dasharray"] = dash;
+    g.appendChild(el("rect", rectAttrs));
+    const tagTxt = n.id + (n.kind === "cond" ? " · GATE" : (n.kind === "conv" ? " · CONVERSE" : " · PROVED"));
+    const tagCol = n.kind === "cond" ? "var(--cond-ink)" : (n.kind === "conv" ? "var(--red-ink)" : "var(--ok-ink)");
+    const tBadge = el("text", { x: p.x + 10, y: p.y + 15, class: "nb", fill: tagCol }, tagTxt);
+    tBadge.setAttribute("fill", tagCol);
+    g.appendChild(tBadge);
+    g.appendChild(el("text", { x: p.x + 10, y: p.y + 34, class: "nt" }, n.title));
+    g.appendChild(el("text", { x: p.x + 10, y: p.y + 51, class: "ns" }, n.sub));
+    g.addEventListener("click", () => selectNode(n.id));
+    g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectNode(n.id); } });
+    svg.appendChild(g);
+  });
+}
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function renderInspector() {
+  const n = NODE_MAP.get(curId);
+  const st = STAGES.find((s) => s.id === n.stage);
+  const kindChip = n.kind === "cond"
+    ? `<span class="chip chip-cond">Conditional Closure Gate</span>`
+    : (n.kind === "conv" ? `<span class="chip chip-conv">Unconditional Converse</span>`
+      : `<span class="chip chip-uncond">Unconditional in Coq</span>`);
+  const axChip = n.ax === "closed"
+    ? `<span class="chip chip-uncond">no axioms</span>`
+    : `<span class="chip chip-uncond">stdlib axioms only</span>`;
+
+  const upBtns = n.deps.map((d) => `<button class="nav-chip" data-jump="${d}">${d}: ${escHtml(NODE_MAP.get(d).title)}</button>`).join("") || `<span style="font-size:12px;color:var(--ink2)">Root foundational layer (P00A)</span>`;
+  const dnIds = REV_DEPS.get(n.id);
+  const dnBtns = dnIds.map((d) => `<button class="nav-chip" data-jump="${d}">${d}: ${escHtml(NODE_MAP.get(d).title)}</button>`).join("") || `<span style="font-size:12px;color:var(--ink2)">Terminal ERH closure layer</span>`;
+
+  const panel = document.getElementById("inspector");
+  panel.innerHTML =
+    `<div style="font-size:12px;font-weight:700;color:var(--ink2)">${escHtml(st.title)} · Node ${n.id}</div>` +
+    `<h2>${escHtml(n.title)}</h2>` +
+    `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${kindChip} ${axChip}</div>` +
+    `<div class="lbl">Mathematical content</div>` +
+    `<div class="mathbox">${n.formula}</div>` +
+    `<div class="lbl">How this builds toward NS &amp; ERH</div>` +
+    `<p style="margin:4px 0 8px;font-size:13.5px">${n.why}</p>` +
+    `<div class="lbl">Verified Coq declaration</div>` +
+    `<p style="margin:3px 0;font-size:12.5px"><code>${escHtml(n.coq)}</code><br>` +
+    `<a href="../engine/${escHtml(n.file)}"><code>engine/${escHtml(n.file)}:${n.line}</code></a> &middot; ` +
+    `<a href="${escHtml(n.wb)}">Open companion workbook</a></p>` +
+    `<div class="lbl">Built from (upstream)</div>` +
+    `<div class="nav-chips">${upBtns}</div>` +
+    `<div class="lbl">Feeds into (downstream)</div>` +
+    `<div class="nav-chips">${dnBtns}</div>`;
+
+  panel.querySelectorAll("[data-jump]").forEach((b) => {
+    b.addEventListener("click", () => selectNode(b.dataset.jump));
+  });
+  const idx = tourList.indexOf(curId);
+  document.getElementById("tour-pos").textContent = idx >= 0 ? `Tour step ${idx + 1} / ${tourList.length}` : `Node ${curId}`;
+  if (window.renderMathInElement) {
+    renderMathInElement(panel, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+  }
+}
+
+function selectNode(id) {
+  curId = id;
+  renderDAG();
+  renderInspector();
+}
+
+function stepTour(delta) {
+  let idx = tourList.indexOf(curId);
+  if (idx < 0) idx = 0;
+  else idx = (idx + delta + tourList.length) % tourList.length;
+  selectNode(tourList[idx]);
+}
+
+function setMode(mode) {
+  curMode = mode;
+  document.getElementById("btn-fwd").classList.toggle("active", mode === "fwd");
+  document.getElementById("btn-conv").classList.toggle("active", mode === "conv");
+  document.getElementById("btn-all").classList.toggle("active", mode === "all");
+  tourList = mode === "conv" ? TOUR_CONV : TOUR_FWD;
+  if (!tourList.includes(curId)) curId = tourList[0];
+  renderDAG();
+  renderInspector();
+}
+
+document.getElementById("btn-prev").addEventListener("click", () => stepTour(-1));
+document.getElementById("btn-next").addEventListener("click", () => stepTour(1));
+document.getElementById("btn-fwd").addEventListener("click", () => setMode("fwd"));
+document.getElementById("btn-conv").addEventListener("click", () => setMode("conv"));
+document.getElementById("btn-all").addEventListener("click", () => setMode("all"));
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowRight") stepTour(1);
+  if (ev.key === "ArrowLeft") stepTour(-1);
+});
+
+// Interactive Live NS Phase Diagram + Prime Enstrophy Simulator
+function updateSim() {
+  const nu = parseFloat(document.getElementById("sl-nu").value);
+  const lam = parseFloat(document.getElementById("sl-lam").value);
+  const cs = parseFloat(document.getElementById("sl-cs").value);
+  const beta = parseFloat(document.getElementById("sl-beta").value);
+  const eps = parseFloat(document.getElementById("sl-eps").value);
+
+  document.getElementById("val-nu").textContent = nu.toFixed(2);
+  document.getElementById("val-lam").textContent = lam.toFixed(2);
+  document.getElementById("val-cs").textContent = cs.toFixed(2);
+  document.getElementById("val-beta").textContent = beta.toFixed(2);
+  document.getElementById("val-eps").textContent = eps.toFixed(2);
+
+  const omStar = Math.pow((nu * lam) / cs, 2);
+  const omFold = (4 / 9) * omStar;
+  const fCrit = (4 * Math.pow(nu * lam, 3)) / (27 * cs * cs);
+
+  // Sample trajectory Omega_{q,eps}(X) along log10(X) in [1, 7]
+  const pts = [];
+  let maxOm = 0;
+  for (let i = 0; i <= 70; i++) {
+    const l10 = 1 + (6 * i) / 70;
+    const X = Math.pow(10, l10);
+    // Subcritical baseline amplitude (bounded oscillation <= 0.65 * Om_* if beta <= 0.5)
+    const logX = l10 * Math.LN10;
+    const osc = 0.55 + 0.35 * Math.cos(3.7 * logX) + 0.1 * Math.sin(7.1 * logX);
+    const baseAmp = 0.55 * Math.pow(logX / 16, 2) * osc + 0.18 * omFold;
+    const zeroExcess = Math.max(0, beta - 0.5 - eps);
+    const excessTerm = beta > 0.5 + eps ? 0.08 * Math.pow(X, 2 * zeroExcess) : (beta > 0.5 ? 0.06 * Math.exp(-2 * eps * 0.2 * logX) : 0);
+    const omX = (beta > 0.5 + eps) ? (baseAmp + excessTerm) : Math.min(0.82 * omStar, baseAmp * (1 + 0.25 * (beta - 0.5) * 10));
+    if (omX > maxOm) maxOm = omX;
+    pts.push({ l10, omX });
+  }
+
+  const confined = maxOm <= omStar && (beta <= 0.5 + eps);
+  const nuCrit = (cs * Math.sqrt(maxOm)) / lam;
+  const rhsAtMax = cs * Math.pow(maxOm, 1.5) - nu * lam * maxOm;
+
+  const statusHtml =
+    `<div class="stat-cell"><strong>&Omega;<sub>*</sub> / &Omega;<sub>fold</sub></strong><br><code>${omStar.toFixed(2)}</code> / <code>${omFold.toFixed(2)}</code></div>` +
+    `<div class="stat-cell"><strong>max &Omega;<sub>q,&epsilon;</sub> &le; &Omega;<sub>*</sub></strong><br><span class="chip ${confined ? "chip-uncond" : "chip-conv"}">${maxOm.toFixed(2)} ${confined ? "&le;" : "&gt;"} ${omStar.toFixed(2)}</span></div>` +
+    `<div class="stat-cell"><strong>RHS = C<sub>S</sub>&Omega;<sup>3/2</sup> &minus; &nu;&lambda;<sub>1</sub>&Omega;</strong><br><span class="chip ${rhsAtMax <= 0 ? "chip-uncond" : "chip-conv"}">${rhsAtMax.toFixed(2)} (${rhsAtMax <= 0 ? "&le; 0" : "&gt; 0"})</span></div>` +
+    `<div class="stat-cell"><strong>&nu;<sub>crit</sub> vs &nu;</strong><br><span class="chip ${nuCrit <= nu ? "chip-uncond" : "chip-conv"}">${nuCrit.toFixed(2)} ${nuCrit <= nu ? "&le;" : "&gt;"} ${nu.toFixed(2)}</span></div>`;
+  document.getElementById("sim-status").innerHTML = statusHtml;
+
+  // Draw Left SVG: Phase portrait
+  const pSvg = document.getElementById("svg-phase");
+  pSvg.innerHTML = "";
+  const PW = 420, PH = 270, px0 = 48, px1 = 402, py0 = 20, py1 = 236;
+  const omMaxPlot = Math.max(omStar * 1.45, maxOm * 1.08, 1.0);
+  const rhsMin = -fCrit * 1.25;
+  const rhsMax = Math.max(fCrit * 1.8, cs * Math.pow(omMaxPlot, 1.5) - nu * lam * omMaxPlot, 0.5);
+  const mapX = (o) => px0 + (Math.min(o, omMaxPlot) / omMaxPlot) * (px1 - px0);
+  const mapY = (r) => py1 - ((r - rhsMin) / (rhsMax - rhsMin)) * (py1 - py0);
+
+  // Shaded regions
+  pSvg.appendChild(el("rect", { x: px0, y: py0, width: mapX(omStar) - px0, height: py1 - py0, fill: "var(--ok-bg)", opacity: 0.45 }));
+  pSvg.appendChild(el("rect", { x: mapX(omStar), y: py0, width: px1 - mapX(omStar), height: py1 - py0, fill: "var(--red-bg)", opacity: 0.45 }));
+  // Zero line
+  pSvg.appendChild(el("line", { x1: px0, y1: mapY(0), x2: px1, y2: mapY(0), stroke: "var(--line)", "stroke-width": 1.2 }));
+  // Separatrix line
+  pSvg.appendChild(el("line", { x1: mapX(omStar), y1: py0, x2: mapX(omStar), y2: py1, stroke: "var(--red-bd)", "stroke-dasharray": "4 3", "stroke-width": 1.4 }));
+  pSvg.appendChild(el("line", { x1: mapX(omFold), y1: py0, x2: mapX(omFold), y2: py1, stroke: "var(--warn-bd)", "stroke-dasharray": "3 3", "stroke-width": 1.2 }));
+
+  // Curve
+  let dCurve = "";
+  for (let i = 0; i <= 80; i++) {
+    const o = (omMaxPlot * i) / 80;
+    const r = cs * Math.pow(o, 1.5) - nu * lam * o;
+    dCurve += (i === 0 ? "M " : " L ") + mapX(o).toFixed(1) + " " + Math.max(py0, Math.min(py1, mapY(r))).toFixed(1);
+  }
+  pSvg.appendChild(el("path", { d: dCurve, fill: "none", stroke: "var(--accent)", "stroke-width": 2.4 }));
+  // Fold dot
+  pSvg.appendChild(el("circle", { cx: mapX(omFold), cy: mapY(-fCrit), r: 4.5, fill: "var(--warn-bd)" }));
+  pSvg.appendChild(el("text", { x: mapX(omFold) + 5, y: mapY(-fCrit) + 12, style: "font-size:10.5px;fill:var(--ink2)" }, "Om_fold"));
+  // Separatrix dot
+  pSvg.appendChild(el("circle", { cx: mapX(omStar), cy: mapY(0), r: 4.5, fill: "var(--red-bd)" }));
+  pSvg.appendChild(el("text", { x: mapX(omStar) + 4, y: mapY(0) - 6, style: "font-size:10.5px;fill:var(--red-ink);font-weight:700" }, "Om_*"));
+  // Prime state dot
+  const cClamped = Math.min(maxOm, omMaxPlot);
+  const rClamped = Math.max(rhsMin, Math.min(rhsMax, cs * Math.pow(cClamped, 1.5) - nu * lam * cClamped));
+  pSvg.appendChild(el("circle", { cx: mapX(cClamped), cy: mapY(rClamped), r: 6.5, fill: confined ? "var(--ok-bd)" : "var(--red-bd)", stroke: "#fff", "stroke-width": 1.6 }));
+  pSvg.appendChild(el("text", { x: px0 + 6, y: py0 + 13, style: "font-size:10.5px;fill:var(--ok-ink);font-weight:700" }, "Trapping (<= Om_*)"));
+  pSvg.appendChild(el("text", { x: px1 - 92, y: py0 + 13, style: "font-size:10.5px;fill:var(--red-ink);font-weight:700" }, "Blow-Up (> Om_*)"));
+  pSvg.appendChild(el("text", { x: (px0 + px1) / 2 - 35, y: 258, style: "font-size:11px;fill:var(--ink2)" }, "Enstrophy Omega"));
+
+  // Draw Right SVG: Trajectory
+  const tSvg = document.getElementById("svg-traj");
+  tSvg.innerHTML = "";
+  const yTopPlot = Math.max(omStar * 1.4, maxOm * 1.08, 1.0);
+  const tMapX = (l) => px0 + ((l - 1) / 6) * (px1 - px0);
+  const tMapY = (o) => py1 - (Math.min(o, yTopPlot) / yTopPlot) * (py1 - py0);
+
+  tSvg.appendChild(el("rect", { x: px0, y: tMapY(omStar), width: px1 - px0, height: py1 - tMapY(omStar), fill: "var(--ok-bg)", opacity: 0.4 }));
+  tSvg.appendChild(el("rect", { x: px0, y: py0, width: px1 - px0, height: Math.max(0, tMapY(omStar) - py0), fill: "var(--red-bg)", opacity: 0.4 }));
+  tSvg.appendChild(el("line", { x1: px0, y1: py1, x2: px1, y2: py1, stroke: "var(--line)", "stroke-width": 1.2 }));
+  tSvg.appendChild(el("line", { x1: px0, y1: tMapY(omFold), x2: px1, y2: tMapY(omFold), stroke: "var(--warn-bd)", "stroke-dasharray": "3 3", "stroke-width": 1.2 }));
+  tSvg.appendChild(el("line", { x1: px0, y1: tMapY(omStar), x2: px1, y2: tMapY(omStar), stroke: "var(--red-bd)", "stroke-dasharray": "5 3", "stroke-width": 1.5 }));
+
+  let dTraj = "";
+  pts.forEach((pt, idx) => {
+    dTraj += (idx === 0 ? "M " : " L ") + tMapX(pt.l10).toFixed(1) + " " + tMapY(pt.omX).toFixed(1);
+  });
+  tSvg.appendChild(el("path", { d: dTraj, fill: "none", stroke: confined ? "var(--ok-ink)" : "var(--red-bd)", "stroke-width": 2.3 }));
+  tSvg.appendChild(el("text", { x: px0 + 6, y: Math.max(py0 + 12, tMapY(omStar) - 5), style: "font-size:10.5px;fill:var(--red-ink);font-weight:700" }, `Separatrix Om_* = ${omStar.toFixed(2)}`));
+  tSvg.appendChild(el("text", { x: px0 + 6, y: tMapY(omFold) - 4, style: "font-size:10.5px;fill:var(--warn-ink)" }, `Fold (4/9) Om_* = ${omFold.toFixed(2)}`));
+  tSvg.appendChild(el("text", { x: px0 + 95, y: 258, style: "font-size:11px;fill:var(--ink2)" }, "Scale log10(X) from 10^1 to 10^7"));
+}
+
+["sl-nu", "sl-lam", "sl-cs", "sl-beta", "sl-eps"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", updateSim);
+});
+document.getElementById("preset-erh").addEventListener("click", () => {
+  document.getElementById("sl-beta").value = "0.50";
+  document.getElementById("sl-nu").value = "1.20";
+  updateSim();
+});
+document.getElementById("preset-blow").addEventListener("click", () => {
+  document.getElementById("sl-beta").value = "0.65";
+  document.getElementById("sl-nu").value = "1.20";
+  updateSim();
+});
+
+renderDAG();
+renderInspector();
+updateSim();
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+  }
+});
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SBP Coq Engine — 7 Explainers &amp; 69 Statements</title>
+<title>SBP Coq Engine — 8 Explainers &amp; 69 Statements</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -47,18 +47,60 @@ main { max-width: 1400px; }
 .help { max-width: 980px; font-size: 14.5px; }
 .help h2 { margin-top: 22px; }
 .help pre { white-space: pre-wrap; }
+#d3-wrap { display: grid; grid-template-columns: minmax(480px, 1.55fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { #d3-wrap { grid-template-columns: 1fr; } }
+#d3-stage { position: relative; background: var(--page); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+#d3-canvas { width: 100%; height: 640px; display: block; cursor: grab; touch-action: none; }
+#d3-canvas:active { cursor: grabbing; }
+#d3-tip { position: absolute; pointer-events: none; background: var(--page); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.14); max-width: 280px; z-index: 4; }
+#d3-panel { position: sticky; top: 14px; max-height: 640px; overflow: auto; }
+.d3-swatch { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink2);
+  padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); }
+.d3-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.d3-chip-btn { font-size: 12px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--ink); cursor: pointer; margin: 2px 4px 2px 0; }
+.d3-chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.hw-btn { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid var(--ok-bd, #2f855a); background: var(--ok-bg, #f0fdf4); color: var(--ok-ink, #166534);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.hw-btn:hover { filter: brightness(0.95); border-color: var(--accent); }
+#hw-modal { max-width: 820px; width: calc(100vw - 32px); border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); padding: 0; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+#hw-modal::backdrop { background: rgba(0,0,0,.55); }
+.hw-head { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.hw-head h3 { margin: 0; font-size: 16px; }
+.hw-close { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.hw-close:hover { border-color: var(--accent); color: var(--accent); }
+.hw-body { padding: 16px 18px; display: grid; gap: 12px; max-height: 78vh; overflow: auto; }
+.hw-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--ink2); }
+.hw-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid; }
+.hw-badge.ok { background: var(--ok-bg, #f0fdf4); color: var(--ok-ink, #166534); border-color: var(--ok-bd, #86efac); }
+.hw-badge.fail { background: var(--warn-bg, #fef2f2); color: var(--warn-ink, #991b1b); border-color: #fca5a5; }
+.hw-badge.wait { background: var(--accent-bg, #eff6ff); color: var(--accent, #1d4ed8); border-color: var(--accent-bd, #93c5fd); }
+.hw-out, .hw-cmd { margin: 0; padding: 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--page); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px; line-height: 1.45; overflow: auto; white-space: pre-wrap; max-height: 260px; }
+.hw-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hw-acts a, .hw-acts button { font: inherit; font-size: 12.5px; padding: 5px 11px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; cursor: pointer; }
+.hw-acts a:hover, .hw-acts button:hover { border-color: var(--accent); color: var(--accent); }
 footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--ink2); font-size: 13px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>SBP Coq Engine — 7 Explainers &amp; 69 Statements</h1>
+  <h1>SBP Coq Engine — 8 Explainers &amp; 69 Statements</h1>
   <p id="lede"></p>
 </header>
 <nav role="tablist">
   <button data-tab="statements" aria-selected="true">Statements</button>
   <button data-tab="decls" aria-selected="false">Declarations</button>
   <button data-tab="modules" aria-selected="false">Coq modules</button>
+  <button data-tab="3dview" aria-selected="false">3D View</button>
   <button data-tab="help" aria-selected="false">Help</button>
   <span class="ext" id="ext"></span>
 </nav>
@@ -82,9 +124,28 @@ footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--i
   <div class="bar-row"><input type="search" id="mq" placeholder="Filter Coq modules" aria-label="Filter modules"></div>
   <div class="split"><div class="box" id="mlist"></div><div class="box" id="mdetail"><p class="legend">Select a module.</p></div></div>
 </section>
+<section id="3dview" hidden>
+  <div class="bar-row">
+    <select id="d3-card" aria-label="Target theorem for 3D diamond"></select>
+    <button class="btn fbtn active" id="d3-rot">Auto-rotate</button>
+    <button class="btn" id="d3-reset">Reset camera</button>
+    <button class="btn" id="d3-lbl">Labels: Key</button>
+    <button class="btn" id="d3-edge">Edges: All</button>
+    <span id="d3-stats" class="legend"></span>
+  </div>
+  <div id="d3-legend" class="bar-row" style="margin-bottom:10px"></div>
+  <div id="d3-wrap">
+    <div id="d3-stage">
+      <canvas id="d3-canvas"></canvas>
+      <div id="d3-tip" hidden></div>
+    </div>
+    <div class="box" id="d3-panel"></div>
+  </div>
+</section>
 <section id="help" hidden><div id="help-body" class="help"></div></section>
 </main>
 <footer id="foot"></footer>
+<dialog id="hw-modal" aria-label="Run on hardware output"></dialog>
 <script>
 const DATA = __DATA__;
 const $ = (s) => document.querySelector(s);
@@ -98,6 +159,7 @@ const CARDS = DATA.cards;
 const EXPLAINERS = DATA.explainers || [];
 const SPECIAL = DATA.special || [];
 const ALL_CARDS = [...EXPLAINERS, ...SPECIAL, ...CARDS];
+const HW = DATA.hardware || {};
 const noteBlock = (s) => {
   const m = /^([^:]{1,40}):\s*(.*)$/s.exec(s || "");
   const head = m ? m[1] : "Details", body = m ? m[2] : (s || "");
@@ -132,7 +194,7 @@ function legendHTML() {
     lgRow(chip("xp-yes", "Specialist expansion: open"), "The card lists concrete tasks: (a) a classical object missing from Coq, (b) a hypothesis that could be discharged, (c) a literature statement not yet checked, (d) a predicate no theorem concludes.") +
     lgRow(chip("xp-no", "Specialist expansion: none identified"), "No such task was found.") +
     lgRow(chip("chip-classical", "Hand-solved PDF"), "The card also has a classical paper with hand proofs, workbook and flowchart.") +
-    lgRow(chip("chip-explainer", "SBP Explainer"), "Top-level engine walkthrough cards in reading order: SBP word (E01), complex number lines (E02–E03), cylinders (E04–E06), and polyhedra/universal solver (E07).") +
+    lgRow(chip("chip-explainer", "SBP Explainer"), "Top-level engine walkthrough cards in reading order: SBP word (E01), complex number lines (E02–E03), cylinders (E04–E06), polyhedra/universal solver (E07), and log/log-polar/complex/irrational axes (E08).") +
     lgRow(chip("chip-monograph", "Standalone Monograph"), "A multi-section paper with its own Coq workbook and flowchart.") +
     `<h4>Parts of a card</h4>` +
     lgRow("&#9656; Special case / Conditional", "Click the arrow to open the status note: which theorem decides the status, with file:line.") +
@@ -157,12 +219,14 @@ function renderHelp() {
     lgRow("Statements", `Displays the ${EXPLAINERS.length} top-level SBP explainers first (word structure → complex number lines → cylinders → polyhedra), then the standalone monograph (${SPECIAL.length}) and ${CARDS.length} statement cards grouped by cluster. Filter by status, cluster, or text (title, module, declaration).`) +
     lgRow("Declarations", "One row per Coq declaration cited by any card: card, status, declaration, source file:line and assumptions.") +
     lgRow("Coq modules", `All ${DATA.modules.length} engine modules. Select one to see the cards that use it, what it requires and what requires it.`) +
+    lgRow("3D View", "Interactive 3D bipyramid diamond from the P00 word foundations (bottom apex) through N*, cylinders, polyhedra, P85–P87, and P108–P119 to any chosen theorem (top apex).") +
     lgRow("Help", "This page.") +
     `<h2>Legend</h2>${legendHTML()}` +
     `<h2>Card pages</h2>` +
     lgRow("Workbook", "Classical statement, what Coq proves, the difference from the classical statement, specialist expansion tasks, the dependency chain of Coq declarations (N1, N2, …), then exercises. Tick an exercise to mark it solved; progress is kept in this browser. <em>Next unsolved</em>, <em>Show hints</em> and <em>Reset</em> act on the exercise list.") +
     lgRow("Flowchart", "The card's declarations in bands. Arrows run from a declaration to the declarations whose proofs use it. Click a node, or use the arrow keys, to see its statement, source and assumptions.") +
     lgRow("PDF", "The card as a printable document: statement, what Coq proves, the gap, expansion tasks, dependency chain and exercises with solutions.") +
+    lgRow("Run on hardware", "Extracts the card's Rocq/Coq declarations to OCaml, compiles natively with <code>ocamlopt</code>, and executes its test harness on host CPU. Runs live when served via <code>python3 hardware_runner.py --serve</code>, and replays the verified CPU run plus downloadable <code>papers/hardware/&lt;slug&gt;.ml</code> script on static hosting.") +
     `<h2>Reading a conditional card</h2>` +
     `<p>Most closure theorems take a <code>DomainAffineWitness</code> (<code>P120_UniversalSolverWitness.v:87-91</code>): a positive denominator and <code>|P x| ≤ |Q_den x|</code> on the admissible set. ` +
     `For many cards that hypothesis is equivalent to the target inequality, so the theorem restates the conjecture in witness form. The card's status note names the hypothesis and its file:line.</p>` +
@@ -195,10 +259,11 @@ function renderExplainers(q, cl) {
         `<details class="coq-peek"><summary>Explicit Coq statement</summary><pre>${esc(md.src)}</pre></details>` : "") +
       `<p>${c.n_nodes} Coq declarations · ${c.n_ex} exercises · ${c.modules.map(modLink).join(" ")}</p>` +
       `<div class="acts"><a href="${page(c, "-workbook.html")}">Workbook</a><a href="${page(c, "-flowchart.html")}">Flowchart</a>` +
-      `<a href="${page(c, ".pdf")}">PDF</a></div></div>`;
+      `<a href="${page(c, ".pdf")}">PDF</a>` +
+      `<button type="button" class="hw-btn" data-hw="${esc(c.slug)}">&#9889; Run on hardware</button></div></div>`;
   };
   host.innerHTML = `<h2 style="margin-top:4px">SBP Explainers — Start Here</h2>` +
-    `<p class="legend" style="margin:-2px 0 10px">Foundational walkthrough of the Coq engine in reading order: the SBP word (E01) → complex number lines (E02–E03) → cylinders (E04–E06) → polyhedra &amp; universal solver (E07).</p>` +
+    `<p class="legend" style="margin:-2px 0 10px">Foundational walkthrough of the Coq engine in reading order: the SBP word (E01) → complex number lines (E02–E03) → cylinders (E04–E06) → polyhedra &amp; universal solver (E07) → log, log-polar, complex &amp; irrational axes (E08).</p>` +
     `<div class="grid" style="margin-bottom:20px">${hit.map(card).join("")}</div>`;
   math(host);
 }
@@ -229,11 +294,13 @@ function renderSpecial(q) {
         `<details class="coq-peek"><summary>Explicit Coq statement</summary><pre>${esc(md.src)}</pre></details>` : "") +
       `<p>${c.modules.map(modLink).join(" ")}</p>` +
       `<div class="acts">` +
+      `<a href="papers/sbp-p00-ns-erh-map.html">P00 &rarr; NS &rarr; ERH Visual Map</a>` +
       `<a href="${esc(c.monograph_pdf || cp.pdf)}">NS-ERH Monograph PDF</a>` +
       `<a href="${page(c, "-workbook.html")}">Detailed Coq Workbook</a>` +
       `<a href="${page(c, "-flowchart.html")}">Coq Flowchart</a>` +
       (cp && cp.wb ? `<a href="${esc(cp.wb)}">Classical NS Workbook</a>` : "") +
       (cp && cp.fc ? `<a href="${esc(cp.fc)}">Classical NS Flowchart</a>` : "") +
+      `<button type="button" class="hw-btn" data-hw="${esc(c.slug)}">&#9889; Run on hardware</button>` +
       `</div></div>`;
   };
   host.innerHTML = `<h2>Standalone Monograph</h2>` + hit.map(sec).join("");
@@ -263,6 +330,7 @@ function renderCards() {
       `<div class="acts"><a href="${page(c, "-workbook.html")}">Workbook</a><a href="${page(c, "-flowchart.html")}">Flowchart</a>` +
       `<a href="${page(c, ".pdf")}">PDF</a>` +
       (cp ? `<a href="${esc(cp.pdf)}">Classical PDF</a><a href="${esc(cp.wb)}">Classical WB</a>` : "") +
+      `<button type="button" class="hw-btn" data-hw="${esc(c.slug)}">&#9889; Run on hardware</button>` +
       `</div></div>`;
   };
   const groups = [...new Set(items.map((c) => c.cluster))];
@@ -305,15 +373,524 @@ function showMod(n) {
   math($("#mdetail"));
 }
 
+const D3_LAYERS = [
+  { id: 0, name: "P00 Word & Foundations", color: "#0284c7" },
+  { id: 1, name: "N* 1D Number Lines", color: "#4f46e5" },
+  { id: 2, name: "P00H–P00Z Core Cylinders", color: "#0d9488" },
+  { id: 3, name: "P01–P03 Master & Polyhedra", color: "#059669" },
+  { id: 4, name: "P85–P87 Analytic, CF & Leray", color: "#d97706" },
+  { id: 5, name: "P108–P115 Arithmetic & ERH", color: "#e11d48" },
+  { id: 6, name: "P116–P119 NS & Open Problems", color: "#9333ea" },
+  { id: 7, name: "P120–P204 Universal & Closures", color: "#6366f1" }
+];
+
+function d3LayerOf(name) {
+  if (name === "P00_NumberLine" || /^P00[A-G]/.test(name)) return 0;
+  if (/^N\d/.test(name)) return 1;
+  if (/^P00[H-Z]/.test(name)) return 2;
+  if (/^P0[123]/.test(name)) return 3;
+  if (/^P8[57]/.test(name)) return 4;
+  if (/^P10\d|^P11[0-5]/.test(name)) return 5;
+  if (/^P11[6-9]/.test(name)) return 6;
+  return 7;
+}
+
+const d3State = {
+  ready: false, active: false, raf: 0,
+  yaw: 0.55, pitch: 0.24, zoom: 1.0,
+  autoRot: true, labelMode: "key", edgeMode: "all",
+  dragging: false, moved: false, lastX: 0, lastY: 0,
+  card: null, nodes: [], edges: [], nodeMap: new Map(), revEdges: new Map(), fwdEdges: new Map(),
+  selId: null, hoverId: null, proj: []
+};
+
+function d3BuildDiamond(c) {
+  const roots = new Set(c.modules.filter((m) => MODS.has(m)));
+  if (c.main_decl && c.main_decl.coq) {
+    const m0 = c.main_decl.coq.split(".")[0];
+    if (MODS.has(m0)) roots.add(m0);
+  }
+  const closure = new Set();
+  const st = [...roots];
+  while (st.length) {
+    const cur = st.pop();
+    if (closure.has(cur) || !MODS.has(cur)) continue;
+    closure.add(cur);
+    for (const dep of MODS.get(cur).imports) {
+      if (!closure.has(dep) && MODS.has(dep)) st.push(dep);
+    }
+  }
+
+  const byLayer = D3_LAYERS.map(() => []);
+  closure.forEach((m) => byLayer[d3LayerOf(m)].push(m));
+  byLayer.forEach((arr) => arr.sort());
+
+  const activeLayers = D3_LAYERS.map((l, idx) => ({ l, idx, mods: byLayer[idx] })).filter((x) => x.mods.length > 0);
+  const nodes = [];
+  const edges = [];
+
+  const mdCoq = c.main_decl ? c.main_decl.coq : c.title;
+  const p00Node = {
+    id: "__P00__", label: "00: P00 Foundations", sub: "Bottom Apex · Start of SBP",
+    layer: 0, color: "#0ea5e9", x: 0, y: -1.12, z: 0, r: 10.5, isApex: true,
+    mod: MODS.has("P00_NumberLine") ? "P00_NumberLine" : (byLayer[0][0] || null)
+  };
+  const thmNode = {
+    id: "__THM__", label: mdCoq.split(".").slice(-1)[0], sub: mdCoq,
+    layer: 7, color: "#f59e0b", x: 0, y: 1.12, z: 0, r: 11.5, isApex: true,
+    card: c
+  };
+  nodes.push(p00Node, thmNode);
+
+  activeLayers.forEach((al, ai) => {
+    const t = (ai + 0.7) / (activeLayers.length + 0.4);
+    const yPos = -0.92 + 1.84 * t;
+    const radBase = Math.max(0.22, 0.96 * Math.sin(Math.PI * t));
+    const ms = al.mods;
+    const n = ms.length;
+    const ringCount = n > 64 ? 3 : (n > 26 ? 2 : 1);
+    ms.forEach((m, i) => {
+      const ring = i % ringCount;
+      const inRingIdx = Math.floor(i / ringCount);
+      const inRingTot = Math.ceil(n / ringCount);
+      const ang = (2 * Math.PI * inRingIdx) / Math.max(1, inRingTot) + ring * 0.41 + ai * 0.52;
+      const rScale = ringCount === 1 ? 1.0 : (0.76 + 0.22 * ring);
+      const rad = n === 1 ? 0.18 : radBase * rScale;
+      const yJit = ringCount > 1 ? ((ring - (ringCount - 1) / 2) * 0.045) : 0;
+      const isDirect = roots.has(m);
+      nodes.push({
+        id: m, label: m.replace(/_/g, " "), short: m.split("_")[0], sub: MODS.get(m).title,
+        layer: al.idx, color: al.l.color, x: rad * Math.cos(ang), y: yPos + yJit, z: rad * Math.sin(ang),
+        r: isDirect ? 6.5 : 4.6, isDirect, mod: m, yBase: yPos
+      });
+    });
+  });
+
+  const baseRoots = byLayer[0].length ? byLayer[0] : activeLayers[0].mods;
+  baseRoots.forEach((m) => edges.push([p00Node.id, m]));
+  closure.forEach((m) => {
+    const imps = MODS.get(m).imports.filter((d) => closure.has(d));
+    if (!imps.length && !baseRoots.includes(m)) edges.push([p00Node.id, m]);
+    imps.forEach((d) => edges.push([d, m]));
+  });
+  roots.forEach((m) => edges.push([m, thmNode.id]));
+
+  const nodeMap = new Map(nodes.map((nd) => [nd.id, nd]));
+  const fwdEdges = new Map(nodes.map((nd) => [nd.id, []]));
+  const revEdges = new Map(nodes.map((nd) => [nd.id, []]));
+  edges.forEach(([u, v]) => {
+    if (fwdEdges.has(u) && revEdges.has(v)) {
+      fwdEdges.get(u).push(v);
+      revEdges.get(v).push(u);
+    }
+  });
+
+  d3State.card = c;
+  d3State.nodes = nodes;
+  d3State.edges = edges;
+  d3State.nodeMap = nodeMap;
+  d3State.fwdEdges = fwdEdges;
+  d3State.revEdges = revEdges;
+  d3State.activeLayers = activeLayers.map((al, ai) => {
+    const t = (ai + 0.7) / (activeLayers.length + 0.4);
+    return { y: -0.92 + 1.84 * t, r: Math.max(0.22, 0.96 * Math.sin(Math.PI * t)), color: al.l.color, name: al.l.name, count: al.mods.length };
+  });
+  d3State.selId = thmNode.id;
+  $("#d3-stats").textContent = `${closure.size} transitive Coq modules · ${edges.length} directed dependency links · ${activeLayers.length} layers`;
+  d3RenderPanel();
+}
+
+function d3Cones(id) {
+  const up = new Set([id]), down = new Set([id]);
+  const su = [id];
+  while (su.length) {
+    const x = su.pop();
+    for (const p of (d3State.revEdges.get(x) || [])) if (!up.has(p)) { up.add(p); su.push(p); }
+  }
+  const sd = [id];
+  while (sd.length) {
+    const x = sd.pop();
+    for (const ch of (d3State.fwdEdges.get(x) || [])) if (!down.has(ch)) { down.add(ch); sd.push(ch); }
+  }
+  return { up, down };
+}
+
+function d3Project(x, y, z, w, h) {
+  const cy = Math.cos(d3State.yaw), sy = Math.sin(d3State.yaw);
+  const cp = Math.cos(d3State.pitch), sp = Math.sin(d3State.pitch);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  const y2 = y * cp - z1 * sp;
+  const z2 = y * sp + z1 * cp;
+  const fov = 3.2;
+  const scale = (Math.min(w, h) * 0.37 * d3State.zoom) / Math.max(0.4, fov - z2);
+  return { sx: w * 0.5 + x1 * scale, sy: h * 0.5 - y2 * scale, z: z2, s: scale };
+}
+
+function d3Draw() {
+  const canvas = $("#d3-canvas");
+  if (!canvas || !d3State.nodes.length) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) return;
+  if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  const w = rect.width, h = rect.height;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const wireCol = dark ? "rgba(148,163,184,0.16)" : "rgba(100,116,139,0.18)";
+  const baseEdgeCol = dark ? "rgba(148,163,184,0.16)" : "rgba(100,116,139,0.16)";
+  const upCol = dark ? "rgba(45,212,191,0.78)" : "rgba(15,118,110,0.72)";
+  const dnCol = dark ? "rgba(129,140,248,0.82)" : "rgba(79,70,229,0.78)";
+  const txtCol = dark ? "#e5e7eb" : "#1f2937";
+  const subCol = dark ? "#94a3b8" : "#6b7280";
+
+  // Wireframe diamond ribs and layer rings
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = wireCol;
+  for (let r = 0; r < 8; r++) {
+    const a = (2 * Math.PI * r) / 8;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    ctx.beginPath();
+    const pBot = d3Project(0, -1.12, 0, w, h);
+    ctx.moveTo(pBot.sx, pBot.sy);
+    d3State.activeLayers.forEach((al) => {
+      const pr = d3Project(al.r * ca, al.y, al.r * sa, w, h);
+      ctx.lineTo(pr.sx, pr.sy);
+    });
+    const pTop = d3Project(0, 1.12, 0, w, h);
+    ctx.lineTo(pTop.sx, pTop.sy);
+    ctx.stroke();
+  }
+  d3State.activeLayers.forEach((al) => {
+    ctx.beginPath();
+    for (let k = 0; k <= 36; k++) {
+      const a = (2 * Math.PI * k) / 36;
+      const pr = d3Project(al.r * Math.cos(a), al.y, al.r * Math.sin(a), w, h);
+      if (k === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy);
+    }
+    ctx.stroke();
+  });
+
+  const projMap = new Map();
+  const projList = d3State.nodes.map((nd) => {
+    const p = d3Project(nd.x, nd.y, nd.z, w, h);
+    const item = { nd, sx: p.sx, sy: p.sy, z: p.z, r: Math.max(2.6, nd.r * (0.7 + 0.3 * d3State.zoom) * (0.78 + 0.16 * p.z)) };
+    projMap.set(nd.id, item);
+    return item;
+  });
+  d3State.proj = projList;
+
+  const focusId = d3State.selId || "__THM__";
+  const cones = d3Cones(focusId);
+
+  // Edges
+  d3State.edges.forEach(([u, v]) => {
+    const pu = projMap.get(u), pv = projMap.get(v);
+    if (!pu || !pv) return;
+    const isUp = cones.up.has(u) && cones.up.has(v);
+    const isDn = cones.down.has(u) && cones.down.has(v);
+    if (d3State.edgeMode === "cone" && !isUp && !isDn) return;
+    ctx.beginPath();
+    ctx.moveTo(pu.sx, pu.sy);
+    ctx.lineTo(pv.sx, pv.sy);
+    if (isDn && !isUp) { ctx.strokeStyle = dnCol; ctx.lineWidth = 1.6; }
+    else if (isUp) { ctx.strokeStyle = upCol; ctx.lineWidth = 1.35; }
+    else { ctx.strokeStyle = baseEdgeCol; ctx.lineWidth = 0.7; }
+    ctx.stroke();
+  });
+
+  // Nodes sorted back-to-front
+  const sorted = [...projList].sort((a, b) => a.z - b.z);
+  sorted.forEach((it) => {
+    const nd = it.nd;
+    const inCone = cones.up.has(nd.id) || cones.down.has(nd.id);
+    const isSel = nd.id === focusId;
+    const isHov = nd.id === d3State.hoverId;
+    ctx.globalAlpha = inCone || isHov ? 1.0 : 0.25;
+    ctx.beginPath();
+    ctx.arc(it.sx, it.sy, isSel ? it.r + 2.5 : it.r, 0, Math.PI * 2);
+    ctx.fillStyle = nd.color;
+    ctx.fill();
+    if (isSel || isHov || nd.isApex || nd.isDirect) {
+      ctx.lineWidth = isSel ? 2.6 : 1.5;
+      ctx.strokeStyle = isSel ? "#fff" : (dark ? "#e2e8f0" : "#111827");
+      ctx.stroke();
+    }
+    const showLbl = nd.isApex || isSel || isHov ||
+      (d3State.labelMode === "all" && it.z > -0.25) ||
+      (d3State.labelMode === "key" && (nd.isDirect || nd.layer === 0));
+    if (showLbl) {
+      ctx.globalAlpha = 1.0;
+      ctx.font = nd.isApex || isSel ? "700 12px system-ui,sans-serif" : "600 10.5px ui-monospace,monospace";
+      const txt = nd.id === "__THM__" ? `THEOREM: ${nd.label}` : (nd.id === "__P00__" ? "00 · P00 CORE" : (d3State.labelMode === "all" ? nd.short : nd.id));
+      ctx.fillStyle = txtCol;
+      ctx.fillText(txt, it.sx + it.r + 5, it.sy + 3.5);
+    }
+  });
+  ctx.globalAlpha = 1.0;
+  ctx.font = "600 11px system-ui,sans-serif";
+  ctx.fillStyle = subCol;
+  ctx.fillText("Drag to orbit · Scroll to zoom · Click any node to trace 00 -> Node -> Theorem", 12, h - 10);
+}
+
+function d3RenderPanel() {
+  const panel = $("#d3-panel");
+  if (!panel || !d3State.card) return;
+  const c = d3State.card;
+  const id = d3State.selId || "__THM__";
+  const nd = d3State.nodeMap.get(id);
+  const cones = d3Cones(id);
+  const up = d3State.revEdges.get(id) || [];
+  const dn = d3State.fwdEdges.get(id) || [];
+  const jumpBtn = (nid) => {
+    const x = d3State.nodeMap.get(nid);
+    const lbl = nid === "__P00__" ? "00 · P00 Core" : (nid === "__THM__" ? "Target Theorem" : nid);
+    return `<button class="d3-chip-btn" data-d3jump="${esc(nid)}">${esc(lbl)}</button>`;
+  };
+
+  let headHtml = "";
+  if (nd.id === "__THM__") {
+    const md = c.main_decl;
+    headHtml = `<div class="num">${c.explainer ? "SBP Explainer E" + String(c.index).padStart(2, "0") : (c.special ? "Standalone Monograph" : "#" + String(c.index).padStart(2, "0"))} · Top Apex</div>` +
+      `<h2 style="margin:4px 0">${esc(c.title)}</h2>` +
+      `<div><span class="chip st-${c.status}">${STATUS[c.status]}</span> ` +
+      (md ? `<span class="chip ax-${md.ax}">${AX[md.ax]}</span>` : "") + `</div>` +
+      (md ? `<p style="margin:8px 0 4px"><code>${esc(md.coq)}</code><br><a href="${esc(md.file)}"><code>${esc(md.file)}:${md.line}</code></a></p>` : "") +
+      `<p style="font-size:13px">${prose(c.status_note)}</p>` +
+      `<p><a href="${page(c, "-workbook.html")}">Workbook</a> · <a href="${page(c, "-flowchart.html")}">Flowchart</a>` +
+      (c.monograph_pdf ? ` · <a href="${esc(c.monograph_pdf)}">Monograph PDF</a>` : ` · <a href="${page(c, ".pdf")}">PDF</a>`) +
+      (c.slug === "ns-erh" ? ` · <a href="papers/sbp-p00-ns-erh-map.html">2D NS→ERH Phase Explorer</a>` : "") + `</p>` +
+      `<p style="margin:6px 0"><button type="button" class="hw-btn" data-hw="${esc(c.slug)}">&#9889; Run on hardware</button></p>`;
+  } else if (nd.id === "__P00__") {
+    headHtml = `<div class="num">Bottom Apex · Layer 00</div>` +
+      `<h2 style="margin:4px 0">SBP P00 Core Foundations</h2>` +
+      `<p style="font-size:13.5px">Virtual half-integer sign mirror, geometric <code>lin</code> without subnormals, two readings on one displacement, and reflected Gray coordinates (<code>P00_NumberLine.v</code>, <code>P00A</code>–<code>P00G</code>).</p>` +
+      `<p><a href="papers/cards/explainer-01-sbp-word-workbook.html">Open E01 SBP Word Workbook</a> · <a href="engine/P00A_WordStructure.v"><code>engine/P00A_WordStructure.v</code></a></p>` +
+      `<p style="margin:6px 0"><button type="button" class="hw-btn" data-hw="explainer-01-sbp-word">&#9889; Run on hardware</button></p>`;
+  } else {
+    const m = MODS.get(nd.id);
+    const lr = D3_LAYERS[nd.layer];
+    headHtml = `<div class="num"><span class="d3-dot" style="background:${lr.color}"></span> ${esc(lr.name)}</div>` +
+      `<h2 style="margin:4px 0"><code>${esc(nd.id)}.v</code></h2>` +
+      `<p style="font-size:13px">${esc(m.title)}</p>` +
+      `<p class="legend">${m.lines} lines · <a href="engine/${esc(nd.id)}.v"><code>engine/${esc(nd.id)}.v</code></a> · <a href="#" data-mod="${esc(nd.id)}">Open in Coq modules tab</a></p>`;
+  }
+
+  panel.innerHTML = headHtml +
+    `<div class="lbl">Diamond path cones from this node</div>` +
+    `<p style="font-size:12.5px;margin:2px 0 8px">Ancestors down to <code>00</code>: <strong>${cones.up.size - 1}</strong> · Descendants up to theorem: <strong>${cones.down.size - 1}</strong></p>` +
+    `<div class="lbl">Built from (${up.length} direct imports)</div>` +
+    `<div>${up.slice(0, 28).map(jumpBtn).join("") || `<span class="legend">Bottom apex (00)</span>`}${up.length > 28 ? ` <span class="legend">+${up.length - 28} more</span>` : ""}</div>` +
+    `<div class="lbl">Feeds into (${dn.length} direct dependents)</div>` +
+    `<div>${dn.slice(0, 28).map(jumpBtn).join("") || `<span class="legend">Top apex (Theorem)</span>`}${dn.length > 28 ? ` <span class="legend">+${dn.length - 28} more</span>` : ""}</div>`;
+
+  panel.querySelectorAll("[data-d3jump]").forEach((b) => {
+    b.addEventListener("click", () => {
+      d3State.selId = b.dataset.d3jump;
+      d3RenderPanel();
+      d3Draw();
+    });
+  });
+  math(panel);
+}
+
+function d3StepLoop() {
+  if (!d3State.active) { d3State.raf = 0; return; }
+  if (d3State.autoRot && !d3State.dragging) {
+    d3State.yaw += 0.0045;
+    d3Draw();
+  }
+  d3State.raf = requestAnimationFrame(d3StepLoop);
+}
+
+function d3Init() {
+  if (!d3State.ready) {
+    d3State.ready = true;
+    $("#d3-legend").innerHTML = D3_LAYERS.map((l) => `<span class="d3-swatch"><span class="d3-dot" style="background:${l.color}"></span>${esc(l.name)}</span>`).join("");
+    const sel = $("#d3-card");
+    const opt = (c, pre) => `<option value="${esc(c.slug)}">${esc(pre + c.title)} (${c.main_decl ? c.main_decl.coq.split(".").slice(-1)[0] : c.id})</option>`;
+    sel.innerHTML =
+      `<optgroup label="Standalone Monograph">${SPECIAL.map((c) => opt(c, "★ ")).join("")}</optgroup>` +
+      `<optgroup label="SBP Explainers (E01–E07)">${EXPLAINERS.map((c) => opt(c, `E${String(c.index).padStart(2, "0")} · `)).join("")}</optgroup>` +
+      `<optgroup label="Statement Cards (#01–#69)">${CARDS.map((c) => opt(c, `#${String(c.index).padStart(2, "0")} · `)).join("")}</optgroup>`;
+    sel.value = SPECIAL.length ? SPECIAL[0].slug : CARDS[0].slug;
+    const findCard = (sl) => ALL_CARDS.find((c) => c.slug === sl) || ALL_CARDS[0];
+    sel.addEventListener("change", () => { d3BuildDiamond(findCard(sel.value)); d3Draw(); });
+
+    $("#d3-rot").addEventListener("click", (e) => {
+      d3State.autoRot = !d3State.autoRot;
+      e.target.classList.toggle("active", d3State.autoRot);
+    });
+    $("#d3-reset").addEventListener("click", () => { d3State.yaw = 0.55; d3State.pitch = 0.24; d3State.zoom = 1.0; d3Draw(); });
+    $("#d3-lbl").addEventListener("click", (e) => {
+      const m = { key: "all", all: "min", min: "key" }[d3State.labelMode];
+      d3State.labelMode = m;
+      e.target.textContent = "Labels: " + (m === "key" ? "Key" : (m === "all" ? "All" : "Minimal"));
+      d3Draw();
+    });
+    $("#d3-edge").addEventListener("click", (e) => {
+      d3State.edgeMode = d3State.edgeMode === "all" ? "cone" : "all";
+      e.target.textContent = "Edges: " + (d3State.edgeMode === "all" ? "All" : "Cone Only");
+      d3Draw();
+    });
+
+    const canvas = $("#d3-canvas"), tip = $("#d3-tip");
+    const hitAt = (ev) => {
+      const r = canvas.getBoundingClientRect();
+      const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      let best = null, bestD = 15;
+      for (const it of d3State.proj) {
+        const d = Math.hypot(it.sx - x, it.sy - y);
+        if (d < Math.max(it.r + 5, 11) && (!best || d < bestD || (Math.abs(d - bestD) < 3 && it.z > best.z))) {
+          best = it; bestD = d;
+        }
+      }
+      return { best, x, y };
+    };
+    canvas.addEventListener("pointerdown", (ev) => {
+      d3State.dragging = true; d3State.moved = false;
+      d3State.lastX = ev.clientX; d3State.lastY = ev.clientY;
+      canvas.setPointerCapture(ev.pointerId);
+    });
+    canvas.addEventListener("pointermove", (ev) => {
+      if (d3State.dragging) {
+        const dx = ev.clientX - d3State.lastX, dy = ev.clientY - d3State.lastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) d3State.moved = true;
+        d3State.lastX = ev.clientX; d3State.lastY = ev.clientY;
+        d3State.yaw += dx * 0.008;
+        d3State.pitch = Math.max(-1.25, Math.min(1.25, d3State.pitch + dy * 0.008));
+        d3Draw();
+        tip.hidden = true;
+      } else {
+        const { best, x, y } = hitAt(ev);
+        const nid = best ? best.nd.id : null;
+        if (nid !== d3State.hoverId) { d3State.hoverId = nid; d3Draw(); }
+        if (best) {
+          tip.hidden = false;
+          tip.style.left = Math.min(x + 14, canvas.clientWidth - 270) + "px";
+          tip.style.top = Math.max(8, y - 10) + "px";
+          tip.innerHTML = `<strong>${esc(best.nd.id === "__THM__" ? best.nd.sub : (best.nd.id === "__P00__" ? "00 · P00 Core Foundations" : best.nd.id))}</strong>` +
+            (best.nd.sub && best.nd.id !== "__THM__" ? `<br>${esc(best.nd.sub.slice(0, 110))}` : "");
+        } else { tip.hidden = true; }
+      }
+    });
+    canvas.addEventListener("pointerup", (ev) => {
+      const wasClick = d3State.dragging && !d3State.moved;
+      d3State.dragging = false;
+      if (wasClick) {
+        const { best } = hitAt(ev);
+        if (best) { d3State.selId = best.nd.id; d3RenderPanel(); d3Draw(); }
+      }
+    });
+    canvas.addEventListener("wheel", (ev) => {
+      ev.preventDefault();
+      d3State.zoom = Math.max(0.55, Math.min(2.4, d3State.zoom * (ev.deltaY > 0 ? 0.92 : 1.09)));
+      d3Draw();
+    }, { passive: false });
+    window.addEventListener("resize", () => { if (d3State.active) d3Draw(); });
+
+    d3BuildDiamond(findCard(sel.value));
+  }
+  d3Draw();
+  if (!d3State.raf) d3State.raf = requestAnimationFrame(d3StepLoop);
+}
+
 function showTab(t) {
   document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== t));
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === t));
+  d3State.active = t === "3dview";
+  if (d3State.active) d3Init();
 }
 
+function renderHwModal(slug, card, res, modeLabel, loading) {
+  const modal = $("#hw-modal");
+  if (!modal) return;
+  const title = card ? card.title : slug;
+  const mlFile = (res && res.ml_file) || `papers/hardware/${slug}.ml`;
+  const badge = loading
+    ? `<span class="hw-badge wait">EXTRACTING &amp; COMPILING…</span>`
+    : (res && res.ok
+      ? `<span class="hw-badge ok">PASS · exit ${res.exit_code}</span>`
+      : `<span class="hw-badge fail">FAIL · exit ${res ? res.exit_code : 1}</span>`);
+  let body = "";
+  if (loading) {
+    body = `<div class="hw-meta">${badge}<span>Running <code>coqtop</code> extraction &rarr; <code>ocamlopt</code> native compilation &rarr; CPU test for <code>${esc(slug)}</code>…</span></div>` +
+      `<pre class="hw-out">Please wait while Rocq/Coq extracts OCaml and executes natively…</pre>`;
+  } else if (!res) {
+    body = `<div class="hw-meta"><span class="hw-badge fail">NO RECORD</span><span>${esc(modeLabel)}</span></div>` +
+      `<pre class="hw-out">No hardware record found for ${esc(slug)}. Run locally:\npython3 hardware_runner.py --slug ${esc(slug)}</pre>`;
+  } else {
+    const out = res.ok ? (res.stdout || "(no stdout)") : ((res.error || "") + "\n" + (res.stdout || "")).trim();
+    const mods = (res.modules || []).map((m) => `<code>${esc(m)}</code>`).join(" ");
+    const cmds = `# Re-extract, compile, and run live on this tile:\npython3 hardware_runner.py --slug ${slug}\n\n# Or compile & run the standalone extracted OCaml script directly:\nocamlopt -w -20-24-26-32-33 -o hw_run ${mlFile} && ./hw_run\n\n# Or start the local hardware web server:\npython3 hardware_runner.py --serve --port 8765`;
+    body = `<div class="hw-meta">${badge}<span><strong>${esc(modeLabel)}</strong></span>` +
+      (res.cpu ? `<span>CPU: <code>${esc(res.cpu)}</code></span>` : "") +
+      (res.coq_version ? `<span><code>${esc(res.coq_version)}</code></span>` : "") +
+      (res.ocaml_version ? `<span><code>${esc(res.ocaml_version)}</code></span>` : "") +
+      `</div>` +
+      (res.extract_ms != null ? `<div class="hw-meta"><span>Extract: <strong>${res.extract_ms} ms</strong></span><span>Compile (<code>ocamlopt</code>): <strong>${res.compile_ms} ms</strong></span><span>Native CPU run: <strong>${res.run_ms} ms</strong></span><span>Modules: ${mods}</span></div>` : "") +
+      `<div><div class="lbl" style="margin-bottom:4px">Hardware execution stdout</div><pre class="hw-out">${esc(out)}</pre></div>` +
+      `<div class="hw-acts">` +
+      `<a href="${esc(mlFile)}">Open extracted OCaml (${res.ml_lines || "?"} lines)</a>` +
+      `<button type="button" data-hw-rerun="${esc(slug)}">&#8635; Re-run live</button>` +
+      `<span class="legend">Uses <code>POST /api/run-hardware</code> when served locally</span>` +
+      `</div>` +
+      (res.test_snippet ? `<details class="st-note"><summary>OCaml hardware test harness</summary><pre class="hw-cmd">${esc(res.test_snippet)}</pre></details>` : "") +
+      `<details class="st-note"><summary>Local CLI commands</summary><pre class="hw-cmd">${esc(cmds)}</pre></details>`;
+  }
+  modal.innerHTML = `<div class="hw-head"><div><div class="num" style="margin:0">Rocq &rarr; OCaml &rarr; Native Hardware · <code>${esc(slug)}</code></div><h3>${esc(title)}</h3></div>` +
+    `<button type="button" class="hw-close" data-hw-close="1">Close</button></div>` +
+    `<div class="hw-body">${body}</div>`;
+  if (!modal.open) modal.showModal();
+}
+
+async function runOnHardware(slug, forceLive) {
+  const card = ALL_CARDS.find((c) => c.slug === slug);
+  const cached = HW[slug];
+  const isHttp = location.protocol === "http:" || location.protocol === "https:";
+  if (!isHttp && !forceLive) {
+    renderHwModal(slug, card, cached, "PRE-EXTRACTED HARDWARE RUN (static file://)", false);
+    return;
+  }
+  renderHwModal(slug, card, cached, "LIVE HARDWARE RUN", true);
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 20000);
+  try {
+    const resp = await fetch("/api/run-hardware", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug }),
+      signal: ac.signal
+    });
+    clearTimeout(timer);
+    if (resp.ok) {
+      const live = await resp.json();
+      HW[slug] = live;
+      renderHwModal(slug, card, live, "LIVE HARDWARE RUN (Rocq \u2192 OCaml \u2192 CPU)", false);
+      return;
+    }
+  } catch (_err) {
+    clearTimeout(timer);
+  }
+  renderHwModal(slug, card, cached, "PRE-EXTRACTED HARDWARE RUN (static hosting)", false);
+}
+
+const hwModalEl = $("#hw-modal");
+if (hwModalEl) hwModalEl.addEventListener("click", (e) => { if (e.target === hwModalEl) hwModalEl.close(); });
+
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-tab],[data-mod],[data-st]");
+  const t = e.target.closest("[data-tab],[data-mod],[data-st],[data-hw],[data-hw-close],[data-hw-rerun]");
   if (!t) return;
-  if (t.dataset.tab) { showTab(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); }
+  if (t.dataset.hwClose) { $("#hw-modal").close(); }
+  else if (t.dataset.hwRerun) { runOnHardware(t.dataset.hwRerun, true); }
+  else if (t.dataset.hw) { runOnHardware(t.dataset.hw, false); }
+  else if (t.dataset.tab) { showTab(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); }
   else if (t.dataset.mod) { e.preventDefault(); showTab("modules"); showMod(t.dataset.mod); }
   else if (t.dataset.st) {
     stFilter = t.dataset.st;
@@ -331,7 +908,8 @@ $("#cl").innerHTML = `<option value="all">All clusters</option>` + clusters.map(
 const nDecl = new Set(ALL_CARDS.flatMap((c) => c.decls.map((d) => d.coq))).size;
 $("#lede").innerHTML = `Each card states a classical problem or core engine layer, then what the Coq/Rocq 9.1.1 engine in <code>engine/</code> proves about it: ` +
   `${nDecl} declarations across ${EXPLAINERS.length} SBP explainers, ${CARDS.length} statement cards, and ${SPECIAL.length} monograph, each checked with <code>Print Assumptions</code>.`;
-$("#ext").innerHTML = (DATA.solver_pdf ? `<a href="papers/universal-solver.pdf">Universal solver (PDF)</a>` : "") +
+$("#ext").innerHTML = `<a href="papers/sbp-p00-ns-erh-map.html">P00 &rarr; NS &rarr; ERH Visual</a>` +
+  (DATA.solver_pdf ? `<a href="papers/universal-solver.pdf">Universal solver (PDF)</a>` : "") +
   `<a href="papers/ns-erh.pdf">NS-ERH Monograph (PDF)</a>` +
   `<a href="papers/erdos-szemeredi.pdf">ES (PDF)</a>` +
   `<a href="papers/effective-roth.pdf">Roth (PDF)</a>` +
@@ -342,7 +920,7 @@ $("#foot").innerHTML = `Coq sources: <code>engine/</code> (${DATA.modules.length
 $("#q").oninput = renderCards; $("#cl").onchange = renderCards;
 $("#dq").oninput = renderDecls; $("#mq").oninput = listMods;
 document.addEventListener("DOMContentLoaded", () => { renderCards(); renderDecls(); });
-renderLegend(); renderHelp(); if (["decls", "modules", "help"].includes(location.hash.slice(1))) showTab(location.hash.slice(1));
+renderLegend(); renderHelp(); if (["decls", "modules", "3dview", "help"].includes(location.hash.slice(1))) showTab(location.hash.slice(1));
 renderCards(); renderDecls(); listMods();
 </script>
 </body>

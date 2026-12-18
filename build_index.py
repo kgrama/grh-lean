@@ -51,7 +51,10 @@ def main():
     explainers = json.loads(explainers_path.read_text(encoding="utf-8")) if explainers_path.exists() else []
     special_path = ROOT / "cards" / "special.json"
     special = json.loads(special_path.read_text(encoding="utf-8")) if special_path.exists() else []
-    data = {"cards": cards, "explainers": explainers, "special": special, "modules": engine_modules(), "commit": git_commit(),
+    hw_path = ROOT / "papers" / "hardware" / "manifest.json"
+    hw = json.loads(hw_path.read_text(encoding="utf-8")) if hw_path.exists() else {}
+    data = {"cards": cards, "explainers": explainers, "special": special, "modules": engine_modules(),
+            "hardware": hw, "commit": git_commit(),
             "solver_pdf": (ROOT / "papers" / "universal-solver.pdf").exists()}
     tpl = (ROOT / "map_template.html").read_text(encoding="utf-8")
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
