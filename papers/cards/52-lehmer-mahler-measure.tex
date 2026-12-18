@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Lehmer's Mahler measure conjecture on algebraic integers}\\[2pt]
+{\small Card \#52 \textperiodcentered{} Classic Number Theory \textperiodcentered{} Conditional in Coq}
+
+\section*{Classical statement}
+For a non-zero polynomial $P(x) = a_d \prod_{i=1}^d (x - \alpha_i) \in \mathbb{Z}[x]$, its Mahler measure is $M(P) = |a_d| \prod_{i=1}^d \max(1, |\alpha_i|)$. Kronecker's theorem implies $M(P) = 1$ iff $P$ is a product of monomials and cyclotomic polynomials. Lehmer's conjecture (1933) asks whether there exists an absolute constant $M_0 > 1$ (candidate Lehmer's degree-10 polynomial with $M(P) \approx 1.17628$) such that $M(P) \ge M_0$ for all non-cyclotomic $P$.
+\paragraph{Literature.} Lehmer, Ann. of Math. 34 (1933), 461-479; Smyth, Bull. London Math. Soc. 3 (1971), 169-175; Dobrowolski, Acta Arith. 34 (1979), 391-401. Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116b\_\allowbreak{}ClassicNTFrameworks} defines the shared 1D interval polyhedron \texttt{interval\_\allowbreak{}polyhedron\_\allowbreak{}1d} and specializes it to \texttt{lehmer\_\allowbreak{}polyhedron M\_\allowbreak{}P M\_\allowbreak{}0}, proves \texttt{lehmer\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} ($\ln M_0 \le \ln M(P)$), defines \texttt{lehmer\_\allowbreak{}pinpoint}, proves equivalence to the gap lower bound $M_0 \le M(P)$ (\texttt{lehmer\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}bound}), and shows Ricci contraction discharges the Mahler gap (\texttt{lehmer\_\allowbreak{}poincare\_\allowbreak{}sub\_\allowbreak{}discharges\_\allowbreak{}bound}).
+
+Conditional framework: \texttt{lehmer\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}bound} (P116b\_\allowbreak{}ClassicNTFrameworks.v:247-267) proves exact equivalence between uniform feasibility of \texttt{lehmer\_\allowbreak{}polyhedron} and the uniform lower bound $M_0 \le M(P)$ over non-cyclotomic polynomials. No theorem proves existence of an absolute gap $M_0 > 1$ independent of degree.
+\paragraph{Deciding Coq declaration.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}bound} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:247; stdlib axioms only).
+\paragraph{Difference from the classical statement.} Algebraic-number formalizations of Dobrowolski's degree-dependent lower bound ($\ln M(P) \gg (\ln\ln d / \ln d)^3$) and Smyth's theorem for non-reciprocal polynomials ($M(P) \ge \theta_0 \approx 1.3247$, real root of $x^3 - x - 1$) are not yet in \texttt{engine/}, and \texttt{lehmer\_\allowbreak{}pinpoint} itself is open.
+\paragraph{Scope for specialist expansion.} Areas: algebraic number theory, polynomial heights, Diophantine geometry.
+\begin{itemize}
+\item Formalize Smyth's theorem $M(P) \ge \theta_0$ for non-reciprocal polynomials in $\mathbb{Z}[x]$.
+\item Connect \texttt{lehmer\_\allowbreak{}polyhedron} to Weil logarithmic height $h(\alpha) = \frac{1}{\deg P} \ln M(P)$ in the \texttt{Heights \& Elliptic Curves} cluster.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. 1D Log Interval Polyhedron}
+\textbf{N1 1D interval polyhedron.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.interval\_\allowbreak{}polyhedron\_\allowbreak{}1d} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:215; stdlib axioms only). Uses: none.
+
+Shared two-halfspace polyhedron $[u \le \mathrm{hi},\; \mathrm{lo} \le u]$ on $\mathbb{R}$, reused by both Lehmer and Schanuel.
+\begin{lstlisting}
+Definition interval_polyhedron_1d (lo hi : R) : list HalfSpace :=
+  [ mk_halfspace [1] hi; mk_halfspace [- 1] (- lo) ].
+\end{lstlisting}
+\textbf{N2 Lehmer log-measure polyhedron.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}polyhedron} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:234; stdlib axioms only). Uses: N1.
+
+Instantiates \texttt{interval\_\allowbreak{}polyhedron\_\allowbreak{}1d (ln M\_\allowbreak{}0) (ln M\_\allowbreak{}P)} to encode $\ln M_0 \le u_M \le \ln M(P)$.
+\begin{lstlisting}
+Definition lehmer_polyhedron (M_P M_0 : R) : list HalfSpace :=
+  interval_polyhedron_1d (ln M_0) (ln M_P).
+\end{lstlisting}
+\textbf{N3 Log feasibility iff.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:237; stdlib axioms only). Uses: N2.
+
+Proves feasibility of \texttt{lehmer\_\allowbreak{}polyhedron M\_\allowbreak{}P M\_\allowbreak{}0} is equivalent to $\ln M_0 \le \ln M_P$.
+\begin{lstlisting}
+Theorem lehmer_polyhedron_feasible_iff : forall M_P M_0 : R,
+  (exists u_M, in_polyhedron (lehmer_polyhedron M_P M_0) [u_M]) <->
+  ln M_0 <= ln M_P.
+\end{lstlisting}
+\subsection*{2. Lehmer Gap Equivalence}
+\textbf{N4 Lehmer gap pinpoint.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}pinpoint} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:242; stdlib axioms only). Uses: N2.
+
+States \texttt{exists M\_\allowbreak{}0 \textgreater{} 1, forall P, is\_\allowbreak{}non\_\allowbreak{}cyclo P -\textgreater{} 0 \textless{} mahler P -\textgreater{} feasible(lehmer\_\allowbreak{}polyhedron (mahler P) M\_\allowbreak{}0)}.
+\begin{lstlisting}
+Definition lehmer_pinpoint (is_non_cyclo : nat -> Prop) (mahler : nat -> R) : Prop :=
+  exists M_0 : R, 1 < M_0 /\
+    forall P : nat, is_non_cyclo P -> 0 < mahler P ->
+      exists u_M, in_polyhedron (lehmer_polyhedron (mahler P) M_0) [u_M].
+\end{lstlisting}
+\textbf{N5 Equivalence to M\_\allowbreak{}0 \textless{}= M(P).} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}bound} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:247; stdlib axioms only). Uses: N3, N4.
+
+Proves \texttt{lehmer\_\allowbreak{}pinpoint \textless{}-\textgreater{} exists M\_\allowbreak{}0 \textgreater{} 1, forall P, M\_\allowbreak{}0 \textless{}= mahler P} via monotonicity of \texttt{exp} and \texttt{ln}.
+\begin{lstlisting}
+Theorem lehmer_pinpoint_iff_bound :
+  forall (is_non_cyclo : nat -> Prop) (mahler : nat -> R),
+  lehmer_pinpoint is_non_cyclo mahler <->
+  (exists M_0 : R, 1 < M_0 /\
+     forall P : nat, is_non_cyclo P -> 0 < mahler P -> M_0 <= mahler P).
+\end{lstlisting}
+\subsection*{3. Ricci Contraction Discharge}
+\textbf{N6 Ricci contraction discharge.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}poincare\_\allowbreak{}sub\_\allowbreak{}discharges\_\allowbreak{}bound} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:349; stdlib axioms only). Uses: N3.
+
+Discharges $M_0 \le M_P$ from any Ricci-contracted point \texttt{[u\_\allowbreak{}m]} in \texttt{lehmer\_\allowbreak{}polyhedron M\_\allowbreak{}P M\_\allowbreak{}0}.
+\begin{lstlisting}
+Theorem lehmer_poincare_sub_discharges_bound :
+  forall M_P M_0 c R0 u_m : R,
+  0 < M_P -> 0 < M_0 ->
+  polyhedron_ricci_contracted c R0 (lehmer_polyhedron M_P M_0) [u_m] ->
+  M_0 <= M_P.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Logarithmic Mahler measure interval}
+\paragraph{52.1 Monotonicity bridge between ln M\_\allowbreak{}0 \textless{}= ln M\_\allowbreak{}P and M\_\allowbreak{}0 \textless{}= M\_\allowbreak{}P.} {\small (Coq: \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.interval\_\allowbreak{}polyhedron\_\allowbreak{}1d}, \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff}, \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}bound})}
+
+Explain why \texttt{0 \textless{} mahler P} and \texttt{1 \textless{} M\_\allowbreak{}0} are required in \texttt{lehmer\_\allowbreak{}pinpoint\_\allowbreak{}iff\_\allowbreak{}bound} to move between the polyhedron and \texttt{M\_\allowbreak{}0 \textless{}= mahler P}.
+
+\emph{Hint.} Check how \texttt{exp (ln x) = x} and strict monotonicity of \texttt{ln}/\texttt{exp} behave when \texttt{x \textgreater{} 0}.
+
+\emph{Solution.} Over $\mathbb{R}$ in Rocq's \texttt{Stdlib.Reals}, \texttt{exp (ln x) = x} holds under \texttt{0 \textless{} x}, and \texttt{ln} is increasing on $(0, \infty)$. Thus \texttt{0 \textless{} M\_\allowbreak{}0} (implied by \texttt{1 \textless{} M\_\allowbreak{}0}) and \texttt{0 \textless{} mahler P} ensure \texttt{ln M\_\allowbreak{}0 \textless{}= ln (mahler P) \textless{}-\textgreater{} M\_\allowbreak{}0 \textless{}= mahler P}.
+
+\subsection*{Part 2. Equivalence and Ricci contraction discharge}
+\paragraph{52.2 Discharging the spectral gap under Ricci pinching.} {\small (Coq: \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.lehmer\_\allowbreak{}poincare\_\allowbreak{}sub\_\allowbreak{}discharges\_\allowbreak{}bound})}
+
+Describe how \texttt{ricci\_\allowbreak{}flow\_\allowbreak{}pinches\_\allowbreak{}polyhedron} implies \texttt{M\_\allowbreak{}0 \textless{}= M\_\allowbreak{}P} in \texttt{lehmer\_\allowbreak{}poincare\_\allowbreak{}sub\_\allowbreak{}discharges\_\allowbreak{}bound}.
+
+\emph{Hint.} Pinching maps \texttt{polyhedron\_\allowbreak{}ricci\_\allowbreak{}contracted c R0 H [u\_\allowbreak{}m]} to \texttt{in\_\allowbreak{}polyhedron H [u\_\allowbreak{}m]}.
+
+\emph{Solution.} Since \texttt{ricci\_\allowbreak{}flow\_\allowbreak{}pinches\_\allowbreak{}polyhedron} shows that a Ricci-contracted point \texttt{[u\_\allowbreak{}m]} already lies inside \texttt{lehmer\_\allowbreak{}polyhedron M\_\allowbreak{}P M\_\allowbreak{}0}, \texttt{lehmer\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} yields \texttt{ln M\_\allowbreak{}0 \textless{}= ln M\_\allowbreak{}P}, and \texttt{exp\_\allowbreak{}increasing} recovers \texttt{M\_\allowbreak{}0 \textless{}= M\_\allowbreak{}P}.
+
+\end{document}

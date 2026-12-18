@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Kakeya conjecture and finite-field Dvir lower bound}\\[2pt]
+{\small Card \#62 \textperiodcentered{} Geometry \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+A Besicovitch (Kakeya) set in $\mathbb{R}^d$ is a compact subset containing a unit line segment in every direction. Besicovitch proved such sets can have Lebesgue measure zero, and the Kakeya conjecture asserts that every Kakeya set in $\mathbb{R}^d$ has Hausdorff and Minkowski dimension $d$. Davies (1971) proved $d = 2$, Wang and Zahl (2025) settled $d = 3$, while $d \ge 4$ remains open; over finite fields $\mathbb{F}_q^d$, Dvir (2009) proved $|K| \ge \binom{q + d - 1}{d}$.
+\paragraph{Literature.} Besicovitch, Math. Z. 27 (1928), 312-320; Davies, Proc. Cambridge Philos. Soc. 69 (1971), 417-424; Dvir, J. Amer. Math. Soc. 22 (2009), 1093-1097; Wang and Zahl (2025). Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116p\_\allowbreak{}GeometryOpenProblems2} defines Euclidean Kakeya sets \texttt{is\_\allowbreak{}kakeya\_\allowbreak{}set}, the dimension conjecture \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}conjecture} ($\mathrm{dim}(K) = d$), and discrete 2D finite-field Kakeya sets over $\mathbb{F}_p^2$ (\texttt{fp\_\allowbreak{}kakeya\_\allowbreak{}2d}: a list of pairs \texttt{(x, y)} containing a full mod-$p$ line of every slope $m < p$). It unconditionally proves line-uniqueness \texttt{fp\_\allowbreak{}lines\_\allowbreak{}unique\_\allowbreak{}inter}, a greedy union-size induction \texttt{fp\_\allowbreak{}lines\_\allowbreak{}union\_\allowbreak{}lower}, and the sharp quadratic lower bound \texttt{fp\_\allowbreak{}kakeya\_\allowbreak{}2d\_\allowbreak{}lower\_\allowbreak{}bound} ($p(p + 1) \le 2|K|$ for every prime $p$), alongside \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} ($\dim(K) = d$).
+
+Finite-field 2D lower bound proved: \texttt{fp\_\allowbreak{}kakeya\_\allowbreak{}2d\_\allowbreak{}lower\_\allowbreak{}bound} (P116p\_\allowbreak{}GeometryOpenProblems2.v:321-334) unconditionally proves $p(p+1) \le 2|K|$ for every 2D Kakeya set over $\mathbb{F}_p^2$ ($p$ prime), matching Dvir's binomial bound $\binom{p+1}{2}$. The Euclidean Hausdorff dimension conjecture \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}conjecture} for $d \ge 4$ remains open.
+\paragraph{Deciding Coq declaration.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.fp\_\allowbreak{}kakeya\_\allowbreak{}2d\_\allowbreak{}lower\_\allowbreak{}bound} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:321; no axioms).
+\paragraph{Difference from the classical statement.} Dvir's polynomial-method proof for general $\mathbb{F}_q^d$ ($|K| \ge \binom{q+d-1}{d}$) and the Euclidean Hausdorff/Minkowski dimension proofs of Davies ($d=2$) and Wang-Zahl ($d=3$) are not yet formalized, and $d \ge 4$ Euclidean Kakeya is open.
+\paragraph{Scope for specialist expansion.} Areas: harmonic analysis, geometric measure theory, polynomial method.
+\begin{itemize}
+\item Generalize \texttt{fp\_\allowbreak{}kakeya\_\allowbreak{}2d\_\allowbreak{}lower\_\allowbreak{}bound} to higher dimensions $\mathbb{F}_p^d$ using vanishing homogeneous degree-$p$ polynomials (Dvir's theorem).
+\item Connect \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}conjecture} to Bochner-Riesz and Fourier restriction conjectures in $\mathbb{R}^d$.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. Euclidean Kakeya \& Dimension Polyhedron}
+\textbf{N1 Kakeya set \& dimension conjecture.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.kakeya\_\allowbreak{}dim\_\allowbreak{}conjecture} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:120; stdlib axioms only). Uses: none.
+
+Defines \texttt{is\_\allowbreak{}kakeya\_\allowbreak{}set d K} (unit-radius segment in every unit direction $v$) and \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}conjecture d dim\_\allowbreak{}of} ($\dim(K) = d$).
+\begin{lstlisting}
+Definition kakeya_dim_conjecture (d : nat) (dim_of : (list R -> Prop) -> R) : Prop :=
+  forall K : list R -> Prop, is_kakeya_set d K -> dim_of K = INR d.
+\end{lstlisting}
+\textbf{N2 Dimension P03e polyhedron.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.kakeya\_\allowbreak{}dim\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:343; stdlib axioms only). Uses: N1.
+
+Characterizes feasibility of \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}polyhedron dim d} as the sharp dimensional identity $\dim(K) = d$.
+\begin{lstlisting}
+Theorem kakeya_dim_polyhedron_feasible_iff : forall dim d : R,
+  (exists u1 u2 : R, in_polyhedron (kakeya_dim_polyhedron dim d) [u1; u2]) <->
+  dim = d.
+\end{lstlisting}
+\subsection*{2. Finite-Field F\_\allowbreak{}p\textasciicircum{}2 Incidence Bound}
+\textbf{N3 F\_\allowbreak{}p\textasciicircum{}2 Kakeya set \& line intersection.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.fp\_\allowbreak{}kakeya\_\allowbreak{}2d} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:123; no axioms). Uses: none.
+
+Defines \texttt{fp\_\allowbreak{}kakeya\_\allowbreak{}2d p K} and proves \texttt{fp\_\allowbreak{}lines\_\allowbreak{}unique\_\allowbreak{}inter}: two lines of distinct slopes in $\mathbb{F}_p^2$ share at most one point.
+\begin{lstlisting}
+Definition fp_kakeya_2d (p : nat) (K : list (nat * nat)) : Prop :=
+  forall m : nat, (m < p)%nat ->
+    exists b : nat, (b < p)%nat /\
+      forall x : nat, (x < p)%nat -> In (x, ((m * x + b) mod p)%nat) K.
+\end{lstlisting}
+\textbf{N4 Sharp quadratic bound p(p+1) \textless{}= 2|K|.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.fp\_\allowbreak{}kakeya\_\allowbreak{}2d\_\allowbreak{}lower\_\allowbreak{}bound} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:321; no axioms). Uses: N3.
+
+Unconditionally proves $p(p + 1) / 2 \le |K|$ for every prime $p$ via \texttt{fp\_\allowbreak{}lines\_\allowbreak{}union\_\allowbreak{}lower} and incidence counting.
+\begin{lstlisting}
+Theorem fp_kakeya_2d_lower_bound : forall (p : nat) (K : list (nat * nat)),
+  Z.prime (Z.of_nat p) -> fp_kakeya_2d p K -> (p * (p + 1) <= 2 * length K)%nat.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Euclidean dimension formulation and P03e polyhedron}
+\paragraph{62.1 Why distinct-slope lines over F\_\allowbreak{}p intersect in at most one point.} {\small (Coq: \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.fp\_\allowbreak{}kakeya\_\allowbreak{}2d}, \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.fp\_\allowbreak{}kakeya\_\allowbreak{}2d\_\allowbreak{}lower\_\allowbreak{}bound})}
+
+Prove \texttt{fp\_\allowbreak{}lines\_\allowbreak{}unique\_\allowbreak{}inter} from primality of $p$, and show how adding line $k$ contributes at least $p - k$ fresh points to \texttt{|K|}.
+
+\emph{Hint.} Cancel $(m_1 - m_2)(x_1 - x_2) \equiv 0 \pmod p$ via \texttt{Z.prime} Euclid's lemma.
+
+\emph{Solution.} If $m_1 x_1 + b_1 \equiv m_2 x_1 + b_2$ and $m_1 x_2 + b_1 \equiv m_2 x_2 + b_2 \pmod p$, subtracting yields $(m_1 - m_2)(x_1 - x_2) \equiv 0 \pmod p$. Primality of $p$ with $m_1 \ne m_2$ forces $x_1 = x_2$. Thus the $k$-th line overlaps the first $k-1$ lines in at most $k-1$ points, adding at least $p - (k - 1)$ new points, and summing $k = 1 \dots p$ yields $p(p+1)/2 \le |K|$.
+
+\subsection*{Part 2. Sharp finite-field F\_\allowbreak{}p\textasciicircum{}2 lower bound p(p+1)/2}
+\paragraph{62.2 Dimension d pin in kakeya\_\allowbreak{}dim\_\allowbreak{}polyhedron.} {\small (Coq: \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.kakeya\_\allowbreak{}dim\_\allowbreak{}conjecture}, \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.kakeya\_\allowbreak{}dim\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
+
+Interpret \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}polyhedron dim d} and contrast $d \le 3$ (resolved) with $d \ge 4$ (open).
+
+\emph{Hint.} Compare Davies (1971) / Wang-Zahl (2025) with higher dimensions.
+
+\emph{Solution.} \texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}polyhedron dim d} encodes $\dim(K) = d$ in \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron}, matching full Hausdorff dimension $d$ for every Kakeya set (\texttt{kakeya\_\allowbreak{}dim\_\allowbreak{}conjecture}), which remains open for all $d \ge 4$.
+
+\end{document}

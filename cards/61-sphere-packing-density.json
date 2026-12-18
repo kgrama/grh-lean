@@ -1,0 +1,105 @@
+{
+  "index": 61,
+  "id": "SpherePackingDensity",
+  "slug": "61-sphere-packing-density",
+  "title": "Sphere packing optimal densities across dimensions",
+  "cluster": "Geometry",
+  "classical_statement": "What is the maximum fraction $\\Delta_d$ of Euclidean space $\\mathbb{R}^d$ that can be covered by non-overlapping congruent spheres? Exact optimal densities are known only in dimensions $d = 1$ ($\\Delta_1 = 1$), $d = 2$ (Thue / Fejes Toth: hexagonal $A_2$ lattice $\\pi / \\sqrt{12}$), $d = 3$ (Hales: $\\pi / \\sqrt{18}$), $d = 8$ (Viazovska 2016: $E_8$ lattice $\\pi^4 / 384$), and $d = 24$ (Cohn-Kumar-Miller-Radchenko-Viazovska 2017: Leech lattice $\\pi^{12} / 12!$). For every other $d \\ge 4$, $\\Delta_d$ is open.",
+  "coq_summary": "Module `P116p_GeometryOpenProblems2` formalizes Euclidean sphere packings (`sphere_packing d r pts`, pairwise center separation $\\ge 2r$), defines the optimal density pinpoint `sphere_packing_density_pinpoint`, constructs explicit packings in `packing_1d_unit_lattice`, proves that the 2D hexagonal lattice beats the square lattice ($1/\\sqrt{3} > 1/2$, `packing_2d_hex_beats_square`), proves that the $E_8$ lattice density exceeds the 8D cubic lattice by $16\\times$ ($\\pi^4 / 384 > \\pi^4 / (2^8 \\cdot 24)$, `packing_e8_beats_cubic_8d`), constructs the $D_n$ checkerboard lattice unit-sphere packing for every dimension $d$ (`packing_dn_unit_spheres`), and gives `sphere_packing_polyhedron_feasible_iff` bounding $\\Delta_d \\in [\\mathrm{lo}, \\mathrm{hi}]$.",
+  "status": "special-case",
+  "status_note": "Lattice comparisons and finite packings proved: `packing_1d_unit_lattice`, `packing_2d_hex_beats_square`, `packing_e8_beats_cubic_8d`, and `packing_dn_unit_spheres` (P116p_GeometryOpenProblems2.v:41-91) construct explicit packings and lattice density separations across dimensions. Modular-form magic-function optimality proofs for $E_8$ and Leech, and all open dimensions $d \\notin \\{1,2,3,8,24\\}$, remain open in the engine.",
+  "gap": "Upper-bound Cohn-Elkies linear programming bounds (via Fourier positivity of Schwartz functions) and Viazovska's quasimodular-form interpolation in dimensions $8$ and $24$, as well as exact $\\Delta_d$ for $d = 4, 5, 6, 7, 9, \\dots, 23, \\ge 25$, are not formalized.",
+  "literature": "Thue (1892, 1910); Hales, Ann. of Math. 162 (2005), 1065-1185; Cohn and Elkies, Ann. of Math. 157 (2003), 689-714; Viazovska, Ann. of Math. 185 (2017), 991-1015; Cohn, Kumar, Miller, Radchenko, Viazovska, Ann. of Math. 185 (2017). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["discrete geometry", "lattices", "Fourier analysis"],
+    "items": [
+      "Formalize the finite Cohn-Elkies Fourier linear-programming upper bound criterion for periodic sphere packings.",
+      "Construct the explicit $240$-vector minimal shell of $E_8$ ($D_8^+$, norm-2 vectors) alongside `KissingNumber8D` (`Card #49`)."
+    ]
+  },
+  "modules": [
+    "P116p_GeometryOpenProblems2",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Packing Model & 1D / D_n Lattices",
+    "2D Hexagonal & 8D E_8 Separations",
+    "Cohn-Elkies / Rogers Density Polyhedron"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Sphere packing & density pinpoint",
+      "coq": "P116p_GeometryOpenProblems2.sphere_packing_density_pinpoint",
+      "explain": "Defines `sphere_packing d r pts` (ambient dimension $d$, pairwise squared distance $\\ge 4r^2$) and `sphere_packing_density_pinpoint` for optimal density $\\Delta_d$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "1D lattice & D_n checkerboards",
+      "coq": "P116p_GeometryOpenProblems2.packing_dn_unit_spheres",
+      "explain": "Constructs $N$ disjoint unit spheres in $\\mathbb{R}$ (`packing_1d_unit_lattice`) and unit-sphere $D_n$ checkerboard packings in any dimension $d$ (`packing_dn_unit_spheres`).",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "2D hex beats square lattice",
+      "coq": "P116p_GeometryOpenProblems2.packing_2d_hex_beats_square",
+      "explain": "Proves $\\pi / \\sqrt{12} > \\pi / 4$ unconditionally, separating $A_2$ hexagonal density from $\\mathbb{Z}^2$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "E_8 beats 8D cubic by 16x",
+      "coq": "P116p_GeometryOpenProblems2.packing_e8_beats_cubic_8d",
+      "explain": "Proves $\\pi^4 / 384 = 16 \\cdot (\\pi^4 / (2^8 \\cdot 24)) > \\Delta_{\\mathbb{Z}^8}$ unconditionally.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Density window polyhedron",
+      "coq": "P116p_GeometryOpenProblems2.sphere_packing_polyhedron_feasible_iff",
+      "explain": "Encodes known lower/upper bounds $\\mathrm{lo} \\le \\Delta_d \\le \\mathrm{hi}$ (Minkowski-Hlawka to Kabatiansky-Levenshtein) in `P03e_HalfSpacePolyhedron`.",
+      "deps": ["N3", "N4"]
+    }
+  ],
+  "main_node": "N4",
+  "parts": [
+    "Explicit 1D and D_n checkerboard packings",
+    "Density separations for A_2, E_8, and P03e bounds"
+  ],
+  "exercises": [
+    {
+      "id": "61.1",
+      "part": 0,
+      "title": "Why E_8 packs 16 times denser than Z^8",
+      "coq": [
+        "P116p_GeometryOpenProblems2.packing_e8_beats_cubic_8d",
+        "P116p_GeometryOpenProblems2.packing_2d_hex_beats_square"
+      ],
+      "node": "N4",
+      "statement": "Compare the determinant-normalized packing radius ratio for $A_2$ vs $\\mathbb{Z}^2$ and for $E_8$ vs $\\mathbb{Z}^8$ in `packing_2d_hex_beats_square` and `packing_e8_beats_cubic_8d`.",
+      "hint": "The $E_8$ lattice has packing radius $\\sqrt{2}/2$ and covolume $1$, whereas $2\\mathbb{Z}^8$ scaled to radius $1$ has covolume $2^8$.",
+      "solution": "A ball of radius $1/2$ in $\\mathbb{R}^8$ has volume $(\\pi^4 / 24) \\cdot 2^{-8} = \\pi^4 / 6144$, which is $\\Delta(\\mathbb{Z}^8)$. By contrast, $E_8$ scaled to minimal norm $2$ (radius $\\sqrt{2}/2$) has determinant $1$ and ball volume $(\\pi^4 / 24)(\\sqrt{2}/2)^8 = \\pi^4 / 384 = 16 \\cdot \\Delta(\\mathbb{Z}^8)$."
+    },
+    {
+      "id": "61.2",
+      "part": 1,
+      "title": "Separations in the D_n checkerboard construction",
+      "coq": [
+        "P116p_GeometryOpenProblems2.packing_dn_unit_spheres",
+        "P116p_GeometryOpenProblems2.sphere_packing_polyhedron_feasible_iff"
+      ],
+      "node": "N2",
+      "statement": "Verify that pairs of distinct standard-basis vectors scaled by $2$ satisfy pairwise squared Euclidean distance $\\ge 4$ in `packing_dn_unit_spheres`.",
+      "hint": "Two distinct basis vectors are orthogonal, so $\\|2 e_i - 2 e_j\\|^2 = 4 + 4 = 8 \\ge 4$.",
+      "solution": "`packing_dn_unit_spheres` places centers with minimum squared distance at least $4$ (`r = 1`), giving a valid non-overlapping unit-sphere packing in arbitrary ambient dimension $d$, while `sphere_packing_polyhedron` tracks known lower/upper intervals $[\\mathrm{lo}, \\mathrm{hi}]$ for $\\Delta_d$."
+    }
+  ]
+}

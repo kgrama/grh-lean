@@ -1,0 +1,208 @@
+{
+  "index": 47,
+  "id": "HodgeConjecture",
+  "slug": "47-hodge-conjecture",
+  "title": "Hodge conjecture and Betti-rank saturation polyhedron",
+  "cluster": "Geometry",
+  "classical_statement": "On a smooth projective complex algebraic manifold $X$, every rational Hodge cohomology class $\\alpha \\in H^{2p}(X, \\mathbb{Q}) \\cap H^{p,p}(X)$ is a rational linear combination of fundamental classes $[Z]$ of complex algebraic subvarieties $Z \\subset X$ of codimension $p$. Equivalently, the algebraic cycle subspace $H^{2p}_{\\mathrm{alg}}(X, \\mathbb{Q})$ equals the Hodge subspace $H^{p,p}(X, \\mathbb{Q})$. This is the Hodge conjecture (1950, a Millennium Prize Problem); it is open.",
+  "coq_summary": "Module `P116a_MillenniumFrameworks` defines the abstract pinpoint `hodge_conjecture_pinpoint` (quantifying over smooth projective predicates `is_smooth_proj` and rational-Hodge vs algebraic-cycle predicates `is_rational_hodge`, `is_alg_cycle` on an abstract `HClass` type). Alongside it, the module formulates the rank-level Betti polyhedron `hodge_betti_polyhedron r_alg r_hodge b_2p` inside `P03e_HalfSpacePolyhedron`, proves `hodge_betti_polyhedron_feasible_iff` ($\\exists [u_{\\mathrm{alg}}; u_{\\mathrm{hodge}}; u_{b}] \\in \\text{polyhedron} \\iff r_{\\mathrm{alg}} = r_{\\mathrm{hodge}} \\land r_{\\mathrm{hodge}} \\le b_{2p}$), proves `hodge_betti_saturation_iff`, and proves `hodge_poincare_sub_discharges_betti_saturation` from `P87ad2_PolyhedronRelaxFejer.polyhedron_ricci_contracted`.",
+  "status": "conditional",
+  "status_note": "Conditional: `hodge_poincare_sub_discharges_betti_saturation` (P116a_MillenniumFrameworks.v:402-412) discharges rank-level saturation $r_{\\mathrm{alg}} = r_{\\mathrm{hodge}} \\land r_{\\mathrm{hodge}} \\le b_{2p}$ from the `P87ad2.polyhedron_ricci_contracted` hypothesis via `ricci_flow_pinches_polyhedron`. `hodge_conjecture_pinpoint` (P116a_MillenniumFrameworks.v:378-383) is an abstract `Prop` over abstract predicates, and no theorem establishes `hodge_conjecture_pinpoint` for actual projective varieties.",
+  "gap": "Two substantial gaps separate the formalization from the classical Hodge conjecture: first, `hodge_conjecture_pinpoint` abstracts smooth projective manifolds and Hodge/cycle classes into uninterpreted predicates (`nat -> nat -> HClass -> Prop`) with no sheaf/de Rham/Dolbeault cohomology construction; second, `hodge_betti_saturation_pinpoint` only encodes the dimension identity $r_{\\mathrm{alg}} = r_{\\mathrm{hodge}} \\le b_{2p}$ (`hodge_betti_polyhedron`), and `hodge_poincare_sub_discharges_betti_saturation` assumes `polyhedron_ricci_contracted` as a hypothesis.",
+  "literature": "Hodge, Proc. ICM Cambridge (1950), Vol. I, 182-192; Lefschetz (1924) for $p = 1$; Atiyah and Hirzebruch (1962) showing failure over $\\mathbb{Z}$ with torsion classes; Deligne (1982) for absolute Hodge cycles on abelian varieties; Voisin, Hodge Theory and Complex Algebraic Geometry I-II (Cambridge, 2002-2003). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "algebraic geometry",
+      "Hodge theory",
+      "Coq formalization"
+    ],
+    "items": [
+      "Prove the Lefschetz $(1,1)$ theorem in Coq for the codimension-$1$ slice ($p=1$): holomorphic line bundles realize every class in $H^{1,1}(X, \\mathbb{Z})$.",
+      "Model explicit cohomology rings on concrete Grassmannians, projective spaces, and K3 surfaces to replace the abstract `HClass` parameter in `hodge_conjecture_pinpoint` (`P116a_MillenniumFrameworks.v:379`)."
+    ]
+  },
+  "modules": [
+    "P116a_MillenniumFrameworks",
+    "P03e_HalfSpacePolyhedron",
+    "P87ad2_PolyhedronRelaxFejer"
+  ],
+  "bands": [
+    "Abstract Statement",
+    "Betti Saturation Polyhedron",
+    "Ricci Pinch Discharge"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Half-space and polyhedron carrier",
+      "coq": "P03e_HalfSpacePolyhedron.in_polyhedron",
+      "explain": "`in_polyhedron Hs x` enforces `rdot (hs_normal H) x <= hs_rhs H` across every `HalfSpace` in `Hs`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Hodge conjecture pinpoint",
+      "coq": "P116a_MillenniumFrameworks.hodge_conjecture_pinpoint",
+      "explain": "Abstract predicate asserting that for every smooth projective $X$, every rational Hodge class $\\alpha$ is an algebraic cycle class.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Hodge Betti polyhedron",
+      "coq": "P116a_MillenniumFrameworks.hodge_betti_polyhedron",
+      "explain": "Five half-spaces in $\\mathbb{R}^3$ clamping $u_{\\mathrm{hodge}} = r_{\\mathrm{hodge}}$, forcing $r_{\\mathrm{alg}} = u_{\\mathrm{hodge}}$ (`u_alg = r_alg`), and constraining $r_{\\mathrm{hodge}} \\le b_{2p}$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Betti polyhedron feasibility iff",
+      "coq": "P116a_MillenniumFrameworks.hodge_betti_polyhedron_feasible_iff",
+      "explain": "Proves that `(exists u_alg u_hodge u_betti, in_polyhedron (hodge_betti_polyhedron r_alg r_hodge b_2p) ...)` holds iff `r_alg = r_hodge /\\ r_hodge <= b_2p`.",
+      "deps": ["N3"]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Hodge Betti saturation pinpoint",
+      "coq": "P116a_MillenniumFrameworks.hodge_betti_saturation_pinpoint",
+      "explain": "Quantifies feasibility of `hodge_betti_polyhedron (r_alg X p) (r_hodge X p) (b_2p X p)` over all smooth projective $X$ and codimensions $p$.",
+      "deps": ["N3"]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Saturation iff rank identity",
+      "coq": "P116a_MillenniumFrameworks.hodge_betti_saturation_iff",
+      "explain": "Equivalence between `hodge_betti_saturation_pinpoint` and `forall X p, is_smooth_proj X -> r_alg X p = r_hodge X p /\\ r_hodge X p <= b_2p X p`.",
+      "deps": ["N4", "N5"]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Polyhedron Ricci-flow contraction",
+      "coq": "P87ad2_PolyhedronRelaxFejer.ricci_flow_pinches_polyhedron",
+      "explain": "Extracts `in_polyhedron H pt` from any `polyhedron_ricci_contracted c R0 H pt` hypothesis.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Ricci pinch discharges Betti saturation",
+      "coq": "P116a_MillenniumFrameworks.hodge_poincare_sub_discharges_betti_saturation",
+      "explain": "Deciding conditional theorem: assuming `polyhedron_ricci_contracted` for `hodge_betti_polyhedron`, concludes `r_alg = r_hodge /\\ r_hodge <= b_2p`.",
+      "deps": ["N4", "N7"]
+    }
+  ],
+  "main_node": "N8",
+  "parts": [
+    "Hodge classes and rank saturation",
+    "Classical Hodge theory context"
+  ],
+  "exercises": [
+    {
+      "id": "47.1",
+      "part": 0,
+      "title": "Unpacking the Hodge Betti polyhedron",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_betti_polyhedron",
+        "P116a_MillenniumFrameworks.hodge_betti_polyhedron_feasible_iff"
+      ],
+      "node": "N4",
+      "statement": "Write down the linear inequalities defining `hodge_betti_polyhedron r_alg r_hodge b_2p` on $[u_{\\mathrm{alg}}; u_{\\mathrm{hodge}}; u_{\\mathrm{betti}}]$ and verify feasibility iff $r_{\\mathrm{alg}} = r_{\\mathrm{hodge}} \\le b_{2p}$.",
+      "hint": "Look at how `- u_hodge <= - r_hodge` and `u_hodge <= r_hodge` pin $u_{\\mathrm{hodge}}$.",
+      "solution": "The half-spaces enforce $-u_{\\mathrm{hodge}} \\le -r_{\\mathrm{hodge}}$ and $u_{\\mathrm{hodge}} \\le r_{\\mathrm{hodge}}$ (giving $u_{\\mathrm{hodge}} = r_{\\mathrm{hodge}}$), together with $r_{\\mathrm{alg}} \\le r_{\\mathrm{hodge}} \\le b_{2p}$ and equality $u_{\\mathrm{alg}} = r_{\\mathrm{alg}} = r_{\\mathrm{hodge}}$ (`hodge_betti_polyhedron_feasible_iff`)."
+    },
+    {
+      "id": "47.2",
+      "part": 0,
+      "title": "Why rank saturation is weaker than cycle algebraicity",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_conjecture_pinpoint",
+        "P116a_MillenniumFrameworks.hodge_betti_saturation_iff"
+      ],
+      "node": "N2",
+      "statement": "Assuming the algebraic cycle space $H^{2p}_{\\mathrm{alg}}(X, \\mathbb{Q})$ is always a subspace of $H^{p,p}(X, \\mathbb{Q})$, prove that class-wise equality (`hodge_conjecture_pinpoint`) implies rank equality (`r_alg = r_hodge`), and explain what extra hypothesis reverses this.",
+      "hint": "Two finite-dimensional vector spaces with $V \\subseteq W$ satisfy $V = W$ iff $\\dim V = \\dim W$.",
+      "solution": "Since $H^{2p}_{\\mathrm{alg}}(X, \\mathbb{Q}) \\subseteq H^{p,p}(X, \\mathbb{Q}) \\subseteq H^{2p}(X, \\mathbb{Q})$ are finite-dimensional $\\mathbb{Q}$-vector spaces on a compact manifold $X$, class inclusion automatically holds from top geometry; thus $r_{\\mathrm{alg}} = r_{\\mathrm{hodge}}$ implies $H^{2p}_{\\mathrm{alg}} = H^{p,p}$, provided `r_alg` and `r_hodge` genuinely denote the $\\mathbb{Q}$-dimensions of those subspaces."
+    },
+    {
+      "id": "47.3",
+      "part": 0,
+      "title": "Pointwise Ricci contraction discharge",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_poincare_sub_discharges_betti_saturation",
+        "P87ad2_PolyhedronRelaxFejer.ricci_flow_pinches_polyhedron"
+      ],
+      "node": "N8",
+      "statement": "Trace how `hodge_poincare_sub_discharges_betti_saturation` combines `ricci_flow_pinches_polyhedron` and `hodge_betti_polyhedron_feasible_iff` to obtain $r_{\\mathrm{alg}} = r_{\\mathrm{hodge}} \\le b_{2p}$.",
+      "hint": "`ricci_flow_pinches_polyhedron` turns contraction into `in_polyhedron`.",
+      "solution": "Given `polyhedron_ricci_contracted c R0 (hodge_betti_polyhedron r_alg r_hodge b_2p) [u_alg; u_hodge; u_betti]`, `ricci_flow_pinches_polyhedron` produces `in_polyhedron ... [u_alg; u_hodge; u_betti]`. Quantifying `(u_alg, u_hodge, u_betti)` and applying `hodge_betti_polyhedron_feasible_iff` yields `r_alg = r_hodge /\\ r_hodge <= b_2p`."
+    },
+    {
+      "id": "47.4",
+      "part": 0,
+      "title": "Hodge numbers and middle Betti bound",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_betti_saturation_pinpoint"
+      ],
+      "node": "N5",
+      "statement": "By Hodge decomposition $H^{2p}(X, \\mathbb{C}) = \\bigoplus_{a+b=2p} H^{a,b}(X)$, verify the inequality $r_{\\mathrm{hodge}} \\le b_{2p}$ for a smooth projective manifold $X$.",
+      "hint": "Every rational class in $H^{p,p}(X) \\cap H^{2p}(X, \\mathbb{Q})$ has $\\mathbb{C}$-linearly independent image inside $H^{2p}(X, \\mathbb{C})$.",
+      "solution": "Since $H^{p,p}(X) \\cap H^{2p}(X, \\mathbb{Q})$ embeds $\\mathbb{Q}$-linearly into $H^{2p}(X, \\mathbb{Q})$ (whose dimension is the Betti number $b_{2p} = \\sum_{a+b=2p} h^{a,b}$), we always have $r_{\\mathrm{hodge}}(X, p) \\le h^{p,p}(X) \\le b_{2p}(X)$."
+    },
+    {
+      "id": "47.5",
+      "part": 1,
+      "title": "The Lefschetz (1, 1) theorem (codimension p = 1)",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_conjecture_pinpoint"
+      ],
+      "node": "N2",
+      "statement": "State the Lefschetz $(1,1)$ theorem via the exponential sheaf sequence $0 \\to \\mathbb{Z} \\to \\mathcal{O}_X \\to \\mathcal{O}_X^* \\to 0$ and explain why $p = 1$ (and $p = \\dim X - 1$ by Hard Lefschetz) holds.",
+      "hint": "Look at the connecting map $H^1(X, \\mathcal{O}_X^*) \\to H^2(X, \\mathbb{Z}) \\to H^2(X, \\mathcal{O}_X) = H^{0,2}(X)$.",
+      "solution": "From the exact sequence on cohomology, $H^1(X, \\mathcal{O}_X^*) = \\mathrm{Pic}(X)$ surjects onto $\\ker(H^2(X, \\mathbb{Z}) \\to H^{0,2}(X)) = H^2(X, \\mathbb{Z}) \\cap H^{1,1}(X)$. Every holomorphic line bundle on a projective manifold corresponds to a divisor class, settling $p = 1$ over $\\mathbb{Z}$ and hence over $\\mathbb{Q}$."
+    },
+    {
+      "id": "47.6",
+      "part": 1,
+      "title": "Failure of the integral Hodge conjecture",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_conjecture_pinpoint"
+      ],
+      "node": "N2",
+      "statement": "Why must rational coefficients ($\\mathbb{Q}$ rather than $\\mathbb{Z}$) be used in `is_rational_hodge`?",
+      "hint": "Consider Atiyah-Hirzebruch's observation using Steenrod operations on topological torsion classes.",
+      "solution": "Atiyah and Hirzebruch constructed smooth projective varieties carrying torsion classes in $H^{2p}(X, \\mathbb{Z})$ (automatically $(p,p)$-classes since torsion vanishes in $H^*(X, \\mathbb{C})$) that fail to vanish under certain Steenrod operations compatible with algebraic cycles. Thus integral Hodge fails in general, whereas clearing denominators with $\\mathbb{Q}$ kills torsion."
+    },
+    {
+      "id": "47.7",
+      "part": 1,
+      "title": "Compute r_hodge and b_2p on complex projective space CP^n",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_betti_saturation_iff"
+      ],
+      "node": "N6",
+      "statement": "For $X = \\mathbb{C}P^n$ and $0 \\le p \\le n$, compute $b_{2p}$, $r_{\\mathrm{hodge}}$, and $r_{\\mathrm{alg}}$, confirming `r_alg = r_hodge = b_2p = 1`.",
+      "hint": "$H^*(\\mathbb{C}P^n, \\mathbb{Q}) = \\mathbb{Q}[h]/(h^{n+1})$ where $h$ is the hyperplane class in $H^{1,1}$.",
+      "solution": "For $X = \\mathbb{C}P^n$, $H^{2p}(X, \\mathbb{Q})$ is $1$-dimensional spanned by $h^p$, which is represented by a linear subspace $\\mathbb{C}P^{n-p} \\subset \\mathbb{C}P^n$. Thus $r_{\\mathrm{alg}} = r_{\\mathrm{hodge}} = b_{2p} = 1$ for every $0 \\le p \\le n$."
+    },
+    {
+      "id": "47.8",
+      "part": 1,
+      "title": "Zero Hodge gap vs full open surface",
+      "coq": [
+        "P116a_MillenniumFrameworks.hodge_poincare_sub_discharges_betti_saturation",
+        "P116a_MillenniumFrameworks.hodge_betti_polyhedron"
+      ],
+      "node": "N8",
+      "statement": "Identify exactly what remains unproved by Coq even after `hodge_poincare_sub_discharges_betti_saturation` fires.",
+      "hint": "Check both the hypothesis (`polyhedron_ricci_contracted`) and the model (`is_smooth_proj`, `HClass`).",
+      "solution": "First, `hodge_poincare_sub_discharges_betti_saturation` assumes `polyhedron_ricci_contracted`, which itself presupposes feasibility of `hodge_betti_polyhedron`. Second, neither `r_alg`, `r_hodge`, nor `HClass` is bound to de Rham/Dolbeault cohomology or Chow groups of actual projective manifolds."
+    }
+  ]
+}

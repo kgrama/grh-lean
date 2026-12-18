@@ -1,0 +1,96 @@
+{
+  "index": 62,
+  "id": "KakeyaConjecture",
+  "slug": "62-kakeya-conjecture",
+  "title": "Kakeya conjecture and finite-field Dvir lower bound",
+  "cluster": "Geometry",
+  "classical_statement": "A Besicovitch (Kakeya) set in $\\mathbb{R}^d$ is a compact subset containing a unit line segment in every direction. Besicovitch proved such sets can have Lebesgue measure zero, and the Kakeya conjecture asserts that every Kakeya set in $\\mathbb{R}^d$ has Hausdorff and Minkowski dimension $d$. Davies (1971) proved $d = 2$, Wang and Zahl (2025) settled $d = 3$, while $d \\ge 4$ remains open; over finite fields $\\mathbb{F}_q^d$, Dvir (2009) proved $|K| \\ge \\binom{q + d - 1}{d}$.",
+  "coq_summary": "Module `P116p_GeometryOpenProblems2` defines Euclidean Kakeya sets `is_kakeya_set`, the dimension conjecture `kakeya_dim_conjecture` ($\\mathrm{dim}(K) = d$), and discrete 2D finite-field Kakeya sets over $\\mathbb{F}_p^2$ (`fp_kakeya_2d`: a list of pairs `(x, y)` containing a full mod-$p$ line of every slope $m < p$). It unconditionally proves line-uniqueness `fp_lines_unique_inter`, a greedy union-size induction `fp_lines_union_lower`, and the sharp quadratic lower bound `fp_kakeya_2d_lower_bound` ($p(p + 1) \\le 2|K|$ for every prime $p$), alongside `kakeya_dim_polyhedron_feasible_iff` ($\\dim(K) = d$).",
+  "status": "special-case",
+  "status_note": "Finite-field 2D lower bound proved: `fp_kakeya_2d_lower_bound` (P116p_GeometryOpenProblems2.v:321-334) unconditionally proves $p(p+1) \\le 2|K|$ for every 2D Kakeya set over $\\mathbb{F}_p^2$ ($p$ prime), matching Dvir's binomial bound $\\binom{p+1}{2}$. The Euclidean Hausdorff dimension conjecture `kakeya_dim_conjecture` for $d \\ge 4$ remains open.",
+  "gap": "Dvir's polynomial-method proof for general $\\mathbb{F}_q^d$ ($|K| \\ge \\binom{q+d-1}{d}$) and the Euclidean Hausdorff/Minkowski dimension proofs of Davies ($d=2$) and Wang-Zahl ($d=3$) are not yet formalized, and $d \\ge 4$ Euclidean Kakeya is open.",
+  "literature": "Besicovitch, Math. Z. 27 (1928), 312-320; Davies, Proc. Cambridge Philos. Soc. 69 (1971), 417-424; Dvir, J. Amer. Math. Soc. 22 (2009), 1093-1097; Wang and Zahl (2025). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["harmonic analysis", "geometric measure theory", "polynomial method"],
+    "items": [
+      "Generalize `fp_kakeya_2d_lower_bound` to higher dimensions $\\mathbb{F}_p^d$ using vanishing homogeneous degree-$p$ polynomials (Dvir's theorem).",
+      "Connect `kakeya_dim_conjecture` to Bochner-Riesz and Fourier restriction conjectures in $\\mathbb{R}^d$."
+    ]
+  },
+  "modules": [
+    "P116p_GeometryOpenProblems2",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Euclidean Kakeya & Dimension Polyhedron",
+    "Finite-Field F_p^2 Incidence Bound"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Kakeya set & dimension conjecture",
+      "coq": "P116p_GeometryOpenProblems2.kakeya_dim_conjecture",
+      "explain": "Defines `is_kakeya_set d K` (unit-radius segment in every unit direction $v$) and `kakeya_dim_conjecture d dim_of` ($\\dim(K) = d$).",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Dimension P03e polyhedron",
+      "coq": "P116p_GeometryOpenProblems2.kakeya_dim_polyhedron_feasible_iff",
+      "explain": "Characterizes feasibility of `kakeya_dim_polyhedron dim d` as the sharp dimensional identity $\\dim(K) = d$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "F_p^2 Kakeya set & line intersection",
+      "coq": "P116p_GeometryOpenProblems2.fp_kakeya_2d",
+      "explain": "Defines `fp_kakeya_2d p K` and proves `fp_lines_unique_inter`: two lines of distinct slopes in $\\mathbb{F}_p^2$ share at most one point.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Sharp quadratic bound p(p+1) <= 2|K|",
+      "coq": "P116p_GeometryOpenProblems2.fp_kakeya_2d_lower_bound",
+      "explain": "Unconditionally proves $p(p + 1) / 2 \\le |K|$ for every prime $p$ via `fp_lines_union_lower` and incidence counting.",
+      "deps": ["N3"]
+    }
+  ],
+  "main_node": "N4",
+  "parts": [
+    "Euclidean dimension formulation and P03e polyhedron",
+    "Sharp finite-field F_p^2 lower bound p(p+1)/2"
+  ],
+  "exercises": [
+    {
+      "id": "62.1",
+      "part": 0,
+      "title": "Why distinct-slope lines over F_p intersect in at most one point",
+      "coq": [
+        "P116p_GeometryOpenProblems2.fp_kakeya_2d",
+        "P116p_GeometryOpenProblems2.fp_kakeya_2d_lower_bound"
+      ],
+      "node": "N4",
+      "statement": "Prove `fp_lines_unique_inter` from primality of $p$, and show how adding line $k$ contributes at least $p - k$ fresh points to `|K|`.",
+      "hint": "Cancel $(m_1 - m_2)(x_1 - x_2) \\equiv 0 \\pmod p$ via `Z.prime` Euclid's lemma.",
+      "solution": "If $m_1 x_1 + b_1 \\equiv m_2 x_1 + b_2$ and $m_1 x_2 + b_1 \\equiv m_2 x_2 + b_2 \\pmod p$, subtracting yields $(m_1 - m_2)(x_1 - x_2) \\equiv 0 \\pmod p$. Primality of $p$ with $m_1 \\ne m_2$ forces $x_1 = x_2$. Thus the $k$-th line overlaps the first $k-1$ lines in at most $k-1$ points, adding at least $p - (k - 1)$ new points, and summing $k = 1 \\dots p$ yields $p(p+1)/2 \\le |K|$."
+    },
+    {
+      "id": "62.2",
+      "part": 1,
+      "title": "Dimension d pin in kakeya_dim_polyhedron",
+      "coq": [
+        "P116p_GeometryOpenProblems2.kakeya_dim_conjecture",
+        "P116p_GeometryOpenProblems2.kakeya_dim_polyhedron_feasible_iff"
+      ],
+      "node": "N2",
+      "statement": "Interpret `kakeya_dim_polyhedron dim d` and contrast $d \\le 3$ (resolved) with $d \\ge 4$ (open).",
+      "hint": "Compare Davies (1971) / Wang-Zahl (2025) with higher dimensions.",
+      "solution": "`kakeya_dim_polyhedron dim d` encodes $\\dim(K) = d$ in `P03e_HalfSpacePolyhedron`, matching full Hausdorff dimension $d$ for every Kakeya set (`kakeya_dim_conjecture`), which remains open for all $d \\ge 4$."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "index": 49,
+  "id": "KissingNumber",
+  "slug": "49-kissing-number",
+  "title": "Kissing number problem and universal D_d root configurations",
+  "cluster": "Geometry",
+  "classical_statement": "The kissing number $\\tau_d$ is the maximum number of non-overlapping unit spheres in $\\mathbb{R}^d$ that can simultaneously touch a central unit sphere. Equivalently, it is the maximum size of a set of points $x_1, \\dots, x_k \\in \\mathbb{R}^d$ with $|x_i|^2 = 4$ and $|x_i - x_j|^2 \\ge 4$ ($x_i \\cdot x_j \\le 2$) for $i \\ne j$. Exact values are known only in dimensions $d \\in \\{1, 2, 3, 4, 8, 24\\}$ ($\\tau_1 = 2, \\tau_2 = 6, \\tau_3 = 12, \\tau_4 = 24, \\tau_8 = 240, \\tau_{24} = 196560$); in all other dimensions $d \\ge 5$, including $d = 5$ ($40 \\le \\tau_5 \\le 44$), $\\tau_d$ is open.",
+  "coq_summary": "Module `P116l_GeometryOpenProblems` formalizes spherical kissing configurations (`kissing_pair_sep`, `kissing_config`, `kissing_number_is`) over `list R`, proves the exact equivalence `kissing_sep_iff_halfspace` between separation $|x - y|^2 \\ge 4$ and the `P03e_HalfSpacePolyhedron` constraint `in_halfspace (mk_halfspace x 2) y`, proves exact 1D optimality `kissing_1d_exact` ($\\tau_1 = 2$), verifies the hexagonal 2D configuration `kissing_2d_lower_6`, constructs the $2d$-point cross-polytope configuration for every $d \\ge 1$ (`kissing_cross_polytope_lower`), constructs the universal $D_d$ root-system configuration of size $2d(d-1)$ for every $d \\ge 2$ (`kissing_Dn_root_lower`), derives `kissing_3d_lower_12`, `kissing_4d_lower_24`, and the best-known 5D lower bound `kissing_5d_lower_40`, and characterizes the open 5D interval via `kissing_5d_polyhedron_feasible_iff` ($40 \\le \\tau_5 \\le 44$).",
+  "status": "special-case",
+  "status_note": "Special case: `kissing_1d_exact` proves exact $\\tau_1 = 2$, and `kissing_Dn_root_lower` (P116l_GeometryOpenProblems.v:698-765) unconditionally proves the universal lower bound $\\tau_d \\ge 2d(d-1)$ for all $d \\ge 2$, matching $\\tau_3 \\ge 12$, $\\tau_4 \\ge 24$, and the best-known open lower bound $\\tau_5 \\ge 40$. Upper bounds for $d \\ge 2$ and exact $D_5$ / $E_8$ / Leech optimality are not proved.",
+  "gap": "Upper bounds such as $\\tau_2 \\le 6$ (angle pigeonhole), $\\tau_3 \\le 12$ (Schuette-van der Waerden 1953 / Leech 1956), $\\tau_4 \\le 24$ (Musin 2008), and Delsarte's linear-programming bounds ($\\tau_5 \\le 44$, $\\tau_8 \\le 240$, $\\tau_{24} \\le 196560$) are not formalized in Coq; $E_8$ and Leech lattice configurations are not included.",
+  "literature": "Newton and Gregory debate (1694) on $\\tau_3 = 12$; Schuette and van der Waerden, Math. Ann. 125 (1953), 325-334; Odlyzko and Sloane, J. Combin. Theory Ser. A 26 (1979), 210-214 (for $\\tau_8 = 240$, $\\tau_{24} = 196560$); Musin, Ann. of Math. 168 (2008), 1-32 (for $\\tau_4 = 24$); Conway and Sloane, Sphere Packings, Lattices and Groups (1999). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "discrete geometry",
+      "sphere packing",
+      "Coq formalization"
+    ],
+    "items": [
+      "Prove $\\tau_2 \\le 6$ unconditionally in Coq via angle-sum or dot-product Gram positivity (`kissing_number_is 2 6`).",
+      "Construct the $240$-root $E_8$ kissing configuration in dimension $8$ by appending the $128$ half-integer spinor roots $(\\pm 1/2)^8$ with even minus count to `dn_specs 8` ($2\\cdot 8 \\cdot 7 = 112$ vectors)."
+    ]
+  },
+  "modules": [
+    "P116l_GeometryOpenProblems",
+    "P03e_HalfSpacePolyhedron",
+    "P03e1_PolyhedronFejerRelax"
+  ],
+  "bands": [
+    "Spherical Separation & Half-Spaces",
+    "Exact 1D & Planar Hexagons",
+    "Universal Cross-Polytope & D_d Roots",
+    "5D Open Frontier"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Kissing configuration predicate",
+      "coq": "P116l_GeometryOpenProblems.kissing_config",
+      "explain": "List of vectors in $\\mathbb{R}^d$ with `rvec_norm2 x = 4` and pairwise `kissing_pair_sep x y` (`4 <= rvec_norm2 (rvec_sub x y)`).",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Separation iff P03e half-space",
+      "coq": "P116l_GeometryOpenProblems.kissing_sep_iff_halfspace",
+      "explain": "Proves $|x-y|^2 \\ge 4 \\iff x \\cdot y \\le 2$, converting spherical kissing into `in_halfspace (mk_halfspace x 2) y`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Exact 1D kissing number tau_1 = 2",
+      "coq": "P116l_GeometryOpenProblems.kissing_1d_exact",
+      "explain": "Proves `kissing_number_is 1 2`: `[[-2]; [2]]` attains size $2$, and any 1D list of length $\\ge 3$ forces a repeated point.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Hexagonal 2D configuration (6)",
+      "coq": "P116l_GeometryOpenProblems.kissing_2d_lower_6",
+      "explain": "Verifies the 6 vertices `(±2, 0)` and `(±1, ±sqrt 3)` form a valid `kissing_config 2`.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Cross-polytope 2d lower bound",
+      "coq": "P116l_GeometryOpenProblems.kissing_cross_polytope_lower",
+      "explain": "Constructs `±2 e_i` for every dimension $d \\ge 1$, giving an explicit `kissing_config d` of length $2d$.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "D_d root-system lower bound 2d(d-1)",
+      "coq": "P116l_GeometryOpenProblems.kissing_Dn_root_lower",
+      "explain": "Universal constructive proof placing `sqrt 2 (± e_a ± e_b)` ($a < b < d$) into `kissing_config d` with exact length $2d(d-1)$ for all $d \\ge 2$.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N7",
+      "band": 3,
+      "label": "Dimensions 3, 4, and 5 realizations",
+      "coq": "P116l_GeometryOpenProblems.kissing_5d_lower_40",
+      "explain": "Instantiates `kissing_Dn_root_lower` at $d=3, 4, 5$ to get `kissing_3d_lower_12` ($12$), `kissing_4d_lower_24` ($24$), and `kissing_5d_lower_40` ($40$).",
+      "deps": ["N6"]
+    },
+    {
+      "id": "N8",
+      "band": 3,
+      "label": "5D kissing P03e polyhedron",
+      "coq": "P116l_GeometryOpenProblems.kissing_5d_polyhedron_feasible_iff",
+      "explain": "Characterizes feasibility of `kissing_5d_polyhedron tau5` as the open 5D window $40 \\le \\tau_5 \\le 44$.",
+      "deps": ["N7"]
+    }
+  ],
+  "main_node": "N6",
+  "parts": [
+    "Half-space geometry and 1D/2D optimality",
+    "Universal D_d root systems and 5D frontier"
+  ],
+  "exercises": [
+    {
+      "id": "49.1",
+      "part": 0,
+      "title": "Half-space equivalence for tangent spheres",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_sep_iff_halfspace"
+      ],
+      "node": "N2",
+      "statement": "If $|x|^2 = |y|^2 = 4$ in $\\mathbb{R}^d$, prove $|x - y|^2 \\ge 4$ if and only if $x \\cdot y \\le 2$ (`in_halfspace (mk_halfspace x 2) y`).",
+      "hint": "Expand $|x - y|^2 = |x|^2 - 2(x \\cdot y) + |y|^2$.",
+      "solution": "Substituting $|x|^2 = |y|^2 = 4$ into `rvec_norm2_sub_expand` gives $|x - y|^2 = 8 - 2(x \\cdot y)$. Hence $|x - y|^2 \\ge 4 \\iff 2(x \\cdot y) \\le 4 \\iff x \\cdot y \\le 2$."
+    },
+    {
+      "id": "49.2",
+      "part": 0,
+      "title": "Optimal 1D kissing configuration",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_1d_exact"
+      ],
+      "node": "N3",
+      "statement": "Prove `kissing_number_is 1 2` directly from `kissing_config 1 pts`.",
+      "hint": "Solve $a^2 = 4$ for every point `[a]` in `pts`.",
+      "solution": "Any `[a]` with `rvec_norm2 [a] = 4` satisfies $a^2 = 4$, so $a \\in \\{-2, 2\\}$. By pigeonhole, any list of length $\\ge 3$ contains two equal entries at distinct indices $i < j$, giving $|x_i - x_j|^2 = 0 < 4$. Conversely `[[-2]; [2]]` has $|(-2) - 2|^2 = 16 \\ge 4$."
+    },
+    {
+      "id": "49.3",
+      "part": 0,
+      "title": "Hexagon vs square in R^2",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_2d_lower_6",
+        "P116l_GeometryOpenProblems.kissing_cross_polytope_lower"
+      ],
+      "node": "N4",
+      "statement": "Compare the 4-sphere cross-polytope `[±2 e_i]` in $d=2$ against the 6-sphere regular hexagon `(±2,0), (±1, ±sqrt 3)` by computing minimum pairwise dot products.",
+      "hint": "Evaluate `rdot` between neighbors on both polygons.",
+      "solution": "In the 2D cross-polytope ($2d = 4$ points), adjacent vectors are orthogonal ($x \\cdot y = 0 < 2$), leaving large angular gaps of $90^\\circ$. In the regular hexagon ($6$ points), adjacent vectors make angle $60^\\circ$ so $x \\cdot y = 4\\cos 60^\\circ = 2$, saturating the half-space inequality `rdot x y <= 2`."
+    },
+    {
+      "id": "49.4",
+      "part": 0,
+      "title": "Proof idea for tau_2 <= 6",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_sep_iff_halfspace"
+      ],
+      "node": "N4",
+      "statement": "Using `x · y <= 2` on radius-2 planar vectors, explain why any $7$ points on the circle of radius $2$ force two points with $x \\cdot y > 2$.",
+      "hint": "Every angle between consecutive rays must be $\\ge \\pi/3$.",
+      "solution": "For $|x| = |y| = 2$, $x \\cdot y = 4\\cos\\theta \\le 2 \\iff \\cos\\theta \\le 1/2 \\iff |\\theta| \\ge \\pi/3$. Around the circle of total angle $2\\pi$, placing $k$ separated rays forces $k \\cdot (\\pi/3) \\le 2\\pi$, hence $k \\le 6$."
+    },
+    {
+      "id": "49.5",
+      "part": 1,
+      "title": "Dot products in the D_d root system",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_Dn_root_lower"
+      ],
+      "node": "N6",
+      "statement": "For vectors of the form $\\sqrt{2}(\\pm e_a \\pm e_b)$ with $0 \\le a < b < d$, compute the norm squared and all possible inner products between two distinct vectors.",
+      "hint": "Count how many indices among $\\{a_1, b_1\\}$ and $\\{a_2, b_2\\}$ overlap: $0$, $1$, or $2$.",
+      "solution": "Every vector has norm squared $(\\sqrt{2})^2 + (\\sqrt{2})^2 = 4$. For two distinct vectors: if the supports $\\{a_1, b_1\\}$ and $\\{a_2, b_2\\}$ are disjoint, $x \\cdot y = 0$; if they share $1$ index, $x \\cdot y = \\pm 2$; if they share both indices ($a_1 = a_2, b_1 = b_2$) with distinct signs, at least one sign flips, giving $x \\cdot y \\in \\{0, -4\\}$. In every case $x \\cdot y \\le 2$."
+    },
+    {
+      "id": "49.6",
+      "part": 1,
+      "title": "Exact count 2d(d - 1)",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_Dn_root_lower"
+      ],
+      "node": "N6",
+      "statement": "Count the distinct $D_d$ vectors and verify why `2 * d * (d - 1)` beats the cross-polytope bound `2 * d` for every $d \\ge 3$.",
+      "hint": "Multiply $\\binom{d}{2}$ pairs by $4$ sign choices.",
+      "solution": "There are $\\binom{d}{2} = d(d-1)/2$ pairs $0 \\le a < b < d$ (`pairs_lt d`), each admitting $2 \\times 2 = 4$ choices of signs, giving $4 \\cdot d(d-1)/2 = 2d(d-1)$ vectors. Since $d - 1 \\ge 2$ for $d \\ge 3$, $2d(d-1) > 2d$ strictly (already $12 > 6$ at $d=3$)."
+    },
+    {
+      "id": "49.7",
+      "part": 1,
+      "title": "Dimensions 3, 4, and the open 5D frontier",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_Dn_root_lower",
+        "P116l_GeometryOpenProblems.kissing_5d_lower_40",
+        "P116l_GeometryOpenProblems.kissing_5d_polyhedron_feasible_iff"
+      ],
+      "node": "N8",
+      "statement": "Verify the $D_d$ counts $12, 24, 40$ for $d = 3, 4, 5$, and explain what distinguishes $d = 5$ from $d = 3, 4$.",
+      "hint": "Check `kissing_5d_polyhedron`: $40 \\le \\tau_5 \\le 44$.",
+      "solution": "Evaluating $2d(d-1)$ gives $12$ ($d=3$), $24$ ($d=4$), and $40$ ($d=5$). In $d=3$ and $d=4$, Schuette-van der Waerden and Musin proved $D_3$ and $D_4$ are optimal ($\\tau_3=12, \\tau_4=24$). In $d=5$, $D_5$ achieves $40$ (`kissing_5d_lower_40`), yet Delsarte-type semidefinite bounds only exclude $\\ge 45$, leaving $40 \\le \\tau_5 \\le 44$ open."
+    },
+    {
+      "id": "49.8",
+      "part": 1,
+      "title": "Why E_8 beats D_8 in dimension 8",
+      "coq": [
+        "P116l_GeometryOpenProblems.kissing_Dn_root_lower"
+      ],
+      "node": "N7",
+      "statement": "In $d = 8$, `kissing_Dn_root_lower 8` produces $2 \\cdot 8 \\cdot 7 = 112$ spheres. How does the $E_8$ root system double this to $\\tau_8 = 240$?",
+      "hint": "Consider spinor vectors $\\frac{1}{\\sqrt{2}}(\\pm 1, \\dots, \\pm 1)$ in $\\mathbb{R}^8$ and scale them to squared norm $4$.",
+      "solution": "Each vector $(\\pm 1/\\sqrt{2})^8$ has norm squared $8 \\cdot (1/2) = 4$. Requiring an even number of minus signs yields $2^7 = 128$ spinor vectors. Two distinct spinor vectors differ in $2, 4, 6,$ or $8$ coordinates, giving dot product at most $6(1/2) - 2(1/2) = 2$; similarly, dotting any spinor vector with $\\sqrt{2}(\\pm e_a \\pm e_b)$ yields $\\pm 1 \\pm 1 \\in \\{-2, 0, 2\\} \\le 2$. Appending these $128$ spinor roots to the $112$ $D_8$ roots yields all $240$ roots of $E_8$."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # SBP Universal Solver Formal Proof Engine (`P120`–`P120g`)
 
-This directory is a clean, standalone, **pure-math** Coq/Rocq **9.1.1** extraction of the four-component SBP Universal Solver formalization and its exact `coqdep` transitive dependency closure (**315 `.v` source files**, zero `cnn/`, `applications/`, or RTL/hardware files, 0 compiled artifacts committed).
+This directory is a clean, standalone, **pure-math** Coq/Rocq **9.1.1** extraction of the four-component SBP Universal Solver formalization and its exact `coqdep` transitive dependency closure (**322 `.v` source files**, zero `cnn/`, `applications/`, or RTL/hardware files, 0 compiled artifacts committed).
 
 ## Top-Level Modules (`P120`–`P120g`, 86 Audited Declarations)
 
@@ -13,12 +13,12 @@ This directory is a clean, standalone, **pure-math** Coq/Rocq **9.1.1** extracti
 7. `P120f_ConcreteCylinderCarriers.v` — Concrete cylinder carrier instantiations (`QuadInt`, `ArakelovDivisor`, `ProjCylinder`, `EllipticCurveR`, `ECPoint`, $\operatorname{Gal}(\mathbb{Q}(\sqrt{D})/\mathbb{Q})$ Selmer cylinder, `PlaneCurve`, `DualZ`, `ShtukaBundleMod` Euler $1+pz^2$, `dirichlet_L_partial`).
 8. `P120g_UniversalWitness_TensorGeometry.v` — Tensor geometry universal witnesses over `N33_TensorGeometryLine.v` and `P00X_TensorGeometryCylinder.v`: `P03e` vector equivalence, metric-tensor half-space projection (`m2_proj_halfspace`) & Riemannian Fejér monotonicity (`GL(2,R)`-covariant), `P85` heterodyne Hessian bridge, and unconditional `DomainAffineWitness` + `P03e`/`P03e1` polyhedron closures for Cauchy–Schwarz, trace-free splitting, and canonical cylinder curvatures ($K = 0, -1, +1$).
 
-Additional card/companion closure modules in `_CoqProject`: `P203_ExplicitCardClosures.v` and `P204_ClassicalHandSolved.v`.
+Additional card/companion closure & open-problem modules in `_CoqProject`: `P113c_BealConjecture.v`, `P116k_IntegerDynamicsAndPrimes.v`, `P116l_GeometryOpenProblems.v`, `P116n_MatrixMultiplication.v`, `P116o_ClassicalIntegerOpenProblems.v`, `P116p_GeometryOpenProblems2.v`, `P116q_MatrixMultOpenProblems.v`, `P203_ExplicitCardClosures.v`, and `P204_ClassicalHandSolved.v`.
 
 ## Build, Audit & Clean (Rocq / Coq 9.1.1)
 
 ```bash
-# Build all 315 pure-math files from scratch (adjust -j to your core count)
+# Build all 322 pure-math files from scratch (adjust -j to your core count)
 make -j12
 
 # Or build just the P120..P120g suite and verify Print Assumptions on all 86 theorems
@@ -30,6 +30,6 @@ make clean
 
 ## Scope & Axiom Hygiene
 
-- **Zero `Admitted`**, **zero custom `Axiom`**, **zero `Conjecture`**, **zero `Parameter`** across all 315 `.v` files (and zero hardware/CNN/LLM dependencies).
+- **Zero `Admitted`**, **zero custom `Axiom`**, **zero `Conjecture`**, **zero `Parameter`** across all 322 `.v` files (and zero hardware/CNN/LLM dependencies).
 - Under `coqtop` `Print Assumptions`, all 86 declarations across `P120`–`P120g` depend strictly on standard-library classical real-number axioms (`ClassicalDedekindReals.sig_forall_dec`, `sig_not_dec`, `Classical_Prop.classic`, `FunctionalExtensionality.functional_extensionality_dep`) or are completely closed.
 - As documented in `../papers/sbp-*.pdf`, concrete cylinder instances and DAG reductions are proved unconditionally, while global arithmetic conjectures over $\overline{\mathbb{Q}}$ or the critical strip explicitly expose their required global `DomainAffineWitness` hypothesis.

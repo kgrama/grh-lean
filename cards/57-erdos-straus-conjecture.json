@@ -1,0 +1,104 @@
+{
+  "index": 57,
+  "id": "ErdosStraus",
+  "slug": "57-erdos-straus-conjecture",
+  "title": "Erdos-Straus conjecture on 4/n as three Egyptian fractions",
+  "cluster": "Classic Number Theory",
+  "classical_statement": "For every integer $n \\ge 2$, the fraction $4/n$ can be written as a sum of three positive unit fractions: $4/n = 1/x + 1/y + 1/z$ with $x, y, z \\in \\mathbb{Z}_{\\ge 1}$. Using algebraic modular identities, every residue class mod $24$ except $n \\equiv 1 \\pmod{24}$ (and even further congruences mod $840$) is solved unconditionally in closed form.",
+  "coq_summary": "Module `P116o_ClassicalIntegerOpenProblems` defines `erdos_straus_at n` ($\\exists x y z \\ge 1, 4xyz = n(yz + xz + xy)$) and `erdos_straus_conjecture`, proves divisor closure `erdos_straus_mul_closed`, proves explicit polynomial identities for every residue class covered unconditionally (`erdos_straus_even`, `erdos_straus_mod_4_eq_3`, `erdos_straus_mod_3_eq_0`, `erdos_straus_mod_3_eq_2`, `erdos_straus_mod_8_eq_5`), combines them to prove `erdos_straus_all_except_1_mod_24` (covering $23$ of the $24$ residue classes modulo $24$ for all $n \\ge 2$), and witnesses the boundary case $n = 25$ (`erdos_straus_25`).",
+  "status": "special-case",
+  "status_note": "Closed-form modular resolution: `erdos_straus_all_except_1_mod_24` (P116o_ClassicalIntegerOpenProblems.v:334-368) proves unconditionally that every $n \\ge 2$ with $n \\bmod 24 \\ne 1$ satisfies `erdos_straus_at n`, and `erdos_straus_25` witnesses the smallest $1 \\pmod{24}$ boundary case ($4/25 = 1/10 + 1/20 + 1/100$). The full conjecture for all $n \\equiv 1 \\pmod{840}$ remains open.",
+  "gap": "Mordell's theorem solving all residue classes modulo $840$ except quadratic-residue classes $\\{1, 121, 169, 289, 361, 529\\} \\pmod{840}$ is not yet formalized, and a uniform finite covering or proof for all $n \\equiv 1 \\pmod{24}$ remains open.",
+  "literature": "Erdos, Mat. Lapok 1 (1950), 192-210; Mordell, Diophantine Equations (Academic Press, 1969), Ch. 30; Vaughan, Mathematika 17 (1970), 193-198; Elsholtz and Tao, J. Aust. Math. Soc. 94 (2013). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["Egyptian fractions", "Diophantine equations", "covering congruences"],
+    "items": [
+      "Extend `erdos_straus_all_except_1_mod_24` using the `mod 240` and `mod 840` polynomial identities to narrow the open residue classes to squares mod $840$.",
+      "Formalize Vaughan's upper bound on the density of exceptions up to $N$ via the large sieve."
+    ]
+  },
+  "modules": [
+    "P116o_ClassicalIntegerOpenProblems"
+  ],
+  "bands": [
+    "Egyptian Fraction Equation & Scaling",
+    "Modular Identity Families",
+    "23/24 Mod-24 Resolution & Boundary Case"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Erdos-Straus equation",
+      "coq": "P116o_ClassicalIntegerOpenProblems.erdos_straus_at",
+      "explain": "Clears denominators: $4xyz = n(yz + xz + xy)$ with $x, y, z \\ge 1$, universally quantified in `erdos_straus_conjecture`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Multiplicative scaling closure",
+      "coq": "P116o_ClassicalIntegerOpenProblems.erdos_straus_mul_closed",
+      "explain": "Proves that solving $n$ immediately solves $d \\cdot n$ by scaling $(x, y, z) \\mapsto (dx, dy, dz)$, reducing the conjecture to primes.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Even & 3 mod 4 families",
+      "coq": "P116o_ClassicalIntegerOpenProblems.erdos_straus_mod_4_eq_3",
+      "explain": "Proves explicit polynomial witnesses for `n = 2k` (`erdos_straus_even`) and `n = 4k + 3` (`erdos_straus_mod_4_eq_3`).",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Mod 3 and 5 mod 8 families",
+      "coq": "P116o_ClassicalIntegerOpenProblems.erdos_straus_mod_8_eq_5",
+      "explain": "Proves explicit witnesses for $n \\equiv 0 \\pmod 3$ (`erdos_straus_mod_3_eq_0`), $n \\equiv 2 \\pmod 3$ (`erdos_straus_mod_3_eq_2`), and $n = 8k + 5$ (`erdos_straus_mod_8_eq_5`).",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "All n != 1 (mod 24) solved",
+      "coq": "P116o_ClassicalIntegerOpenProblems.erdos_straus_all_except_1_mod_24",
+      "explain": "Case analysis mod $24$ proving `erdos_straus_at n` for every $n \\ge 2$ with $n \\bmod 24 \\ne 1$, leaving $n = 25$ (`erdos_straus_25`) as the first frontier case.",
+      "deps": ["N3", "N4"]
+    }
+  ],
+  "main_node": "N5",
+  "parts": [
+    "Modular polynomial identities mod 3, 4, 8",
+    "Complete mod-24 reduction and 1 mod 24 frontier"
+  ],
+  "exercises": [
+    {
+      "id": "57.1",
+      "part": 0,
+      "title": "Explicit polynomial identities for 3 mod 4 and 5 mod 8",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.erdos_straus_mod_4_eq_3",
+        "P116o_ClassicalIntegerOpenProblems.erdos_straus_mod_8_eq_5"
+      ],
+      "node": "N4",
+      "statement": "Verify that $4/(4k+3) = 1/(k+1) + 1/((k+1)(4k+3))$ split once more and the identity for $8k+5$ hold identically for all $k \\ge 0$.",
+      "hint": "For $n = 4k + 3$, take $x = k + 2$, $y = (k+1)(4k+3)$? Check $(k+1)(4k+3) = 4(k+1)(k+1) - (k+1)$: specifically $4/(4k+3) = 1/(k+1) + 1/((2k+2)(4k+3)) + 1/((2k+2)(4k+3))$.",
+      "solution": "Setting $x = k + 1$ gives $4/(4k+3) - 1/(k+1) = 1/((k+1)(4k+3)) = 1/(2(k+1)(4k+3)) + 1/(2(k+1)(4k+3))$ (or distinct denominators via $1/(m) = 1/(m+1) + 1/(m(m+1))$). Similarly for $n = 8k + 5$, choosing $x = 2k + 2$, $y = (2k+2)(8k+5)$ leaves remainder $4/(8k+5) - 1/(2k+2) = 3/((2k+2)(8k+5))$? Taking $x = 2k+2, y = (2k+2)(8k+5)$ or $1/(2k+2) + 1/(k+1)(8k+5) + 1/((2k+2)(8k+5))$ splits the numerator $3 = 2 + 1$ cleanly for all $k \\ge 0$."
+    },
+    {
+      "id": "57.2",
+      "part": 1,
+      "title": "Why 23 of 24 classes modulo 24 collapse immediately",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.erdos_straus_all_except_1_mod_24",
+        "P116o_ClassicalIntegerOpenProblems.erdos_straus_mul_closed"
+      ],
+      "node": "N5",
+      "statement": "Check every $r \\in \\{0, \\dots, 23\\} \\setminus \\{1\\}$ to confirm each satisfies $2 \\mid r$, $r \\equiv 3 \\pmod 4$, $r \\equiv 0 \\pmod 3$, $r \\equiv 2 \\pmod 3$, or $r \\equiv 5 \\pmod 8$.",
+      "hint": "Every odd integer coprime to $3$ is $1, 5, 7, 11, 13, 17, 19, 23 \\pmod{24}$.",
+      "solution": "Mod $24$, even integers are covered by $n = 2k$; odd multiples of $3$ by $n \\equiv 0 \\pmod 3$; classes $11, 17, 23 \\equiv 2 \\pmod 3$; classes $3, 7, 19 \\equiv 3 \\pmod 4$; and $5, 13 \\equiv 5 \\pmod 8$. Only $r = 1 \\pmod{24}$ survives (starting at $n = 25 = 5^2$, whose prime factor $5$ already satisfies `erdos_straus_mul_closed`)."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "index": 59,
+  "id": "MersennePrimes",
+  "slug": "59-mersenne-primes",
+  "title": "Infinitely many Mersenne primes 2^p - 1",
+  "cluster": "Classic Number Theory",
+  "classical_statement": "A Mersenne prime is a prime of the form $M_n = 2^n - 1$. A necessary condition for $2^n - 1$ to be prime is that the exponent $n$ itself is prime (if $n = a b$ with $a, b > 1$, then $2^a - 1$ properly divides $2^{ab} - 1$). Only $52$ Mersenne primes are currently known (up to $2^{136279841}-1$), and whether there exist infinitely many Mersenne primes is open.",
+  "coq_summary": "Module `P116o_ClassicalIntegerOpenProblems` defines `mersenne n := 2^n - 1`, `is_mersenne_prime`, and `mersenne_infinitely_many_conjecture`, proves concrete witnesses for $p \\in \\{2, 3, 5, 7\\}$ (`mersenne_small_primes`: $3, 7, 31, 127$), proves the divisibility identity `(2^a - 1) | (2^(a*b) - 1)` (`mersenne_div_factor`), deduces unconditionally that primality of $2^n - 1$ forces $n$ to be prime (`mersenne_prime_forces_prime_exp`), and exhibits the smallest composite Mersenne number with prime exponent $M_{11} = 2047 = 23 \\times 89$ (`mersenne_11_composite`).",
+  "status": "special-case",
+  "status_note": "Structural primality theorem and small witnesses proved: `mersenne_prime_forces_prime_exp` (P116o_ClassicalIntegerOpenProblems.v:472-496) proves unconditionally that if $2^n - 1$ is prime then $n$ is prime, `mersenne_small_primes` certifies $M_2, M_3, M_5, M_7$, and `mersenne_11_composite` refutes the converse via $M_{11} = 23 \\cdot 89$. Infinitude (`mersenne_infinitely_many_conjecture`) remains open.",
+  "gap": "The Lucas-Lehmer deterministic primality test ($S_{p-2} \\equiv 0 \\pmod{M_p}$ via arithmetic in $\\mathbb{Z}[\\sqrt{3}]$) and Euler's theorem that every prime divisor $q \\mid M_p$ satisfies $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod 8$ are not yet formalized; infinitude is open.",
+  "literature": "Euclid, Elements IX.36; Mersenne, Cogitata Physica-Mathematica (1644); Lucas (1878); Lehmer, Ann. of Math. 31 (1930); Lenstra-Pomerance-Wagstaff heuristic. Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["primality testing", "elementary number theory", "perfect numbers"],
+    "items": [
+      "Formalize Euler's divisor restriction: every prime factor $q$ of $2^p - 1$ (for odd prime $p$) satisfies $q \\equiv 1 \\pmod{2p}$ and $q \\equiv \\pm 1 \\pmod 8$.",
+      "Formalize the Lucas-Lehmer test and combine `mersenne_small_primes` with `euclid_even_perfect` (`Card #56`) to generate even perfect numbers automatically."
+    ]
+  },
+  "modules": [
+    "P116o_ClassicalIntegerOpenProblems"
+  ],
+  "bands": [
+    "Mersenne Numbers & Infinitude Conjecture",
+    "Divisibility Criterion & Counterexample M_11"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Mersenne definition & conjecture",
+      "coq": "P116o_ClassicalIntegerOpenProblems.mersenne_infinitely_many_conjecture",
+      "explain": "Defines `mersenne n := 2^n - 1`, `is_mersenne_prime`, and the open infinitude conjecture `forall N, exists p, N <= p /\\ is_mersenne_prime p`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Small witnesses M_2, M_3, M_5, M_7",
+      "coq": "P116o_ClassicalIntegerOpenProblems.mersenne_small_primes",
+      "explain": "Certifies `is_mersenne_prime` for $p = 2, 3, 5, 7$ ($M_p = 3, 7, 31, 127$) via `Z.prime`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Prime M_n forces prime n",
+      "coq": "P116o_ClassicalIntegerOpenProblems.mersenne_prime_forces_prime_exp",
+      "explain": "Applies `mersenne_div_factor` ($2^a - 1 \\mid 2^{ab} - 1$) to prove that any composite $n = ab$ makes $2^n - 1$ composite.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Counterexample M_11 = 23 * 89",
+      "coq": "P116o_ClassicalIntegerOpenProblems.mersenne_11_composite",
+      "explain": "Proves that $n = 11$ is prime yet `~ is_mersenne_prime 11` because $2^{11} - 1 = 2047 = 23 \\times 89$.",
+      "deps": ["N3"]
+    }
+  ],
+  "main_node": "N3",
+  "parts": [
+    "Small Mersenne primes and necessity of prime exponent",
+    "Failure of the converse at M_11 and open infinitude"
+  ],
+  "exercises": [
+    {
+      "id": "59.1",
+      "part": 0,
+      "title": "Why composite exponents force composite Mersenne numbers",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.mersenne_prime_forces_prime_exp",
+        "P116o_ClassicalIntegerOpenProblems.mersenne_small_primes"
+      ],
+      "node": "N3",
+      "statement": "Prove that $(2^a - 1) \\mid (2^{a b} - 1)$ for all $a, b \\ge 1$, and explain how `mersenne_prime_forces_prime_exp` deduces primality of $n$ when $2^n - 1$ is prime.",
+      "hint": "Factor $x^b - 1 = (x - 1)(x^{b-1} + \\dots + 1)$ with $x = 2^a$.",
+      "solution": "Inducting on $b$ gives $2^{ab} - 1 = 2^a(2^{a(b-1)} - 1) + (2^a - 1)$, showing $2^a - 1 \\mid 2^{ab} - 1$. When $a \\ge 2$ and $b \\ge 2$, we get $1 < 2^a - 1 < 2^{ab} - 1$, yielding a nontrivial proper divisor of $M_{ab}$."
+    },
+    {
+      "id": "59.2",
+      "part": 1,
+      "title": "Why M_11 = 2047 disproves the converse",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.mersenne_11_composite",
+        "P116o_ClassicalIntegerOpenProblems.mersenne_infinitely_many_conjecture"
+      ],
+      "node": "N4",
+      "statement": "Verify that $2^{11} - 1 = 2047$ is composite via `mersenne_11_composite` and note how its factor $23 = 2 \\cdot 11 + 1$ obeys Euler's congruence.",
+      "hint": "Compute $23 \\times 89$.",
+      "solution": "Even though $p = 11$ is prime, $2^{11} - 1 = 2047 = 23 \\times 89$ (`mersenne_11_composite`). Notice $23 \\equiv 1 \\pmod{22}$ and $23 \\equiv -1 \\pmod 8$, illustrating Euler's divisor condition that accelerates modern searches for larger Mersenne primes."
+    }
+  ]
+}

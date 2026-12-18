@@ -1,0 +1,156 @@
+{
+  "index": 6,
+  "explainer": true,
+  "badge": "SBP Explainer 06",
+  "id": "SbpSpecializedCylinders",
+  "slug": "explainer-06-arithmetic-tensor-cylinders",
+  "title": "Specialized Cylinders: Selmer, Shtuka, and Tensor Geometry Cylinders",
+  "cluster": "SBP Explainers",
+  "classical_statement": "Beyond scalar real/complex numbers, the SBP architecture constructs domain-specific cylinders by intersecting three or more specialized 1D number lines (`N*` modules): the **Selmer Cylinder** (`P00V = N19 x N20 x N17`) for Galois cohomology & BSD rank ceilings, the **Shtuka Cylinder** (`P00Z = P00P x P00S x P00T`) for Drinfeld/shtuka Arakelov loss & Frobenius bounds, and the **Tensor Geometry Cylinder** (`P00X = N07 x N28 x N33 x P00R`) for Riemannian pullbacks ($K = 0, +1, -1$).",
+  "coq_summary": "Modules `P00V_SelmerCylinder`, `P00Z_ShtukaCylinder`, and `P00X_TensorGeometryCylinder` prove: unconditional Selmer-group cardinality and rank ceilings from `active_gens` (`selmer_cylinder_active_count_bound`) plus balanced negative-mirror orbit partitions preserving cocycle membership (`selmer_neg_mirror_orbit_partition` in `P00V`); base-invariant shtuka radial cost ratios (`sc_loss_cost_ratio_base_invariant`) and Frobenius preservation of cylinder loss and dimension (`sc_frob_preserves_cylinder_loss_and_dim` in `P00Z`); and exact Riemannian pullback metrics on `P00X`: zero curvature $K = 0$ on the flat exponential polar cylinder (`cyl_decode_metric_flat`), constant curvature $K = +1$ on the equatorial sphere cylinder (`cs_to_S2_constant_curvature_pos1`), and scaling isometry on the hyperbolic upper half-plane cylinder (`uhp_cylinder_scaling_isometry`).",
+  "status": "proved",
+  "status_note": "Proved unconditionally in Coq: all Selmer counting/orbit theorems (`P00V_SelmerCylinder.v:139, 664`), Shtuka Frobenius/rebase theorems (`P00Z_ShtukaCylinder.v:71, 185`), and Riemannian curvature theorems ($K=0$ at `P00X:91`, $K=+1$ at `P00X:278`) compile cleanly with zero custom axioms.",
+  "gap": "Explainer overview card: shows how arithmetic and differential-geometric cylinders plug directly into the BSD (`#54`), Shtuka (`P120e`), and Tensor Geometry (`#42`) open-problem closures.",
+  "detailed_overview": [
+    "Each specialized `P00*` cylinder acts as a reusable algebraic-geometric lens built strictly by intersecting three 1D `N*` lines. `P00V_SelmerCylinder` intersects local mod-$m$ residue boxes (`N19`), twisted 1-cocycles (`N20`), and pigeonhole Cartesian boxes (`N17`). Because distinct cocycles map injectively into evaluation tuples on `active_gens`, `|Sel_m| <= m^(length active_gens)` holds unconditionally (`selmer_cylinder_active_count_bound`), and the negation mirror splits orbits symmetrically (`selmer_neg_mirror_orbit_partition`).",
+    "`P00Z_ShtukaCylinder` intersects rebased radial log-heights (`P00P`), projective bundle frames (`P00S`), and Arakelov divisors (`P00T`). It proves that base changes leave relative shtuka cost ratios strictly invariant (`sc_loss_cost_ratio_base_invariant`) and that concrete Frobenius endomorphisms preserve cylinder dimension and Arakelov degree (`sc_frob_preserves_cylinder_loss_and_dim`).",
+    "`P00X_TensorGeometryCylinder` equips polar, spherical, and hyperbolic SBP cylinders with full Riemannian metric tensors and Riemann curvature calculations via `N33_TensorGeometryLine`. The polar exponential chart `exp(2 rho) (d rho^2 + d theta^2)` is proved flat (`K = 0`, `cyl_decode_metric_flat`); stereographic projection onto $S^2$ has constant positive curvature `K = +1` (`cs_to_S2_constant_curvature_pos1`); and scaling `lam > 0` acts as an exact hyperbolic isometry (`uhp_cylinder_scaling_isometry`)."
+  ],
+  "modules": [
+    "P00V_SelmerCylinder",
+    "P00Z_ShtukaCylinder",
+    "P00X_TensorGeometryCylinder"
+  ],
+  "bands": [
+    "Selmer Cylinder (N19 x N20 x N17)",
+    "Shtuka Frobenius Cylinder (P00Z)",
+    "Riemannian Tensor Geometry Cylinder (P00X)"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Selmer active-generator ceiling",
+      "coq": "P00V_SelmerCylinder.selmer_cylinder_active_count_bound",
+      "explain": "Unconditionally bounds `length cs <= m^(length active_gens)` for any `NoDup` list of local Selmer cocycles (`P00V:139`).",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Selmer negation-mirror orbits",
+      "coq": "P00V_SelmerCylinder.selmer_neg_mirror_orbit_partition",
+      "explain": "Partitions Selmer evaluation vectors cleanly under additive negation `v |-> (-v) mod m` into fixed-point and paired orbits.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Base-invariant Shtuka cost ratio",
+      "coq": "P00Z_ShtukaCylinder.sc_loss_cost_ratio_base_invariant",
+      "explain": "Proves rebased Shtuka radial loss normalized by base factor `lnB` yields the exact same dimensionless cost ratio in every base.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Frobenius preserves Shtuka loss & dim",
+      "coq": "P00Z_ShtukaCylinder.sc_frob_preserves_cylinder_loss_and_dim",
+      "explain": "Proves concrete Frobenius maps commute with the Shtuka cylinder loss bound and bundle rank.",
+      "deps": ["N3"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Polar cylinder Riemann metric flat (K=0)",
+      "coq": "P00X_TensorGeometryCylinder.cyl_decode_metric_flat",
+      "explain": "Computes the pullback metric $e^{2\\rho}(d\\rho^2 + d\\theta^2)$ of `cyl_decode` and proves all Riemann curvature components vanish identically.",
+      "deps": []
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "Sphere cylinder curvature K = +1",
+      "coq": "P00X_TensorGeometryCylinder.cs_to_S2_constant_curvature_pos1",
+      "explain": "Proves the stereographic $S^2$ cylinder metric $4 e^{2\\rho} / (e^{2\\rho}+1)^2 (d\\rho^2 + d\\theta^2)$ has constant Gaussian curvature $+1$ everywhere.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Hyperbolic UHP scaling isometry",
+      "coq": "P00X_TensorGeometryCylinder.uhp_cylinder_scaling_isometry",
+      "explain": "Proves dilation $(x, y) \\mapsto (\\lambda x, \\lambda y)$ preserves the upper half-plane $K = -1$ cylinder metric $(dx^2 + dy^2)/y^2$.",
+      "deps": ["N5"]
+    }
+  ],
+  "main_node": "N5",
+  "parts": [
+    "Arithmetic cylinders: Selmer cocycles and Shtuka Frobenius",
+    "Tensor geometry cylinders across K = 0, +1, -1"
+  ],
+  "exercises": [
+    {
+      "id": "E06.1",
+      "part": 0,
+      "title": "Bounding Selmer rank from active generators in P00V",
+      "coq": [
+        "P00V_SelmerCylinder.selmer_cylinder_active_count_bound",
+        "P00V_SelmerCylinder.selmer_neg_mirror_orbit_partition"
+      ],
+      "node": "N1",
+      "statement": "Explain why a `NoDup` list of evaluation vectors `cocycle_vec m active_gens c` in $(\\mathbb{Z}/m\\mathbb{Z})^{|S|}$ bounds the Selmer count by $m^{|S|}$.",
+      "hint": "Each coordinate takes at most `Z.to_nat m` values inside `res_box m` (`N17_SiegelPigeonholeLine`).",
+      "solution": "Every cocycle restricts on `active_gens` to a tuple of length `k = length active_gens` with entries in `[0, m)` (`res_box m`). By pigeonhole counting (`N17.cart_pow`), there are `m^k` distinct tuples, bounding `|cs| <= m^k` (`selmer_cylinder_active_count_bound`), while additive negation pairs non-2-torsion points (`selmer_neg_mirror_orbit_partition`)."
+    },
+    {
+      "id": "E06.2",
+      "part": 0,
+      "title": "Base invariance and Frobenius compatibility in Shtuka cylinders",
+      "coq": [
+        "P00Z_ShtukaCylinder.sc_loss_cost_ratio_base_invariant",
+        "P00Z_ShtukaCylinder.sc_frob_preserves_cylinder_loss_and_dim"
+      ],
+      "node": "N3",
+      "statement": "Verify why dividing rebased shtuka loss by reference cost cancels `lnB1 / lnB2` in `P00Z_ShtukaCylinder`.",
+      "hint": "Both numerator and denominator scale linearly by `lnB1 / lnB2` under `sc_rebase_scaling`.",
+      "solution": "Because `sc_local_loss_rho` lives on the rebased log line `P00P`, switching base from `lnB1` to `lnB2` scales both `sc_total_loss_rho` and the baseline cost factor by `lnB1 / lnB2`, keeping their ratio strictly invariant (`sc_loss_cost_ratio_base_invariant`) while commuting with Frobenius (`sc_frob_preserves_cylinder_loss_and_dim`)."
+    },
+    {
+      "id": "E06.3",
+      "part": 1,
+      "title": "Why the conformal factor e^(2 rho) has zero Gaussian curvature",
+      "coq": [
+        "P00X_TensorGeometryCylinder.cyl_decode_metric_flat"
+      ],
+      "node": "N5",
+      "statement": "Compute $K = -\\frac{1}{2 \\lambda} \\Delta \\ln \\lambda$ for the conformal polar cylinder metric $\\lambda(\\rho, \\theta) = e^{2\\rho}$.",
+      "hint": "Note $\\ln(e^{2\\rho}) = 2\\rho$ is harmonic: $\\partial_\\rho^2(2\\rho) + \\partial_\\theta^2(2\\rho) = 0$.",
+      "solution": "Because $\\ln \\lambda(\\rho, \\theta) = 2\\rho$ is affine (hence harmonic), its Laplacian vanishes identically, making every Riemann curvature component $R_{ijkl} = 0$ (`cyl_decode_metric_flat`): `cyl_decode` maps the flat Cartesian cylinder conformally onto $\\mathbb{R}^2 \\setminus \\{0\\}$."
+    },
+    {
+      "id": "E06.4",
+      "part": 1,
+      "title": "Checking K = +1 on the stereographic S^2 cylinder",
+      "coq": [
+        "P00X_TensorGeometryCylinder.cs_to_S2_constant_curvature_pos1"
+      ],
+      "node": "N6",
+      "statement": "Compute $-\\frac{1}{2\\lambda} \\Delta \\ln \\lambda$ for $\\lambda(\\rho) = \\frac{4 e^{2\\rho}}{(e^{2\\rho}+1)^2} = \\operatorname{sech}^2 \\rho$ and verify $K = +1$.",
+      "hint": "Recall $\\frac{d^2}{d\\rho^2} \\ln \\cosh \\rho = \\operatorname{sech}^2 \\rho$.",
+      "solution": "Writing $\\lambda = \\operatorname{sech}^2 \\rho$, we have $\\ln \\lambda = -2\\ln\\cosh\\rho$, so $\\partial_\\rho^2 \\ln \\lambda = -2\\,\\operatorname{sech}^2\\rho = -2\\lambda$. Thus $K = -(-2\\lambda)/(2\\lambda) = +1$ everywhere on `cs_to_S2` (`cs_to_S2_constant_curvature_pos1`)."
+    },
+    {
+      "id": "E06.5",
+      "part": 1,
+      "title": "Scale invariance of the hyperbolic K = -1 cylinder metric",
+      "coq": [
+        "P00X_TensorGeometryCylinder.uhp_cylinder_scaling_isometry"
+      ],
+      "node": "N7",
+      "statement": "Verify that $(x, y) \\mapsto (\\lambda x, \\lambda y)$ ($\\lambda > 0$) preserves $ds^2 = (dx^2 + dy^2)/y^2$ on the upper half-plane cylinder.",
+      "hint": "Substitute $d(\\lambda x) = \\lambda\\,dx$, $d(\\lambda y) = \\lambda\\,dy$, and $(\\lambda y)^2 = \\lambda^2 y^2$.",
+      "solution": "Scaling pulls $\\lambda^2$ out of both numerator $(dx^2 + dy^2)$ and denominator $y^2$, cancelling identically (`uhp_cylinder_scaling_isometry`). Notice $x \\mapsto \\rho$, $y = e^{\\sigma}$ links vertical UHP scaling rays directly back to SBP radial rebase shifts."
+    }
+  ]
+}

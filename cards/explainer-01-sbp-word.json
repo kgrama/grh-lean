@@ -1,0 +1,176 @@
+{
+  "index": 1,
+  "explainer": true,
+  "badge": "SBP Explainer 01",
+  "id": "SbpWordArchitecture",
+  "slug": "explainer-01-sbp-word",
+  "title": "The SBP Word: Two Mirrors, Geometric lin, No Subnormals, and Two Readings",
+  "cluster": "SBP Explainers",
+  "classical_statement": "An SBP word of width $W = I + L$ bits ($I, L \\ge 2$) packs an index `idx` $\\in [0, 2^I)$ and fractional logarithmic field `lin` $\\in [0, 2^L)$ into one unsigned integer $w = \\mathrm{idx} \\cdot 2^L + \\mathrm{lin} \\in [0, 2^W)$. Unlike IEEE-754 floating point, no bit is reserved as a separate sign bit: sign is purely the side of the central virtual mirror at $2^{I+L-1} - \\frac{1}{2}$, negation is one's complement $w \\mapsto \\mathrm{full} - 1 - w$, and $1.0$ sits three-quarters of the way up the word (`0xC0..0` at every width) as the multiplicative mirror.",
+  "coq_summary": "Modules `P00A_WordStructure`, `P00B_NoSubnormals`, `P00_NumberLine`, `P00D_GrayAdder`, and `P00F_TwoReadings` formalize the arbitrary-width SBP word inside module `W` (`P00A`), proving the virtual sign mirror (`sign_mirror_virtual`, `sign_mirror_flanks`), involutive one's-complement negation (`complement_involutive`), exact three-quarters placement `4 * one = 3 * full` (`one_is_three_quarters`), exact log-additive multiplication (`val_mul`: `val(a + b - one) = val a * val b`), full IEEE normal/subnormal range coverage at 32-bit `9:23` and 64-bit `12:52` (`sbp32_covers_f32`), uniform constant relative step across all finite positive codes with zero subnormal precision cliff (`relative_step_uniform`), exact equivalence of the geometric and linear offset readings (`one_op_two_readings`), and Gray-adder complement cancellation (`gray_adder_sbp_complement_cancels`).",
+  "status": "proved",
+  "status_note": "Proved unconditionally in Coq: all nine core word-structure, no-subnormal, two-readings, and Gray-adder theorems compile with closed assumptions (`W.sign_mirror_virtual` in P00A_WordStructure.v:111, `W.val_mul` at P00A:255) or standard Dedekind real axioms (`relative_step_uniform` in P00B_NoSubnormals.v:59, `one_op_two_readings` in P00F_TwoReadings.v:59).",
+  "gap": "Explainer overview card: introduces the discrete bitwise word geometry upon which all SBP 1D number lines (`N01`–`N33`), multi-line cylinders (`P00J`–`P03g`), and universal solver witnesses (`P120`–`P120g`) are built.",
+  "detailed_overview": [
+    "Every SBP word of $I + L$ bits places two orthogonal mirrors along a single $W$-bit unsigned line. First, the sign mirror sits strictly between `msb - 1 = word (half - 1) (rdx - 1)` and `msb = word half 0`, at half-integer position $\\mathrm{full}/2 - 1/2$ (`W.sign_mirror_virtual`, `W.sign_mirror_flanks`). Because $2w$ is always even while $\\mathrm{full} - 1$ is odd, no bit-pattern ever lands on the mirror, eliminating duplicate $+0 / -0$ encodings and making negation a pure bitwise NOT $w \\mapsto (2^W - 1) - w$.",
+    "Second, inside the positive half $[\\mathrm{msb}, \\mathrm{top}]$, the multiplicative mirror `1.0` sits at `idx_one = half + quarter` with `lin = 0`, satisfying `4 * one = 3 * full` (`W.one_is_three_quarters`). Finite positive words evaluate geometrically via $v(w) = \\exp((w - \\mathrm{one}) / 2^L)$, so incrementing `w` by `rdx = 2^L` multiplies the represented value by $e$ and adding shifted codes multiplies values (`W.val_mul`: `val (a + b - one) = val a * val b`).",
+    "Because every finite positive code follows the exact exponential law $v(w+1) = e^{1/2^L} v(w)$, there is no subnormal grid collapse near zero: `P00B_NoSubnormals.relative_step_uniform` proves the relative spacing $(v(w+1) - v(w)) / v(w) = e^{1/2^L} - 1$ is constant everywhere, while `W.sbp32_covers_f32` proves 32-bit `9:23` covers both IEEE `binary32` normal and subnormal ranges. `P00F_TwoReadings` formalizes the dual geometric (`exp`) vs. linear (`offset`) readings on one displacement, and `P00D_GrayAdder` proves exact negation cancellation directly on Gray-coded words."
+  ],
+  "modules": [
+    "P00A_WordStructure",
+    "P00B_NoSubnormals",
+    "P00_NumberLine",
+    "P00D_GrayAdder",
+    "P00F_TwoReadings"
+  ],
+  "bands": [
+    "Sign Mirror & One's Complement",
+    "1.0 Anchor, Multiplication & IEEE Coverage",
+    "Uniform Relative Step, Two Readings & Gray Adder"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Virtual sign mirror",
+      "coq": "P00A_WordStructure.W.sign_mirror_virtual",
+      "explain": "Proves `2 * w <> full - 1` for every word `w`, placing the sign mirror strictly at the half-integer axis $2^{I+L-1} - 1/2$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Codes flanking sign mirror",
+      "coq": "P00A_WordStructure.W.sign_mirror_flanks",
+      "explain": "Proves `msb - 1 = word (half - 1) (rdx - 1)` (smallest-magnitude negative) and `msb = word half 0` (smallest positive).",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Involutive NOT negation",
+      "coq": "P00A_WordStructure.W.complement_involutive",
+      "explain": "Proves `full - 1 - (full - 1 - w) = w`, reflecting every word cleanly across the virtual sign mirror without carries.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Unit 1.0 at three quarters",
+      "coq": "P00A_WordStructure.W.one_is_three_quarters",
+      "explain": "Proves `4 * one = 3 * full`, placing `1.0` (`0xC0..0` at every width) right at the midpoint of the positive half-line.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Word addition is multiplication",
+      "coq": "P00A_WordStructure.W.val_mul",
+      "explain": "Proves `val (a + b - one) = val a * val b` directly from exponential geometric interpolation between `idx` anchors.",
+      "deps": ["N4"]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "SBP32 covers IEEE f32 range",
+      "coq": "P00A_WordStructure.W.sbp32_covers_f32",
+      "explain": "Proves the 32-bit `9:23` SBP layout strictly brackets the entire `binary32` normal and subnormal finite range.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Uniform relative precision step",
+      "coq": "P00B_NoSubnormals.relative_step_uniform",
+      "explain": "Proves `(val (w+1) - val w) / val w = exp (/ IZR (W.rdx L)) - 1` identically at every finite code, eliminating subnormal precision loss.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Two readings of one displacement",
+      "coq": "P00F_TwoReadings.one_op_two_readings",
+      "explain": "Proves one displacement update `(da + db)` simultaneously acts as geometric multiplication `geo da * geo db` and offset addition `off da + off db`.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Gray adder complement cancels",
+      "coq": "P00D_GrayAdder.gray_adder_sbp_complement_cancels",
+      "explain": "Proves carry-preserving addition directly in reflected Gray code cancels a word and its SBP complement back to zero.",
+      "deps": ["N3"]
+    }
+  ],
+  "main_node": "N5",
+  "parts": [
+    "Bitwise geometry: sign mirror, 1.0 anchor, and IEEE range",
+    "Uniform step, two readings, and Gray arithmetic"
+  ],
+  "exercises": [
+    {
+      "id": "E01.1",
+      "part": 0,
+      "title": "Why no integer code can sit on the sign mirror",
+      "coq": [
+        "P00A_WordStructure.W.sign_mirror_virtual",
+        "P00A_WordStructure.W.sign_mirror_flanks",
+        "P00A_WordStructure.W.complement_involutive"
+      ],
+      "node": "N1",
+      "statement": "Explain why `2 * w <> full - 1` holds for all $w \\in \\mathbb{Z}$ and verify that `msb - 1` and `msb` swap under one's complement $w \\mapsto \\mathrm{full} - 1 - w$.",
+      "hint": "Use `full = 2 * msb`, so `full - 1` is odd while `2 * w` is even.",
+      "solution": "Since `full = 2 * msb` (`full_split`), `full - 1 = 2 * msb - 1` is odd while `2 * w` is even, proving `sign_mirror_virtual`. Evaluating `full - 1 - msb = msb - 1` shows the complement swaps the two closest codes on either side of the mirror without touching any sentinel."
+    },
+    {
+      "id": "E01.2",
+      "part": 0,
+      "title": "Checking 0xC0..0 as the 1.0 multiplicative mirror",
+      "coq": [
+        "P00A_WordStructure.W.one_is_three_quarters",
+        "P00A_WordStructure.W.val_mul"
+      ],
+      "node": "N5",
+      "statement": "From `4 * one = 3 * full`, compute the 8-bit (`I=3, L=5`) and 16-bit (`I=5, L=11`) integer codes for `1.0`, and derive `val (a + b - one) = val a * val b`.",
+      "hint": "Since `val w = exp ((w - one) / rdx)`, subtract `one` in the exponent: `(a - one) + (b - one) = (a + b - one) - one`.",
+      "solution": "Three-quarters of $2^8 = 256$ is $192 = \\mathrm{0xC0}$, and three-quarters of $2^{16} = 65536$ is $49152 = \\mathrm{0xC000}$. For multiplication, $(a + b - \\mathrm{one}) - \\mathrm{one} = (a - \\mathrm{one}) + (b - \\mathrm{one})$, so applying $\\exp(\\cdot / 2^L)$ turns integer addition shifted by `one` into exact real multiplication (`W.val_mul`)."
+    },
+    {
+      "id": "E01.3",
+      "part": 0,
+      "title": "Covering IEEE binary32 normals and subnormals at 9:23",
+      "coq": [
+        "P00A_WordStructure.W.sbp32_covers_f32"
+      ],
+      "node": "N6",
+      "statement": "In 32-bit `9:23`, how many exponent index slots lie below `1.0` (`quarter = 2^(9-2) = 128`), and how does $e^{128}$ compare to `2^149`?",
+      "hint": "Use $e > 2.718$ so $e^{128} > 2^{184} > 2^{149}$, exceeding the inverse of the smallest `f32` subnormal $2^{-149}$.",
+      "solution": "Because `I = 9`, `quarter = 2^7 = 128`, giving range $[e^{-128}, e^{128 - 3/2^{23}}]$. Using the elementary Taylor bound `(1 + 1/n)^n <= e`, Coq proves `exp (-128) < 2^(-149)` (and symmetrically above `2^128`), so every finite positive `f32` value—normal and subnormal alike—sits strictly inside the finite positive SBP32 codes (`sbp32_covers_f32`)."
+    },
+    {
+      "id": "E01.4",
+      "part": 1,
+      "title": "Why SBP has no subnormal precision cliff",
+      "coq": [
+        "P00B_NoSubnormals.relative_step_uniform"
+      ],
+      "node": "N7",
+      "statement": "Contrast the relative rounding step at code $k$ on an IEEE subnormal grid $k \\cdot \\varepsilon$ with `relative_step_uniform` on the SBP line.",
+      "hint": "Compute $((k+1)\\varepsilon - k\\varepsilon)/(k\\varepsilon)$ vs $(v(w+1)-v(w))/v(w)$.",
+      "solution": "On a linear subnormal grid, step-to-value ratio is $1/k$, degrading to $100\\%$ error at $k=1$. On the geometric SBP line, $v(w+1) = e^{1/2^L} v(w)$ holds identically down to `msb`, locking relative step size at the tiny constant $e^{1/2^L} - 1$ everywhere (`relative_step_uniform`)."
+    },
+    {
+      "id": "E01.5",
+      "part": 1,
+      "title": "Two readings of one displacement & Gray cancellation",
+      "coq": [
+        "P00F_TwoReadings.one_op_two_readings",
+        "P00D_GrayAdder.gray_adder_sbp_complement_cancels"
+      ],
+      "node": "N8",
+      "statement": "Explain how adding a signed displacement $d_a + d_b$ acts simultaneously as product and sum across `geo` and `off`, and why Gray codes allow direct complement cancellation.",
+      "hint": "Remember `geo d = exp(lnB * d / Q)` and `off d = lnB * d / Q`, while `gray_adder_sbp` mirrors across the same MSB boundary.",
+      "solution": "`one_op_two_readings` proves `geo (da + db) = geo da * geo db` while `off (da + db) = off da + off db`: the identical displacement adder performs log-scale multiplication or offset-scale addition depending purely on the reading mirror. Meanwhile, `gray_adder_sbp_complement_cancels` verifies that bitwise Gray negation reverses displacement addition back to `0`."
+    }
+  ]
+}

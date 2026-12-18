@@ -1,0 +1,103 @@
+{
+  "index": 58,
+  "id": "BrocardProblem",
+  "slug": "58-brocard-problem",
+  "title": "Brocard's problem on n! + 1 = m^2 (Brown numbers)",
+  "cluster": "Classic Number Theory",
+  "classical_statement": "Brocard's problem (1876, posed independently by Ramanujan in 1913) asks whether there exist any integer pairs $(n, m)$ besides the three Brown number solutions $(4, 5)$, $(5, 11)$, and $(7, 71)$ satisfying $n! + 1 = m^2$. No further solutions exist up to $n = 10^9$, and Overholt (1993) proved that the $abc$ conjecture implies only finitely many solutions.",
+  "coq_summary": "Module `P116o_ClassicalIntegerOpenProblems` defines `brocard_solution n m` ($n! + 1 = m^2$) and `brocard_conjecture` ($n \\in \\{4, 5, 7\\}$), verifies the three known Brown number pairs `(4, 5)`, `(5, 11)`, `(7, 71)` unconditionally (`brown_numbers_witnesses`), excludes every $n < 8$ outside $\\{4, 5, 7\\}$ (`brocard_small_exclusion`), proves Overholt's $abc$-triple identity `(m - 1)(m + 1) = n!` and links `brocard_solution` to $c = m^2 > \\operatorname{rad}(a b c)$ for $n \\ge 8$ (`brocard_implies_abc_triple`), and proves parity of $m$ for $n \\ge 2$ (`brocard_m_odd`).",
+  "status": "special-case",
+  "status_note": "Witnesses, small exclusion, and abc link proved: `brown_numbers_witnesses` and `brocard_small_exclusion` (P116o_ClassicalIntegerOpenProblems.v:386-409) classify all solutions for $n < 8$, `brocard_m_odd` proves $m$ is odd for $n \\ge 2$, and `brocard_implies_abc_triple` proves the coprime $abc$ factorization for Overholt's finiteness theorem. The finiteness/exhaustiveness conjecture `brocard_conjecture` remains open.",
+  "gap": "Connecting `brocard_implies_abc_triple` to a full quantitative upper bound on $\\operatorname{rad}(n!)$ (`\\prod_{p \\le n} p \\approx e^n` vs `n! \\approx (n/e)^n`) to deduce finiteness conditionally under Szpiro/`abc` (`Card #01/#02`) is not yet wired, and unconditionally ruling out solutions for $n \\ge 8$ is open.",
+  "literature": "Brocard, Nouv. Corresp. Math. 2 (1876) and Nouv. Ann. Math. (1885); Ramanujan, J. Indian Math. Soc. 5 (1913); Overholt, Bull. London Math. Soc. 25 (1993), 104; Berndt and Galway, Ramanujan J. 4 (2000), 41-42. Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["factorial Diophantine equations", "abc conjecture", "square-free radicals"],
+    "items": [
+      "Wire `brocard_implies_abc_triple` with `P113a_ABCConjecture` and a Chebychev $\\vartheta(n) < 2n$ prime-product bound to formally derive conditional finiteness from the `abc` conjecture (Overholt's theorem).",
+      "Extend `brocard_small_exclusion` via modular quadratic-residue sieving mod primes $p$."
+    ]
+  },
+  "modules": [
+    "P116o_ClassicalIntegerOpenProblems"
+  ],
+  "bands": [
+    "Brown Numbers & Small Exhaustion",
+    "Parity & abc Factorization"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Brocard equation & conjecture",
+      "coq": "P116o_ClassicalIntegerOpenProblems.brocard_conjecture",
+      "explain": "Defines `brocard_solution n m` (`fact n + 1 = m * m`) and conjectures every solution has $n \\in \\{4, 5, 7\\}$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Three Brown number pairs",
+      "coq": "P116o_ClassicalIntegerOpenProblems.brown_numbers_witnesses",
+      "explain": "Proves `brocard_solution 4 5`, `brocard_solution 5 11`, and `brocard_solution 7 71` unconditionally.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Exhaustion for n < 8",
+      "coq": "P116o_ClassicalIntegerOpenProblems.brocard_small_exclusion",
+      "explain": "Checks every $n \\le 7$ and proves that if `brocard_solution n m` holds with $n < 8$, then $(n,m) \\in \\{(4,5),(5,11),(7,71)\\}$.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Parity of m",
+      "coq": "P116o_ClassicalIntegerOpenProblems.brocard_m_odd",
+      "explain": "Proves that any solution with $n \\ge 2$ has $m$ odd because $n!$ is even, hence $m^2$ is odd.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Coprime abc triple (n!, 1, m^2)",
+      "coq": "P116o_ClassicalIntegerOpenProblems.brocard_implies_abc_triple",
+      "explain": "Factors $n! = (m - 1)(m + 1)$ and proves $\\gcd(n!, 1) = 1$, giving Overholt's $a + b = c$ equation $n! + 1 = m^2$.",
+      "deps": ["N4"]
+    }
+  ],
+  "main_node": "N3",
+  "parts": [
+    "Brown number classification below n = 8",
+    "Parity and Overholt's abc formulation"
+  ],
+  "exercises": [
+    {
+      "id": "58.1",
+      "part": 0,
+      "title": "Exhausting all solutions for n <= 7",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.brown_numbers_witnesses",
+        "P116o_ClassicalIntegerOpenProblems.brocard_small_exclusion"
+      ],
+      "node": "N3",
+      "statement": "Verify why $0!+1=2$, $1!+1=2$, $2!+1=3$, $3!+1=7$, and $6!+1=721$ are non-squares, leaving only $(4,5), (5,11), (7,71)$ for $n < 8$.",
+      "hint": "Bracket each candidate between $k^2$ and $(k+1)^2$: $26^2 = 676 < 721 < 729 = 27^2$.",
+      "solution": "Checking $n \\in \\{0,1,2,3,6\\}$ gives $n! + 1 \\in \\{2, 2, 3, 7, 721\\}$, none of which can equal $m^2$ (since $26^2 = 676 < 721 < 27^2$). For $n \\in \\{4, 5, 7\\}$, we get $25 = 5^2$, $121 = 11^2$, and $5041 = 71^2$."
+    },
+    {
+      "id": "58.2",
+      "part": 1,
+      "title": "Overholt's abc argument on n! + 1 = m^2",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.brocard_implies_abc_triple",
+        "P116o_ClassicalIntegerOpenProblems.brocard_m_odd"
+      ],
+      "node": "N5",
+      "statement": "Explain how `n! + 1 = m^2` produces an extreme `abc` triple $(a, b, c) = (n!, 1, m^2)$ whose radical is dramatically smaller than $c$.",
+      "hint": "Compare $\\operatorname{rad}(n! \\cdot 1 \\cdot m^2) = \\operatorname{rad}(n!) \\cdot \\operatorname{rad}(m) \\le e^{(1+o(1))n} \\cdot \\sqrt{n!+1}$ with $c \\approx n!$.",
+      "solution": "Since $m^2 = n! + 1$, every prime dividing $n!$ is $\\le n$, so $\\operatorname{rad}(n!) = \\prod_{p \\le n} p = e^{O(n)}$, while $\\operatorname{rad}(m) \\le m \\approx (n!)^{1/2}$. Under `abc`, $(n!)^{1} \\ll_{\\varepsilon} (e^{O(n)} (n!)^{1/2})^{1+\\varepsilon}$, which fails for all sufficiently large $n$ since $n! \\asymp (n/e)^n$ grows super-exponentially."
+    }
+  ]
+}

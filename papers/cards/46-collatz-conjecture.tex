@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Collatz 3n + 1 conjecture and logarithmic drift polyhedron}\\[2pt]
+{\small Card \#46 \textperiodcentered{} Classic Number Theory \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+Define $T(n) = n/2$ if $n$ is even and $T(n) = 3n + 1$ if $n$ is odd. The Collatz conjecture (1937) asserts that starting from any positive integer $n \ge 1$, repeated iteration $T^k(n)$ eventually reaches $1$ (and enters the trivial $1 \to 4 \to 2 \to 1$ cycle). It is open.
+\paragraph{Literature.} Lagarias, Amer. Math. Monthly 92 (1985), 3-23 and The Ultimate Challenge: The 3x+1 Problem (AMS, 2010); Terras, Acta Arith. 30 (1976), 241-252; Steiner (1977); Simons and de Weger, Acta Arith. 117 (2005), 51-70; Tao, Forum Math. Pi 10 (2022), e12. Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116b\_\allowbreak{}ClassicNTFrameworks} defines \texttt{collatz\_\allowbreak{}step}, \texttt{collatz\_\allowbreak{}iter}, \texttt{collatz\_\allowbreak{}reaches\_\allowbreak{}1}, and \texttt{collatz\_\allowbreak{}pinpoint} ($\forall n \ge 1$, \texttt{collatz\_\allowbreak{}reaches\_\allowbreak{}1 n}), proving \texttt{collatz\_\allowbreak{}small\_\allowbreak{}cases} ($n = 1 \dots 8$). Module \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes} adds the trivial cycle \texttt{collatz\_\allowbreak{}cycle\_\allowbreak{}1\_\allowbreak{}4\_\allowbreak{}2} and \texttt{collatz\_\allowbreak{}iter\_\allowbreak{}cycle\_\allowbreak{}1}, the compressed Syracuse identity \texttt{collatz\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}odd} ($T^2(2k+1) = 3k+2$), the infinite family theorem \texttt{collatz\_\allowbreak{}pow2\_\allowbreak{}reaches\_\allowbreak{}1} ($\forall k, T^k(2^k) = 1$), step invariance \texttt{collatz\_\allowbreak{}reaches\_\allowbreak{}1\_\allowbreak{}step\_\allowbreak{}iff}, non-trivial cycle exclusion \texttt{collatz\_\allowbreak{}pinpoint\_\allowbreak{}no\_\allowbreak{}nontrivial\_\allowbreak{}cycle}, and the logarithmic drift polyhedron \texttt{collatz\_\allowbreak{}drift\_\allowbreak{}polyhedron} ($k\ln 3 \le m\ln 2$).
+
+Special case: \texttt{collatz\_\allowbreak{}pow2\_\allowbreak{}reaches\_\allowbreak{}1} (P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v:158-169) and \texttt{collatz\_\allowbreak{}small\_\allowbreak{}cases} (P116b\_\allowbreak{}ClassicNTFrameworks.v:320-330) prove termination for the infinite power-of-two family $2^k$ and the base integers $1 \dots 8$, while \texttt{collatz\_\allowbreak{}pinpoint\_\allowbreak{}no\_\allowbreak{}nontrivial\_\allowbreak{}cycle} proves cycle elimination conditionally on \texttt{collatz\_\allowbreak{}pinpoint}. No theorem proves \texttt{collatz\_\allowbreak{}pinpoint} for all $n \ge 1$.
+\paragraph{Deciding Coq declaration.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}pow2\_\allowbreak{}reaches\_\allowbreak{}1} (\texttt{engine/P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}:175; no axioms).
+\paragraph{Difference from the classical statement.} No theorem closes \texttt{collatz\_\allowbreak{}pinpoint} for arbitrary positive integers $n$. Tao's almost-all logarithmic bound ($\liminf f(n) = \infty$), Simons-de Weger cycle bounds via Baker's linear forms in logarithms, and computational verifications beyond $n = 8$ are not formalized.
+\paragraph{Scope for specialist expansion.} Areas: discrete dynamical systems, transcendence theory, Coq formalization.
+\begin{itemize}
+\item Connect \texttt{collatz\_\allowbreak{}drift\_\allowbreak{}polyhedron} (\texttt{k * ln 3 \textless{}= m * ln 2}) to \texttt{P113b\_\allowbreak{}KuttakaRebaseDiophantine} linear forms in $\ln 2$ and $\ln 3$ to prove Baker-type lower bounds on $(m \ln 2 - k \ln 3)$ for hypothetical cycles.
+\item Formalize Terras's parity-vector density theorem showing almost all trajectories drop below their starting value in $O(1)$ average steps.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}, \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. Transition Map \& Base Cases}
+\textbf{N1 Collatz transition \& iteration.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.collatz\_\allowbreak{}step} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:303; no axioms). Uses: none.
+
+Parity-branched transition \texttt{if Nat.even n then Nat.div2 n else 3 * n + 1}, iterated by \texttt{collatz\_\allowbreak{}iter k n}.
+\begin{lstlisting}
+Definition collatz_step (n : nat) : nat :=
+  if Nat.even n then Nat.div2 n else (3 * n + 1)%nat.
+\end{lstlisting}
+\textbf{N2 Collatz termination pinpoint.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.collatz\_\allowbreak{}pinpoint} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:316; no axioms). Uses: N1.
+
+States \texttt{forall n : nat, 1 \textless{}= n -\textgreater{} collatz\_\allowbreak{}reaches\_\allowbreak{}1 n}, where \texttt{collatz\_\allowbreak{}reaches\_\allowbreak{}1 n} asserts \texttt{exists k, collatz\_\allowbreak{}iter k n = 1}.
+\begin{lstlisting}
+Definition collatz_pinpoint : Prop :=
+  forall n : nat, (1 <= n)%nat -> collatz_reaches_1 n.
+\end{lstlisting}
+\textbf{N3 Trivial cycle 1 -\textgreater{} 4 -\textgreater{} 2 -\textgreater{} 1.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}cycle\_\allowbreak{}1\_\allowbreak{}4\_\allowbreak{}2} (\texttt{engine/P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}:132; no axioms). Uses: N1.
+
+Verifies $T(1)=4$, $T(4)=2$, $T(2)=1$, and \texttt{collatz\_\allowbreak{}iter 3 1 = 1} (extended to \texttt{collatz\_\allowbreak{}iter (3 * q) 1 = 1}).
+\begin{lstlisting}
+Theorem collatz_cycle_1_4_2 :
+  collatz_step 1%nat = 4%nat /\
+  collatz_step 4%nat = 2%nat /\
+  collatz_step 2%nat = 1%nat /\
+  collatz_iter 3%nat 1%nat = 1%nat.
+\end{lstlisting}
+\textbf{N4 Small starting values 1..8.} \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.collatz\_\allowbreak{}small\_\allowbreak{}cases} (\texttt{engine/P116b\_\allowbreak{}ClassicNTFrameworks.v}:320; no axioms). Uses: N2.
+
+Proves termination in exact step counts for $n = 1 \dots 8$ (e.g. $16$ steps for $n = 7$).
+\begin{lstlisting}
+Theorem collatz_small_cases :
+  collatz_reaches_1 1 /\ collatz_reaches_1 2 /\
+  collatz_reaches_1 3 /\ collatz_reaches_1 4 /\
+  collatz_reaches_1 5 /\ collatz_reaches_1 6 /\
+  collatz_reaches_1 7 /\ collatz_reaches_1 8.
+\end{lstlisting}
+\subsection*{2. Compressed Step \& Powers of Two}
+\textbf{N5 Compressed Syracuse two-step law.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}odd} (\texttt{engine/P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}:167; no axioms). Uses: N1.
+
+Proves \texttt{collatz\_\allowbreak{}iter 2 (2 * k + 1) = 3 * k + 2}, corresponding to $(3n+1)/2$ on odd inputs.
+\begin{lstlisting}
+Theorem collatz_two_step_odd : forall k : nat,
+  collatz_iter 2%nat (2 * k + 1)%nat = (3 * k + 2)%nat.
+\end{lstlisting}
+\textbf{N6 Infinite binary tower 2\textasciicircum{}k -\textgreater{} 1.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}pow2\_\allowbreak{}reaches\_\allowbreak{}1} (\texttt{engine/P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}:175; no axioms). Uses: N1.
+
+Proves unconditionally by induction on $k$ that \texttt{collatz\_\allowbreak{}iter k (2\textasciicircum{}k) = 1} for every $k \in \mathbb{N}$.
+\begin{lstlisting}
+Theorem collatz_pow2_reaches_1 : forall k : nat,
+  collatz_iter k (2 ^ k)%nat = 1%nat /\ collatz_reaches_1 (2 ^ k)%nat.
+\end{lstlisting}
+\textbf{N7 One-step invariance of termination.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}reaches\_\allowbreak{}1\_\allowbreak{}step\_\allowbreak{}iff} (\texttt{engine/P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}:188; no axioms). Uses: N2, N3.
+
+For every $n \ge 1$, \texttt{collatz\_\allowbreak{}reaches\_\allowbreak{}1 n \textless{}-\textgreater{} collatz\_\allowbreak{}reaches\_\allowbreak{}1 (collatz\_\allowbreak{}step n)} (handling $n=1$ via $1 \to 4 \to 2 \to 1$).
+\begin{lstlisting}
+Theorem collatz_reaches_1_step_iff : forall n : nat,
+  (1 <= n)%nat -> (collatz_reaches_1 n <-> collatz_reaches_1 (collatz_step n)).
+\end{lstlisting}
+\subsection*{3. Cycles \& Logarithmic Drift Polyhedron}
+\textbf{N8 Pinpoint excludes non-trivial cycles.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}pinpoint\_\allowbreak{}no\_\allowbreak{}nontrivial\_\allowbreak{}cycle} (\texttt{engine/P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}:215; no axioms). Uses: N2.
+
+Shows that if $T^p(n) = n$ ($p \ge 1$), then \texttt{collatz\_\allowbreak{}pinpoint} forces $1$ to lie on the orbit ($T^r(n) = 1$ for some $r < p$).
+\begin{lstlisting}
+Theorem collatz_pinpoint_no_nontrivial_cycle :
+  collatz_pinpoint ->
+  forall n p : nat,
+    (1 <= n)%nat -> (1 <= p)%nat -> collatz_iter p n = n ->
+    exists r : nat, (r < p)%nat /\ collatz_iter r n = 1%nat.
+\end{lstlisting}
+\textbf{N9 Logarithmic drift P03e polyhedron.} \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}drift\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116k\_\allowbreak{}IntegerDynamicsAndPrimes.v}:239; stdlib axioms only). Uses: N5.
+
+Polyhedron \texttt{collatz\_\allowbreak{}drift\_\allowbreak{}polyhedron k m} with normal $[\ln 3; -\ln 2]$ is feasible iff $k \ln 3 \le m \ln 2$ ($3^k \le 2^m$).
+\begin{lstlisting}
+Theorem collatz_drift_polyhedron_feasible_iff : forall k m : nat,
+  (exists uk um : R, in_polyhedron (collatz_drift_polyhedron k m) [uk; um]) <->
+  INR k * ln 3 <= INR m * ln 2.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Exact orbit dynamics}
+\paragraph{46.1 Exact halving along 2\textasciicircum{}k.} {\small (Coq: \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}pow2\_\allowbreak{}reaches\_\allowbreak{}1})}
+
+Prove \texttt{collatz\_\allowbreak{}iter k (2\textasciicircum{}k) = 1} for all $k \ge 0$ and verify that $(2^k - 1)/3$ (when $k$ is even and $k \ge 4$) reaches $1$ in $k + 1$ steps.
+
+\emph{Hint.} Evaluate $T((2^k - 1)/3)$ directly when $(2^k - 1)/3$ is odd.
+
+\emph{Solution.} Inducting on $k$, $2^{k+1}$ is even so $T(2^{k+1}) = 2^k$, giving $T^{k+1}(2^{k+1}) = T^k(2^k) = 1$. If $k = 2m \ge 4$, $2^{2m} - 1 = (4^m - 1)$ is divisible by $3$, and $n = (2^k - 1)/3$ is odd with $3n + 1 = 2^k$, so $n$ reaches $1$ in $1 + k$ steps.
+
+\paragraph{46.2 Compressed Syracuse two-step rule.} {\small (Coq: \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}odd})}
+
+Verify that for every odd integer $n = 2k + 1$, two Collatz steps yield $T^2(2k+1) = 3k + 2 = (3n+1)/2$.
+
+\emph{Hint.} Compute $3(2k+1) + 1 = 6k + 4$ and note it is even.
+
+\emph{Solution.} Since $2k+1$ is odd, $T(2k+1) = 3(2k+1) + 1 = 6k + 4 = 2(3k+2)$, which is even. Applying \texttt{collatz\_\allowbreak{}step} once more gives $T^2(2k+1) = 3k + 2 = \frac{3(2k+1)+1}{2}$.
+
+\paragraph{46.3 Backward invariance at n = 1.} {\small (Coq: \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}reaches\_\allowbreak{}1\_\allowbreak{}step\_\allowbreak{}iff}, \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}cycle\_\allowbreak{}1\_\allowbreak{}4\_\allowbreak{}2})}
+
+Why does the $k = 0$ witness \texttt{collatz\_\allowbreak{}iter 0 1 = 1} require special care when proving \texttt{collatz\_\allowbreak{}reaches\_\allowbreak{}1 n -\textgreater{} collatz\_\allowbreak{}reaches\_\allowbreak{}1 (collatz\_\allowbreak{}step n)}?
+
+\emph{Hint.} At $n = 1$, taking one step jumps UP to $4$.
+
+\emph{Solution.} If $k = S k'$, the remaining $k'$ steps start at $T(n)$ and hit $1$. If $k = 0$, then $n = 1$, so $T(1) = 4 > 1$; one cannot use $0$ steps from $4$, and instead uses the $1 \to 4 \to 2 \to 1$ cycle to obtain \texttt{collatz\_\allowbreak{}iter 2 4 = 1}.
+
+\paragraph{46.4 Trace n = 7 through compressed steps.} {\small (Coq: \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.collatz\_\allowbreak{}small\_\allowbreak{}cases}, \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}odd})}
+
+Verify that $n = 7$ takes exact $16$ Collatz steps to reach $1$ and reaches peak value $52$.
+
+\emph{Hint.} Apply the compressed rule $2k+1 \mapsto 3k+2$ while odd.
+
+\emph{Solution.} Orbit: $7 \to 22 \to 11 \to 34 \to 17 \to 52 \to 26 \to 13 \to 40 \to 20 \to 10 \to 5 \to 16 \to 8 \to 4 \to 2 \to 1$, which is $16$ steps with five odd transitions ($7, 11, 17, 13, 5$) and peak $52 = 3 \cdot 17 + 1$.
+
+\subsection*{Part 2. Cycles and logarithmic drift}
+\paragraph{46.5 Eliminating non-trivial cycles from termination.} {\small (Coq: \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}pinpoint\_\allowbreak{}no\_\allowbreak{}nontrivial\_\allowbreak{}cycle})}
+
+Suppose $T^p(n) = n$ for some $n \ge 1, p \ge 1$. Assuming \texttt{collatz\_\allowbreak{}pinpoint}, prove that $1$ belongs to the finite cycle $\{n, T(n), \dots, T^{p-1}(n)\}$.
+
+\emph{Hint.} Divide the hitting time $k$ (\texttt{collatz\_\allowbreak{}iter k n = 1}) by the period $p$: $k = q p + r$ with $0 \le r < p$.
+
+\emph{Solution.} Let \texttt{collatz\_\allowbreak{}iter k n = 1} and write $k = qp + r$ with $r < p$. Since $T^p(n) = n$, induction on $q$ gives \texttt{collatz\_\allowbreak{}iter (q * p) n = n}. Therefore \texttt{collatz\_\allowbreak{}iter r n = collatz\_\allowbreak{}iter (q * p + r) n = 1}, placing $1$ inside the $p$-cycle and reducing any cycle containing $1$ to $1 \to 4 \to 2 \to 1$.
+
+\paragraph{46.6 Logarithmic drift polyhedron.} {\small (Coq: \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}drift\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
+
+Prove that \texttt{collatz\_\allowbreak{}drift\_\allowbreak{}polyhedron k m} is feasible iff $3^k \le 2^m$, and compare the heuristic per-step drift ratio $\ln 3 / \ln 2$ with $2$ average halvings per odd step.
+
+\emph{Hint.} Use $1/2$ weight on \texttt{even}, $1/4$ on \texttt{odd + 2 div2}, etc., so average halvings per odd step is $2$.
+
+\emph{Solution.} The half-space $[\ln 3; -\ln 2] \cdot [u_k; u_m] \le 0$ with $u_k = k, u_m = m$ reads $k \ln 3 \le m \ln 2$, i.e. $3^k \le 2^m$. Across random odd steps, the expected $2$-adic valuation of $3n+1$ is $\sum_{j=1}^\infty j 2^{-j} = 2$, so $m/k \approx 2 > \ln 3 / \ln 2 \approx 1.58496$, placing typical trajectories strictly inside the feasible half-space.
+
+\paragraph{46.7 Why 3k + 2 can still grow for short bursts.} {\small (Coq: \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}odd})}
+
+Which odd integers $n \equiv 3 \pmod 4$ undergo $t$ consecutive compressed $(3n+1)/2$ increases? Identify the exact congruence class $n \equiv -1 \pmod{2^t}$.
+
+\emph{Hint.} Compute $T_{\mathrm{comp}}(2^t q - 1)$ where $T_{\mathrm{comp}}(n) = (3n+1)/2$.
+
+\emph{Solution.} On $n = 2^t q - 1$ ($t \ge 1$), $T_{\mathrm{comp}}(n) = \frac{3(2^t q - 1) + 1}{2} = 3 \cdot 2^{t-1} q - 1$. Repeating $t$ times reaches $3^t q - 1$ before an even division can exceed $\div 2$. This is why any finite prefix $2^t q - 1$ has arbitrary multiplicative growth before eventually hitting $3^t q - 1$ even.
+
+\paragraph{46.8 Cycles of period 1 and 2.} {\small (Coq: \texttt{P116b\_\allowbreak{}ClassicNTFrameworks.collatz\_\allowbreak{}step}, \texttt{P116k\_\allowbreak{}IntegerDynamicsAndPrimes.collatz\_\allowbreak{}cycle\_\allowbreak{}1\_\allowbreak{}4\_\allowbreak{}2})}
+
+Prove unconditionally from the definition of \texttt{collatz\_\allowbreak{}step} that $T$ has no positive integer fixed points ($T(n) = n$) and no $2$-cycle other than $T(1)=4, T(4)=2$ (not $2$-periodic).
+
+\emph{Hint.} Solve $n/2 = n$ and $3n+1 = n$, then check $T^2(n) = n$ across parity cases.
+
+\emph{Solution.} For period $1$: if $n = 2k \ge 1$, $k = 2k$ is impossible; if $n = 2k+1$, $6k+4 = 2k+1$ is impossible. For period $2$: even-even gives $n/4 = n$; odd-odd is impossible because $3n+1$ is always even; even-odd gives $3(n/2)+1 = n$, impossible for $n \ge 1$; odd-even gives $(3n+1)/2 = n \implies n = -1$, impossible for $n \ge 1$. Only $3$-cycles start at $1 \to 4 \to 2 \to 1$.
+
+\end{document}

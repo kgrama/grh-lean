@@ -1,0 +1,107 @@
+{
+  "index": 66,
+  "id": "MatrixMult3x3Rank",
+  "slug": "66-matrix-mult-3x3-rank",
+  "title": "Exact rank of 3x3 matrix multiplication (19 <= R <= 23)",
+  "cluster": "Tensor Geometry",
+  "classical_statement": "While Strassen settled $R(\\langle 2,2,2\\rangle) = 7$ in 1969, the exact bilinear tensor rank $R(\\langle 3,3,3\\rangle)$ of $3 \\times 3$ matrix multiplication remains unknown after half a century. Laderman (1976) gave an explicit $23$-product algorithm over $\\mathbb{Z}$, while Blaser (2003) proved a lower bound of $19$ over every field, leaving the exact rank $R(\\langle 3,3,3\\rangle) \\in \\{19, 20, 21, 22, 23\\}$ open.",
+  "coq_summary": "Module `P116q_MatrixMultOpenProblems` formalizes Julian Laderman's 1976 $23$-product algorithm (`laderman_U`, `laderman_V`, `laderman_W`, `laderman_alg`), verifies its exact bilinear identity on all $9$ entries of $A B$ (`laderman_3x3_valid`, `mm_rank_3x3_le_23`), combines this with `P116n_MatrixMultiplication.mm_rank_lower_bound_n2` to prove `mm_rank_3x3_bounds` ($9 \\le R(\\langle 3,3,3\\rangle) \\le 23$), and models the remaining open gap $19 \\le r \\le 23$ via `mm_3x3_exact_rank_open_range` and `mm_3x3_rank_polyhedron_feasible_iff`.",
+  "status": "special-case",
+  "status_note": "Laderman 23-product algorithm verified: `laderman_3x3_valid` (P116q_MatrixMultOpenProblems.v:163-170) proves unconditionally that `laderman_alg` multiplies arbitrary $3\\times 3$ matrices over $\\mathbb{R}$ in $23$ bilinear multiplications, and `mm_rank_3x3_bounds` establishes $9 \\le r \\le 23$. Whether $R(\\langle 3,3,3\\rangle) < 23$ remains open.",
+  "gap": "Blaser's algebraic substitution lower bound $R(\\langle 3,3,3\\rangle) \\ge 19$ ($2n^2 + n - 2$ / rank-of-matrix-spaces method) is not yet proved inside Coq (only the Gaussian $n^2 = 9$ lower bound is inherited from `P116n`), and resolving whether a $19$, $20$, $21$, or $22$-product scheme exists is open.",
+  "literature": "Laderman, Bull. Amer. Math. Soc. 82 (1976), 126-128; Blaser, J. Complexity 19 (2003), 43-60; Fawzi et al., Nature 610 (2022) (mod-2 23-product schemes; rank 49 for 4x4 over F_2). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["algebraic complexity", "tensor rank", "exact algorithms"],
+    "items": [
+      "Formalize Blaser's substitution-method lower bound $R(\\langle 3,3,3\\rangle) \\ge 19$ by projecting rank-1 tensors off a chosen matrix slice.",
+      "Compare `laderman_alg` with Strassen's $2\\times 2$ rank $7$ in `P116n` and evaluate Kronecker exponents $3^k \\mapsto 23^k$ ($\\log_3 23 \\approx 2.854$)."
+    ]
+  },
+  "modules": [
+    "P116q_MatrixMultOpenProblems",
+    "P116n_MatrixMultiplication",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Laderman 23-Product Construction",
+    "Lower/Upper Rank Bounds",
+    "P03e Open-Range Polyhedron [19..23]"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Laderman 23-product algorithm valid",
+      "coq": "P116q_MatrixMultOpenProblems.laderman_3x3_valid",
+      "explain": "Verifies by entry-by-entry `ring` identity that `laderman_alg` using $23$ linear forms computes $3\\times 3$ `mat_mul A B` exactly for all real matrices.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "3x3 rank upper bound <= 23",
+      "coq": "P116q_MatrixMultOpenProblems.mm_rank_3x3_le_23",
+      "explain": "Witnesses `mm_rank_le 3 23` directly from `laderman_3x3_valid`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Gaussian n^2 >= 9 lower bound",
+      "coq": "P116n_MatrixMultiplication.mm_rank_lower_bound_n2",
+      "explain": "Elimination lower bound from `P116n` proving every valid $n\\times n$ algorithm satisfies $n^2 \\le r$.",
+      "deps": []
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Combined 3x3 bounds 9 <= r <= 23",
+      "coq": "P116q_MatrixMultOpenProblems.mm_rank_3x3_bounds",
+      "explain": "Pairs `mm_rank_lower_bound_n2 3` with `mm_rank_3x3_le_23` into a single certified bracket on $R(\\langle 3,3,3\\rangle)$.",
+      "deps": ["N2", "N3"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Open rank window [19..23] polyhedron",
+      "coq": "P116q_MatrixMultOpenProblems.mm_3x3_rank_polyhedron_feasible_iff",
+      "explain": "Models the best known range `19 <= r <= 23` (`mm_3x3_exact_rank_open_range`) in `P03e_HalfSpacePolyhedron`.",
+      "deps": ["N4"]
+    }
+  ],
+  "main_node": "N1",
+  "parts": [
+    "Laderman's 23-product 3x3 identity",
+    "Rank bracket and the open [19..23] gap"
+  ],
+  "exercises": [
+    {
+      "id": "66.1",
+      "part": 0,
+      "title": "Inspecting diagonal vs off-diagonal products in Laderman's 23 terms",
+      "coq": [
+        "P116q_MatrixMultOpenProblems.laderman_3x3_valid",
+        "P116q_MatrixMultOpenProblems.mm_rank_3x3_le_23"
+      ],
+      "node": "N1",
+      "statement": "Check how `laderman_W` combines products $m_{5}, m_{13}, m_{18}$ ($t = 5, 13, 18$ in 0-indexed `laderman_alg`) to produce $C_{00} = A_{00}B_{00} + A_{01}B_{10} + A_{02}B_{20}$.",
+      "hint": "Notice $m_5 = A_{00} B_{00}$, $m_{13} = A_{02} B_{20}$, and $m_{18} = A_{01} B_{10}$.",
+      "solution": "In `laderman_alg`, only `t = 5, 13, 18` have nonzero `laderman_W t 0 0`: `laderman_U 5 0 0 * laderman_V 5 0 0 = A00*B00`, `t=13` computes `A02*B20`, and `t=18` computes `A01*B10`. Summing all 23 terms collapses $C_{00}$ directly to $A_{00}B_{00} + A_{01}B_{10} + A_{02}B_{20}$."
+    },
+    {
+      "id": "66.2",
+      "part": 1,
+      "title": "Why 23 beats schoolbook 27 and why the [19..23] window remains open",
+      "coq": [
+        "P116q_MatrixMultOpenProblems.mm_rank_3x3_bounds",
+        "P116q_MatrixMultOpenProblems.mm_3x3_rank_polyhedron_feasible_iff",
+        "P116n_MatrixMultiplication.mm_rank_lower_bound_n2"
+      ],
+      "node": "N4",
+      "statement": "Compare the Kronecker exponent $\\ln 23 / \\ln 3$ with $\\ln 7 / \\ln 2$ and schoolbook $3$, and describe the open window `mm_3x3_rank_polyhedron`.",
+      "hint": "Note $23 < 27 = 3^3$, while $23^2 = 529 > 343 = 7^3$? Check $23^{\\ln 2}$ vs $7^{\\ln 3}$.",
+      "solution": "Laderman's 23-product scheme beats schoolbook $3^3 = 27$, giving $\\omega \\le \\ln 23 / \\ln 3 \\approx 2.854$ (still larger than Strassen's $\\ln 7 / \\ln 2 \\approx 2.8074$). Finding a $21$-product $3\\times 3$ scheme would yield $\\ln 21 / \\ln 3 \\approx 2.771 < \\log_2 7$, which remains open in `[19..23]`."
+    }
+  ]
+}

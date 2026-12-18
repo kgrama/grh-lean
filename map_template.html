@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>42 statements in the SBP Coq engine</title>
+<title>SBP Coq Engine — 7 Explainers &amp; 69 Statements</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -52,7 +52,7 @@ footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--i
 </head>
 <body>
 <header>
-  <h1>42 statements in the SBP Coq engine</h1>
+  <h1>SBP Coq Engine — 7 Explainers &amp; 69 Statements</h1>
   <p id="lede"></p>
 </header>
 <nav role="tablist">
@@ -70,6 +70,7 @@ footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 30px; color: var(--i
     <input type="search" id="q" placeholder="Filter by name or Coq module" aria-label="Filter statements">
   </div>
   <div id="legend-card"></div>
+  <div id="explainer-cards"></div>
   <div id="special-cards"></div>
   <div id="cards"></div>
 </section>
@@ -94,8 +95,9 @@ const STATUS = { "proved": "Proved in Coq", "conditional": "Conditional in Coq",
 const AX = { "closed": "no axioms", "std-axioms": "stdlib axioms only", "section-vars": "section hypotheses",
   "extra-axioms": "extra axioms", "missing": "not found" };
 const CARDS = DATA.cards;
+const EXPLAINERS = DATA.explainers || [];
 const SPECIAL = DATA.special || [];
-const ALL_CARDS = [...SPECIAL, ...CARDS];
+const ALL_CARDS = [...EXPLAINERS, ...SPECIAL, ...CARDS];
 const noteBlock = (s) => {
   const m = /^([^:]{1,40}):\s*(.*)$/s.exec(s || "");
   const head = m ? m[1] : "Details", body = m ? m[2] : (s || "");
@@ -130,6 +132,7 @@ function legendHTML() {
     lgRow(chip("xp-yes", "Specialist expansion: open"), "The card lists concrete tasks: (a) a classical object missing from Coq, (b) a hypothesis that could be discharged, (c) a literature statement not yet checked, (d) a predicate no theorem concludes.") +
     lgRow(chip("xp-no", "Specialist expansion: none identified"), "No such task was found.") +
     lgRow(chip("chip-classical", "Hand-solved PDF"), "The card also has a classical paper with hand proofs, workbook and flowchart.") +
+    lgRow(chip("chip-explainer", "SBP Explainer"), "Top-level engine walkthrough cards in reading order: SBP word (E01), complex number lines (E02–E03), cylinders (E04–E06), and polyhedra/universal solver (E07).") +
     lgRow(chip("chip-monograph", "Standalone Monograph"), "A multi-section paper with its own Coq workbook and flowchart.") +
     `<h4>Parts of a card</h4>` +
     lgRow("&#9656; Special case / Conditional", "Click the arrow to open the status note: which theorem decides the status, with file:line.") +
@@ -140,7 +143,7 @@ function legendHTML() {
     `</div></div>`;
 }
 function renderLegend() {
-  const open = localStorage.getItem("legend_open") !== "0";
+  const open = localStorage.getItem("legend_open") === "1";
   $("#legend-card").innerHTML = `<details class="legend-card"${open ? " open" : ""}><summary>Legend: how to read a card</summary>${legendHTML()}</details>`;
   $("#legend-card details").addEventListener("toggle", (e) => localStorage.setItem("legend_open", e.target.open ? "1" : "0"));
 }
@@ -151,7 +154,7 @@ function renderHelp() {
     `<p>Each card takes one classical statement (ABC, Bombieri–Lang, Vojta, ERH, …) and records what the Coq/Rocq 9.1.1 engine in <code>engine/</code> proves about it. ` +
     `The card text refers only to Coq declarations; every declaration is listed with its file, line and the output of <code>Print Assumptions</code>.</p>` +
     `<h2>Tabs</h2>` +
-    lgRow("Statements", "All cards, grouped by cluster. Filter by status with the buttons, by cluster with the menu, or by text (title, module or declaration name).") +
+    lgRow("Statements", `Displays the ${EXPLAINERS.length} top-level SBP explainers first (word structure → complex number lines → cylinders → polyhedra), then the standalone monograph (${SPECIAL.length}) and ${CARDS.length} statement cards grouped by cluster. Filter by status, cluster, or text (title, module, declaration).`) +
     lgRow("Declarations", "One row per Coq declaration cited by any card: card, status, declaration, source file:line and assumptions.") +
     lgRow("Coq modules", `All ${DATA.modules.length} engine modules. Select one to see the cards that use it, what it requires and what requires it.`) +
     lgRow("Help", "This page.") +
@@ -170,6 +173,34 @@ function renderHelp() {
     `<pre>cd engine && make\ncd .. && python3 build_cards.py && python3 build_index.py</pre>` +
     `<p>Card sources are <code>cards/*.json</code>; their format is in <code>cards/SCHEMA.md</code>.</p>`;
   math($("#help-body"));
+}
+
+function renderExplainers(q, cl) {
+  const host = $("#explainer-cards");
+  if (!host) return;
+  if (cl !== "all" && cl !== "SBP Explainers") { host.innerHTML = ""; return; }
+  const hit = EXPLAINERS.filter((c) => (stFilter === "all" || c.status === stFilter) &&
+    (!q || `${c.id} ${c.title} ${c.cluster} ${c.coq_summary} ${c.modules.join(" ")} ${c.decls.map((d) => d.coq).join(" ")}`.toLowerCase().includes(q)));
+  if (!hit.length) { host.innerHTML = ""; return; }
+  const card = (c) => {
+    const md = c.main_decl;
+    return `<div class="card explainer-card"><div class="num">E${String(c.index).padStart(2, "0")} · ${esc(c.cluster)}</div>` +
+      `<h3><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></h3>` +
+      `<div><span class="chip chip-explainer">${esc(c.badge || "SBP Explainer")}</span> ` +
+      `<span class="chip st-${c.status}">${STATUS[c.status]}</span></div>` +
+      noteBlock(c.status_note) +
+      (md ? `<div class="coq-decl-bar"><a href="${page(c, "-flowchart.html")}#${esc(md.id)}"><code>${esc(md.coq)}</code></a>` +
+        ` · <a href="${esc(md.file)}"><code>${esc(md.file)}:${md.line}</code></a>` +
+        ` <span class="chip ax-${md.ax}">${AX[md.ax]}</span></div>` +
+        `<details class="coq-peek"><summary>Explicit Coq statement</summary><pre>${esc(md.src)}</pre></details>` : "") +
+      `<p>${c.n_nodes} Coq declarations · ${c.n_ex} exercises · ${c.modules.map(modLink).join(" ")}</p>` +
+      `<div class="acts"><a href="${page(c, "-workbook.html")}">Workbook</a><a href="${page(c, "-flowchart.html")}">Flowchart</a>` +
+      `<a href="${page(c, ".pdf")}">PDF</a></div></div>`;
+  };
+  host.innerHTML = `<h2 style="margin-top:4px">SBP Explainers — Start Here</h2>` +
+    `<p class="legend" style="margin:-2px 0 10px">Foundational walkthrough of the Coq engine in reading order: the SBP word (E01) → complex number lines (E02–E03) → cylinders (E04–E06) → polyhedra &amp; universal solver (E07).</p>` +
+    `<div class="grid" style="margin-bottom:20px">${hit.map(card).join("")}</div>`;
+  math(host);
 }
 
 function renderSpecial(q) {
@@ -211,7 +242,8 @@ function renderSpecial(q) {
 
 function renderCards() {
   const q = $("#q").value.trim().toLowerCase(), cl = $("#cl").value;
-  renderSpecial(q);
+  renderExplainers(q, cl);
+  renderSpecial(cl === "all" ? q : "__none__");
   const items = CARDS.filter((c) => (stFilter === "all" || c.status === stFilter) && (cl === "all" || c.cluster === cl) &&
     (!q || `${c.id} ${c.title} ${c.cluster} ${c.modules.join(" ")} ${c.decls.map((d) => d.coq).join(" ")}`.toLowerCase().includes(q)));
   const card = (c) => {
@@ -235,7 +267,7 @@ function renderCards() {
   };
   const groups = [...new Set(items.map((c) => c.cluster))];
   $("#cards").innerHTML = groups.map((g) => `<h2>${esc(g)}</h2><div class="grid">${items.filter((c) => c.cluster === g).map(card).join("")}</div>`).join("")
-    || `<p class="legend">No statement matches.</p>`;
+    || (cl === "SBP Explainers" ? "" : `<p class="legend">No statement matches.</p>`);
   math($("#cards"));
 }
 
@@ -245,7 +277,7 @@ function renderDecls() {
   for (const c of ALL_CARDS) for (const d of c.decls) {
     if (q && !`${c.title} ${d.coq} ${d.file}`.toLowerCase().includes(q)) continue;
     const node = c.decls.indexOf(d);
-    h += `<tr><td>${c.special ? "★" : c.index}</td><td><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></td>` +
+    h += `<tr><td>${c.explainer ? "E" + String(c.index).padStart(2, "0") : (c.special ? "★" : c.index)}</td><td><a href="${page(c, "-workbook.html")}">${esc(c.title)}</a></td>` +
       `<td><span class="chip st-${c.status}">${STATUS[c.status]}</span></td>` +
       `<td><a href="${page(c, "-flowchart.html")}${d.id ? "#" + esc(d.id) : ""}"><code>${esc(d.coq)}</code></a></td>` +
       `<td><code>${esc(d.file)}:${d.line}</code></td><td><span class="chip ax-${d.ax}">${AX[d.ax]}</span></td></tr>`;
@@ -294,11 +326,11 @@ const counts = {};
 CARDS.forEach((c) => (counts[c.status] = (counts[c.status] || 0) + 1));
 $("#st-filters").innerHTML = `<button class="fbtn active" data-st="all">All (${CARDS.length})</button> ` +
   Object.keys(STATUS).filter((s) => counts[s]).map((s) => `<button class="fbtn" data-st="${s}">${STATUS[s]} (${counts[s]})</button>`).join(" ");
-const clusters = [...new Set(CARDS.map((c) => c.cluster))];
+const clusters = [...(EXPLAINERS.length ? ["SBP Explainers"] : []), ...new Set(CARDS.map((c) => c.cluster))];
 $("#cl").innerHTML = `<option value="all">All clusters</option>` + clusters.map((c) => `<option>${esc(c)}</option>`).join("");
 const nDecl = new Set(ALL_CARDS.flatMap((c) => c.decls.map((d) => d.coq))).size;
-$("#lede").innerHTML = `Each card states a classical problem, then what the Coq/Rocq 9.1.1 engine in <code>engine/</code> proves about it: ` +
-  `${nDecl} declarations across ${ALL_CARDS.length} cards, each checked with <code>Print Assumptions</code>.`;
+$("#lede").innerHTML = `Each card states a classical problem or core engine layer, then what the Coq/Rocq 9.1.1 engine in <code>engine/</code> proves about it: ` +
+  `${nDecl} declarations across ${EXPLAINERS.length} SBP explainers, ${CARDS.length} statement cards, and ${SPECIAL.length} monograph, each checked with <code>Print Assumptions</code>.`;
 $("#ext").innerHTML = (DATA.solver_pdf ? `<a href="papers/universal-solver.pdf">Universal solver (PDF)</a>` : "") +
   `<a href="papers/ns-erh.pdf">NS-ERH Monograph (PDF)</a>` +
   `<a href="papers/erdos-szemeredi.pdf">ES (PDF)</a>` +

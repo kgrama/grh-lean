@@ -1,0 +1,107 @@
+{
+  "index": 55,
+  "id": "LegendreConjecture",
+  "slug": "55-legendre-conjecture",
+  "title": "Legendre's conjecture on primes between consecutive squares",
+  "cluster": "Classic Number Theory",
+  "classical_statement": "For every positive integer $n \\ge 1$, there exists at least one prime $p$ strictly between $n^2$ and $(n+1)^2$: $n^2 < p < (n+1)^2$. This is Landau's third problem and remains open despite prime-gap advances ($[x, x + x^{0.525}]$ by Baker-Harman-Pintz 2001) and conditional proof from Riemann Hypothesis bounds if constants are sharpened.",
+  "coq_summary": "Module `P116o_ClassicalIntegerOpenProblems` defines `legendre_at n` ($\\exists p, \\text{prime}(p) \\land n^2 < p < (n+1)^2$) and `legendre_conjecture`, verifies explicit prime witnesses for all $n = 1, \\dots, 10$ unconditionally (`legendre_small_cases_to_10`: primes $2, 5, 11, 17, 29, 37, 53, 67, 83, 101$), proves the interval-width formula $(n+1)^2 - n^2 = 2n + 1$ (`legendre_interval_width`), proves that Legendre's conjecture immediately yields a prime in $(m, 2m]$ for all $m = n^2$ (`legendre_implies_bertrand_square`), and characterizes square-gap containment in `P03e_HalfSpacePolyhedron` (`legendre_gap_polyhedron_feasible_iff`).",
+  "status": "special-case",
+  "status_note": "Special cases verified: `legendre_small_cases_to_10` (P116o_ClassicalIntegerOpenProblems.v:39-56) proves `legendre_at n` unconditionally for $1 \\le n \\le 10$ via concrete `Z.prime` witnesses, `legendre_implies_bertrand_square` links Legendre to Bertrand on squares, and `legendre_gap_polyhedron_feasible_iff` embeds square gaps into `P03e`. The universal conjecture `legendre_conjecture` remains open.",
+  "gap": "Analytic prime-gap estimates such as Baker-Harman-Pintz ($x^{0.525}$ vs $x^{0.5}$) and Cramér/RH-conditional short-interval bounds (requiring explicit constants smaller than $2$ in $|\\pi(x + c\\sqrt{x}\\ln x) - \\pi(x)|$) are not formalized, and `legendre_conjecture` is open in mathematics.",
+  "literature": "Landau, Proc. Fifth Internat. Congr. Math. (1912); Ingham, Quart. J. Math. 8 (1937), 255-266; Baker, Harman, and Pintz, Proc. London Math. Soc. 83 (2001), 532-562. Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["prime distribution", "short intervals", "multiplicative number theory"],
+    "items": [
+      "Connect `legendre_gap_polyhedron` to `P02b_PrimePositionCylinder` and Montgomery-Vaughan / Ramare-Saouter short-interval explicit prime bounds.",
+      "Extend `legendre_small_cases_to_10` to higher $n$ using deterministic Miller-Rabin witnesses below $2^{64}$."
+    ]
+  },
+  "modules": [
+    "P116o_ClassicalIntegerOpenProblems",
+    "P03d_PrimeKuttakaCF",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Conjecture & Small Witnesses",
+    "Square-Gap Arithmetic & Bertrand",
+    "P03e Square-Gap Polyhedron"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Legendre predicate",
+      "coq": "P116o_ClassicalIntegerOpenProblems.legendre_at",
+      "explain": "Defines `legendre_at n` as existence of a `Z.prime` integer $p$ strictly inside $(n^2, (n+1)^2)$, and quantifies universally in `legendre_conjecture`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Unconditional witnesses n = 1..10",
+      "coq": "P116o_ClassicalIntegerOpenProblems.legendre_small_cases_to_10",
+      "explain": "Certifies concrete prime witnesses $(2, 5, 11, 17, 29, 37, 53, 67, 83, 101)$ via `Z.prime` proofs for every $1 \\le n \\le 10$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Square-gap width 2n + 1",
+      "coq": "P116o_ClassicalIntegerOpenProblems.legendre_interval_width",
+      "explain": "Proves `(n + 1)^2 - n^2 = 2 * n + 1` and $(n+1)^2 \\le 2 n^2$ for $n \\ge 3$, shrinking the window exponentially relative to Bertrand's $[x, 2x]$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Legendre implies Bertrand on squares",
+      "coq": "P116o_ClassicalIntegerOpenProblems.legendre_implies_bertrand_square",
+      "explain": "Proves that `legendre_at n` for $n \\ge 3$ immediately gives a prime $p$ with $n^2 < p \\le 2 n^2$.",
+      "deps": ["N3"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "P03e square-gap polyhedron",
+      "coq": "P116o_ClassicalIntegerOpenProblems.legendre_gap_polyhedron_feasible_iff",
+      "explain": "Encodes $n^2 + 1 \\le p \\le (n+1)^2 - 1$ as a `P03e_HalfSpacePolyhedron` constraint and proves exact feasibility equivalence.",
+      "deps": ["N1"]
+    }
+  ],
+  "main_node": "N2",
+  "parts": [
+    "Explicit small cases n = 1..10",
+    "Comparison with Bertrand's postulate and P03e gap polyhedron"
+  ],
+  "exercises": [
+    {
+      "id": "55.1",
+      "part": 0,
+      "title": "Checking Legendre witnesses for 1 <= n <= 10",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.legendre_at",
+        "P116o_ClassicalIntegerOpenProblems.legendre_small_cases_to_10"
+      ],
+      "node": "N2",
+      "statement": "List a prime strictly between $n^2$ and $(n+1)^2$ for each $n \\in \\{1, \\dots, 10\\}$ and verify why `legendre_interval_width` grows only as $2n+1$.",
+      "hint": "Notice that $(n+1)^2 = n^2 + 2n + 1$; test small offsets above $n^2$.",
+      "solution": "Choosing $p \\in \\{2, 5, 11, 17, 29, 37, 53, 67, 83, 101\\}$ covers $n = 1, \\dots, 10$ unconditionally: e.g., $9^2 = 81 < 83 < 100$ and $10^2 = 100 < 101 < 121$. The open difficulty arises because the relative gap $(2n+1)/n^2 \\approx 2/n$ requires primes within $O(\\sqrt{x})$ intervals."
+    },
+    {
+      "id": "55.2",
+      "part": 1,
+      "title": "Reducing Bertrand's interval at squares to Legendre",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.legendre_interval_width",
+        "P116o_ClassicalIntegerOpenProblems.legendre_implies_bertrand_square",
+        "P116o_ClassicalIntegerOpenProblems.legendre_gap_polyhedron_feasible_iff"
+      ],
+      "node": "N4",
+      "statement": "Prove that $(n+1)^2 \\le 2 n^2$ for all $n \\ge 3$, and explain how `legendre_implies_bertrand_square` follows.",
+      "hint": "Rewrite $2n^2 - (n+1)^2 = n^2 - 2n - 1 = (n - 1)^2 - 2$.",
+      "solution": "For $n \\ge 3$, $(n-1)^2 \\ge 4 > 2$, so $(n+1)^2 < 2 n^2$. Any prime $p$ with $n^2 < p < (n+1)^2$ automatically satisfies $n^2 < p \\le 2n^2$, making Legendre strictly stronger than Bertrand's postulate at square endpoints."
+    }
+  ]
+}

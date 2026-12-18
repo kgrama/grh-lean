@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Erdos unit distance conjecture \& K\_\allowbreak{}\{2,3\} graph incidence bound}\\[2pt]
+{\small Card \#64 \textperiodcentered{} Geometry \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+How many pairs of points in an $n$-point planar configuration $P \subset \mathbb{R}^2$ can be at Euclidean distance $1$? Erdos (1946) conjectured that the maximum unit-distance count satisfies $u(n) = O(n^{1 + c / \ln\ln n}) = O(n^{1 + \varepsilon})$ for every $\varepsilon > 0$. Spencer-Szemeredi-Trotter (1984) proved $u(n) = O(n^{4/3})$, and crossing-number / Kovari-Sos-Turan $K_{2,3}$-freedom yields elementary incidence bounds.
+\paragraph{Literature.} Erdos, Amer. Math. Monthly 53 (1946), 248-250; Spencer, Szemeredi, and Trotter, in Graph Theory and Combinatorics (1984); Szekely, Combin. Probab. Comput. 6 (1997); Guth and Katz, Ann. of Math. 181 (2015) (distinct distances). Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116p\_\allowbreak{}GeometryOpenProblems2} defines \texttt{erdos\_\allowbreak{}unit\_\allowbreak{}distance\_\allowbreak{}conjecture} ($u(n) \le C n^{1+\varepsilon}$), proves the circle-intersection incidence lemma \texttt{unit\_\allowbreak{}circle\_\allowbreak{}line\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2} and the geometric theorem \texttt{unit\_\allowbreak{}circles\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2\_\allowbreak{}intersections} (two distinct unit circles meet in at most two points), deduces the combinatorial graph obstruction \texttt{unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23} (the planar unit-distance graph contains no $K_{2,3}$ subgraph, the structural basis of $O(n^{4/3})$), proves the exact 1D collinear extremum \texttt{line\_\allowbreak{}points\_\allowbreak{}unit\_\allowbreak{}pairs} ($n-1$ consecutive unit pairs on $\{(0,0), \dots, (n-1, 0)\}$), and formalizes the \texttt{P03e} exponent window \texttt{erdos\_\allowbreak{}unit\_\allowbreak{}exp\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} ($1 \le \alpha \le 4/3$).
+
+No-K\_\allowbreak{}\{2,3\} theorem and 1D witness proved: \texttt{unit\_\allowbreak{}circles\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2\_\allowbreak{}intersections} and \texttt{unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23} (P116p\_\allowbreak{}GeometryOpenProblems2.v:553-598) prove unconditionally that no two distinct points share three common unit-distance neighbors, \texttt{line\_\allowbreak{}points\_\allowbreak{}unit\_\allowbreak{}pairs} constructs $n-1$ unit pairs, and \texttt{erdos\_\allowbreak{}unit\_\allowbreak{}exp\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} brackets $\alpha \in [1, 4/3]$. Breaking $4/3$ toward $1+\varepsilon$ (\texttt{erdos\_\allowbreak{}unit\_\allowbreak{}distance\_\allowbreak{}conjecture}) remains open.
+\paragraph{Deciding Coq declaration.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:589; stdlib axioms only).
+\paragraph{Difference from the classical statement.} The crossing lemma / Szemeredi-Trotter topological incidence theorem giving $u(n) = O(n^{4/3})$ and Erdos's $\mathbb{Z}^2$ lattice grid lower bound $\Omega(n^{1 + c/\ln\ln n})$ via Landau-Ramanujan sums of two squares are not formalized, and reducing $4/3$ remains a famous open problem.
+\paragraph{Scope for specialist expansion.} Areas: combinatorial geometry, incidence geometry, extremal graph theory.
+\begin{itemize}
+\item Derive Kovari-Sos-Turan $O(n^{3/2})$ unit-pair upper bound directly from \texttt{unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23} by counting common-neighbor pairs.
+\item Formalize Guth-Katz polynomial partitioning or the crossing-number lemma for Szemeredi-Trotter ($O(n^{4/3})$).
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. Conjecture \& Radical-Axis Geometry}
+\textbf{N1 Unit-distance exponent conjecture.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.erdos\_\allowbreak{}unit\_\allowbreak{}distance\_\allowbreak{}conjecture} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:499; stdlib axioms only). Uses: none.
+
+States that for every $\varepsilon > 0$ there is $C > 0$ bounding planar unit-distance pairs by $C\,n^{1+\varepsilon}$ via no-duplicate point lists \texttt{pts : list (R * R)}.
+\begin{lstlisting}
+Definition erdos_unit_distance_conjecture : Prop :=
+  forall eps : R, 0 < eps ->
+    exists C : R, 0 < C /\
+      forall pts : list (R * R), (1 <= length pts)%nat ->
+        INR (count_unit_pairs pts) <= C * Rpower (INR (length pts)) (1 + eps).
+\end{lstlisting}
+\textbf{N2 Two unit circles meet in \textless{}= 2 pts.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.unit\_\allowbreak{}circles\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2\_\allowbreak{}intersections} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:553; stdlib axioms only). Uses: none.
+
+Uses the radical-axis line reduction (\texttt{unit\_\allowbreak{}circle\_\allowbreak{}line\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2}) and three-point collinearity (\texttt{(u2-u1)(v3-v1) = (u3-u1)(v2-v1)}) to prove at most two intersections.
+\begin{lstlisting}
+Theorem unit_circles_at_most_2_intersections : forall c1 c2 p1 p2 p3 : R * R,
+  c1 <> c2 ->
+  p1 <> p2 -> p1 <> p3 -> p2 <> p3 ->
+  unit_dist_R2 c1 p1 -> unit_dist_R2 c2 p1 ->
+  unit_dist_R2 c1 p2 -> unit_dist_R2 c2 p2 ->
+  unit_dist_R2 c1 p3 -> unit_dist_R2 c2 p3 ->
+  False.
+\end{lstlisting}
+\subsection*{2. No-K\_\allowbreak{}\{2,3\} Graph Obstruction \& 1D Line}
+\textbf{N3 Unit-distance graph avoids K\_\allowbreak{}\{2,3\}.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:589; stdlib axioms only). Uses: N2.
+
+Translates circle intersection bounds directly into graph combinatorics: no two distinct centers $c_1 \ne c_2$ share three distinct unit neighbors $p_1, p_2, p_3$.
+\begin{lstlisting}
+Theorem unit_dist_graph_no_K23 : forall c1 c2 p1 p2 p3 : R * R,
+  c1 <> c2 -> p1 <> p2 -> p1 <> p3 -> p2 <> p3 ->
+  ~ (unit_dist_R2 c1 p1 /\ unit_dist_R2 c2 p1 /\
+     unit_dist_R2 c1 p2 /\ unit_dist_R2 c2 p2 /\
+     unit_dist_R2 c1 p3 /\ unit_dist_R2 c2 p3).
+\end{lstlisting}
+\textbf{N4 1D grid n - 1 unit pairs.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.line\_\allowbreak{}points\_\allowbreak{}unit\_\allowbreak{}pairs} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:599; stdlib axioms only). Uses: N1.
+
+Constructs the $n$-point list \texttt{[(0,0); ...; (INR (n-1), 0)]} and counts $n-1$ consecutive unit-distance pairs.
+\begin{lstlisting}
+Theorem line_points_unit_pairs : forall n : nat,
+  (1 <= n)%nat ->
+  count_unit_pairs (map (fun k => (INR k, 0)) (seq 0%nat n)) = (n - 1)%nat.
+\end{lstlisting}
+\subsection*{3. P03e Exponent Interval [1, 4/3]}
+\textbf{N5 Unit exponent P03e polyhedron.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.erdos\_\allowbreak{}unit\_\allowbreak{}exp\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:639; stdlib axioms only). Uses: N3, N4.
+
+Encodes the known exponent interval $1 \le \alpha \le 4/3$ in \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron}.
+\begin{lstlisting}
+Theorem erdos_unit_exp_polyhedron_feasible_iff : forall alpha : R,
+  (exists u : R, in_polyhedron (erdos_unit_exp_polyhedron alpha) [u]) <->
+  (1 <= alpha /\ alpha <= 4 / 3).
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Radical-axis elimination and K\_\allowbreak{}\{2,3\} freedom}
+\paragraph{64.1 Eliminating K\_\allowbreak{}\{2,3\} via the radical axis of two unit circles.} {\small (Coq: \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.unit\_\allowbreak{}circles\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2\_\allowbreak{}intersections}, \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23})}
+
+Explain why subtracting $\|p - c_2\|^2 = 1$ from $\|p - c_1\|^2 = 1$ reduces common unit neighbors of $c_1 \ne c_2$ to points on a single line, forcing at most $2$ solutions.
+
+\emph{Hint.} Three points on a circle cannot be collinear, as proved algebraically in \texttt{unit\_\allowbreak{}circle\_\allowbreak{}line\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2}.
+
+\emph{Solution.} Shifting coordinates puts $c_1 = (0,0)$ and $c_2 = (dx, dy) \ne (0,0)$. Subtracting $u^2 + v^2 = 1$ from $(u - dx)^2 + (v - dy)^2 = 1$ gives the linear equation $2\,dx\,u + 2\,dy\,v = dx^2 + dy^2$. Any three points solving both a linear equation and $u^2 + v^2 = 1$ violate distinctness (\texttt{unit\_\allowbreak{}circle\_\allowbreak{}line\_\allowbreak{}at\_\allowbreak{}most\_\allowbreak{}2}), hence no $K_{2,3}$ subgraph exists in the planar unit-distance graph.
+
+\subsection*{Part 2. Exponent interval [1, 4/3] and 1D unit pairs}
+\paragraph{64.2 Why Kovari-Sos-Turan immediately gives O(n\textasciicircum{}\{3/2\}) and why 4/3 -\textgreater{} 1 is open.} {\small (Coq: \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.erdos\_\allowbreak{}unit\_\allowbreak{}distance\_\allowbreak{}conjecture}, \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.line\_\allowbreak{}points\_\allowbreak{}unit\_\allowbreak{}pairs}, \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.erdos\_\allowbreak{}unit\_\allowbreak{}exp\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
+
+Relate \texttt{unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23} to counting cherries $(p; c_1, c_2)$ in a graph on $n$ vertices, and compare this with \texttt{line\_\allowbreak{}points\_\allowbreak{}unit\_\allowbreak{}pairs} and \texttt{erdos\_\allowbreak{}unit\_\allowbreak{}exp\_\allowbreak{}polyhedron}.
+
+\emph{Hint.} By Jensen's inequality on $\sum_p \binom{\deg p}{2} \le 2 \binom{n}{2}$, maximum edges are $O(n^{3/2})$, improved to $O(n^{4/3})$ topologically.
+
+\emph{Solution.} Each unordered pair $\{c_1, c_2\}$ has at most $2$ common unit neighbors by \texttt{unit\_\allowbreak{}dist\_\allowbreak{}graph\_\allowbreak{}no\_\allowbreak{}K23}, yielding $\sum_p \binom{\deg p}{2} \le n(n-1)$ and average degree $O(n^{1/2})$, hence $O(n^{3/2})$ unit pairs; crossing numbers tighten this to $O(n^{4/3})$, while \texttt{line\_\allowbreak{}points\_\allowbreak{}unit\_\allowbreak{}pairs} gives $n-1 = \Omega(n^1)$, leaving $[1, 4/3]$ open.
+
+\end{document}

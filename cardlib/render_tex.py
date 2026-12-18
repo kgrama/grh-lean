@@ -53,15 +53,22 @@ def _main_node(card):
 
 def document(card, facts):
     """Return LaTeX source for the card PDF."""
+    is_exp = bool(card.get("explainer"))
     o = [PREAMBLE.replace("%LITERATE%", _literate()), "\\begin{document}\n\\sloppy\n"]
     o.append("{\\Large\\bfseries %s}\\\\[2pt]\n" % to_tex(card["title"]))
-    o.append("{\\small Card \\#%02d \\textperiodcentered{} %s \\textperiodcentered{} %s}\n\n"
-             % (card["index"], tex_escape(card["cluster"]), STATUS_LABEL.get(card["status"], card["status"])))
-    o.append("\\section*{Classical statement}\n%s\n" % to_tex(card["classical_statement"]))
+    kind_lbl = ("SBP Explainer E%02d" % card["index"]) if is_exp else ("Card \\#%02d" % card["index"])
+    o.append("{\\small %s \\textperiodcentered{} %s \\textperiodcentered{} %s}\n\n"
+             % (kind_lbl, tex_escape(card["cluster"]), STATUS_LABEL.get(card["status"], card["status"])))
+    first_sec = "Concept and architecture" if is_exp else "Classical statement"
+    o.append("\\section*{%s}\n%s\n" % (first_sec, to_tex(card["classical_statement"])))
     if card.get("literature"):
         o.append("\\paragraph{Literature.} %s\n" % to_tex(card["literature"]))
     o.append("\\section*{What the Coq engine proves}\n%s\n\n%s\n" % (to_tex(card["coq_summary"]),
                                                                  to_tex(card["status_note"])))
+    if is_exp and card.get("detailed_overview"):
+        o.append("\\subsection*{Step-by-step architecture guide}\n")
+        for para in card["detailed_overview"]:
+            o.append("%s\n\n" % to_tex(para))
     mn = _main_node(card)
     mf = facts[mn["coq"]]
     o.append("\\paragraph{Deciding Coq declaration.} \\texttt{%s} (\\texttt{%s}:%s; %s).\n"
@@ -71,7 +78,8 @@ def document(card, facts):
         o.append("\\paragraph{Hand-solved classical companion.} %s (\\texttt{%s}).\n"
                  % (to_tex(cp["title"]), tex_escape(cp["pdf"])))
     if card.get("gap"):
-        o.append("\\paragraph{Difference from the classical statement.} %s\n" % to_tex(card["gap"]))
+        gap_lbl = "Scope and bridge to open problems." if is_exp else "Difference from the classical statement."
+        o.append("\\paragraph{%s} %s\n" % (gap_lbl, to_tex(card["gap"])))
     ex = card.get("expansion")
     if ex and ex["scope"]:
         o.append("\\paragraph{Scope for specialist expansion.} Areas: %s.\n\\begin{itemize}\n%s\\end{itemize}\n"

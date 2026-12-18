@@ -1,0 +1,215 @@
+{
+  "index": 48,
+  "id": "HadwigerNelson",
+  "slug": "48-hadwiger-nelson",
+  "title": "Hadwiger-Nelson chromatic number of the plane",
+  "cluster": "Geometry",
+  "classical_statement": "What is the minimum number of colors $\\chi(\\mathbb{R}^2)$ needed to color every point of the Euclidean plane $\\mathbb{R}^2$ so that no two points at Euclidean distance $1$ share the same color? By the Moser spindle ($\\chi \\ge 4$), Isbell's hexagonal/brick 7-coloring ($\\chi \\le 7$), and de Grey's 2018 construction ($\\chi \\ge 5$), $5 \\le \\chi(\\mathbb{R}^2) \\le 7$; determining the exact value of $\\chi(\\mathbb{R}^2) \\in \\{5, 6, 7\\}$ is open.",
+  "coq_summary": "Module `P116l_GeometryOpenProblems` formalizes the unit-distance relation `unit_dist_R2`, equates it with the Euclidean `N33_TensorGeometryLine.Metric2` form (`unit_dist_iff_euclid_metric`), and defines `valid_unit_coloring`, `plane_k_colorable`, and `hadwiger_nelson_exact`. It constructs all $7$ vertices of the Moser spindle using `rot2` by $\\arccos(5/6)$, verifies all $11$ unit edges (`moser_spindle_edges`), and proves `moser_spindle_not_3_colorable` (`~ plane_k_colorable 3`). In the opposite direction, it constructs an explicit shifted-brick $7$-coloring `brick7_color` using `floor_R` ($b_w = 4/5$, $b_h = 11/20$, stagger $b_w/3$) and proves `isbell_brick_7_colorable` (`plane_k_colorable 7`). Combining both gives `hadwiger_nelson_bounds` ($4 \\le \\chi(\\mathbb{R}^2) \\le 7$) and the `P03e` polyhedron `hadwiger_nelson_polyhedron`.",
+  "status": "special-case",
+  "status_note": "Special case: `hadwiger_nelson_bounds` (P116l_GeometryOpenProblems.v:261-265) unconditionally proves the two-sided bounds `~ plane_k_colorable 3` and `plane_k_colorable 7` ($4 \\le \\chi(\\mathbb{R}^2) \\le 7$), leaving the exact chromatic number `hadwiger_nelson_exact k` for $k \\in \\{5, 6, 7\\}$ open.",
+  "gap": "De Grey's 2018 5-chromatic finite unit-distance graph (1581 vertices, later reduced to 509 vertices by Parts and Heule) raising the lower bound from $4$ to $5$ is not formalized in Coq, nor is the exact resolution of $5$ vs $6$ vs $7$.",
+  "literature": "Nelson (1950) and Hadwiger (1945/1961); Moser and Moser, Canad. Math. Bull. 4 (1961), 187-189; Soifer, The Mathematical Coloring Book (Springer, 2009); de Grey, Geombinatorics 28 (2018), 18-31; Heule (2018, 553/510-vertex 5-chromatic graphs). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "combinatorial geometry",
+      "graph coloring",
+      "Coq formalization"
+    ],
+    "items": [
+      "Embed an explicit 509-vertex 5-chromatic unit-distance subgraph (Heule/Parts) as a finite coordinate certificate to upgrade `moser_spindle_not_3_colorable` to `~ plane_k_colorable 4`.",
+      "Compare measurable/open-set colorings ($\\chi_m(\\mathbb{R}^2) \\ge 5$ via Falconer 1981) against `brick7_color`."
+    ]
+  },
+  "modules": [
+    "P116l_GeometryOpenProblems",
+    "N33_TensorGeometryLine",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Unit-Distance Graph & Metric",
+    "Moser Spindle Lower Bound",
+    "Isbell 7-Coloring & Polyhedron"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Euclidean unit distance on R^2",
+      "coq": "P116l_GeometryOpenProblems.unit_dist_R2",
+      "explain": "Connects $p, q \\in \\mathbb{R}^2$ iff $(x_p - x_q)^2 + (y_p - y_q)^2 = 1$; `unit_dist_iff_euclid_metric` identifies this with `N33.m2_eval (mk_metric2 1 0 1)`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Plane k-colorability & exact chi",
+      "coq": "P116l_GeometryOpenProblems.plane_k_colorable",
+      "explain": "`plane_k_colorable k` requires $c : \\mathbb{R}^2 \\to \\{0,\\dots,k-1\\}$ avoiding monochromatic unit edges; `hadwiger_nelson_exact k` pins $\\chi(\\mathbb{R}^2) = k$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Rotation isometry invariance",
+      "coq": "P116l_GeometryOpenProblems.rot2_preserves_unit_dist",
+      "explain": "Proves that any planar rotation `rot2 cs sn` with `cs^2 + sn^2 = 1` preserves `unit_dist_R2`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Moser spindle 7 vertices & 11 edges",
+      "coq": "P116l_GeometryOpenProblems.moser_spindle_edges",
+      "explain": "Constructs two unit-edge diamonds $(O,A,B,C)$ and $(O,A',B',C')$ rotated by $(5/6, \\sqrt{11}/6)$ so that $d(C, C') = 1$.",
+      "deps": ["N3"]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Moser spindle forbids 3-colorings",
+      "coq": "P116l_GeometryOpenProblems.moser_spindle_not_3_colorable",
+      "explain": "Derives `~ plane_k_colorable 3` by pure integer constraint propagation (`lia`) across the 11 unit edges of the Moser spindle.",
+      "deps": ["N2", "N4"]
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "Archimedean floor on R",
+      "coq": "P116l_GeometryOpenProblems.floor_R_spec",
+      "explain": "Derives $I(\\mathrm{floor\\_R}\\,x) \\le x < I(\\mathrm{floor\\_R}\\,x) + 1$ from Stdlib `archimed` for tiling coordinates.",
+      "deps": []
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Shifted-brick 7-coloring exists",
+      "coq": "P116l_GeometryOpenProblems.isbell_brick_7_colorable",
+      "explain": "Uses `brick7_color` ($b_w = 4/5$, $b_h = 11/20$, stagger $b_w/3$, $(i + 2j) \\bmod 7$) to prove `plane_k_colorable 7` unconditionally.",
+      "deps": ["N2", "N6"]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "Two-sided bounds 4 <= chi <= 7",
+      "coq": "P116l_GeometryOpenProblems.hadwiger_nelson_bounds",
+      "explain": "Deciding theorem bundling `~ plane_k_colorable 3` and `plane_k_colorable 7` ($4 \\le \\chi(\\mathbb{R}^2) \\le 7$).",
+      "deps": ["N5", "N7"]
+    },
+    {
+      "id": "N9",
+      "band": 2,
+      "label": "Chromatic interval P03e polyhedron",
+      "coq": "P116l_GeometryOpenProblems.hadwiger_nelson_polyhedron_feasible_iff",
+      "explain": "Feasibility of `hadwiger_nelson_polyhedron chi` in `P03e_HalfSpacePolyhedron` holds iff $4 \\le \\chi \\le 7$.",
+      "deps": ["N8"]
+    }
+  ],
+  "main_node": "N8",
+  "parts": [
+    "Moser spindle and lower bounds",
+    "Constructive 7-coloring and open gap"
+  ],
+  "exercises": [
+    {
+      "id": "48.1",
+      "part": 0,
+      "title": "Triangle forcing in the Moser diamond",
+      "coq": [
+        "P116l_GeometryOpenProblems.moser_spindle_not_3_colorable"
+      ],
+      "node": "N5",
+      "statement": "In the 4-vertex unit-distance diamond $(O, A, B, C)$ with triangles $OAB$ and $ABC$, prove that in any valid 3-coloring, $c(C) = c(O)$.",
+      "hint": "$A, B, O$ use all $3$ colors, and $C$ is adjacent to both $A$ and $B$.",
+      "solution": "Because $O, A, B$ form a triangle, their three colors are all distinct, covering all $3$ available colors. Vertex $C$ is adjacent to both $A$ and $B$, so $c(C) \\notin \\{c(A), c(B)\\}$, forcing $c(C) = c(O)$."
+    },
+    {
+      "id": "48.2",
+      "part": 0,
+      "title": "Choosing the rotation angle for C and C'",
+      "coq": [
+        "P116l_GeometryOpenProblems.moser_spindle_edges"
+      ],
+      "node": "N4",
+      "statement": "Given $C = (0, \\sqrt{3})$ and its rotated copy $C' = R_\\theta(C)$ around $O = (0, 0)$, solve $|C' - C| = 1$ to derive $\\cos\\theta = 5/6$ and $\\sin\\theta = \\sqrt{11}/6$.",
+      "hint": "Use the isosceles triangle $OCC'$ with side lengths $\\sqrt{3}, \\sqrt{3}, 1$ and the law of cosines.",
+      "solution": "Since $|C| = |C'| = \\sqrt{3}$ and $|C' - C|^2 = 1$, the law of cosines gives $1 = 3 + 3 - 2\\cdot 3\\cos\\theta = 6 - 6\\cos\\theta$, hence $\\cos\\theta = 5/6$. Then $\\sin\\theta = \\sqrt{1 - (5/6)^2} = \\sqrt{11}/6$. Together with $c(C) = c(O) = c(C')$, the unit edge $CC'$ yields a contradiction."
+    },
+    {
+      "id": "48.3",
+      "part": 0,
+      "title": "Metric compatibility with N33 Euclidean tensor",
+      "coq": [
+        "P116l_GeometryOpenProblems.unit_dist_R2",
+        "P116l_GeometryOpenProblems.rot2_preserves_unit_dist"
+      ],
+      "node": "N1",
+      "statement": "Verify that `unit_dist_R2 p q` equals `m2_eval (mk_metric2 1 0 1) (p - q) (p - q) = 1` and deduce rotation invariance directly from orthogonal `GL(2,R)` pullback.",
+      "hint": "Check `J^T I_2 J = I_2` for `rot2 cs sn` when `cs^2 + sn^2 = 1`.",
+      "solution": "With `g = mk_metric2 1 0 1`, `m2_eval g (dx, dy) (dx, dy) = 1*dx^2 + 0 + 1*dy^2 = dx^2 + dy^2`. Pullback by $J = \\begin{pmatrix} c & -s \\\\ s & c \\end{pmatrix}$ gives $J^T I_2 J = (c^2 + s^2) I_2 = I_2$, proving `rot2_preserves_unit_dist`."
+    },
+    {
+      "id": "48.4",
+      "part": 0,
+      "title": "Lower bound for the rational plane Q^2",
+      "coq": [
+        "P116l_GeometryOpenProblems.unit_dist_R2"
+      ],
+      "node": "N2",
+      "statement": "Contrast `plane_k_colorable 3` over $\\mathbb{R}^2$ with $\\mathbb{Q}^2$: why can the Moser spindle not be embedded inside $\\mathbb{Q}^2$, and what is $\\chi(\\mathbb{Q}^2)$?",
+      "hint": "Look at $\\sqrt{3}$ and $\\sqrt{11}$ in `ms_A` and `ms_sn`! Over $\\mathbb{Q}^2$, consider odd cycles via $x^2 + y^2 = 1$ in $\\mathbb{Z}[1/5]$ or parity modulo $2$.",
+      "solution": "The Moser spindle requires irrational coordinates involving $\\sqrt{3}$ and $\\sqrt{11}$, so it does not embed in $\\mathbb{Q}^2$. In fact, Woodall (1973) proved $\\chi(\\mathbb{Q}^2) = 2$: the unit-distance graph on $\\mathbb{Q}^2$ is bipartite (no odd cycles exist in $\\mathbb{Q}^2$, as proved via 2-adic valuations)."
+    },
+    {
+      "id": "48.5",
+      "part": 1,
+      "title": "Brick diameter below 1",
+      "coq": [
+        "P116l_GeometryOpenProblems.isbell_brick_7_colorable"
+      ],
+      "node": "N7",
+      "statement": "In `brick7_color` with brick width $b_w = 4/5$ and height $b_h = 11/20$, compute the brick diameter $\\sqrt{b_w^2 + b_h^2}$ and verify two points in the same brick never have distance $1$.",
+      "hint": "Evaluate $(4/5)^2 + (11/20)^2$.",
+      "solution": "We have $b_w^2 + b_h^2 = 16/25 + 121/400 = (256 + 121)/400 = 377/400 < 1$. Because `brick_coords_bounds` constrains same-brick pairs $(i_p, j_p) = (i_q, j_q)$ to $|x_q - x_p| < b_w$ and $|y_q - y_p| < b_h$, any same-brick pair has squared distance $< 377/400 < 1$."
+    },
+    {
+      "id": "48.6",
+      "part": 1,
+      "title": "Row-shift exclusion in the 7-coloring",
+      "coq": [
+        "P116l_GeometryOpenProblems.isbell_brick_7_colorable"
+      ],
+      "node": "N7",
+      "statement": "Suppose $p$ and $q$ lie in different bricks with the same color $(i + 2j) \\bmod 7$, so $i_q - i_p + 2(j_q - j_p) = 7t$. For $d_j = j_q - j_p = 1$ and $t = 0$, show $|x_q - x_p| > 16/15 > 1$.",
+      "hint": "Use $x + j \\cdot b_w / 3 \\in [b_w i, b_w(i+1))$ and $d_i = -2$.",
+      "solution": "With $d_j = 1$ and $t = 0$, $d_i = -2$, so `brick_coords_bounds` gives $x_q - x_p < b_w(d_i + 1) - d_j(b_w/3) = b_w(-1 - 1/3) = (4/5)(-4/3) = -16/15 < -1$. Thus $(x_q - x_p)^2 > 256/225 > 1$, making unit distance impossible."
+    },
+    {
+      "id": "48.7",
+      "part": 1,
+      "title": "Vertical exclusion at dj >= 3",
+      "coq": [
+        "P116l_GeometryOpenProblems.isbell_brick_7_colorable",
+        "P116l_GeometryOpenProblems.floor_R_spec"
+      ],
+      "node": "N6",
+      "statement": "Show why any two points in `brick7_color` with $|j_q - j_p| \\ge 3$ automatically have Euclidean distance strictly greater than $1$.",
+      "hint": "Use $y_q - y_p > b_h (d_j - 1)$ with $b_h = 11/20$.",
+      "solution": "Since $y_p < b_h(j_p + 1)$ and $y_q \\ge b_h j_q$, we get $y_q - y_p > b_h(d_j - 1) \\ge 2 b_h = 11/10 > 1$. Squaring gives $(y_q - y_p)^2 > 121/100 > 1$."
+    },
+    {
+      "id": "48.8",
+      "part": 1,
+      "title": "Chromatic polyhedron and de Grey's 5-chromatic upgrade",
+      "coq": [
+        "P116l_GeometryOpenProblems.hadwiger_nelson_bounds",
+        "P116l_GeometryOpenProblems.hadwiger_nelson_polyhedron_feasible_iff"
+      ],
+      "node": "N8",
+      "statement": "Compare the formalized Coq interval $4 \\le \\chi \\le 7$ (`hadwiger_nelson_polyhedron`) against the classical $5 \\le \\chi \\le 7$ interval established by de Grey (2018).",
+      "hint": "What property of finite subgraphs reduces $\\chi(\\mathbb{R}^2)$ to finite graph coloring?",
+      "solution": "By the De Bruijn-Erdos compactness theorem (assuming Choice), $\\chi(\\mathbb{R}^2)$ is attained by some finite unit-distance subgraph. The 7-vertex Moser spindle proves $\\chi \\ge 4$ (`moser_spindle_not_3_colorable`), while de Grey's 1581-vertex spindle-of-spindles construction eliminates 4-colorings to prove $\\chi \\ge 5$, narrowing the open possibilities to $\\{5, 6, 7\\}$."
+    }
+  ]
+}

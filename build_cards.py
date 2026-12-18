@@ -37,6 +37,17 @@ def load_special_cards():
     return sorted(cards, key=lambda c: (c.get("index", 0), c.get("slug", "")))
 
 
+def load_explainer_cards():
+    """Load all top-level SBP explainer card JSON files."""
+    cards = []
+    for p in sorted(CARDS.glob("explainer-*.json")):
+        try:
+            cards.append(json.loads(p.read_text(encoding="utf-8")))
+        except json.JSONDecodeError as e:
+            print(f"ERROR {p.name}: invalid JSON: {e}")
+    return sorted(cards, key=lambda c: (c.get("index", 0), c.get("slug", "")))
+
+
 def check_card(c, facts):
     """Return a list of problems for one card."""
     errs = []
@@ -148,6 +159,10 @@ def _card_summary(c, facts):
         "decls": [{"id": n["id"], "coq": n["coq"], "file": facts[n["coq"]]["file"],
                    "line": facts[n["coq"]]["line"], "ax": facts[n["coq"]]["ax"]} for n in c["nodes"]],
     }
+    if c.get("explainer"):
+        entry["explainer"] = True
+        entry["badge"] = c.get("badge", f"SBP Explainer {c['index']:02d}")
+        entry["detailed_overview"] = c.get("detailed_overview", [])
     if c.get("special"):
         entry["special"] = True
         entry["badge"] = c.get("badge", "Standalone Monograph")
@@ -158,15 +173,17 @@ def _card_summary(c, facts):
 
 
 def main():
-    """Validate, render and compile all cards; write cards/index.json and cards/special.json."""
+    """Validate, render and compile all cards; write cards/index.json, cards/explainers.json and cards/special.json."""
     cards = load_cards()
+    explainers = load_explainer_cards()
     special = load_special_cards()
     only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")]
     if only:
         keep = set(only[0].split(","))
         cards = [c for c in cards if c.get("slug") in keep or f"{c.get('index', 0):02d}" in keep]
+        explainers = [c for c in explainers if c.get("slug") in keep or f"E{c.get('index', 0):02d}" in keep]
         special = [c for c in special if c.get("slug") in keep]
-    all_cards = cards + special
+    all_cards = explainers + cards + special
     facts = mech_facts(all_cards)
     OUT.mkdir(parents=True, exist_ok=True)
     bad = 0
@@ -184,17 +201,20 @@ def main():
         (OUT / f"{c['slug']}-flowchart.html").write_text(render_html.flowchart(c, facts), encoding="utf-8")
         if not c.get("special"):
             (OUT / f"{c['slug']}.tex").write_text(render_tex.document(c, facts), encoding="utf-8")
-    fails = build_pdfs([c["slug"] for c in cards]) if cards and "--no-pdf" not in sys.argv else []
+    pdf_targets = [c["slug"] for c in explainers + cards]
+    fails = build_pdfs(pdf_targets) if pdf_targets and "--no-pdf" not in sys.argv else []
     for s in fails:
         print(f"ERROR {s}: pdflatex failed, see papers/cards/{s}.log")
     summary = [_card_summary(c, facts) for c in cards]
+    explainer_summary = [_card_summary(c, facts) for c in explainers]
     special_summary = [_card_summary(c, facts) for c in special]
     if only:
-        print(f"rendered {len(cards)} cards + {len(special)} special (--only: index.json not updated)")
+        print(f"rendered {len(cards)} cards + {len(explainers)} explainers + {len(special)} special (--only: index.json not updated)")
         return 1 if fails else 0
     (CARDS / "index.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    (CARDS / "explainers.json").write_text(json.dumps(explainer_summary, indent=1), encoding="utf-8")
     (CARDS / "special.json").write_text(json.dumps(special_summary, indent=1), encoding="utf-8")
-    print(f"rendered {len(cards)} cards + {len(special)} special, {len(fails)} PDF failure(s)")
+    print(f"rendered {len(cards)} cards + {len(explainers)} explainers + {len(special)} special, {len(fails)} PDF failure(s)")
     return 1 if fails else 0
 
 

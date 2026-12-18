@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Infinitely many Mersenne primes 2\textasciicircum{}p - 1}\\[2pt]
+{\small Card \#59 \textperiodcentered{} Classic Number Theory \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+A Mersenne prime is a prime of the form $M_n = 2^n - 1$. A necessary condition for $2^n - 1$ to be prime is that the exponent $n$ itself is prime (if $n = a b$ with $a, b > 1$, then $2^a - 1$ properly divides $2^{ab} - 1$). Only $52$ Mersenne primes are currently known (up to $2^{136279841}-1$), and whether there exist infinitely many Mersenne primes is open.
+\paragraph{Literature.} Euclid, Elements IX.36; Mersenne, Cogitata Physica-Mathematica (1644); Lucas (1878); Lehmer, Ann. of Math. 31 (1930); Lenstra-Pomerance-Wagstaff heuristic. Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems} defines \texttt{mersenne n := 2\textasciicircum{}n - 1}, \texttt{is\_\allowbreak{}mersenne\_\allowbreak{}prime}, and \texttt{mersenne\_\allowbreak{}infinitely\_\allowbreak{}many\_\allowbreak{}conjecture}, proves concrete witnesses for $p \in \{2, 3, 5, 7\}$ (\texttt{mersenne\_\allowbreak{}small\_\allowbreak{}primes}: $3, 7, 31, 127$), proves the divisibility identity \texttt{(2\textasciicircum{}a - 1) | (2\textasciicircum{}(a*b) - 1)} (\texttt{mersenne\_\allowbreak{}div\_\allowbreak{}factor}), deduces unconditionally that primality of $2^n - 1$ forces $n$ to be prime (\texttt{mersenne\_\allowbreak{}prime\_\allowbreak{}forces\_\allowbreak{}prime\_\allowbreak{}exp}), and exhibits the smallest composite Mersenne number with prime exponent $M_{11} = 2047 = 23 \times 89$ (\texttt{mersenne\_\allowbreak{}11\_\allowbreak{}composite}).
+
+Structural primality theorem and small witnesses proved: \texttt{mersenne\_\allowbreak{}prime\_\allowbreak{}forces\_\allowbreak{}prime\_\allowbreak{}exp} (P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v:472-496) proves unconditionally that if $2^n - 1$ is prime then $n$ is prime, \texttt{mersenne\_\allowbreak{}small\_\allowbreak{}primes} certifies $M_2, M_3, M_5, M_7$, and \texttt{mersenne\_\allowbreak{}11\_\allowbreak{}composite} refutes the converse via $M_{11} = 23 \cdot 89$. Infinitude (\texttt{mersenne\_\allowbreak{}infinitely\_\allowbreak{}many\_\allowbreak{}conjecture}) remains open.
+\paragraph{Deciding Coq declaration.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}prime\_\allowbreak{}forces\_\allowbreak{}prime\_\allowbreak{}exp} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:472; no axioms).
+\paragraph{Difference from the classical statement.} The Lucas-Lehmer deterministic primality test ($S_{p-2} \equiv 0 \pmod{M_p}$ via arithmetic in $\mathbb{Z}[\sqrt{3}]$) and Euler's theorem that every prime divisor $q \mid M_p$ satisfies $q \equiv 1 \pmod{2p}$ and $q \equiv \pm 1 \pmod 8$ are not yet formalized; infinitude is open.
+\paragraph{Scope for specialist expansion.} Areas: primality testing, elementary number theory, perfect numbers.
+\begin{itemize}
+\item Formalize Euler's divisor restriction: every prime factor $q$ of $2^p - 1$ (for odd prime $p$) satisfies $q \equiv 1 \pmod{2p}$ and $q \equiv \pm 1 \pmod 8$.
+\item Formalize the Lucas-Lehmer test and combine \texttt{mersenne\_\allowbreak{}small\_\allowbreak{}primes} with \texttt{euclid\_\allowbreak{}even\_\allowbreak{}perfect} (\texttt{Card \#56}) to generate even perfect numbers automatically.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}
+\section*{Dependency chain}
+\subsection*{1. Mersenne Numbers \& Infinitude Conjecture}
+\textbf{N1 Mersenne definition \& conjecture.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}infinitely\_\allowbreak{}many\_\allowbreak{}conjecture} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:442; no axioms). Uses: none.
+
+Defines \texttt{mersenne n := 2\textasciicircum{}n - 1}, \texttt{is\_\allowbreak{}mersenne\_\allowbreak{}prime}, and the open infinitude conjecture \texttt{forall N, exists p, N \textless{}= p /\textbackslash{} is\_\allowbreak{}mersenne\_\allowbreak{}prime p}.
+\begin{lstlisting}
+Definition mersenne_infinitely_many_conjecture : Prop :=
+  forall N : nat, exists p : nat, (N <= p)%nat /\ is_mersenne_prime p.
+\end{lstlisting}
+\textbf{N2 Small witnesses M\_\allowbreak{}2, M\_\allowbreak{}3, M\_\allowbreak{}5, M\_\allowbreak{}7.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}small\_\allowbreak{}primes} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:445; no axioms). Uses: N1.
+
+Certifies \texttt{is\_\allowbreak{}mersenne\_\allowbreak{}prime} for $p = 2, 3, 5, 7$ ($M_p = 3, 7, 31, 127$) via \texttt{Z.prime}.
+\begin{lstlisting}
+Theorem mersenne_small_primes :
+  is_mersenne_prime 2%nat /\ is_mersenne_prime 3%nat /\
+  is_mersenne_prime 5%nat /\ is_mersenne_prime 7%nat.
+\end{lstlisting}
+\subsection*{2. Divisibility Criterion \& Counterexample M\_\allowbreak{}11}
+\textbf{N3 Prime M\_\allowbreak{}n forces prime n.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}prime\_\allowbreak{}forces\_\allowbreak{}prime\_\allowbreak{}exp} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:472; no axioms). Uses: N1.
+
+Applies \texttt{mersenne\_\allowbreak{}div\_\allowbreak{}factor} ($2^a - 1 \mid 2^{ab} - 1$) to prove that any composite $n = ab$ makes $2^n - 1$ composite.
+\begin{lstlisting}
+Theorem mersenne_prime_forces_prime_exp : forall n : nat,
+  is_mersenne_prime n -> Z.prime (Z.of_nat n).
+\end{lstlisting}
+\textbf{N4 Counterexample M\_\allowbreak{}11 = 23 * 89.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}11\_\allowbreak{}composite} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:498; no axioms). Uses: N3.
+
+Proves that $n = 11$ is prime yet \texttt{\textasciitilde{} is\_\allowbreak{}mersenne\_\allowbreak{}prime 11} because $2^{11} - 1 = 2047 = 23 \times 89$.
+\begin{lstlisting}
+Theorem mersenne_11_composite : ~ is_mersenne_prime 11%nat.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Small Mersenne primes and necessity of prime exponent}
+\paragraph{59.1 Why composite exponents force composite Mersenne numbers.} {\small (Coq: \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}prime\_\allowbreak{}forces\_\allowbreak{}prime\_\allowbreak{}exp}, \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}small\_\allowbreak{}primes})}
+
+Prove that $(2^a - 1) \mid (2^{a b} - 1)$ for all $a, b \ge 1$, and explain how \texttt{mersenne\_\allowbreak{}prime\_\allowbreak{}forces\_\allowbreak{}prime\_\allowbreak{}exp} deduces primality of $n$ when $2^n - 1$ is prime.
+
+\emph{Hint.} Factor $x^b - 1 = (x - 1)(x^{b-1} + \dots + 1)$ with $x = 2^a$.
+
+\emph{Solution.} Inducting on $b$ gives $2^{ab} - 1 = 2^a(2^{a(b-1)} - 1) + (2^a - 1)$, showing $2^a - 1 \mid 2^{ab} - 1$. When $a \ge 2$ and $b \ge 2$, we get $1 < 2^a - 1 < 2^{ab} - 1$, yielding a nontrivial proper divisor of $M_{ab}$.
+
+\subsection*{Part 2. Failure of the converse at M\_\allowbreak{}11 and open infinitude}
+\paragraph{59.2 Why M\_\allowbreak{}11 = 2047 disproves the converse.} {\small (Coq: \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}11\_\allowbreak{}composite}, \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.mersenne\_\allowbreak{}infinitely\_\allowbreak{}many\_\allowbreak{}conjecture})}
+
+Verify that $2^{11} - 1 = 2047$ is composite via \texttt{mersenne\_\allowbreak{}11\_\allowbreak{}composite} and note how its factor $23 = 2 \cdot 11 + 1$ obeys Euler's congruence.
+
+\emph{Hint.} Compute $23 \times 89$.
+
+\emph{Solution.} Even though $p = 11$ is prime, $2^{11} - 1 = 2047 = 23 \times 89$ (\texttt{mersenne\_\allowbreak{}11\_\allowbreak{}composite}). Notice $23 \equiv 1 \pmod{22}$ and $23 \equiv -1 \pmod 8$, illustrating Euler's divisor condition that accelerates modern searches for larger Mersenne primes.
+
+\end{document}

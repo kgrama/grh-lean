@@ -1,0 +1,107 @@
+{
+  "index": 56,
+  "id": "OddPerfectNumbers",
+  "slug": "56-odd-perfect-numbers",
+  "title": "Odd perfect numbers and the Euclid-Euler characterization",
+  "cluster": "Classic Number Theory",
+  "classical_statement": "A positive integer $n$ is perfect if the sum of all its positive divisors satisfies $\\sigma(n) = 2n$. Euclid proved that every integer of the form $2^{k-1}(2^k - 1)$ with $2^k - 1$ prime is an even perfect number (and Euler proved the converse). Whether any odd perfect number exists is the oldest open problem in mathematics (dating to antiquity).",
+  "coq_summary": "Module `P116o_ClassicalIntegerOpenProblems` defines `sigma_sum`, `is_perfect`, and the conjecture `no_odd_perfect_conjecture`, proves concrete witnesses `even_perfect_6_and_28`, computes $\\sigma(p) = p + 1$ for any prime $p$ (`sigma_prime_eq`), proves unconditionally that no prime can be perfect (`prime_not_perfect`), proves Euclid's full theorem `euclid_even_perfect` (if $2^k - 1$ is prime then $2^{k-1}(2^k - 1)$ is perfect, using exact divisor-list permutation over $\\{2^i, 2^i q : i < k\\}$ and `N14_DivisorConvLine`), and gives the abundancy ratio polyhedron `perfect_ratio_polyhedron_feasible_iff` ($\\sigma(n) / n = 2$).",
+  "status": "special-case",
+  "status_note": "Special cases and Euclid direction proved: `euclid_even_perfect` (P116o_ClassicalIntegerOpenProblems.v:175-259) proves Euclid's theorem in full generality using explicit divisor enumeration (`divisors_of`) and permutation equivalence, alongside `even_perfect_6_and_28` and `prime_not_perfect`. The non-existence conjecture `no_odd_perfect_conjecture` remains open.",
+  "gap": "Euler's converse characterizing all even perfect numbers, Euler's touchstone structure $p^{4k+1} m^2$ for odd perfect candidates, and computational lower bounds ($n > 10^{1500}$, Ochem-Rao 2012) are not formalized; `no_odd_perfect_conjecture` is open.",
+  "literature": "Euclid, Elements Book IX Prop. 36; Euler, Posthumous Opera 1849; Touchard (1953); Nielsen, Math. Comp. (2015); Ochem and Rao, Math. Comp. 81 (2012). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["elementary number theory", "multiplicative functions", "perfect numbers"],
+    "items": [
+      "Formalize Euler's odd-perfect theorem: any odd perfect $n$ satisfies $n = p^\\alpha m^2$ with $p \\equiv \\alpha \\equiv 1 \\pmod 4$.",
+      "Formalize Euler's converse for even perfect numbers via multiplicativity of $\\sigma(2^{k-1} m)$ with $m$ odd."
+    ]
+  },
+  "modules": [
+    "P116o_ClassicalIntegerOpenProblems",
+    "N14_DivisorConvLine",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Divisor Sum & Conjecture",
+    "No Prime Is Perfect",
+    "Euclid Even Perfect Theorem",
+    "Abundancy Ratio Polyhedron"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Divisor sum & odd-perfect statement",
+      "coq": "P116o_ClassicalIntegerOpenProblems.no_odd_perfect_conjecture",
+      "explain": "Defines `sigma_sum n`, `is_perfect n` ($\\sigma(n) = 2n$), and `no_odd_perfect_conjecture` ($\\forall n, \\mathrm{is\\_perfect}\\, n \\to n\\bmod 2 = 0$), with small witnesses `even_perfect_6_and_28`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Divisor sum of a prime",
+      "coq": "P116o_ClassicalIntegerOpenProblems.sigma_prime_eq",
+      "explain": "Proves $\\sigma(p) = p + 1$ for every `Z.prime (Z.of_nat p)` by listing `divisors_of p` up to permutation.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "No prime is perfect",
+      "coq": "P116o_ClassicalIntegerOpenProblems.prime_not_perfect",
+      "explain": "Concludes immediately from `sigma_prime_eq` that $\\sigma(p) = p + 1 \\ne 2p$ for every prime $p$.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N4",
+      "band": 2,
+      "label": "Euclid even perfect theorem",
+      "coq": "P116o_ClassicalIntegerOpenProblems.euclid_even_perfect",
+      "explain": "Proves that if $k \\ge 2$ and $q = 2^k - 1$ is prime, then $n = 2^{k-1} q$ satisfies $\\sigma(n) = (2^k - 1)(q + 1) = 2^k q = 2n$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 3,
+      "label": "Abundancy ratio polyhedron",
+      "coq": "P116o_ClassicalIntegerOpenProblems.perfect_ratio_polyhedron_feasible_iff",
+      "explain": "Encodes the abundancy criterion $\\sigma(n) / n = 2$ in `P03e_HalfSpacePolyhedron` (`perfect_ratio_polyhedron`).",
+      "deps": ["N1"]
+    }
+  ],
+  "main_node": "N4",
+  "parts": [
+    "Divisor enumeration for primes and Euclid numbers",
+    "Odd perfect gap and abundancy polyhedron"
+  ],
+  "exercises": [
+    {
+      "id": "56.1",
+      "part": 0,
+      "title": "Constructing all divisors of 2^(k-1) q",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.euclid_even_perfect",
+        "P116o_ClassicalIntegerOpenProblems.sigma_prime_eq"
+      ],
+      "node": "N4",
+      "statement": "Show that every divisor of $n = 2^{k-1} q$ with $q = 2^k - 1$ prime has the unique form $2^i$ or $2^i q$ ($0 \\le i < k$), and sum them to prove $\\sigma(n) = 2n$.",
+      "hint": "Pair up $\\sum_{i=0}^{k-1} 2^i + q \\sum_{i=0}^{k-1} 2^i = (1+q)(2^k - 1)$.",
+      "solution": "In `euclid_even_perfect`, `NoDup` holds on `[2^i | i < k] ++ [2^i * q | i < k]` since $q$ is odd and prime, and any divisor $d \\mid 2^{k-1} q$ is either coprime to $q$ (hence $2^i$) or divisible by $q$ (hence $2^i q$). By `NoDup_Permutation`, `sigma_sum n = (1 + q) * (2^k - 1) = 2^k * q = 2n`."
+    },
+    {
+      "id": "56.2",
+      "part": 1,
+      "title": "Prime exclusion and abundancy criterion",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.prime_not_perfect",
+        "P116o_ClassicalIntegerOpenProblems.perfect_ratio_polyhedron_feasible_iff"
+      ],
+      "node": "N3",
+      "statement": "Use `sigma_prime_eq` to rule out all primes $p$ as perfect numbers, and interpret `perfect_ratio_polyhedron s n` for $s = \\sigma(n)$.",
+      "hint": "Since $p \\ge 2$, $p + 1 < 2p$.",
+      "solution": "Any prime satisfies $\\sigma(p) = p + 1 < 2p$ for $p \\ge 2$, so no prime is perfect (`prime_not_perfect`). More generally, `perfect_ratio_polyhedron s n` pins $s = 2n$ in `P03e`, leaving open whether any odd $n$ realizes $\\sigma(n) = 2n$."
+    }
+  ]
+}

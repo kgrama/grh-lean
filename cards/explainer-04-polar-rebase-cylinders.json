@@ -1,0 +1,158 @@
+{
+  "index": 4,
+  "explainer": true,
+  "badge": "SBP Explainer 04",
+  "id": "SbpPolarRebaseCylinders",
+  "slug": "explainer-04-polar-rebase-cylinders",
+  "title": "Core SBP Cylinders: Polar Mirror, Gray Polar, Rebase, and Cylinder Equivalence",
+  "cluster": "SBP Explainers",
+  "classical_statement": "An SBP cylinder is the Cartesian product of independent 1D number lines equipped with virtual mirrors and lossless base-change invariance. The first cylinder tier pairs the radial log line $L_\\rho$ (`N02`) with the wrapped phase circle $S^1_\\theta$ (`N03`) to build the discrete Polar Mirror Cylinder (`P00J`), pairs it with Gray-code coordinates (`P00K`), adds an explicit base-index line $L_b$ into the Rebase Cylinder (`P00M1`) with a 16-element $(\\mathbb{Z}_2)^4$ mirror symmetry group, proves the foundational iff Equivalence Principle (`P00R`), and lifts to continuous arbitrary-base state `bvcyl` (`P01`).",
+  "coq_summary": "Modules `P00J_PolarMirrorCylinder`, `P00K_GrayPolarCylinder`, `P00M1_RebaseCore`, `P00R_CylinderEquivalence`, and `P01_BaseVariantCylinder` construct the core cylinder stack: exact partitioning and packing (`cyl_partition`, `unpack_pack_polar`), Gray polar reciprocal as a pure 2-bit MSB XOR (`packed_gray_recip_is_2bit_xor` in `P00K`), the 16-element commuting $(\\mathbb{Z}_2)^4$ bitwise NOT group on `(rho, theta, beta)` (`rcyl_not_boolean_group16` in `P00M1`), the universal Cylinder Equivalence Iff Principle (`cyl_equiv_iff_decode_eq` and `struct_equiv_iff_cyl_equiv` in `P00R`: two decoded complex values or indexed domain structures are equal iff their cylinders are equivalent), and exact base-invariant transport (`bvcyl_rebase_preserves_decode` in `P01`).",
+  "status": "proved",
+  "status_note": "Proved unconditionally in Coq: `cyl_equiv_iff_decode_eq` (P00R_CylinderEquivalence.v:100-133) and `struct_equiv_iff_cyl_equiv` (P00R:230), along with all discrete polar/Gray/rebase theorems in `P00J`, `P00K`, `P00M1`, and `P01`, are proved without assumptions beyond standard Dedekind reals.",
+  "gap": "Explainer overview card: introduces the core product-cylinder mechanism consolidated into the Master and Prime-Position cylinders (`E05`) and arithmetic/tensor cylinders (`E06`).",
+  "detailed_overview": [
+    "`P00J_PolarMirrorCylinder` builds the 2-line product $L_\\rho \\times S^1_\\theta$, proves finite-state accounting and packing (`unpack_pack_polar`), and places both virtual mirrors simultaneously on the cylinder: the unit circle $|z| = 1$ and the real axis $\\operatorname{Im}(z) = 0$. In Gray coordinates (`P00K_GrayPolarCylinder`), the full complex reciprocal $z \\mapsto 1/z$ on a packed polar pair simplifies to literally a 2-bit XOR (`packed_gray_recip_is_2bit_xor`).",
+    "`P00M1_RebaseCore` appends a 3rd axis — the base-exponent word $\\beta$ (`L_beta`) — producing a 3-axis Rebase Cylinder on which swapping base-polarity joins radial inversion, conjugation, and sign negation to form an exact 16-element $(\\mathbb{Z}_2)^4$ bitwise XOR group (`rcyl_not_boolean_group16`).",
+    "`P00R_CylinderEquivalence` proves the central identification principle of the SBP architecture (`cyl_equiv_iff_decode_eq`, `struct_equiv_iff_cyl_equiv`): two cylinder states decode identically in $\\mathbb{C}$ IF AND ONLY IF their radial logs agree and their phase trigonometric coordinates $(\\cos\\theta, \\sin\\theta)$ match. `P01_BaseVariantCylinder` lifts this to arbitrary positive log-base `lnB > 0` (`bvcyl`), proving `bvcyl_rebase_preserves_decode`: changing base leaves the decoded complex number strictly invariant."
+  ],
+  "modules": [
+    "P00J_PolarMirrorCylinder",
+    "P00K_GrayPolarCylinder",
+    "P00M1_RebaseCore",
+    "P00R_CylinderEquivalence",
+    "P01_BaseVariantCylinder"
+  ],
+  "bands": [
+    "Polar & Gray-Polar Mirror Cylinders",
+    "Rebase 3-Line Cylinder & (Z_2)^4 Group",
+    "Cylinder Equivalence Principle & Base Invariance"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Polar cylinder partition",
+      "coq": "P00J_PolarMirrorCylinder.cyl_partition",
+      "explain": "Partitions every code pair `(r, t)` on $L_\\rho \\times S^1_\\theta$ into `is_cyl_sentinel`, `is_cyl_disk`, or `is_cyl_exterior`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Lossless polar packing",
+      "coq": "P00J_PolarMirrorCylinder.unpack_pack_polar",
+      "explain": "Proves `unpack_polar (pack_polar p) = p` and range $0 \\le \\mathrm{pack} < 2^{W_r + W_t}$ for all valid cylinder pairs.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Gray polar reciprocal is 2-bit XOR",
+      "coq": "P00K_GrayPolarCylinder.packed_gray_recip_is_2bit_xor",
+      "explain": "Proves full complex reciprocal `1/z` on two packed Gray fields is just flipping the two field MSBs (`2^(Wc-1) XOR 2^(Wt-1)`).",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Rebase (Z_2)^4 bitmask group",
+      "coq": "P00M1_RebaseCore.rcyl_not_boolean_group16",
+      "explain": "Proves adding base-inversion on `(rho, theta, beta)` yields a commuting 16-element Boolean group of carry-free XOR symmetries.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Cylinder equivalence iff decode eq",
+      "coq": "P00R_CylinderEquivalence.cyl_equiv_iff_decode_eq",
+      "explain": "Proves `cyl_equiv u v <-> cyl_decode u = cyl_decode v` across zero and finite polar states.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "Universal structure equivalence",
+      "coq": "P00R_CylinderEquivalence.struct_equiv_iff_cyl_equiv",
+      "explain": "Lifts `cyl_equiv_iff_decode_eq` to any indexed structure over an injective cylinder encoding: equal structures iff pointwise `cyl_equiv`.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Base-variant rebase invariance",
+      "coq": "P01_BaseVariantCylinder.bvcyl_rebase_preserves_decode",
+      "explain": "Proves `bvcyl_decode (bvcyl_rebase lnB2 p) = bvcyl_decode p`: changing base `lnB -> lnB2` scales `rho` while preserving the decoded point.",
+      "deps": ["N4", "N5"]
+    }
+  ],
+  "main_node": "N5",
+  "parts": [
+    "Discrete polar packing, Gray XOR, and rebase symmetries",
+    "Universal Cylinder Equivalence Iff and base invariance"
+  ],
+  "exercises": [
+    {
+      "id": "E04.1",
+      "part": 0,
+      "title": "Lossless packing between L_rho x S^1_theta and L_C",
+      "coq": [
+        "P00J_PolarMirrorCylinder.cyl_partition",
+        "P00J_PolarMirrorCylinder.unpack_pack_polar"
+      ],
+      "node": "N2",
+      "statement": "Verify that `(r * Ft Wt + t) / Ft Wt = r` and `(r * Ft Wt + t) mod Ft Wt = t` whenever `0 <= t < Ft Wt`.",
+      "hint": "Use `Z.div_add_l` and `Z.div_small` / `Z.mod_small` since `0 <= t < Ft Wt`.",
+      "solution": "Euclidean division by `Ft Wt > 0` recovers the quotient `r` and remainder `t` uniquely because $0 \\le t < F_t$ (`unpack_pack_polar`). Together with `0 <= r < Fr Wr`, this gives a bijection between `[0, Fr * Ft)` and `is_cyl_code`."
+    },
+    {
+      "id": "E04.2",
+      "part": 0,
+      "title": "Why 1/z takes only 2 bit-flips in Gray Polar encoding",
+      "coq": [
+        "P00K_GrayPolarCylinder.packed_gray_recip_is_2bit_xor"
+      ],
+      "node": "N3",
+      "statement": "Explain why independent Gray encoding of `rho` and `theta` turns full bitwise NOT into a 2-bit MSB XOR.",
+      "hint": "In `k`-bit Gray code, complementing `x |-> 2^k - 1 - x` flips only the single MSB `2^(k-1)`.",
+      "solution": "Full NOT on a $k$-bit unsigned integer reverses the binary reflected Gray code symmetrically around its midpoint, flipping ONLY bit `k - 1` (`not_msb`). Applying that simultaneously to the radial field and the phase field flips literally two bits (`packed_gray_recip_is_2bit_xor`)."
+    },
+    {
+      "id": "E04.3",
+      "part": 0,
+      "title": "Adding the rebase axis to get a 16-element symmetry group",
+      "coq": [
+        "P00M1_RebaseCore.rcyl_not_boolean_group16"
+      ],
+      "node": "N4",
+      "statement": "Count the generators of `rcyl_not_boolean_group16` when the 3-tuple `(r, t, b)` adds base-exponent complementation `b |-> Fb - 1 - b`.",
+      "hint": "Combine radial inversion, sign negation, imaginary reflection, and base-mirror inversion.",
+      "solution": "Four independent involutive bit-flips — radial (`r`), sign (`t` MSB), imaginary (`t` low bits), and rebase (`b`) — commute on `(r, t, b)` and generate $2^4 = 16$ exact symmetries (`rcyl_not_boolean_group16`)."
+    },
+    {
+      "id": "E04.4",
+      "part": 1,
+      "title": "Reading the Cylinder Equivalence Iff Principle",
+      "coq": [
+        "P00R_CylinderEquivalence.cyl_equiv_iff_decode_eq",
+        "P00R_CylinderEquivalence.struct_equiv_iff_cyl_equiv"
+      ],
+      "node": "N5",
+      "statement": "Prove that `exp r1 * cos t1 = exp r2 * cos t2` and `exp r1 * sin t1 = exp r2 * sin t2` force `r1 = r2`, `cos t1 = cos t2`, and `sin t1 = sin t2`.",
+      "hint": "Sum the squares of both equations and use `sin^2 + cos^2 = 1` + injectivity of `exp`.",
+      "solution": "Squaring and adding gives `(exp r1)^2 = (exp r2)^2`. Since `exp > 0`, `exp r1 = exp r2` and strict monotonicity yields `r1 = r2`. Dividing by `exp r1 > 0` then forces `cos t1 = cos t2` and `sin t1 = sin t2` (`cyl_equiv_iff_decode_eq`)."
+    },
+    {
+      "id": "E04.5",
+      "part": 1,
+      "title": "Invariant decoded state across base variants",
+      "coq": [
+        "P01_BaseVariantCylinder.bvcyl_rebase_preserves_decode"
+      ],
+      "node": "N7",
+      "statement": "Check how `bvcyl_rebase lnB2` transforms `(lnB1, rho, theta)` so that `lnB * rho` and the decoded complex value remain strictly unchanged.",
+      "hint": "Verify `lnB2 * (rho * (lnB1 / lnB2)) = lnB1 * rho`.",
+      "solution": "`bvcyl_rebase lnB2` rescales `rho |-> rho * (lnB1 / lnB2)` while holding `theta` fixed, so the base-invariant log modulus `bvcyl_inv_rho = lnB * rho` and therefore `bvcyl_decode` are preserved identically for all `lnB2 > 0` (`bvcyl_rebase_preserves_decode`)."
+    }
+  ]
+}

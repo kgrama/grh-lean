@@ -1,0 +1,106 @@
+{
+  "index": 64,
+  "id": "ErdosDistanceProblems",
+  "slug": "64-erdos-distance-problems",
+  "title": "Erdos unit distance conjecture & K_{2,3} graph incidence bound",
+  "cluster": "Geometry",
+  "classical_statement": "How many pairs of points in an $n$-point planar configuration $P \\subset \\mathbb{R}^2$ can be at Euclidean distance $1$? Erdos (1946) conjectured that the maximum unit-distance count satisfies $u(n) = O(n^{1 + c / \\ln\\ln n}) = O(n^{1 + \\varepsilon})$ for every $\\varepsilon > 0$. Spencer-Szemeredi-Trotter (1984) proved $u(n) = O(n^{4/3})$, and crossing-number / Kovari-Sos-Turan $K_{2,3}$-freedom yields elementary incidence bounds.",
+  "coq_summary": "Module `P116p_GeometryOpenProblems2` defines `erdos_unit_distance_conjecture` ($u(n) \\le C n^{1+\\varepsilon}$), proves the circle-intersection incidence lemma `unit_circle_line_at_most_2` and the geometric theorem `unit_circles_at_most_2_intersections` (two distinct unit circles meet in at most two points), deduces the combinatorial graph obstruction `unit_dist_graph_no_K23` (the planar unit-distance graph contains no $K_{2,3}$ subgraph, the structural basis of $O(n^{4/3})$), proves the exact 1D collinear extremum `line_points_unit_pairs` ($n-1$ consecutive unit pairs on $\\{(0,0), \\dots, (n-1, 0)\\}$), and formalizes the `P03e` exponent window `erdos_unit_exp_polyhedron_feasible_iff` ($1 \\le \\alpha \\le 4/3$).",
+  "status": "special-case",
+  "status_note": "No-K_{2,3} theorem and 1D witness proved: `unit_circles_at_most_2_intersections` and `unit_dist_graph_no_K23` (P116p_GeometryOpenProblems2.v:553-598) prove unconditionally that no two distinct points share three common unit-distance neighbors, `line_points_unit_pairs` constructs $n-1$ unit pairs, and `erdos_unit_exp_polyhedron_feasible_iff` brackets $\\alpha \\in [1, 4/3]$. Breaking $4/3$ toward $1+\\varepsilon$ (`erdos_unit_distance_conjecture`) remains open.",
+  "gap": "The crossing lemma / Szemeredi-Trotter topological incidence theorem giving $u(n) = O(n^{4/3})$ and Erdos's $\\mathbb{Z}^2$ lattice grid lower bound $\\Omega(n^{1 + c/\\ln\\ln n})$ via Landau-Ramanujan sums of two squares are not formalized, and reducing $4/3$ remains a famous open problem.",
+  "literature": "Erdos, Amer. Math. Monthly 53 (1946), 248-250; Spencer, Szemeredi, and Trotter, in Graph Theory and Combinatorics (1984); Szekely, Combin. Probab. Comput. 6 (1997); Guth and Katz, Ann. of Math. 181 (2015) (distinct distances). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["combinatorial geometry", "incidence geometry", "extremal graph theory"],
+    "items": [
+      "Derive Kovari-Sos-Turan $O(n^{3/2})$ unit-pair upper bound directly from `unit_dist_graph_no_K23` by counting common-neighbor pairs.",
+      "Formalize Guth-Katz polynomial partitioning or the crossing-number lemma for Szemeredi-Trotter ($O(n^{4/3})$)."
+    ]
+  },
+  "modules": [
+    "P116p_GeometryOpenProblems2",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Conjecture & Radical-Axis Geometry",
+    "No-K_{2,3} Graph Obstruction & 1D Line",
+    "P03e Exponent Interval [1, 4/3]"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Unit-distance exponent conjecture",
+      "coq": "P116p_GeometryOpenProblems2.erdos_unit_distance_conjecture",
+      "explain": "States that for every $\\varepsilon > 0$ there is $C > 0$ bounding planar unit-distance pairs by $C\\,n^{1+\\varepsilon}$ via no-duplicate point lists `pts : list (R * R)`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Two unit circles meet in <= 2 pts",
+      "coq": "P116p_GeometryOpenProblems2.unit_circles_at_most_2_intersections",
+      "explain": "Uses the radical-axis line reduction (`unit_circle_line_at_most_2`) and three-point collinearity (`(u2-u1)(v3-v1) = (u3-u1)(v2-v1)`) to prove at most two intersections.",
+      "deps": []
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Unit-distance graph avoids K_{2,3}",
+      "coq": "P116p_GeometryOpenProblems2.unit_dist_graph_no_K23",
+      "explain": "Translates circle intersection bounds directly into graph combinatorics: no two distinct centers $c_1 \\ne c_2$ share three distinct unit neighbors $p_1, p_2, p_3$.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "1D grid n - 1 unit pairs",
+      "coq": "P116p_GeometryOpenProblems2.line_points_unit_pairs",
+      "explain": "Constructs the $n$-point list `[(0,0); ...; (INR (n-1), 0)]` and counts $n-1$ consecutive unit-distance pairs.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Unit exponent P03e polyhedron",
+      "coq": "P116p_GeometryOpenProblems2.erdos_unit_exp_polyhedron_feasible_iff",
+      "explain": "Encodes the known exponent interval $1 \\le \\alpha \\le 4/3$ in `P03e_HalfSpacePolyhedron`.",
+      "deps": ["N3", "N4"]
+    }
+  ],
+  "main_node": "N3",
+  "parts": [
+    "Radical-axis elimination and K_{2,3} freedom",
+    "Exponent interval [1, 4/3] and 1D unit pairs"
+  ],
+  "exercises": [
+    {
+      "id": "64.1",
+      "part": 0,
+      "title": "Eliminating K_{2,3} via the radical axis of two unit circles",
+      "coq": [
+        "P116p_GeometryOpenProblems2.unit_circles_at_most_2_intersections",
+        "P116p_GeometryOpenProblems2.unit_dist_graph_no_K23"
+      ],
+      "node": "N3",
+      "statement": "Explain why subtracting $\\|p - c_2\\|^2 = 1$ from $\\|p - c_1\\|^2 = 1$ reduces common unit neighbors of $c_1 \\ne c_2$ to points on a single line, forcing at most $2$ solutions.",
+      "hint": "Three points on a circle cannot be collinear, as proved algebraically in `unit_circle_line_at_most_2`.",
+      "solution": "Shifting coordinates puts $c_1 = (0,0)$ and $c_2 = (dx, dy) \\ne (0,0)$. Subtracting $u^2 + v^2 = 1$ from $(u - dx)^2 + (v - dy)^2 = 1$ gives the linear equation $2\\,dx\\,u + 2\\,dy\\,v = dx^2 + dy^2$. Any three points solving both a linear equation and $u^2 + v^2 = 1$ violate distinctness (`unit_circle_line_at_most_2`), hence no $K_{2,3}$ subgraph exists in the planar unit-distance graph."
+    },
+    {
+      "id": "64.2",
+      "part": 1,
+      "title": "Why Kovari-Sos-Turan immediately gives O(n^{3/2}) and why 4/3 -> 1 is open",
+      "coq": [
+        "P116p_GeometryOpenProblems2.erdos_unit_distance_conjecture",
+        "P116p_GeometryOpenProblems2.line_points_unit_pairs",
+        "P116p_GeometryOpenProblems2.erdos_unit_exp_polyhedron_feasible_iff"
+      ],
+      "node": "N5",
+      "statement": "Relate `unit_dist_graph_no_K23` to counting cherries $(p; c_1, c_2)$ in a graph on $n$ vertices, and compare this with `line_points_unit_pairs` and `erdos_unit_exp_polyhedron`.",
+      "hint": "By Jensen's inequality on $\\sum_p \\binom{\\deg p}{2} \\le 2 \\binom{n}{2}$, maximum edges are $O(n^{3/2})$, improved to $O(n^{4/3})$ topologically.",
+      "solution": "Each unordered pair $\\{c_1, c_2\\}$ has at most $2$ common unit neighbors by `unit_dist_graph_no_K23`, yielding $\\sum_p \\binom{\\deg p}{2} \\le n(n-1)$ and average degree $O(n^{1/2})$, hence $O(n^{3/2})$ unit pairs; crossing numbers tighten this to $O(n^{4/3})$, while `line_points_unit_pairs` gives $n-1 = \\Omega(n^1)$, leaving $[1, 4/3]$ open."
+    }
+  ]
+}

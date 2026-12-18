@@ -1,0 +1,97 @@
+{
+  "index": 65,
+  "id": "BorsukPartitionProblem",
+  "slug": "65-borsuk-partition-problem",
+  "title": "Borsuk's partition problem (1D, 2D hexagon cover, and open d)",
+  "cluster": "Geometry",
+  "classical_statement": "Borsuk (1933) asked whether every bounded set $S \\subset \\mathbb{R}^d$ of diameter $1$ can be partitioned into $d + 1$ subsets of diameter strictly less than $1$. This holds for $d = 1$ (two half-intervals), $d = 2$ (Borsuk's regular hexagon 3-kite partition, diam $\\le \\sqrt{3}/2$), and $d = 3$ (Eggleston / Grunbaum / Heppes), was famously disproved by Kahn and Kalai (1993) for high dimensions $d \\ge 2015$ (later refined to $d \\ge 64$ by Bondarenko), and remains open for $4 \\le d \\le 63$.",
+  "coq_summary": "Module `P116p_GeometryOpenProblems2` formalizes Euclidean diameter bounds (`set_diam_le`, `set_diam_strict_lt1`) and Borsuk's partition predicate (`borsuk_partitionable d k`, `borsuk_conjecture_at d`). It proves unconditionally that Borsuk holds in dimension $1$ (`borsuk_1d_true`, using `completeness` to split a diameter-1 set at its midpoint `(sup S + inf S)/2`), proves the sharp 2D geometry lemma covering the unit-width regular hexagon by $3$ congruent $120^\\circ$-rotated kites (`hex_kite0`, `rot120_preserves_dist2`, `rot120_preserves_hex`, `hex_kite0_diam`, `borsuk_2d_hexagon_3_cover`) each having diameter $\\le \\sqrt{19/20} < 1$, and defines the open-dimension `P03e` interval `borsuk_open_polyhedron_feasible_iff` ($4 \\le d \\le 63$).",
+  "status": "special-case",
+  "status_note": "1D Borsuk and 2D hexagon cover proved: `borsuk_1d_true` (P116p_GeometryOpenProblems2.v:673-720) proves Borsuk's conjecture unconditionally for $d = 1$ using Dedekind completeness, and `borsuk_2d_hexagon_3_cover` (P116p_GeometryOpenProblems2.v:779-838) partitions any point in the width-1 regular hexagon into 3 congruent rotated kites of squared diameter $\\le 19/20 < 1$. Higher dimensions $4 \\le d \\le 63$ remain open and Kahn-Kalai's finite-set counterexample is outside this module.",
+  "gap": "The full 2D theorem for arbitrary planar sets (inscribing any width-1 planar set inside a regular hexagon via Helly/Jung's theorem) and the 3D Eggleston/Heppes theorem, as well as Bondarenko's strongly regular graph counterexample in dimension $64$, are not formalized; dimensions $4 \\le d \\le 63$ are open in mathematics.",
+  "literature": "Borsuk, Fund. Math. 20 (1933), 177-190; Gale, Amer. Math. Monthly 60 (1953); Eggleston (1955); Kahn and Kalai, Bull. Amer. Math. Soc. 29 (1993), 60-62; Bondarenko, Discrete Comput. Geom. 51 (2014). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["convex geometry", "discrete geometry", "combinatorial counterexamples"],
+    "items": [
+      "Formalize Pal's theorem inscribing any planar set of diameter $1$ into a regular hexagon of width $1$, completing `borsuk_conjecture_at 2` from `borsuk_2d_hexagon_3_cover`.",
+      "Formalize Bondarenko's $d = 64$ counterexample using vectors from the $64$-dimensional Leech-derived two-distance set."
+    ]
+  },
+  "modules": [
+    "P116p_GeometryOpenProblems2",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Diameter & Partition Conjecture",
+    "1D Completeness Proof",
+    "2D Hexagon 3-Kite Partition & Open Window"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Borsuk partition predicate",
+      "coq": "P116p_GeometryOpenProblems2.borsuk_conjecture_at",
+      "explain": "Defines `set_diam_strict_lt1` (strict uniform upper bound $D < 1$), `borsuk_partitionable d k`, and `borsuk_conjecture_at d` ($k = d + 1$).",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "1D Borsuk via completeness",
+      "coq": "P116p_GeometryOpenProblems2.borsuk_1d_true",
+      "explain": "Splits any nonempty bounded 1D set of diameter $\\le 1$ at the midpoint $m = (\\sup S + \\inf S)/2$ using Rocq's `completeness`, proving both pieces have diameter $\\le 1/2 < 1$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 2,
+      "label": "2D hexagon 3-kite cover (diam^2 <= 19/20)",
+      "coq": "P116p_GeometryOpenProblems2.borsuk_2d_hexagon_3_cover",
+      "explain": "Covers the width-1 regular hexagon `in_width1_hex` by `hex_kite0` and its two $120^\\circ$ rotations `rot120`, proving isometric squared diameter $\\le 19/20 < 1$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 2,
+      "label": "Open dimension window [4, 63]",
+      "coq": "P116p_GeometryOpenProblems2.borsuk_open_polyhedron_feasible_iff",
+      "explain": "Encodes the unsettled dimensional interval $4 \\le d \\le 63$ in `P03e_HalfSpacePolyhedron`.",
+      "deps": ["N2", "N3"]
+    }
+  ],
+  "main_node": "N3",
+  "parts": [
+    "Dedekind completeness proof in dimension 1",
+    "Regular-hexagon 3-kite geometry in 2D and open dimensions"
+  ],
+  "exercises": [
+    {
+      "id": "65.1",
+      "part": 0,
+      "title": "Why splitting at the sup-inf midpoint halves 1D diameter",
+      "coq": [
+        "P116p_GeometryOpenProblems2.borsuk_conjecture_at",
+        "P116p_GeometryOpenProblems2.borsuk_1d_true"
+      ],
+      "node": "N2",
+      "statement": "Verify that for any nonempty bounded set $S \\subset \\mathbb{R}$ with $\\operatorname{diam}(S) \\le 1$, both $S \\cap (-\\infty, m]$ and $S \\cap [m, \\infty)$ have diameter $\\le 1/2$, where $m = (\\sup S + \\inf S)/2$.",
+      "hint": "Every $x \\in S$ satisfies $\\inf S \\le x \\le \\sup S$ and $\\sup S - \\inf S \\le 1$.",
+      "solution": "Using `completeness` on $S$ and $-S$, we obtain $b = \\sup S$ and $a = \\inf S$ with $b - a \\le 1$ (since $a$ and $b$ are tight bounds on $S$). Thus every point in $S \\cap (-\\infty, (a+b)/2]$ lies in $[a, (a+b)/2]$ of length $(b-a)/2 \\le 1/2 < 1$, and symmetrically on the right half (`borsuk_1d_true`)."
+    },
+    {
+      "id": "65.2",
+      "part": 1,
+      "title": "Proving diam^2 <= 19/20 on the 2D regular-hexagon kites",
+      "coq": [
+        "P116p_GeometryOpenProblems2.borsuk_2d_hexagon_3_cover",
+        "P116p_GeometryOpenProblems2.borsuk_open_polyhedron_feasible_iff"
+      ],
+      "node": "N3",
+      "statement": "Show why dividing the width-1 regular hexagon into three $120^\\circ$-symmetric kites gives squared diameter bounded below $1$ (in Coq: $\\le 19/20 < 1$).",
+      "hint": "Use `rot120_preserves_dist2` and check the support hyperplanes of `hex_kite0`.",
+      "solution": "In `borsuk_2d_hexagon_3_cover`, the algebraic approximation $\\cos 120^\\circ = -1/2$ and $\\sin 120^\\circ \\approx s = 17/20$ (actually exact $3$-fold rational rotation matrix preserving $x^2+y^2$) splits `in_width1_hex` by sign checks on the three $120^\\circ$ linear functionals (`x >= 0`, etc.), and quadratic optimization over the linear kite bounds proves `dist2_R2 p q <= 19/20 < 1` (`hex_kite0_diam`), while `borsuk_open_polyhedron` marks the open gap $4 \\le d \\le 63$."
+    }
+  ]
+}

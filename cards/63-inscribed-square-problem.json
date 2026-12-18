@@ -1,0 +1,96 @@
+{
+  "index": 63,
+  "id": "InscribedSquareProblem",
+  "slug": "63-inscribed-square-problem",
+  "title": "Toeplitz's inscribed square problem on Jordan curves",
+  "cluster": "Geometry",
+  "classical_statement": "Does every simple closed plane curve (Jordan curve $\\gamma : S^1 \\hookrightarrow \\mathbb{R}^2$) contain four points that form the vertices of a non-degenerate square? Posed by Otto Toeplitz in 1911, the conjecture is proved for smooth, convex, centrally symmetric, and locally monotone curves, and for inscribed rectangles of arbitrary aspect ratio (Greene-Lobb 2021), while the general continuous Jordan curve case remains open.",
+  "coq_summary": "Module `P116p_GeometryOpenProblems2` defines squared Euclidean distance `dist2_R2`, the planar square predicate `is_square_R2 p1 p2 p3 p4` (equal side lengths $s^2 > 0$, equal diagonal lengths $2s^2$, and perpendicular diagonals), and the universal conjecture `toeplitz_inscribed_square_conjecture`. It proves unconditionally the existence of inscribed squares on circles (`inscribed_square_circle`), ellipses (`inscribed_square_ellipse` at $\\pm 45^\\circ$), and every continuous centrally symmetric star-shaped curve $r(\\theta) > 0$ (`inscribed_square_centrally_symmetric_star`) using Rocq's Intermediate Value Theorem (`IVT`) on $g(\\theta) = r(\\theta) - r(\\theta + \\pi/2)$.",
+  "status": "special-case",
+  "status_note": "Circles, ellipses, and centrally symmetric star curves proved: `inscribed_square_centrally_symmetric_star` (P116p_GeometryOpenProblems2.v:418-498) proves unconditionally via `IVT` that every continuous positive radial curve with $r(\\theta + \\pi) = r(\\theta)$ admits a non-degenerate inscribed square, specializing to `inscribed_square_circle` and `inscribed_square_ellipse`. Arbitrary continuous Jordan curves (`toeplitz_inscribed_square_conjecture`) remain open.",
+  "gap": "Stromquist's theorem for locally monotone curves, topological degree / Klein-bottle Möbius-strip proofs for smooth Jordan curves (Schnirelmann / Tao / Matschke), and Greene-Lobb's inscribed-rectangle theorem via symplectic Lagrangian embeddings are not formalized, and general continuous Jordan curves remain open.",
+  "literature": "Toeplitz (1911); Emch, Amer. J. Math. 38 (1916); Schnirelmann (1929); Stromquist, Geom. Dedicata 28 (1989), 159-175; Matschke, Amer. Math. Monthly 121 (2014); Greene and Lobb, Ann. of Math. 194 (2021). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["planar topology", "convex geometry", "symplectic geometry"],
+    "items": [
+      "Extend `inscribed_square_centrally_symmetric_star` via `IVT` to all convex closed curves by varying orthogonal chord orientations and midpoint offsets.",
+      "Formalize Greene-Lobb's smooth rectangular peg criterion on Möbius strips inside $\\mathbb{R}^2 \\times S^1$."
+    ]
+  },
+  "modules": [
+    "P116p_GeometryOpenProblems2"
+  ],
+  "bands": [
+    "Planar Square Predicate & Conjecture",
+    "Conics: Circle & Ellipse Witnesses",
+    "Centrally Symmetric Curves via IVT"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Planar square & Toeplitz statement",
+      "coq": "P116p_GeometryOpenProblems2.toeplitz_inscribed_square_conjecture",
+      "explain": "Defines `dist2_R2`, `is_square_R2` (equal sides $s^2 > 0$, equal diagonals $2s^2$, perpendicularity), and quantifies universally over continuous closed embeddings `gamma : R -> R * R`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Circle inscribed square",
+      "coq": "P116p_GeometryOpenProblems2.inscribed_square_circle",
+      "explain": "Unconditionally witnesses `(r,0), (0,r), (-r,0), (0,-r)` on every circle of radius $r > 0$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "Ellipse inscribed square",
+      "coq": "P116p_GeometryOpenProblems2.inscribed_square_ellipse",
+      "explain": "Constructs the exact inscribed square on $(x/a)^2 + (y/b)^2 = 1$ at $\\pm x_0, \\pm x_0$ with $x_0 = a b / \\sqrt{a^2 + b^2}$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 2,
+      "label": "Centrally symmetric star curves via IVT",
+      "coq": "P116p_GeometryOpenProblems2.inscribed_square_centrally_symmetric_star",
+      "explain": "Applies `IVT` to $g(\\theta) = r(\\theta) - r(\\theta + \\pi/2)$ on $[0, \\pi/2]$ (`g(0) = -g(pi/2)`) to find perpendicular equal-radius chords forming an inscribed square.",
+      "deps": ["N1"]
+    }
+  ],
+  "main_node": "N4",
+  "parts": [
+    "Metric square predicate and conic witnesses",
+    "Intermediate Value Theorem proof for symmetric star curves"
+  ],
+  "exercises": [
+    {
+      "id": "63.1",
+      "part": 0,
+      "title": "Finding the unique inscribed square of an ellipse",
+      "coq": [
+        "P116p_GeometryOpenProblems2.inscribed_square_circle",
+        "P116p_GeometryOpenProblems2.inscribed_square_ellipse"
+      ],
+      "node": "N3",
+      "statement": "Verify that $x_0 = a b / \\sqrt{a^2 + b^2}$ places all four vertices $(\\pm x_0, \\pm x_0)$ on the ellipse $(x/a)^2 + (y/b)^2 = 1$ and check `is_square_R2`.",
+      "hint": "Substitute $x = y = x_0$ into $(x/a)^2 + (y/b)^2$.",
+      "solution": "Setting $x = y = \\pm x_0$ gives $x_0^2(a^{-2} + b^{-2}) = \\frac{a^2 b^2}{a^2 + b^2} \\cdot \\frac{a^2 + b^2}{a^2 b^2} = 1$, so all four points lie on the axis-aligned ellipse. Being $(\\pm x_0, \\pm x_0)$, they form an axis-parallel square of side length $2x_0 > 0$."
+    },
+    {
+      "id": "63.2",
+      "part": 1,
+      "title": "Anti-symmetry of r(theta) - r(theta + pi/2) for symmetric curves",
+      "coq": [
+        "P116p_GeometryOpenProblems2.toeplitz_inscribed_square_conjecture",
+        "P116p_GeometryOpenProblems2.inscribed_square_centrally_symmetric_star"
+      ],
+      "node": "N4",
+      "statement": "Explain how `inscribed_square_centrally_symmetric_star` uses $r(\\theta + \\pi) = r(\\theta)$ and `IVT` to produce an inscribed square.",
+      "hint": "Evaluate $g(0) + g(\\pi/2)$ where $g(\\theta) = r(\\theta) - r(\\theta + \\pi/2)$.",
+      "solution": "By central symmetry $r(\\pi) = r(0)$, we have $g(\\pi/2) = r(\\pi/2) - r(\\pi) = -(r(0) - r(\\pi/2)) = -g(0)$. Thus `0` lies between `g(0)` and `g(pi/2)`, and continuity yields $\\theta^*$ with $r(\\theta^*) = r(\\theta^* + \\pi/2) > 0$. The four points at angles $\\theta^*, \\theta^*+\\pi/2, \\theta^*+\\pi, \\theta^*+3\\pi/2$ have equal radii and perpendicular diagonals, forming an inscribed square."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Landau's fourth problem: infinitely many primes n\textasciicircum{}2 + 1}\\[2pt]
+{\small Card \#60 \textperiodcentered{} Classic Number Theory \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+Are there infinitely many primes of the form $p = n^2 + 1$? Equivalently, is $n^2 + 1$ prime for infinitely many positive integers $n$? Iwaniec (1978) proved by sieve methods that $n^2 + 1$ infinitely often has at most two prime factors ($P_2$), while infinitude of primes $n^2 + 1$ remains Landau's fourth unsolved problem (1912).
+\paragraph{Literature.} Landau (1912); Hardy and Littlewood, Acta Math. 44 (1923) (Conjecture E); Iwaniec, Invent. Math. 47 (1978), 171-188. Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems} defines \texttt{landau4\_\allowbreak{}pinpoint} ($\forall N, \exists n \ge N, \mathrm{prime}(n^2 + 1)$), proves small witnesses for $n \in \{1, 2, 4, 6, 10, 14\}$ (\texttt{landau4\_\allowbreak{}small\_\allowbreak{}witnesses}), proves elementary arithmetic properties unconditionally --- every prime $n^2 + 1$ with $n > 1$ has $n$ even (\texttt{landau4\_\allowbreak{}gt\_\allowbreak{}1\_\allowbreak{}forces\_\allowbreak{}even}), hence $n^2 + 1 \equiv 1 \pmod 4$ (\texttt{landau4\_\allowbreak{}prime\_\allowbreak{}mod\_\allowbreak{}4}), and $3$ never divides $n^2 + 1$ for any $n$ (\texttt{landau4\_\allowbreak{}not\_\allowbreak{}div\_\allowbreak{}by\_\allowbreak{}3}) --- and characterizes the $P02b$ log-cylinder polyhedron (\texttt{landau4\_\allowbreak{}cylinder\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff}).
+
+Congruence constraints and small witnesses proved: \texttt{landau4\_\allowbreak{}small\_\allowbreak{}witnesses} (P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v:513-526) verifies primes $2, 5, 17, 37, 101, 197$, \texttt{landau4\_\allowbreak{}prime\_\allowbreak{}mod\_\allowbreak{}4} proves $p \equiv 1 \pmod 4$ for $n > 1$, and \texttt{landau4\_\allowbreak{}not\_\allowbreak{}div\_\allowbreak{}by\_\allowbreak{}3} proves \texttt{\textasciitilde{} Nat.divide 3 (n * n + 1)} unconditionally for all $n$. Infinitude (\texttt{landau4\_\allowbreak{}pinpoint}) remains open.
+\paragraph{Deciding Coq declaration.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}prime\_\allowbreak{}mod\_\allowbreak{}4} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:542; no axioms).
+\paragraph{Difference from the classical statement.} Iwaniec's $P_2$ sieve theorem (infinitely many $n$ with $\Omega(n^2+1) \le 2$), Friedlander-Iwaniec $a^2 + b^4$ / Heath-Brown $x^3 + 2y^3$ sparse polynomial prime results, and \texttt{landau4\_\allowbreak{}pinpoint} itself are not formalized in \texttt{engine/}.
+\paragraph{Scope for specialist expansion.} Areas: polynomial prime values, sieve theory, Gaussian primes.
+\begin{itemize}
+\item Formalize Fermat's characterization of Gaussian prime norms $n^2 + 1$ in $\mathbb{Z}[i]$ via \texttt{landau4\_\allowbreak{}prime\_\allowbreak{}mod\_\allowbreak{}4}.
+\item Connect \texttt{landau4\_\allowbreak{}cylinder\_\allowbreak{}polyhedron} to Bateman-Horn / Hardy-Littlewood Conjecture E counting heuristic.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}, \texttt{P02b\_\allowbreak{}PrimePositionCylinder.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. Landau4 Pinpoint \& Witnesses}
+\textbf{N1 Landau 4 pinpoint \& witnesses.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}small\_\allowbreak{}witnesses} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:513; no axioms). Uses: none.
+
+Defines \texttt{landau4\_\allowbreak{}pinpoint} ($\forall N, \exists n \ge N, \mathrm{prime}(n^2+1)$) and certifies $n = 1, 2, 4, 6, 10, 14$ ($2, 5, 17, 37, 101, 197$).
+\begin{lstlisting}
+Theorem landau4_small_witnesses :
+  Z.prime (Z.of_nat (1 * 1 + 1)) /\
+  Z.prime (Z.of_nat (2 * 2 + 1)) /\
+  Z.prime (Z.of_nat (4 * 4 + 1)) /\
+  Z.prime (Z.of_nat (6 * 6 + 1)) /\
+  Z.prime (Z.of_nat (10 * 10 + 1)).
+\end{lstlisting}
+\subsection*{2. Modular Obstructions (Mod 4 \& Mod 3)}
+\textbf{N2 Evenness \& 1 mod 4 law.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}prime\_\allowbreak{}mod\_\allowbreak{}4} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:542; no axioms). Uses: N1.
+
+Proves \texttt{landau4\_\allowbreak{}gt\_\allowbreak{}1\_\allowbreak{}forces\_\allowbreak{}even} ($n > 1$ prime $n^2+1 \implies 2 \mid n$) and deduces $n^2 + 1 \equiv 1 \pmod 4$.
+\begin{lstlisting}
+Theorem landau4_prime_mod_4 : forall n : nat,
+  (2 <= n)%nat -> Z.prime (Z.of_nat (n * n + 1)) -> ((n * n + 1) mod 4 = 1)%nat.
+\end{lstlisting}
+\textbf{N3 3 never divides n\textasciicircum{}2 + 1.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}not\_\allowbreak{}div\_\allowbreak{}by\_\allowbreak{}3} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:553; no axioms). Uses: N1.
+
+Proves unconditionally that \texttt{\textasciitilde{} Nat.divide 3 (n * n + 1)} for all $n \in \mathbb{N}$ because $n^2 \equiv 0, 1 \pmod 3$, so $n^2 + 1 \equiv 1, 2 \pmod 3$.
+\begin{lstlisting}
+Theorem landau4_not_div_by_3 : forall n : nat,
+  ~ Nat.divide 3%nat (n * n + 1)%nat.
+\end{lstlisting}
+\subsection*{3. P02b Position Cylinder Polyhedron}
+\textbf{N4 Prime-position log cylinder.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}cylinder\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:571; stdlib axioms only). Uses: N1.
+
+Couples \texttt{landau4\_\allowbreak{}cylinder\_\allowbreak{}polyhedron} to \texttt{P02b\_\allowbreak{}PrimePositionCylinder} in logarithmic \texttt{P03e} coordinates.
+\begin{lstlisting}
+Theorem landau4_cylinder_polyhedron_feasible_iff : forall (lnB : R) (n : nat),
+  0 < lnB -> (1 <= n)%nat ->
+  exists u1 u2 : R, in_polyhedron (landau4_cylinder_polyhedron lnB n) [u1; u2].
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Small witnesses and mod-4 / mod-3 structure}
+\paragraph{60.1 Why every prime n\textasciicircum{}2 + 1 \textgreater{} 2 is 1 mod 4 and how mod-3 behaves.} {\small (Coq: \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}prime\_\allowbreak{}mod\_\allowbreak{}4}, \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}not\_\allowbreak{}div\_\allowbreak{}by\_\allowbreak{}3}, \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}small\_\allowbreak{}witnesses})}
+
+Explain why every prime $n^2 + 1$ with $n > 1$ satisfies $n$ even and $n^2 + 1 \equiv 1 \pmod 4$, and check the mod-$3$ behavior in \texttt{landau4\_\allowbreak{}not\_\allowbreak{}div\_\allowbreak{}by\_\allowbreak{}3}.
+
+\emph{Hint.} If $n$ is odd then $n^2 + 1$ is even and $\ge 10$; test $n = 2, 4, 6, 10, 14$ mod $3$.
+
+\emph{Solution.} For $n > 1$, $n^2 + 1 \ge 5$; if $n$ were odd then $n^2 + 1$ would be an even integer $> 2$, contradicting primality (\texttt{landau4\_\allowbreak{}gt\_\allowbreak{}1\_\allowbreak{}forces\_\allowbreak{}even}), so $2 \mid n$ and $n^2 + 1 \equiv 1 \pmod 4$ (\texttt{landau4\_\allowbreak{}prime\_\allowbreak{}mod\_\allowbreak{}4}). Modulo $3$, $n^2 + 1 \equiv 1$ or $2 \pmod 3$, so $3 \nmid (n^2 + 1)$ always holds (\texttt{landau4\_\allowbreak{}not\_\allowbreak{}div\_\allowbreak{}by\_\allowbreak{}3}: \texttt{(n * n + 1) mod 3 \textless{}\textgreater{} 0})!
+
+\subsection*{Part 2. Prime-position cylinder polyhedron}
+\paragraph{60.2 Embedding n\textasciicircum{}2 + 1 into P02b prime-position cylinders.} {\small (Coq: \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.landau4\_\allowbreak{}cylinder\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
+
+Interpret the \texttt{P03e} feasibility inequality characterizing \texttt{landau4\_\allowbreak{}cylinder\_\allowbreak{}polyhedron}.
+
+\emph{Hint.} Compare $u_B$ bounds on $n^2 + 1$ against prime-counting position scales.
+
+\emph{Solution.} \texttt{landau4\_\allowbreak{}cylinder\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} embeds polynomial prime-value candidates $n^2 + 1$ inside the logarithmic position cylinder framework of \texttt{P02b} and \texttt{P03e}.
+
+\end{document}

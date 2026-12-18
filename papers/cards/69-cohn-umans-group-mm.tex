@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Cohn-Umans group-theoretic matrix multiplication \& S\_\allowbreak{}3 TPP witness}\\[2pt]
+{\small Card \#69 \textperiodcentered{} Tensor Geometry \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+Cohn and Umans (2003) embedded matrix multiplication into the group algebra $\mathbb{C}[G]$ of a finite group $G$: subsets $S, T, U \subseteq G$ satisfy the Triple Product Property (TPP) if $s_1^{-1} s_2 t_1^{-1} t_2 u_1^{-1} u_2 = 1$ forces $s_1 = s_2, t_1 = t_2, u_1 = u_2$. Whenever $G$ realizes TPP sets of sizes $n, m, p$, multiplying $n\times m$ and $m\times p$ matrices reduces to one multiplication in $\mathbb{C}[G]$, linking $\omega = 2$ to constructing families of finite groups with large TPP or Simultaneous TPP realizations (\texttt{cohn\_\allowbreak{}umans\_\allowbreak{}conjecture\_\allowbreak{}pinpoint}).
+\paragraph{Literature.} Cohn and Umans, FOCS (2003), 438-449; Cohn, Kleinberg, Szegedy, and Umans, FOCS (2005), 379-388. Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems} formalizes finite groups (\texttt{FinGroup}), the Triple Product Property (\texttt{satisfies\_\allowbreak{}TPP}), and group-algebra convolution (\texttt{group\_\allowbreak{}alg\_\allowbreak{}mul}), and unconditionally proves \texttt{cohn\_\allowbreak{}umans\_\allowbreak{}tpp\_\allowbreak{}embeds\_\allowbreak{}mm}: whenever \texttt{satisfies\_\allowbreak{}TPP Gr S T U} holds, multiplying $a_G = \sum_{s\in S, t\in T} A_{s,t}\, s t^{-1}$ and $b_G = \sum_{t'\in T, u'\in U} B_{t',u'}\, t' u'^{-1}$ in $\mathbb{C}[G]$ recovers $\sum_{t\in T} A_{s,t} B_{t,u}$ at basis element $s u^{-1}$. It then constructs the order-6 symmetric group \texttt{S3\_\allowbreak{}group} cleanly from scratch, certifies the $\langle 2,2,2\rangle$ TPP witness \texttt{S = \{e, (12)\}}, \texttt{T = \{e, (13)\}}, \texttt{U = \{e, (23)\}} (\texttt{s3\_\allowbreak{}tpp\_\allowbreak{}2x2x2}), and defines \texttt{cohn\_\allowbreak{}umans\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} and \texttt{tpp\_\allowbreak{}capacity\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff}.
+
+Group-algebra reduction and S\_\allowbreak{}3 witness proved: \texttt{cohn\_\allowbreak{}umans\_\allowbreak{}tpp\_\allowbreak{}embeds\_\allowbreak{}mm} (P116q\_\allowbreak{}MatrixMultOpenProblems.v:840-905) proves the Cohn-Umans reduction for every finite group satisfying TPP, and \texttt{s3\_\allowbreak{}tpp\_\allowbreak{}2x2x2} (P116q\_\allowbreak{}MatrixMultOpenProblems.v:964-980) verifies a concrete $\langle 2, 2, 2\rangle$ TPP embedding inside $S_3$ (order 6). Constructing asymptotic group/STPP families realizing $\omega = 2$ (\texttt{cohn\_\allowbreak{}umans\_\allowbreak{}conjecture\_\allowbreak{}pinpoint}) remains open.
+\paragraph{Deciding Coq declaration.} \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.cohn\_\allowbreak{}umans\_\allowbreak{}tpp\_\allowbreak{}embeds\_\allowbreak{}mm} (\texttt{engine/P116q\_\allowbreak{}MatrixMultOpenProblems.v}:840; stdlib axioms only).
+\paragraph{Difference from the classical statement.} Representation-theoretic character-degree decomposition of $\mathbb{C}[G] \cong \bigoplus_i M_{d_i}(\mathbb{C})$ (turning $|G|$ into Schönhage-style sum bounds $\sum d_i^\omega \ge \dots$) and Cohn-Umans-Kleinberg-Szegedy wreath-product Simultaneous TPP constructions giving $\omega \le 2.41$ are not formalized, and \texttt{cohn\_\allowbreak{}umans\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} is open.
+\paragraph{Scope for specialist expansion.} Areas: group algebras, representation theory, algebraic complexity.
+\begin{itemize}
+\item Formalize Maschke / Wedderburn decomposition on \texttt{S3\_\allowbreak{}group} ($\mathbb{C}[S_3] \cong \mathbb{C} \oplus \mathbb{C} \oplus M_2(\mathbb{C})$) showing $2\times 2$ MM embeds into $M_2$ plus $1\times 1$ blocks (rank $7$).
+\item Extend \texttt{cohn\_\allowbreak{}umans\_\allowbreak{}tpp\_\allowbreak{}embeds\_\allowbreak{}mm} to Simultaneous Triple Product Property (STPP) families over wreath products.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. Finite Group Algebra \& TPP Embedding}
+\textbf{N1 Triple Product Property.} \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.satisfies\_\allowbreak{}TPP} (\texttt{engine/P116q\_\allowbreak{}MatrixMultOpenProblems.v}:726; no axioms). Uses: none.
+
+Formalizes \texttt{FinGroup} and \texttt{satisfies\_\allowbreak{}TPP Gr S T U}: no-duplicate subsets where $s_1^{-1} s_2 t_1^{-1} t_2 u_1^{-1} u_2 = 1$ forces equality of all three pairs.
+\begin{lstlisting}
+Definition satisfies_TPP (Gr : FinGroup) (S T U : list (g_car Gr)) : Prop :=
+  NoDup S /\ NoDup T /\ NoDup U /\
+  forall s1 s2 t1 t2 u1 u2,
+    In s1 S -> In s2 S ->
+    In t1 T -> In t2 T ->
+    In u1 U -> In u2 U ->
+    g_mul Gr (g_mul Gr (g_mul Gr (g_inv Gr s1) s2) (g_mul Gr (g_inv Gr t1) t2))
+             (g_mul Gr (g_inv Gr u1) u2) = g_one Gr ->
+    s1 = s2 /\ t1 = t2 /\ u1 = u2.
+\end{lstlisting}
+\textbf{N2 TPP embeds MM in group algebra.} \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.cohn\_\allowbreak{}umans\_\allowbreak{}tpp\_\allowbreak{}embeds\_\allowbreak{}mm} (\texttt{engine/P116q\_\allowbreak{}MatrixMultOpenProblems.v}:840; stdlib axioms only). Uses: N1.
+
+Proves via \texttt{tpp\_\allowbreak{}pair\_\allowbreak{}unique} and \texttt{group\_\allowbreak{}sum\_\allowbreak{}pull\_\allowbreak{}pairs} that the coefficient of $s u^{-1}$ in \texttt{group\_\allowbreak{}alg\_\allowbreak{}mul Gr a\_\allowbreak{}G b\_\allowbreak{}G} equals $\sum_{t\in T} A_{s,t} B_{t,u}$.
+\begin{lstlisting}
+Theorem cohn_umans_tpp_embeds_mm :
+  forall (Gr : FinGroup) (S T U : list (g_car Gr))
+         (A B : g_car Gr -> g_car Gr -> R),
+  satisfies_TPP Gr S T U ->
+  let a_G := fun g : g_car Gr =>
+    sum_list S (fun s => sum_list T (fun t =>
+      if g_eqb Gr (g_mul Gr s (g_inv Gr t)) g then A s t else 0)) in
+  let b_G := fun g : g_car Gr =>
+    sum_list T (fun t' => sum_list U (fun u' =>
+      if g_eqb Gr (g_mul Gr t' (g_inv Gr u')) g then B t' u' else 0)) in
+  forall s u, In s S -> In u U ->
+    group_alg_mul Gr a_G b_G (g_mul Gr s (g_inv Gr u)) =
+    sum_list T (fun t => A s t * B t u).
+\end{lstlisting}
+\subsection*{2. Explicit S\_\allowbreak{}3 Witness for \textless{}2,2,2\textgreater{}}
+\textbf{N3 S\_\allowbreak{}3 group \& \textless{}2,2,2\textgreater{} TPP witness.} \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.s3\_\allowbreak{}tpp\_\allowbreak{}2x2x2} (\texttt{engine/P116q\_\allowbreak{}MatrixMultOpenProblems.v}:964; no axioms). Uses: N1, N2.
+
+Builds \texttt{S3\_\allowbreak{}group} (order 6) and certifies \texttt{satisfies\_\allowbreak{}TPP S3\_\allowbreak{}group [e; (12)] [e; (13)] [e; (23)]}, embedding $2\times 2$ MM into $\mathbb{R}[S_3]$.
+\begin{lstlisting}
+Theorem s3_tpp_2x2x2 :
+  satisfies_TPP S3_group [s3_e; s3_12] [s3_e; s3_13] [s3_e; s3_23].
+\end{lstlisting}
+\subsection*{3. Capacity Window \& Open Conjecture}
+\textbf{N4 Cohn-Umans conjecture \& capacity.} \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.tpp\_\allowbreak{}capacity\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116q\_\allowbreak{}MatrixMultOpenProblems.v}:996; stdlib axioms only). Uses: N3.
+
+States \texttt{cohn\_\allowbreak{}umans\_\allowbreak{}conjecture\_\allowbreak{}pinpoint} and bounds the group-algebra capacity window \texttt{n\textasciicircum{}2 \textless{}= |G| \textless{}= n\textasciicircum{}3} (\texttt{4 \textless{}= 6 \textless{}= 8} for $S_3$) in \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron}.
+\begin{lstlisting}
+Theorem tpp_capacity_polyhedron_feasible_iff : forall lb cap ub : R,
+  (exists u : R, in_polyhedron (tpp_capacity_polyhedron lb cap ub) [u]) <->
+  (lb <= cap /\ cap <= ub).
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. General TPP embedding into group algebras}
+\paragraph{69.1 Why TPP isolates the matrix product at s u\textasciicircum{}(-1).} {\small (Coq: \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.satisfies\_\allowbreak{}TPP}, \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.cohn\_\allowbreak{}umans\_\allowbreak{}tpp\_\allowbreak{}embeds\_\allowbreak{}mm})}
+
+Prove that $(s t^{-1})(t' u'^{-1}) = s' u^{-1}$ with $s,s' \in S$, $t,t' \in T$, $u,u' \in U$ implies $s' = s$, $t = t'$, and $u' = u$ under \texttt{satisfies\_\allowbreak{}TPP}.
+
+\emph{Hint.} Multiply $(s t^{-1})(t' u'^{-1}) = s' u^{-1}$ on the left by $s'^{-1}$ and on the right by $u$.
+
+\emph{Solution.} Left-multiplying by $s'^{-1}$ and right-multiplying by $u$ gives $(s'^{-1} s)(t^{-1} t')(u'^{-1} u) = 1_G$. By \texttt{satisfies\_\allowbreak{}TPP}, every factor collapses: $s' = s$, $t = t'$, and $u' = u$. Therefore, only terms with $s = s'$, $u' = u$, and matching inner index $t' = t$ contribute to the coefficient of $s' u^{-1}$ (\texttt{tpp\_\allowbreak{}pair\_\allowbreak{}unique}).
+
+\subsection*{Part 2. Concrete S\_\allowbreak{}3 witness and asymptotic capacity}
+\paragraph{69.2 Verifying the S\_\allowbreak{}3 TPP witness \{e,(12)\}, \{e,(13)\}, \{e,(23)\}.} {\small (Coq: \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.s3\_\allowbreak{}tpp\_\allowbreak{}2x2x2}, \texttt{P116q\_\allowbreak{}MatrixMultOpenProblems.tpp\_\allowbreak{}capacity\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
+
+Check that no non-trivial quotient product $a b c = e$ exists with $a \in \{e, (12)\}$, $b \in \{e, (13)\}$, $c \in \{e, (23)\}$ inside $S_3$, and check where $|S_3| = 6$ sits in \texttt{tpp\_\allowbreak{}capacity\_\allowbreak{}polyhedron}.
+
+\emph{Hint.} Compute $(12)(13)(23)$ in $S_3$ and compare with $2^2 = 4 \le 6 \le 8 = 2^3$.
+
+\emph{Solution.} Because $(12)$, $(13)$, $(23)$ are distinct involutions and $(12)(13) = (132)$, $(12)(23) = (123)$, $(13)(23) = (132)$? Specifically in \texttt{s3\_\allowbreak{}mul}, none of the $2$-element products gives $e$, and $(12)(13)(23) = (13) \ne e$. Hence $S_3$ embeds $2\times 2$ matrix multiplication (\texttt{s3\_\allowbreak{}tpp\_\allowbreak{}2x2x2}) inside dimension $6 \in [4, 8]$.
+
+\end{document}

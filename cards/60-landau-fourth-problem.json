@@ -1,0 +1,98 @@
+{
+  "index": 60,
+  "id": "LandauFourthProblem",
+  "slug": "60-landau-fourth-problem",
+  "title": "Landau's fourth problem: infinitely many primes n^2 + 1",
+  "cluster": "Classic Number Theory",
+  "classical_statement": "Are there infinitely many primes of the form $p = n^2 + 1$? Equivalently, is $n^2 + 1$ prime for infinitely many positive integers $n$? Iwaniec (1978) proved by sieve methods that $n^2 + 1$ infinitely often has at most two prime factors ($P_2$), while infinitude of primes $n^2 + 1$ remains Landau's fourth unsolved problem (1912).",
+  "coq_summary": "Module `P116o_ClassicalIntegerOpenProblems` defines `landau4_pinpoint` ($\\forall N, \\exists n \\ge N, \\mathrm{prime}(n^2 + 1)$), proves small witnesses for $n \\in \\{1, 2, 4, 6, 10, 14\\}$ (`landau4_small_witnesses`), proves elementary arithmetic properties unconditionally — every prime $n^2 + 1$ with $n > 1$ has $n$ even (`landau4_gt_1_forces_even`), hence $n^2 + 1 \\equiv 1 \\pmod 4$ (`landau4_prime_mod_4`), and $3$ never divides $n^2 + 1$ for any $n$ (`landau4_not_div_by_3`) — and characterizes the $P02b$ log-cylinder polyhedron (`landau4_cylinder_polyhedron_feasible_iff`).",
+  "status": "special-case",
+  "status_note": "Congruence constraints and small witnesses proved: `landau4_small_witnesses` (P116o_ClassicalIntegerOpenProblems.v:513-526) verifies primes $2, 5, 17, 37, 101, 197$, `landau4_prime_mod_4` proves $p \\equiv 1 \\pmod 4$ for $n > 1$, and `landau4_not_div_by_3` proves `~ Nat.divide 3 (n * n + 1)` unconditionally for all $n$. Infinitude (`landau4_pinpoint`) remains open.",
+  "gap": "Iwaniec's $P_2$ sieve theorem (infinitely many $n$ with $\\Omega(n^2+1) \\le 2$), Friedlander-Iwaniec $a^2 + b^4$ / Heath-Brown $x^3 + 2y^3$ sparse polynomial prime results, and `landau4_pinpoint` itself are not formalized in `engine/`.",
+  "literature": "Landau (1912); Hardy and Littlewood, Acta Math. 44 (1923) (Conjecture E); Iwaniec, Invent. Math. 47 (1978), 171-188. Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": ["polynomial prime values", "sieve theory", "Gaussian primes"],
+    "items": [
+      "Formalize Fermat's characterization of Gaussian prime norms $n^2 + 1$ in $\\mathbb{Z}[i]$ via `landau4_prime_mod_4`.",
+      "Connect `landau4_cylinder_polyhedron` to Bateman-Horn / Hardy-Littlewood Conjecture E counting heuristic."
+    ]
+  },
+  "modules": [
+    "P116o_ClassicalIntegerOpenProblems",
+    "P02b_PrimePositionCylinder",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Landau4 Pinpoint & Witnesses",
+    "Modular Obstructions (Mod 4 & Mod 3)",
+    "P02b Position Cylinder Polyhedron"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Landau 4 pinpoint & witnesses",
+      "coq": "P116o_ClassicalIntegerOpenProblems.landau4_small_witnesses",
+      "explain": "Defines `landau4_pinpoint` ($\\forall N, \\exists n \\ge N, \\mathrm{prime}(n^2+1)$) and certifies $n = 1, 2, 4, 6, 10, 14$ ($2, 5, 17, 37, 101, 197$).",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 1,
+      "label": "Evenness & 1 mod 4 law",
+      "coq": "P116o_ClassicalIntegerOpenProblems.landau4_prime_mod_4",
+      "explain": "Proves `landau4_gt_1_forces_even` ($n > 1$ prime $n^2+1 \\implies 2 \\mid n$) and deduces $n^2 + 1 \\equiv 1 \\pmod 4$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 1,
+      "label": "3 never divides n^2 + 1",
+      "coq": "P116o_ClassicalIntegerOpenProblems.landau4_not_div_by_3",
+      "explain": "Proves unconditionally that `~ Nat.divide 3 (n * n + 1)` for all $n \\in \\mathbb{N}$ because $n^2 \\equiv 0, 1 \\pmod 3$, so $n^2 + 1 \\equiv 1, 2 \\pmod 3$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 2,
+      "label": "Prime-position log cylinder",
+      "coq": "P116o_ClassicalIntegerOpenProblems.landau4_cylinder_polyhedron_feasible_iff",
+      "explain": "Couples `landau4_cylinder_polyhedron` to `P02b_PrimePositionCylinder` in logarithmic `P03e` coordinates.",
+      "deps": ["N1"]
+    }
+  ],
+  "main_node": "N2",
+  "parts": [
+    "Small witnesses and mod-4 / mod-3 structure",
+    "Prime-position cylinder polyhedron"
+  ],
+  "exercises": [
+    {
+      "id": "60.1",
+      "part": 0,
+      "title": "Why every prime n^2 + 1 > 2 is 1 mod 4 and how mod-3 behaves",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.landau4_prime_mod_4",
+        "P116o_ClassicalIntegerOpenProblems.landau4_not_div_by_3",
+        "P116o_ClassicalIntegerOpenProblems.landau4_small_witnesses"
+      ],
+      "node": "N2",
+      "statement": "Explain why every prime $n^2 + 1$ with $n > 1$ satisfies $n$ even and $n^2 + 1 \\equiv 1 \\pmod 4$, and check the mod-$3$ behavior in `landau4_not_div_by_3`.",
+      "hint": "If $n$ is odd then $n^2 + 1$ is even and $\\ge 10$; test $n = 2, 4, 6, 10, 14$ mod $3$.",
+      "solution": "For $n > 1$, $n^2 + 1 \\ge 5$; if $n$ were odd then $n^2 + 1$ would be an even integer $> 2$, contradicting primality (`landau4_gt_1_forces_even`), so $2 \\mid n$ and $n^2 + 1 \\equiv 1 \\pmod 4$ (`landau4_prime_mod_4`). Modulo $3$, $n^2 + 1 \\equiv 1$ or $2 \\pmod 3$, so $3 \\nmid (n^2 + 1)$ always holds (`landau4_not_div_by_3`: `(n * n + 1) mod 3 <> 0`)!"
+    },
+    {
+      "id": "60.2",
+      "part": 1,
+      "title": "Embedding n^2 + 1 into P02b prime-position cylinders",
+      "coq": [
+        "P116o_ClassicalIntegerOpenProblems.landau4_cylinder_polyhedron_feasible_iff"
+      ],
+      "node": "N4",
+      "statement": "Interpret the `P03e` feasibility inequality characterizing `landau4_cylinder_polyhedron`.",
+      "hint": "Compare $u_B$ bounds on $n^2 + 1$ against prime-counting position scales.",
+      "solution": "`landau4_cylinder_polyhedron_feasible_iff` embeds polynomial prime-value candidates $n^2 + 1$ inside the logarithmic position cylinder framework of `P02b` and `P03e`."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "index": 3,
+  "explainer": true,
+  "badge": "SBP Explainer 03",
+  "id": "SbpContinuousComplexLines",
+  "slug": "explainer-03-continuous-complex-lines",
+  "title": "Continuous and Analytic Complex Number Lines: Exponential Chart, RP^1 Circle, Primitives, and Hyperbola",
+  "cluster": "SBP Explainers",
+  "classical_statement": "Beyond discrete words, the SBP number-line hierarchy lifts cleanly to continuous real and complex analysis strictly within pure `N*` modules (zero `P*` imports in `N05`–`N28`): the global exponential chart on $\\mathbb{R}$, the compactification $(0, 1) \\cong \\mathbb{R} \\cup \\{\\infty\\} \\cong \\mathbb{RP}^1 \\cong S^1$, continuous complex arithmetic on $(\\rho, \\theta)$, primitive Dirichlet phase sums along $L_{\\mathbb{C}}$, and the hyperbolic tangent-rapidity line.",
+  "coq_summary": "Modules `N05a_ContinuousCore`, `N05b_ContinuousCircle`, `N07_ComplexLine`, `N26_ComplexPrimitiveLine`, and `N28_HyperbolicLine` formalize continuous SBP charts and complex analytic primitives: exact exponential homomorphism `cval_exp_add` (`N05a`), explicit order-preserving homeomorphism `(0, 1) <-> R` commuting with sign/mult/MSB Klein reflections (`u_to_R_R_to_u` in `N05b`), compositional continuous base changes (`crebase_comp`), continuous complex multiplication/division/reciprocal extending discrete `L_C` (`ccx_mul_div_recip_continuous`), full period cancellation for nonprincipal Dirichlet phase characters (`nonprincipal_phase_period_sum_zero` in `N26`), unconditional Abel-ray convergence on $\\operatorname{Re}(s) > 0$ (`primitive_phase_abel_ray_re_pos`), and the exact hyperbolic coordinate identity $\\cosh^2 x - \\sinh^2 x = 1$ (`sbp_hyperbola_id` in `N28`).",
+  "status": "proved",
+  "status_note": "Proved unconditionally in Coq: all continuous charts, circle compactifications, Dirichlet period cancellations, Abel-ray half-plane bounds, and hyperbolic identities compile with standard Dedekind real axioms only (`cval_exp_add` at N05a:229, `u_to_R_R_to_u` at N05b:94, `nonprincipal_phase_period_sum_zero` at N26:382).",
+  "gap": "Explainer overview card: bridges the discrete `L_C` line (`E02`) to analytic Euler/Dirichlet lines and multi-dimensional cylinders (`E04`–`E06`).",
+  "detailed_overview": [
+    "`N05_ContinuousLine` (`N05a_ContinuousCore` + `N05b_ContinuousCircle`) embeds all discrete widths simultaneously into the open unit interval $(0, 1) \\setminus \\{1/2\\}$, where the sign mirror sits at $1/2$, negation is $u \\mapsto 1 - u$, and the multiplicative mirror sits at $3/4$. Through `u_to_R` and `R_to_u`, $(0, 1)$ becomes globally homeomorphic to $\\mathbb{R}$ and closes into the circle $\\mathbb{RP}^1 \\cong S^1$ at the sentinel endpoints $0$ and $1$, while `crebase_comp` shows base transitions compose functorially.",
+    "`N07_ComplexLine` extends discrete words to continuous coordinates $(\\rho, \\theta) \\in \\mathbb{R}^2$ via `ccx_re` and `ccx_im` (`ccx_mul_div_recip_continuous`), so every discrete word lifts by `ccx_extends_discrete` into exact polar complex multiplication, division, and inversion.",
+    "Building directly on these 1D complex charts, `N26_ComplexPrimitiveLine` proves complete period cancellation $\\sum_{n=1}^q \\chi(n) = 0$ for every nonprincipal phase character (`nonprincipal_phase_period_sum_zero`), uniform $O(1)$ partial-sum bounds, and unconditional convergence of primitive Dirichlet Abel rays on $\\operatorname{Re}(s) > 0$ (`primitive_phase_abel_ray_re_pos`), while `N28_HyperbolicLine` supplies the Lorentzian twin $\\cosh^2 - \\sinh^2 = 1$ (`sbp_hyperbola_id`) underlying curved cylinders."
+  ],
+  "modules": [
+    "N05a_ContinuousCore",
+    "N05b_ContinuousCircle",
+    "N07_ComplexLine",
+    "N26_ComplexPrimitiveLine",
+    "N28_HyperbolicLine"
+  ],
+  "bands": [
+    "Continuous Line & RP^1 Circle Compactification",
+    "Continuous Complex & Hyperbolic Charts",
+    "Primitive Dirichlet Lines on N07"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Continuous exponential homomorphism",
+      "coq": "N05a_ContinuousCore.cval_exp_add",
+      "explain": "Proves `cval_exp (cline_add M x y) = cval_exp x * cval_exp y`, turning shifted addition around mirror `M` into exact multiplication on `(0, oo)`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Global homeomorphism (0, 1) <-> R",
+      "coq": "N05b_ContinuousCircle.u_to_R_R_to_u",
+      "explain": "Proves `u_to_R (R_to_u y) = y` with `R_to_u_in_open`, continuity, strict monotonicity, and Klein four-group symmetry.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Functorial continuous rebase",
+      "coq": "N05b_ContinuousCircle.crebase_comp",
+      "explain": "Proves composition of continuous base changes `(M, lnB1) -> (M, lnB2) -> (M, lnB3)` commutes directly with `crebase_id` and mirror invariance.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Continuous complex mul/div/recip",
+      "coq": "N07_ComplexLine.ccx_mul_div_recip_continuous",
+      "explain": "Proves continuous `ccx_re` / `ccx_im` satisfy exact complex multiplication, division, and reciprocal identities on $(\\rho, \\theta)$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 2,
+      "label": "Nonprincipal phase period sum = 0",
+      "coq": "N26_ComplexPrimitiveLine.nonprincipal_phase_period_sum_zero",
+      "explain": "Proves full period cancellation over $[1, q]$ for every nonprincipal unit-circle Dirichlet phase character on `N07` + `N19`.",
+      "deps": ["N4"]
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "Abel ray convergence for Re(s) > 0",
+      "coq": "N26_ComplexPrimitiveLine.primitive_phase_abel_ray_re_pos",
+      "explain": "Combines bounded partial sums (`nonprincipal_phase_partial_bounded`) with `N25` Abel summation to prove $L(s, \\chi)$ converges on $\\sigma > 0$.",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N7",
+      "band": 1,
+      "label": "Hyperbolic mirror invariant",
+      "coq": "N28_HyperbolicLine.sbp_hyperbola_id",
+      "explain": "Proves `cosh^2 x - sinh^2 x = 1` on the SBP hyperbolic rapidity axis, pairing with `sbp_artanh_tanh` and `hyp_boost_mul`.",
+      "deps": ["N1"]
+    }
+  ],
+  "main_node": "N4",
+  "parts": [
+    "Continuous charts (0, 1) <-> R and hyperbolic axis",
+    "Complex L_C semantics and primitive Dirichlet rays"
+  ],
+  "exercises": [
+    {
+      "id": "E03.1",
+      "part": 0,
+      "title": "Why continuous mirror-shifted addition equals multiplication",
+      "coq": [
+        "N05a_ContinuousCore.cval_exp_add",
+        "N05b_ContinuousCircle.crebase_comp"
+      ],
+      "node": "N1",
+      "statement": "Verify `cval_exp (x + y - M) = cval_exp x * cval_exp y` when `cval_exp x = exp ((x - M) / Q)`, and check rebase composition.",
+      "hint": "Rewrite `((x + y - M) - M) / Q = (x - M) / Q + (y - M) / Q` and apply `exp_plus`.",
+      "solution": "Shifting the origin to the multiplicative mirror $M$ (`cline_add M x y := x + y - M`) subtracts `M` linearly, matching `exp_plus` identically (`cval_exp_add`). Rebase multiplies displacements by `lnB_src / lnB_dst`, so telescoping ratios satisfy `crebase M lnB2 lnB3 (crebase M lnB1 lnB2 x) = crebase M lnB1 lnB3 x` (`crebase_comp`)."
+    },
+    {
+      "id": "E03.2",
+      "part": 0,
+      "title": "Compactifying (0, 1) onto the projective line RP^1 ~= S^1",
+      "coq": [
+        "N05b_ContinuousCircle.u_to_R_R_to_u"
+      ],
+      "node": "N2",
+      "statement": "Explain how `u_to_R` and `R_to_u` identify $(0, 1)$ with $\\mathbb{R}$ while turning the endpoints $0$ and $1$ into the single $\\infty$ point.",
+      "hint": "At $u = 1/2$, `u_to_R` vanishes (`0`), at $u \\to 1^-$ it diverges to $+\\infty$, and at $u \\to 0^+$ it diverges to $-\\infty$.",
+      "solution": "Because `u_to_R` and `R_to_u` form mutual strict-monotone continuous inverses between $(0, 1)$ and $\\mathbb{R}$ (`u_to_R_R_to_u`), flipping $u \\mapsto 1 - u$ reflects the real axis while identifying $0 \\equiv 1$ closes the endpoints at $\\pm \\infty$ into a single circle $S^1 \\cong \\mathbb{RP}^1$."
+    },
+    {
+      "id": "E03.3",
+      "part": 0,
+      "title": "Hyperbolic rapidity vs. complex radial log",
+      "coq": [
+        "N28_HyperbolicLine.sbp_hyperbola_id"
+      ],
+      "node": "N7",
+      "statement": "Show why `cosh x := (exp x + exp (-x)) / 2` and `sinh x := (exp x - exp (-x)) / 2` preserve the Lorentz form `cosh^2 - sinh^2 = 1`.",
+      "hint": "Expand `(a + b)^2 - (a - b)^2 = 4 a b` with `a = exp x`, `b = exp (-x)`.",
+      "solution": "Since `exp x * exp (-x) = 1`, we obtain `cosh^2 x - sinh^2 x = (1/4) * 4 * exp x * exp (-x) = 1` (`sbp_hyperbola_id`), giving the exact Poincare-disk rapidity parameter `artanh` (`sbp_artanh_tanh`) used later in curved tensor cylinders."
+    },
+    {
+      "id": "E03.4",
+      "part": 1,
+      "title": "Continuous polar complex arithmetic on L_C",
+      "coq": [
+        "N07_ComplexLine.ccx_mul_div_recip_continuous"
+      ],
+      "node": "N4",
+      "statement": "Derive the real and imaginary coordinates of $z_1 \\cdot z_2$ and $1/z$ in `ccx_re` / `ccx_im` when radii add logarithmically (`r1 + r2`) and angles add linearly (`t1 + t2`).",
+      "hint": "Apply `exp_plus`, `cos_plus`, and `sin_plus` directly to `exp(r1 + r2)` and `t1 + t2`.",
+      "solution": "Writing $z_k = e^{r_k}(\\cos t_k + i \\sin t_k)$, trigonometric addition gives $(e^{r_1} e^{r_2})(\\cos(t_1+t_2) + i\\sin(t_1+t_2)) = z_1 z_2$, while `(0, 0) - (r, t) = (-r, -t)` yields $z^{-1}$ (`ccx_mul_div_recip_continuous`)."
+    },
+    {
+      "id": "E03.5",
+      "part": 1,
+      "title": "Period cancellation & critical-strip convergence in N26",
+      "coq": [
+        "N26_ComplexPrimitiveLine.nonprincipal_phase_period_sum_zero",
+        "N26_ComplexPrimitiveLine.primitive_phase_abel_ray_re_pos"
+      ],
+      "node": "N6",
+      "statement": "Prove why $\\sum_{n=1}^q \\chi(n) = 0$ for any nonprincipal phase character $\\chi$ mod $q$, and how that opens convergence down to $\\operatorname{Re}(s) > 0$.",
+      "hint": "Multiply the sum by $\\chi(a) \\ne 1$ (since $a \\perp q$ permutes reduced residues) and feed $O(1)$ partial sums into Abel summation.",
+      "solution": "Choosing $a$ coprime to $q$ with $\\chi(a) \\ne 1$, permuting reduced residues shows $\\chi(a) S = S$, forcing $S = 0$ (`nonprincipal_phase_period_sum_zero`). Periodicity keeps partial sums uniformly bounded by $q$, so Abel summation extends convergence of $L(s, \\chi)$ cleanly across the critical strip $\\operatorname{Re}(s) > 0$ (`primitive_phase_abel_ray_re_pos`)."
+    }
+  ]
+}

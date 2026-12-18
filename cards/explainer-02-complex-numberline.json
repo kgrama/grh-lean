@@ -1,0 +1,167 @@
+{
+  "index": 2,
+  "explainer": true,
+  "badge": "SBP Explainer 02",
+  "id": "SbpComplexNumberLine",
+  "slug": "explainer-02-complex-numberline",
+  "title": "The 1D Complex Number Line L_C: Spiral Order, Unit-Circle Mirror, and Bitwise Symmetries",
+  "cluster": "SBP Explainers",
+  "classical_statement": "Instead of storing a complex number $z \\in \\mathbb{C} \\setminus \\{0\\}$ as a pair of separate words $(x, y)$ or $(r, \\theta)$, the SBP complex number line $L_{\\mathbb{C}}$ packs radial log-magnitude $\\rho$ ($W_r \\ge 3$ bits) and wrapped phase $\\theta$ ($W_t \\ge 2$ bits) into a single $(W_r + W_t)$-bit integer word $w = \\rho \\cdot 2^{W_t} + \\theta \\in [0, 2^{W_c})$. The sign mirror of the real line becomes the virtual unit circle $|z| = 1$, and incrementing $w \\mapsto w + 1$ traces an Archimedean-logarithmic spiral out through $\\mathbb{C}$.",
+  "coq_summary": "Module `N07_ComplexLine` (composing `N02_RadialLogLine`, `N03_PhaseCircleLine`, `N04_GrayLine`, `N06_RebaseLine`) formalizes exact packing/unpacking (`cx_word_decompose`, `cx_word_roundtrip`), proves exact finite-state partitioning into disk $0 < |z| < 1$, exterior $|z| > 1$, and $4 F_t$ sentinels (`cx_line_partition`, `cx_state_accounting`), places the unit circle $|z| = 1$ at the central half-integer mirror $H_c - 1/2$ (`cx_unit_circle_mirror_virtual`), proves spiral stepping carries smoothly across phase wraparound (`cx_spiral_step`), establishes the commuting $(\\mathbb{Z}_2)^3$ group of pure bitmask XOR symmetries (`cx_not_boolean_group8`, `cx_recip_exact`, `cx_conj_exact`, `cx_rad_exact`, `cx_neg_exact`, `cx_imag_exact`, `cx_rot90_exact`), proves base-change power scaling (`cx_rebase_power_law`), and proves single-word Gray spiral stepping changes literally 1 bit at every step (`cx_gray_1bit_spiral_step`).",
+  "status": "proved",
+  "status_note": "Proved unconditionally in Coq: all topology, bitmask group, exact 0-ULP complex semantics, rebase power-law, and 1-bit Gray spiral theorems in `N07_ComplexLine.v` compile cleanly (`cx_not_boolean_group8` at N07:280, `cx_recip_exact` at N07:510, `cx_gray_1bit_spiral_step` at N07:634) with zero custom axioms.",
+  "gap": "Explainer overview card: bridges 1D discrete words (`E01`) to continuous/analytic complex lines (`E03`) and 2D polar/rebase cylinders (`E04`–`E06`).",
+  "detailed_overview": [
+    "Packing `(rho, theta)` into one contiguous unsigned integer `w = rho * 2^Wt + theta` turns the entire punctured complex plane $\\mathbb{C} \\setminus \\{0\\}$ into a single totally ordered 1D number line. Its central virtual boundary between `Hc - 1` and `Hc` IS the unit circle $|z| = 1$: every code in $[2 F_t, H_c - 1]$ satisfies $0 < |z| < 1$ (inside the unit disk), and every code in $[H_c, F_c - 2 F_t - 1]$ satisfies $|z| > 1$ (outside the unit disk).",
+    "Remarkably, every fundamental complex involution collapses to a carry-free single-word bitwise XOR (`N07.cx_not_boolean_group8`). Flipping all $W_c$ bits (`cx_recip`) computes $z \\mapsto 1/z$; flipping only the low $W_t$ phase bits (`cx_conj`) computes $\\bar z$; flipping only the high $W_r$ radial bits (`cx_rad`) computes $z / |z|^2$; and flipping single bit $2^{W_t - 1}$ (`cx_neg`) computes $-z$ in 1 XOR gate. Quarter-turn multiplication by $i$ (`cx_rot90`) rotates only the top two phase bits by $2^{W_t-2}$ with zero radial carry.",
+    "Because the phase field sits in the low $W_t$ bits, unsigned integer increment `w + 1` steps counterclockwise around the current circle and wraps cleanly from $\\theta = F_t - 1$ into $(\\rho + 1, 0)$ (`cx_spiral_step`), ordering all of $\\mathbb{C}$ by $|z|$ then phase (`cx_order_by_mag`). Under single-word Gray encoding (`gray_encode w`), every `+1` spiral step — even when crossing the unit circle $|z|=1$ at `Hc - 1 -> Hc` — flips exactly one bit (`cx_gray_1bit_spiral_step`)."
+  ],
+  "modules": [
+    "N07_ComplexLine",
+    "N02_RadialLogLine",
+    "N03_PhaseCircleLine",
+    "N04_GrayLine",
+    "N06_RebaseLine"
+  ],
+  "bands": [
+    "1D Packing, Unit-Circle Mirror & Spiral Step",
+    "Bitmask Symmetry Group & Exact 0-ULP Semantics",
+    "Rebase Action & 1-Bit Gray Spiral"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Single-word decomposition",
+      "coq": "N07_ComplexLine.cx_word_decompose",
+      "explain": "Proves every integer `w` splits uniquely as `cx_word (cx_rho w) (cx_theta w)` with `0 <= theta < Ft Wt`.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Disk / exterior / sentinel count",
+      "coq": "N07_ComplexLine.cx_state_accounting",
+      "explain": "Proves $4 F_t + (H_r - 2) F_t + (H_r - 2) F_t = F_c$: equal balanced code counts inside $|z| < 1$ and outside $|z| > 1$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Unit circle as virtual mirror",
+      "coq": "N07_ComplexLine.cx_unit_circle_mirror_virtual",
+      "explain": "Proves the central radial displacement is always odd and nonzero, so no discrete word sits on $|z| = 1$.",
+      "deps": ["N2"]
+    },
+    {
+      "id": "N4",
+      "band": 0,
+      "label": "Spiral step & carry across wrap",
+      "coq": "N07_ComplexLine.cx_spiral_step",
+      "explain": "Proves `w + 1` advances `theta` modulo `Ft Wt` and increments `cx_rho` by `1` precisely at `theta = Ft Wt - 1`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "(Z_2)^3 bitmask XOR group",
+      "coq": "N07_ComplexLine.cx_not_boolean_group8",
+      "explain": "Proves `{id, cx_recip, cx_conj, cx_rad, cx_neg, cx_imag, ...}` form an 8-element commuting Boolean group on all `w : Z`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N6",
+      "band": 1,
+      "label": "Exact 0-ULP z -> 1/z reciprocal",
+      "coq": "N07_ComplexLine.cx_recip_exact",
+      "explain": "Proves full-word bitwise NOT computes exact complex reciprocal $(\\operatorname{Re}(1/z), \\operatorname{Im}(1/z))$ with zero rounding error (`0-ULP`).",
+      "deps": ["N5"]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Rebase power law |z|^alpha",
+      "coq": "N07_ComplexLine.cx_rebase_power_law",
+      "explain": "Proves `N06_RebaseLine` base scaling acts radially as $|z| \\mapsto |z|^{\\alpha(\\beta)}$ while keeping phase strictly invariant.",
+      "deps": ["N6"]
+    },
+    {
+      "id": "N8",
+      "band": 2,
+      "label": "1-bit Gray spiral across |z|=1",
+      "coq": "N07_ComplexLine.cx_gray_1bit_spiral_step",
+      "explain": "Proves every `+1` step along $L_{\\mathbb{C}}$ flips exactly 1 bit in single-word Gray encoding, including the $|z|=1$ mirror crossing.",
+      "deps": ["N4"]
+    }
+  ],
+  "main_node": "N5",
+  "parts": [
+    "Packing C into one line and the virtual unit circle",
+    "Bitmask complex symmetries, rebase, and 1-bit Gray spiral"
+  ],
+  "exercises": [
+    {
+      "id": "E02.1",
+      "part": 0,
+      "title": "Reading disk vs. exterior directly from the MSB",
+      "coq": [
+        "N07_ComplexLine.cx_word_decompose",
+        "N07_ComplexLine.cx_state_accounting",
+        "N07_ComplexLine.cx_unit_circle_mirror_virtual"
+      ],
+      "node": "N3",
+      "statement": "Explain why the MSB of `w = cx_word rho theta` alone separates finite codes with $|z| < 1$ from finite codes with $|z| > 1$, and count the sentinels.",
+      "hint": "Notice `Hc = Hr * Ft` where `Hr = 2^(Wr - 1)` is the midpoint of the radial word.",
+      "solution": "Since `0 <= theta < Ft`, `w < Hc` holds iff `rho < Hr` (finite disk $0 < |z| < 1$ once $\\rho \\ge 2$), while `Hc <= w` holds iff `Hr <= rho` (finite exterior $|z| > 1$ for $\\rho \\le F_r - 3$). Exactly `2 * Ft` lower codes and `2 * Ft` upper codes serve as zero/infinity/NaN rings (`4 * Ft` total sentinels)."
+    },
+    {
+      "id": "E02.2",
+      "part": 0,
+      "title": "Spiral carry from theta = F_t - 1 into the next radial ring",
+      "coq": [
+        "N07_ComplexLine.cx_spiral_step"
+      ],
+      "node": "N4",
+      "statement": "Compute `(cx_rho (w + 1), cx_theta (w + 1))` in the two cases `cx_theta w < Ft Wt - 1` and `cx_theta w = Ft Wt - 1`.",
+      "hint": "Write `w + 1 = r * Ft + (t + 1)`, which equals `(r + 1) * Ft + 0` when `t = Ft - 1`.",
+      "solution": "When $t < F_t - 1$, $t + 1 < F_t$ stays within the same radial shell: `cx_rho (w + 1) = r` and `cx_theta (w + 1) = t + 1`. When $t = F_t - 1$, `w + 1 = (r + 1) * Ft + 0`, seamlessly carrying into phase $0$ of radial ring $r + 1$ with a single `+1` integer add (`cx_spiral_step`)."
+    },
+    {
+      "id": "E02.3",
+      "part": 1,
+      "title": "Three commuting generators of the complex symmetry group",
+      "coq": [
+        "N07_ComplexLine.cx_not_boolean_group8"
+      ],
+      "node": "N5",
+      "statement": "Identify the three independent XOR masks generating `cx_not_boolean_group8` and express `cx_recip`, `cx_rad`, and `-conj z` as products of them.",
+      "hint": "The three masks act on high radial bits (`cx_rad`), top 1 phase bit (`cx_neg`), and low `Wt - 1` phase bits (`cx_imag`).",
+      "solution": "Because bitmask XOR is associative, commutative, and order-2, any three disjoint bit-masks — high $W_r$ radial bits (`cx_rad`), single sign-of-$z$ phase bit (`cx_neg`), and remaining $W_t - 1$ phase bits (`cx_imag`) — generate a $(\\mathbb{Z}_2)^3$ group. Combining `cx_neg` with `cx_imag` gives `cx_conj` (all low $W_t$ bits), and combining `cx_rad` with `cx_conj` gives full-word NOT `cx_recip`."
+    },
+    {
+      "id": "E02.4",
+      "part": 1,
+      "title": "Zero-ULP exactness of bitwise NOT for 1/z",
+      "coq": [
+        "N07_ComplexLine.cx_recip_exact"
+      ],
+      "node": "N6",
+      "statement": "Why does full-word NOT `w |-> Fc - 1 - w` negate both the radial offset `rho + 1/2 - Hr` and the midpoint phase angle `theta + 1/2` simultaneously?",
+      "hint": "Split `Fc - 1 - (r * Ft + t) = (Fr - 1 - r) * Ft + (Ft - 1 - t)`.",
+      "solution": "Complementing a packed radix-`Ft` pair reverses both coordinates symmetrically: `(Fr - 1 - r) + 1/2 - Hr = -(r + 1/2 - Hr)` negates $\\ln |z|$, while `2*pi*((Ft - 1 - t) + 1/2)/Ft = 2*pi - angle(t)` negates $\\theta$. Thus $z \\mapsto e^{-\\ln |z|} e^{-i\\theta} = 1/z$ is 0-ULP exact (`cx_recip_exact`)."
+    },
+    {
+      "id": "E02.5",
+      "part": 1,
+      "title": "Base-change invariance of phase and 1-bit Gray spiral crossings",
+      "coq": [
+        "N07_ComplexLine.cx_rebase_power_law",
+        "N07_ComplexLine.cx_gray_1bit_spiral_step"
+      ],
+      "node": "N8",
+      "statement": "Verify why scaling the logarithmic base by $\\alpha(\\beta)$ leaves $\\theta$ untouched while raising $|z| \\mapsto |z|^{\\alpha(\\beta)}$, and explain why crossing `Hc - 1 -> Hc` only flips 1 Gray bit.",
+      "hint": "Rebase multiplies only the radial displacement `(rho - Hr)`, and adjacent integers `w` and `w + 1` always differ by Hamming distance 1 in `gray_encode`.",
+      "solution": "Base scaling multiplies $\\ln |z|$ by $\\alpha$ without altering $\\theta$, transforming $z = r e^{i\\theta}$ into $r^\\alpha e^{i\\theta}$ (`cx_rebase_power_law`). Meanwhile, `gray_encode w = w XOR (w / 2)` flips only the position of the trailing-ones run + 1 on increment (`N04_GrayLine`), so stepping along the entire $L_{\\mathbb{C}}$ spiral flips 1 bit even across the $|z|=1$ boundary (`cx_gray_1bit_spiral_step`)."
+    }
+  ]
+}

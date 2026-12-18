@@ -27,7 +27,8 @@ def _topbar(card, here):
     links = [("../../index.html", "Map"), (f"{s}-workbook.html", "Workbook"),
              (f"{s}-flowchart.html", "Flowchart"), (pdf_url, "Monograph PDF" if card.get("special") else "PDF")]
     items = " · ".join(f"<strong>{t}</strong>" if t == here else f'<a href="{u}">{t}</a>' for u, t in links)
-    tag = html.escape(card.get("badge", "Special Monograph")) if card.get("special") else f'#{card["index"]:02d}'
+    tag = (html.escape(card.get("badge", "Special Monograph")) if card.get("special")
+           else (f'E{card["index"]:02d}' if card.get("explainer") else f'#{card["index"]:02d}'))
     return (f'<div class="top"><div class="top-in"><span>{tag} · '
             f'{html.escape(card["title"])}</span><span class="sp"></span>{items}</div></div>\n')
 
@@ -98,7 +99,8 @@ def _detailed_overview_block(card):
     secs = card.get("monograph_sections")
     if not paras and not secs:
         return ""
-    out = ['<div class="lbl">Full detailed explanation (standalone monograph)</div>']
+    title = "Step-by-step architecture guide" if card.get("explainer") else "Full detailed explanation (standalone monograph)"
+    out = [f'<div class="lbl">{title}</div>']
     for p in paras or []:
         out.append(f"<p>{to_html(p)}</p>")
     if secs:
@@ -115,18 +117,23 @@ def _detailed_overview_block(card):
 def _summary_box(card, facts=None):
     cp = card.get("classical_paper")
     sp_chip = f'<span class="chip chip-monograph">{html.escape(card.get("badge", "Standalone Monograph"))}</span> ' if card.get("special") else ""
+    ex_badge = card.get("badge") or f"SBP Explainer {card['index']:02d}"
+    ex_chip = (f'<span class="chip chip-explainer">{html.escape(ex_badge)}</span> '
+               if card.get("explainer") else "")
     cp_chip = ' <span class="chip chip-classical">Hand-solved PDF</span>' if cp else ""
     lit_blk = (f'<div class="lbl">Literature</div><p>{to_html(card["literature"])}</p>'
                if card.get("literature") else "")
+    stmt_lbl = "Concept &amp; architecture" if card.get("explainer") else "Classical statement"
+    gap_lbl = "Scope &amp; bridge to open problems" if card.get("explainer") else "Difference from the classical statement"
     return (f'<div class="box">'
-            f'<div class="lbl">Classical statement</div><p>{to_html(card["classical_statement"])}</p>'
+            f'<div class="lbl">{stmt_lbl}</div><p>{to_html(card["classical_statement"])}</p>'
             f'{lit_blk}'
-            f'<div class="lbl">In Coq {sp_chip}{status_chip(card)} {expansion_chip(card)}{cp_chip}</div><p>{to_html(card["coq_summary"])}</p>'
+            f'<div class="lbl">In Coq {ex_chip}{sp_chip}{status_chip(card)} {expansion_chip(card)}{cp_chip}</div><p>{to_html(card["coq_summary"])}</p>'
             f'<p>{to_html(card["status_note"])}</p>'
             + _detailed_overview_block(card)
             + _main_decl_block(card, facts)
             + _classical_block(card)
-            + (f'<div class="lbl">Difference from the classical statement</div><p>{to_html(card["gap"])}</p>'
+            + (f'<div class="lbl">{gap_lbl}</div><p>{to_html(card["gap"])}</p>'
                if card.get("gap") else "")
             + _expansion_block(card)
             + f'<div class="lbl">Coq modules</div><p>'

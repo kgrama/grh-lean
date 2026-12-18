@@ -264,6 +264,7 @@ P111_MordellShafarevich.v
 P112_ShimuraModularity.v
 P113_DiophantineCorollaries.v
 P113b_KuttakaRebaseDiophantine.v
+P113c_BealConjecture.v
 P108r_SevenEighthsSaturationProbe.v
 P108s1_FiniteConductorCore.v
 P108s_FiniteConductorIdealChar.v
@@ -305,6 +306,12 @@ P202n_FrontierCrossClosures.v
 P118b_ErhDiscretizationDependence.v
 P116i_NsPhaseTransitionCriticality.v
 P116j_UnforcedNsErhEmbodiment.v
+P116k_IntegerDynamicsAndPrimes.v
+P116l_GeometryOpenProblems.v
+P116n_MatrixMultiplication.v
+P116o_ClassicalIntegerOpenProblems.v
+P116p_GeometryOpenProblems2.v
+P116q_MatrixMultOpenProblems.v
 P119a_DualReadingMemMat2Frontier.v
 P119b_AbsoluteShtukaFrontier.v
 P120_UniversalSolverWitness.v

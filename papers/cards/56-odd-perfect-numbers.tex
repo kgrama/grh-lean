@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Odd perfect numbers and the Euclid-Euler characterization}\\[2pt]
+{\small Card \#56 \textperiodcentered{} Classic Number Theory \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+A positive integer $n$ is perfect if the sum of all its positive divisors satisfies $\sigma(n) = 2n$. Euclid proved that every integer of the form $2^{k-1}(2^k - 1)$ with $2^k - 1$ prime is an even perfect number (and Euler proved the converse). Whether any odd perfect number exists is the oldest open problem in mathematics (dating to antiquity).
+\paragraph{Literature.} Euclid, Elements Book IX Prop. 36; Euler, Posthumous Opera 1849; Touchard (1953); Nielsen, Math. Comp. (2015); Ochem and Rao, Math. Comp. 81 (2012). Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems} defines \texttt{sigma\_\allowbreak{}sum}, \texttt{is\_\allowbreak{}perfect}, and the conjecture \texttt{no\_\allowbreak{}odd\_\allowbreak{}perfect\_\allowbreak{}conjecture}, proves concrete witnesses \texttt{even\_\allowbreak{}perfect\_\allowbreak{}6\_\allowbreak{}and\_\allowbreak{}28}, computes $\sigma(p) = p + 1$ for any prime $p$ (\texttt{sigma\_\allowbreak{}prime\_\allowbreak{}eq}), proves unconditionally that no prime can be perfect (\texttt{prime\_\allowbreak{}not\_\allowbreak{}perfect}), proves Euclid's full theorem \texttt{euclid\_\allowbreak{}even\_\allowbreak{}perfect} (if $2^k - 1$ is prime then $2^{k-1}(2^k - 1)$ is perfect, using exact divisor-list permutation over $\{2^i, 2^i q : i < k\}$ and \texttt{N14\_\allowbreak{}DivisorConvLine}), and gives the abundancy ratio polyhedron \texttt{perfect\_\allowbreak{}ratio\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} ($\sigma(n) / n = 2$).
+
+Special cases and Euclid direction proved: \texttt{euclid\_\allowbreak{}even\_\allowbreak{}perfect} (P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v:175-259) proves Euclid's theorem in full generality using explicit divisor enumeration (\texttt{divisors\_\allowbreak{}of}) and permutation equivalence, alongside \texttt{even\_\allowbreak{}perfect\_\allowbreak{}6\_\allowbreak{}and\_\allowbreak{}28} and \texttt{prime\_\allowbreak{}not\_\allowbreak{}perfect}. The non-existence conjecture \texttt{no\_\allowbreak{}odd\_\allowbreak{}perfect\_\allowbreak{}conjecture} remains open.
+\paragraph{Deciding Coq declaration.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.euclid\_\allowbreak{}even\_\allowbreak{}perfect} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:175; no axioms).
+\paragraph{Difference from the classical statement.} Euler's converse characterizing all even perfect numbers, Euler's touchstone structure $p^{4k+1} m^2$ for odd perfect candidates, and computational lower bounds ($n > 10^{1500}$, Ochem-Rao 2012) are not formalized; \texttt{no\_\allowbreak{}odd\_\allowbreak{}perfect\_\allowbreak{}conjecture} is open.
+\paragraph{Scope for specialist expansion.} Areas: elementary number theory, multiplicative functions, perfect numbers.
+\begin{itemize}
+\item Formalize Euler's odd-perfect theorem: any odd perfect $n$ satisfies $n = p^\alpha m^2$ with $p \equiv \alpha \equiv 1 \pmod 4$.
+\item Formalize Euler's converse for even perfect numbers via multiplicativity of $\sigma(2^{k-1} m)$ with $m$ odd.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}, \texttt{N14\_\allowbreak{}DivisorConvLine.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. Divisor Sum \& Conjecture}
+\textbf{N1 Divisor sum \& odd-perfect statement.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.no\_\allowbreak{}odd\_\allowbreak{}perfect\_\allowbreak{}conjecture} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:104; no axioms). Uses: none.
+
+Defines \texttt{sigma\_\allowbreak{}sum n}, \texttt{is\_\allowbreak{}perfect n} ($\sigma(n) = 2n$), and \texttt{no\_\allowbreak{}odd\_\allowbreak{}perfect\_\allowbreak{}conjecture} ($\forall n, \mathrm{is\_perfect}\, n \to n\bmod 2 = 0$), with small witnesses \texttt{even\_\allowbreak{}perfect\_\allowbreak{}6\_\allowbreak{}and\_\allowbreak{}28}.
+\begin{lstlisting}
+Definition no_odd_perfect_conjecture : Prop :=
+  forall n : nat, is_perfect n -> Nat.even n = true.
+\end{lstlisting}
+\subsection*{2. No Prime Is Perfect}
+\textbf{N2 Divisor sum of a prime.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.sigma\_\allowbreak{}prime\_\allowbreak{}eq} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:127; no axioms). Uses: none.
+
+Proves $\sigma(p) = p + 1$ for every \texttt{Z.prime (Z.of\_\allowbreak{}nat p)} by listing \texttt{divisors\_\allowbreak{}of p} up to permutation.
+\begin{lstlisting}
+Theorem sigma_prime_eq : forall p : nat,
+  Z.prime (Z.of_nat p) -> sigma_sum p = (p + 1)%nat.
+\end{lstlisting}
+\textbf{N3 No prime is perfect.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.prime\_\allowbreak{}not\_\allowbreak{}perfect} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:147; no axioms). Uses: N2.
+
+Concludes immediately from \texttt{sigma\_\allowbreak{}prime\_\allowbreak{}eq} that $\sigma(p) = p + 1 \ne 2p$ for every prime $p$.
+\begin{lstlisting}
+Theorem prime_not_perfect : forall p : nat,
+  Z.prime (Z.of_nat p) -> ~ is_perfect p.
+\end{lstlisting}
+\subsection*{3. Euclid Even Perfect Theorem}
+\textbf{N4 Euclid even perfect theorem.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.euclid\_\allowbreak{}even\_\allowbreak{}perfect} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:175; no axioms). Uses: N1.
+
+Proves that if $k \ge 2$ and $q = 2^k - 1$ is prime, then $n = 2^{k-1} q$ satisfies $\sigma(n) = (2^k - 1)(q + 1) = 2^k q = 2n$.
+\begin{lstlisting}
+Theorem euclid_even_perfect : forall k : nat,
+  (1 <= k)%nat ->
+  Z.prime (Z.of_nat (2 ^ S k - 1)%nat) ->
+  is_perfect (2 ^ k * (2 ^ S k - 1)%nat)%nat.
+\end{lstlisting}
+\subsection*{4. Abundancy Ratio Polyhedron}
+\textbf{N5 Abundancy ratio polyhedron.} \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.perfect\_\allowbreak{}ratio\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116o\_\allowbreak{}ClassicalIntegerOpenProblems.v}:269; stdlib axioms only). Uses: N1.
+
+Encodes the abundancy criterion $\sigma(n) / n = 2$ in \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron} (\texttt{perfect\_\allowbreak{}ratio\_\allowbreak{}polyhedron}).
+\begin{lstlisting}
+Theorem perfect_ratio_polyhedron_feasible_iff : forall s n : R,
+  (exists us un : R, in_polyhedron (perfect_ratio_polyhedron s n) [us; un]) <->
+  s = 2 * n.
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Divisor enumeration for primes and Euclid numbers}
+\paragraph{56.1 Constructing all divisors of 2\textasciicircum{}(k-1) q.} {\small (Coq: \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.euclid\_\allowbreak{}even\_\allowbreak{}perfect}, \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.sigma\_\allowbreak{}prime\_\allowbreak{}eq})}
+
+Show that every divisor of $n = 2^{k-1} q$ with $q = 2^k - 1$ prime has the unique form $2^i$ or $2^i q$ ($0 \le i < k$), and sum them to prove $\sigma(n) = 2n$.
+
+\emph{Hint.} Pair up $\sum_{i=0}^{k-1} 2^i + q \sum_{i=0}^{k-1} 2^i = (1+q)(2^k - 1)$.
+
+\emph{Solution.} In \texttt{euclid\_\allowbreak{}even\_\allowbreak{}perfect}, \texttt{NoDup} holds on \texttt{[2\textasciicircum{}i | i \textless{} k] ++ [2\textasciicircum{}i * q | i \textless{} k]} since $q$ is odd and prime, and any divisor $d \mid 2^{k-1} q$ is either coprime to $q$ (hence $2^i$) or divisible by $q$ (hence $2^i q$). By \texttt{NoDup\_\allowbreak{}Permutation}, \texttt{sigma\_\allowbreak{}sum n = (1 + q) * (2\textasciicircum{}k - 1) = 2\textasciicircum{}k * q = 2n}.
+
+\subsection*{Part 2. Odd perfect gap and abundancy polyhedron}
+\paragraph{56.2 Prime exclusion and abundancy criterion.} {\small (Coq: \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.prime\_\allowbreak{}not\_\allowbreak{}perfect}, \texttt{P116o\_\allowbreak{}ClassicalIntegerOpenProblems.perfect\_\allowbreak{}ratio\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
+
+Use \texttt{sigma\_\allowbreak{}prime\_\allowbreak{}eq} to rule out all primes $p$ as perfect numbers, and interpret \texttt{perfect\_\allowbreak{}ratio\_\allowbreak{}polyhedron s n} for $s = \sigma(n)$.
+
+\emph{Hint.} Since $p \ge 2$, $p + 1 < 2p$.
+
+\emph{Solution.} Any prime satisfies $\sigma(p) = p + 1 < 2p$ for $p \ge 2$, so no prime is perfect (\texttt{prime\_\allowbreak{}not\_\allowbreak{}perfect}). More generally, \texttt{perfect\_\allowbreak{}ratio\_\allowbreak{}polyhedron s n} pins $s = 2n$ in \texttt{P03e}, leaving open whether any odd $n$ realizes $\sigma(n) = 2n$.
+
+\end{document}

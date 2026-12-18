@@ -47,14 +47,16 @@ def git_commit():
 def main():
     """Write index.html."""
     cards = json.loads((ROOT / "cards" / "index.json").read_text(encoding="utf-8"))
+    explainers_path = ROOT / "cards" / "explainers.json"
+    explainers = json.loads(explainers_path.read_text(encoding="utf-8")) if explainers_path.exists() else []
     special_path = ROOT / "cards" / "special.json"
     special = json.loads(special_path.read_text(encoding="utf-8")) if special_path.exists() else []
-    data = {"cards": cards, "special": special, "modules": engine_modules(), "commit": git_commit(),
+    data = {"cards": cards, "explainers": explainers, "special": special, "modules": engine_modules(), "commit": git_commit(),
             "solver_pdf": (ROOT / "papers" / "universal-solver.pdf").exists()}
     tpl = (ROOT / "map_template.html").read_text(encoding="utf-8")
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "index.html").write_text(tpl.replace("__DATA__", js), encoding="utf-8")
-    print(f"index.html: {len(cards)} cards, {len(data['modules'])} modules")
+    print(f"index.html: {len(explainers)} explainers, {len(cards)} cards, {len(data['modules'])} modules")
 
 
 if __name__ == "__main__":

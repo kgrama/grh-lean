@@ -1,0 +1,226 @@
+{
+  "index": 50,
+  "id": "MatrixMultiplicationExponent",
+  "slug": "50-matrix-multiplication-exponent",
+  "title": "Matrix multiplication exponent omega and Strassen rank",
+  "cluster": "Tensor Geometry",
+  "classical_statement": "The matrix multiplication exponent $\\omega$ is the infimum of all real exponents $w$ such that two $n \\times n$ matrices can be multiplied using $O(n^w)$ scalar operations (equivalently bilinear tensor rank $R(\\langle n,n,n\\rangle) = O(n^{w+\\varepsilon})$ for every $\\varepsilon > 0$). Strassen (1969) proved $\\omega \\le \\log_2 7 < 2.81$, whereas every bilinear algorithm requires $R(\\langle n,n,n\\rangle) \\ge n^2$ and hence $\\omega \\ge 2$. Whether $\\omega = 2$ is one of the central open problems in algebraic complexity theory.",
+  "coq_summary": "Module `P116n_MatrixMultiplication` formalizes bilinear algorithms (`BilinearMM`, `bilinear_eval`, `bilinear_mm_valid`, `mm_rank_le`), exponent upper bounds (`omega_upper_bound`), and the open conjecture `mm_omega_eq_2_conjecture` (`omega_upper_bound 2`). It proves linearity in matrix entries (`bilinear_eval_linear_in_A`), the naive $n^3$ bound (`mm_naive_rank_le`), Strassen's explicit $7$-product algorithm matching `N13a_KuttakaSolverLine.rmat2_mul` (`strassen_2x2_valid`, `mm_rank_2x2_le_7`, `strassen_matches_rmat2_mul`), Kronecker submultiplicativity (`mm_rank_submult`, `mm_rank_pow_le`, `strassen_pow2_rank`), rank monotonicity (`mm_rank_mono`), Strassen's exponent theorem `strassen_omega_upper_bound` (`omega_upper_bound (ln 7 / ln 2)`) with rational bounds $2 < \\ln 7 / \\ln 2 < 31/11 < 3$ (`strassen_exponent_bounds`), the Gaussian-elimination lower bound `mm_rank_lower_bound_n2` ($n^2 \\le r$) and `omega_lower_bound_2` ($2 \\le w$), and the `P03e` feasibility polyhedron `mm_omega_polyhedron_feasible_iff` ($2 \\le w \\le \\ln 7 / \\ln 2$).",
+  "status": "special-case",
+  "status_note": "Special case: `strassen_omega_upper_bound` (P116n_MatrixMultiplication.v:590-632) unconditionally proves `omega_upper_bound (ln 7 / ln 2)` and `omega_lower_bound_2` (P116n_MatrixMultiplication.v:791-832) proves `2 <= w` for every valid exponent $w$. No theorem proves the open conjecture `mm_omega_eq_2_conjecture` (`omega_upper_bound 2`).",
+  "gap": "Improved laser-method bounds tightening the exponent below $\\log_2 7 \\approx 2.8074$ (Coppersmith-Winograd 1990 at $2.3755$, Williams 2012, Le Gall 2014, Duan-Wu-Zhou 2023, and Williams-Xu-Xu-Zhou 2024 at $\\approx 2.371552$) and Alder-Strassen / Blaser $2.5n^2 - o(n^2)$ bilinear rank lower bounds are not formalized in Coq; and `mm_omega_eq_2_conjecture` remains completely open.",
+  "literature": "Strassen, Numer. Math. 13 (1969), 354-356; Pan (1978, 1984); Coppersmith and Winograd, J. Symbolic Comput. 9 (1990), 251-280; Burgisser, Clausen, Shokrollahi, Algebraic Complexity Theory (Springer, 1997); Landsberg, Geometry and Complexity Theory (2017); Williams, Xu, Xu, Zhou, SODA (2024). Attributions not web-checked.",
+  "expansion": {
+    "scope": true,
+    "areas": [
+      "algebraic complexity",
+      "tensor rank",
+      "Coq formalization"
+    ],
+    "items": [
+      "Formalize Pan's trilinear aggregation or Schonhage's asymptotic sum inequality ($\\sum p_i (m_i n_i k_i)^{\\omega/3} \\le r$) to break $\\log_2 7$ in `P116n_MatrixMultiplication`.",
+      "Upgrade `mm_rank_lower_bound_n2` ($R(\\langle n,n,n\\rangle) \\ge n^2$) to the substitution-method lower bound $R(\\langle n,n,n\\rangle) \\ge 2n^2 - n$."
+    ]
+  },
+  "modules": [
+    "P116n_MatrixMultiplication",
+    "N13a_KuttakaSolverLine",
+    "N33_TensorGeometryLine",
+    "P03e_HalfSpacePolyhedron"
+  ],
+  "bands": [
+    "Bilinear Tensor Rank Model",
+    "Strassen 2x2 Algorithm & N13a Bridge",
+    "Kronecker Lifting & Upper Bound",
+    "Gaussian Lower Bound & Polyhedron"
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "band": 0,
+      "label": "Bilinear MM tensor rank",
+      "coq": "P116n_MatrixMultiplication.mm_rank_le",
+      "explain": "Existence of rank-$r$ rank-one decomposition `(U_t, V_t, W_t)` computing $n\\times n$ `mat_mul` via `bilinear_eval` for all inputs $A, B$.",
+      "deps": []
+    },
+    {
+      "id": "N2",
+      "band": 0,
+      "label": "Exponent omega = 2 conjecture",
+      "coq": "P116n_MatrixMultiplication.mm_omega_eq_2_conjecture",
+      "explain": "Defines `omega_upper_bound 2`: for every $\\varepsilon > 0$ there is $C > 0$ with $R(\\langle n,n,n\\rangle) \\le C\\,n^{2+\\varepsilon}$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N3",
+      "band": 0,
+      "label": "Schoolbook O(n^3) rank",
+      "coq": "P116n_MatrixMultiplication.mm_naive_rank_le",
+      "explain": "Constructs `naive_mm_alg n` proving `mm_rank_le n (n * n * n)` for every $n \\in \\mathbb{N}$.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N4",
+      "band": 1,
+      "label": "Strassen 2x2 rank <= 7",
+      "coq": "P116n_MatrixMultiplication.mm_rank_2x2_le_7",
+      "explain": "Verifies `strassen_2x2_valid` for `strassen_alg` using 7 multiplications ($M_1, \\dots, M_7$) on $2\\times 2$ blocks.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N5",
+      "band": 1,
+      "label": "Agreement with N13a.rmat2_mul",
+      "coq": "P116n_MatrixMultiplication.strassen_matches_rmat2_mul",
+      "explain": "Proves `bilinear_eval 2 7 strassen_alg` agrees identically on entries with `N13a_KuttakaSolverLine.rmat2_mul`.",
+      "deps": ["N4"]
+    },
+    {
+      "id": "N6",
+      "band": 2,
+      "label": "Kronecker rank submultiplicativity",
+      "coq": "P116n_MatrixMultiplication.mm_rank_submult",
+      "explain": "Proves `mm_rank_le n r -> mm_rank_le m s -> mm_rank_le (n * m) (r * s)` by tensoring `alg1` and `alg2`, yielding `mm_rank_le (2^k) (7^k)`.",
+      "deps": ["N1"]
+    },
+    {
+      "id": "N7",
+      "band": 2,
+      "label": "Strassen exponent omega <= ln 7 / ln 2",
+      "coq": "P116n_MatrixMultiplication.strassen_omega_upper_bound",
+      "explain": "Combines `mm_rank_mono`, `strassen_pow2_rank`, and $2^k < 2n$ to prove `omega_upper_bound (ln 7 / ln 2)` and $2 < \\ln 7 / \\ln 2 < 31/11 < 3$.",
+      "deps": ["N4", "N6"]
+    },
+    {
+      "id": "N8",
+      "band": 3,
+      "label": "Linear dependence annihilator",
+      "coq": "P116n_MatrixMultiplication.lin_dep_gt_dim",
+      "explain": "Constructive Gaussian elimination proving that any $r \\times m$ real matrix with $r < m$ has a nonzero kernel vector.",
+      "deps": []
+    },
+    {
+      "id": "N9",
+      "band": 3,
+      "label": "Rank lower bound n^2 and omega >= 2",
+      "coq": "P116n_MatrixMultiplication.omega_lower_bound_2",
+      "explain": "Applies `lin_dep_gt_dim` to prove `mm_rank_lower_bound_n2` ($n^2 \\le r$) and unboundedness of $n^\\varepsilon$ to conclude $2 \\le w$ for any valid `omega_upper_bound w`.",
+      "deps": ["N1", "N8"]
+    },
+    {
+      "id": "N10",
+      "band": 3,
+      "label": "Exponent P03e polyhedron",
+      "coq": "P116n_MatrixMultiplication.mm_omega_polyhedron_feasible_iff",
+      "explain": "Characterizes feasibility of `mm_omega_polyhedron w` in `P03e_HalfSpacePolyhedron` as the exact interval $2 \\le w \\le \\ln 7 / \\ln 2$.",
+      "deps": ["N7", "N9"]
+    }
+  ],
+  "main_node": "N7",
+  "parts": [
+    "Bilinear rank and Strassen's 7 products",
+    "Asymptotic exponent bounds 2 <= omega <= log_2 7"
+  ],
+  "exercises": [
+    {
+      "id": "50.1",
+      "part": 0,
+      "title": "Verifying Strassen's 7 bilinear products",
+      "coq": [
+        "P116n_MatrixMultiplication.mm_rank_2x2_le_7",
+        "P116n_MatrixMultiplication.strassen_matches_rmat2_mul"
+      ],
+      "node": "N5",
+      "statement": "Expand $C_{00} = M_1 + M_4 - M_5 + M_7$ and $C_{11} = M_1 - M_2 + M_3 + M_6$ in `strassen_alg` to check that they reproduce $A B$ for arbitrary $2\\times 2$ matrices over $\\mathbb{R}$.",
+      "hint": "Cancel the cross-terms $A_{11} B_{00}$ and $A_{00} B_{11}$ pairwise.",
+      "solution": "For $C_{00}$: $(A_{00}+A_{11})(B_{00}+B_{11}) + A_{11}(B_{10}-B_{00}) - (A_{00}+A_{01})B_{11} + (A_{01}-A_{11})(B_{10}+B_{11}) = A_{00}B_{00} + A_{01}B_{10}$. For $C_{11}$: $(A_{00}+A_{11})(B_{00}+B_{11}) - (A_{10}+A_{11})B_{00} + A_{00}(B_{01}-B_{11}) + (A_{10}-A_{00})(B_{00}+B_{01}) = A_{10}B_{01} + A_{11}B_{11}$."
+    },
+    {
+      "id": "50.2",
+      "part": 0,
+      "title": "Block non-commutativity in Kronecker lifting",
+      "coq": [
+        "P116n_MatrixMultiplication.mm_rank_submult"
+      ],
+      "node": "N6",
+      "statement": "In `mm_rank_submult`, why does Strassen's algorithm remain valid when the entries of $A$ and $B$ are themselves non-commuting $m \\times m$ matrix blocks?",
+      "hint": "Look at the order in which `bm_U t p q * A p q` multiplies scalars (`bm_U` in $\\mathbb{R}$) vs matrix products $A B$.",
+      "solution": "Because `strassen_U`, `strassen_V`, `strassen_W` only multiply matrix blocks by scalars in $\\{-1, 0, 1\\}$ (`R`), scalar linearity of `bilinear_eval` (`kron_alg`) never assumes $A_{p_1 q_1}$ and $B_{q_1 r_1}$ commute as matrices: every product `AU * BV` puts the `A`-block on the left and the `B`-block on the right, matching `mat_mul`."
+    },
+    {
+      "id": "50.3",
+      "part": 0,
+      "title": "Counting rank-1 tensors in schoolbook multiplication",
+      "coq": [
+        "P116n_MatrixMultiplication.mm_naive_rank_le"
+      ],
+      "node": "N3",
+      "statement": "Write out `naive_mm_alg n` as a rank-$n^3$ decomposition of the matrix-multiplication tensor $\\langle n, n, n\\rangle$ and explain why $T_{i,k; k,j; i,j} = 1$.",
+      "hint": "Index $t = (i_0 n + j_0) n + k_0$ runs over $n^3$ triples $(i_0, j_0, k_0)$.",
+      "solution": "Each term $t$ sets $U_t = E_{i_0, k_0}$, $V_t = E_{k_0, j_0}$, and $W_t = E_{i_0, j_0}$, contributing $A_{i_0 k_0} B_{k_0 j_0}$ to output entry $(i_0, j_0)$. Summing over $k_0 = 0 \\dots n-1$ gives $\\sum_{k_0} A_{i_0 k_0} B_{k_0 j_0} = (AB)_{i_0 j_0}$ in $n^3$ products."
+    },
+    {
+      "id": "50.4",
+      "part": 0,
+      "title": "Kronecker rank submultiplicativity",
+      "coq": [
+        "P116n_MatrixMultiplication.mm_rank_submult"
+      ],
+      "node": "N6",
+      "statement": "Prove `R(<n*m, n*m, n*m>) <= R(<n,n,n>) * R(<m,m,m>)`, and deduce `mm_rank_le (2^k) (7^k)` for all $k \\ge 0$.",
+      "hint": "Split $t = t_1 s + t_2$ and $p = p_1 m + p_2$ and apply `Hval1` to block-projected inputs `AU t2, BV t2`.",
+      "solution": "Defining `kron_alg` via Kronecker products $U_t = U^{(1)}_{t_1} \\otimes U^{(2)}_{t_2}$ factors the $(nm)^2$ sum over `(p, q)` into outer $n\\times n$ bilinear evaluations applied to inner $m\\times m$ linear combinations (`kron_quad_sum`). Applying `Hval1` and then `Hval2` collapses the $r s$-sum directly to `mat_mul (n * m)`. Induction on $k$ from `mm_rank_2x2_le_7` yields `mm_rank_le (2^k) (7^k)`."
+    },
+    {
+      "id": "50.5",
+      "part": 1,
+      "title": "Padding arbitrary n to powers of 2",
+      "coq": [
+        "P116n_MatrixMultiplication.strassen_omega_upper_bound"
+      ],
+      "node": "N7",
+      "statement": "Show that padding any $n \\ge 1$ up to $2^k \\in [n, 2n)$ preserves the asymptotic exponent $\\ln 7 / \\ln 2$ with a constant factor $C = 7$.",
+      "hint": "Bound $7^k = (2^k)^{\\ln 7 / \\ln 2} < (2n)^{\\ln 7 / \\ln 2} = 7 n^{\\ln 7 / \\ln 2}$.",
+      "solution": "By `exists_pow2_sandwich`, choose $k$ with $n \\le 2^k < 2n$. Zero-padding via `mm_rank_mono` gives `mm_rank_le n (7^k)`. Since $2^{\\ln 7 / \\ln 2} = 7$, we get $7^k = (2^k)^{\\ln 7 / \\ln 2} \\le (2n)^{\\ln 7 / \\ln 2} = 7\\,n^{\\ln 7 / \\ln 2} \\le 7\\,n^{\\ln 7 / \\ln 2 + \\varepsilon}$ for all $\\varepsilon > 0$."
+    },
+    {
+      "id": "50.6",
+      "part": 1,
+      "title": "Rational certificate $2 < \\ln 7 / \\ln 2 < 31/11 < 3$",
+      "coq": [
+        "P116n_MatrixMultiplication.strassen_omega_upper_bound"
+      ],
+      "node": "N7",
+      "statement": "Prove purely from integer inequalities that $2 < \\ln 7 / \\ln 2 < 31 / 11 \\approx 2.818$.",
+      "hint": "Compare $2^2$ with $7$, and compare $7^{11}$ with $2^{31}$.",
+      "solution": "Since $2^2 = 4 < 7$, taking logs gives $2\\ln 2 < \\ln 7$, so $2 < \\ln 7 / \\ln 2$. Since $7^{11} = 1\\,977\\,326\\,743 < 2\\,147\\,483\\,648 = 2^{31}$, taking logs gives $11\\ln 7 < 31\\ln 2$, hence $\\ln 7 / \\ln 2 < 31/11 < 3$."
+    },
+    {
+      "id": "50.7",
+      "part": 1,
+      "title": "Gaussian elimination lower bound $n^2$",
+      "coq": [
+        "P116n_MatrixMultiplication.lin_dep_gt_dim",
+        "P116n_MatrixMultiplication.omega_lower_bound_2"
+      ],
+      "node": "N9",
+      "statement": "Prove that every valid bilinear algorithm multiplying $n\\times n$ matrices uses at least $n^2$ multiplications.",
+      "hint": "Evaluate `bilinear_eval` on $B = I_n$ and a nonzero matrix $A$ satisfying `tr(U_t^T A) = 0` for all $t < r$.",
+      "solution": "The functionals $A \\mapsto \\sum_{p,q} U_t(p,q) A_{pq}$ form $r$ linear forms on the $n^2$-dimensional space of $n\\times n$ matrices. If $r < n^2$, `lin_dep_gt_dim` yields a nonzero matrix $A \\ne 0$ in their common kernel. Setting $B = I_n$ gives `bilinear_eval n r alg A I_n i j = 0` identically, contradicting `mat_mul n A I_n = A != 0`."
+    },
+    {
+      "id": "50.8",
+      "part": 1,
+      "title": "Why omega >= 2 and the open gap to log_2 7",
+      "coq": [
+        "P116n_MatrixMultiplication.omega_lower_bound_2",
+        "P116n_MatrixMultiplication.mm_omega_polyhedron_feasible_iff",
+        "P116n_MatrixMultiplication.mm_omega_eq_2_conjecture"
+      ],
+      "node": "N10",
+      "statement": "Deduce `2 <= w` from `mm_rank_lower_bound_n2` whenever `omega_upper_bound w` holds, and explain the remaining gap in `mm_omega_polyhedron`.",
+      "hint": "Take $\\varepsilon = (2 - w)/2$ if $w < 2$ and let $n \\to \\infty$.",
+      "solution": "If $w < 2$, taking $\\varepsilon = (2 - w)/2 > 0$ gives $w + \\varepsilon = 2 - \\varepsilon$, so $n^2 \\le r \\le C\\,n^{2 - \\varepsilon}$ forces $n^\\varepsilon \\le C$ for all $n \\ge 1$, contradicting unboundedness of $n^\\varepsilon$. Together with Strassen's bound, `mm_omega_polyhedron` restricts $w \\in [2, \\ln 7 / \\ln 2]$, leaving `mm_omega_eq_2_conjecture` ($w = 2$) open."
+    }
+  ]
+}

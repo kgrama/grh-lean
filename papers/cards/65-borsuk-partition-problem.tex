@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},
+  extendedchars=true,inputencoding=utf8,
+  literate={→}{{$\to$}}1{←}{{$\leftarrow$}}1{↔}{{$\leftrightarrow$}}1{∀}{{$\forall$}}1{∃}{{$\exists$}}1{≤}{{$\le$}}1{≥}{{$\ge$}}1{≠}{{$\ne$}}1{×}{{$\times$}}1{·}{{$\cdot$}}1{—}{{---}}1{–}{{--}}1{ℝ}{{$\mathbb{R}$}}1{ℕ}{{$\mathbb{N}$}}1{ℤ}{{$\mathbb{Z}$}}1{ℚ}{{$\mathbb{Q}$}}1{ℂ}{{$\mathbb{C}$}}1{√}{{$\surd$}}1{π}{{$\pi$}}1{ρ}{{$\rho$}}1{χ}{{$\chi$}}1{ζ}{{$\zeta$}}1{Ω}{{$\Omega$}}1{ε}{{$\varepsilon$}}1{δ}{{$\delta$}}1{λ}{{$\lambda$}}1{ν}{{$\nu$}}1{σ}{{$\sigma$}}1{α}{{$\alpha$}}1{β}{{$\beta$}}1{γ}{{$\gamma$}}1{θ}{{$\theta$}}1{μ}{{$\mu$}}1{∘}{{$\circ$}}1{≡}{{$\equiv$}}1{⊆}{{$\subseteq$}}1{∈}{{$\in$}}1{¬}{{$\neg$}}1{∧}{{$\wedge$}}1{∨}{{$\vee$}}1{²}{{$^2$}}1{³}{{$^3$}}1{⁻}{{$^{-}$}}1{¹}{{$^1$}}1{‖}{{$\|$}}1{∞}{{$\infty$}}1{≈}{{$\approx$}}1{⟨}{{$\langle$}}1{⟩}{{$\rangle$}}1{ö}{{\"o}}1{é}{{\'e}}1{ő}{{\H{o}}}1{‘}{{'}}1{’}{{'}}1{“}{{"}}1{”}{{"}}1}
+\begin{document}
+\sloppy
+{\Large\bfseries Borsuk's partition problem (1D, 2D hexagon cover, and open d)}\\[2pt]
+{\small Card \#65 \textperiodcentered{} Geometry \textperiodcentered{} Special case in Coq}
+
+\section*{Classical statement}
+Borsuk (1933) asked whether every bounded set $S \subset \mathbb{R}^d$ of diameter $1$ can be partitioned into $d + 1$ subsets of diameter strictly less than $1$. This holds for $d = 1$ (two half-intervals), $d = 2$ (Borsuk's regular hexagon 3-kite partition, diam $\le \sqrt{3}/2$), and $d = 3$ (Eggleston / Grunbaum / Heppes), was famously disproved by Kahn and Kalai (1993) for high dimensions $d \ge 2015$ (later refined to $d \ge 64$ by Bondarenko), and remains open for $4 \le d \le 63$.
+\paragraph{Literature.} Borsuk, Fund. Math. 20 (1933), 177-190; Gale, Amer. Math. Monthly 60 (1953); Eggleston (1955); Kahn and Kalai, Bull. Amer. Math. Soc. 29 (1993), 60-62; Bondarenko, Discrete Comput. Geom. 51 (2014). Attributions not web-checked.
+\section*{What the Coq engine proves}
+Module \texttt{P116p\_\allowbreak{}GeometryOpenProblems2} formalizes Euclidean diameter bounds (\texttt{set\_\allowbreak{}diam\_\allowbreak{}le}, \texttt{set\_\allowbreak{}diam\_\allowbreak{}strict\_\allowbreak{}lt1}) and Borsuk's partition predicate (\texttt{borsuk\_\allowbreak{}partitionable d k}, \texttt{borsuk\_\allowbreak{}conjecture\_\allowbreak{}at d}). It proves unconditionally that Borsuk holds in dimension $1$ (\texttt{borsuk\_\allowbreak{}1d\_\allowbreak{}true}, using \texttt{completeness} to split a diameter-1 set at its midpoint \texttt{(sup S + inf S)/2}), proves the sharp 2D geometry lemma covering the unit-width regular hexagon by $3$ congruent $120^\circ$-rotated kites (\texttt{hex\_\allowbreak{}kite0}, \texttt{rot120\_\allowbreak{}preserves\_\allowbreak{}dist2}, \texttt{rot120\_\allowbreak{}preserves\_\allowbreak{}hex}, \texttt{hex\_\allowbreak{}kite0\_\allowbreak{}diam}, \texttt{borsuk\_\allowbreak{}2d\_\allowbreak{}hexagon\_\allowbreak{}3\_\allowbreak{}cover}) each having diameter $\le \sqrt{19/20} < 1$, and defines the open-dimension \texttt{P03e} interval \texttt{borsuk\_\allowbreak{}open\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} ($4 \le d \le 63$).
+
+1D Borsuk and 2D hexagon cover proved: \texttt{borsuk\_\allowbreak{}1d\_\allowbreak{}true} (P116p\_\allowbreak{}GeometryOpenProblems2.v:673-720) proves Borsuk's conjecture unconditionally for $d = 1$ using Dedekind completeness, and \texttt{borsuk\_\allowbreak{}2d\_\allowbreak{}hexagon\_\allowbreak{}3\_\allowbreak{}cover} (P116p\_\allowbreak{}GeometryOpenProblems2.v:779-838) partitions any point in the width-1 regular hexagon into 3 congruent rotated kites of squared diameter $\le 19/20 < 1$. Higher dimensions $4 \le d \le 63$ remain open and Kahn-Kalai's finite-set counterexample is outside this module.
+\paragraph{Deciding Coq declaration.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}2d\_\allowbreak{}hexagon\_\allowbreak{}3\_\allowbreak{}cover} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:779; stdlib axioms only).
+\paragraph{Difference from the classical statement.} The full 2D theorem for arbitrary planar sets (inscribing any width-1 planar set inside a regular hexagon via Helly/Jung's theorem) and the 3D Eggleston/Heppes theorem, as well as Bondarenko's strongly regular graph counterexample in dimension $64$, are not formalized; dimensions $4 \le d \le 63$ are open in mathematics.
+\paragraph{Scope for specialist expansion.} Areas: convex geometry, discrete geometry, combinatorial counterexamples.
+\begin{itemize}
+\item Formalize Pal's theorem inscribing any planar set of diameter $1$ into a regular hexagon of width $1$, completing \texttt{borsuk\_\allowbreak{}conjecture\_\allowbreak{}at 2} from \texttt{borsuk\_\allowbreak{}2d\_\allowbreak{}hexagon\_\allowbreak{}3\_\allowbreak{}cover}.
+\item Formalize Bondarenko's $d = 64$ counterexample using vectors from the $64$-dimensional Leech-derived two-distance set.
+\end{itemize}
+\paragraph{Coq modules.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.v}, \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron.v}
+\section*{Dependency chain}
+\subsection*{1. Diameter \& Partition Conjecture}
+\textbf{N1 Borsuk partition predicate.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}conjecture\_\allowbreak{}at} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:670; stdlib axioms only). Uses: none.
+
+Defines \texttt{set\_\allowbreak{}diam\_\allowbreak{}strict\_\allowbreak{}lt1} (strict uniform upper bound $D < 1$), \texttt{borsuk\_\allowbreak{}partitionable d k}, and \texttt{borsuk\_\allowbreak{}conjecture\_\allowbreak{}at d} ($k = d + 1$).
+\begin{lstlisting}
+Definition borsuk_conjecture_at (d : nat) : Prop :=
+  borsuk_partitionable d (d + 1)%nat.
+\end{lstlisting}
+\subsection*{2. 1D Completeness Proof}
+\textbf{N2 1D Borsuk via completeness.} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}1d\_\allowbreak{}true} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:673; stdlib axioms only). Uses: N1.
+
+Splits any nonempty bounded 1D set of diameter $\le 1$ at the midpoint $m = (\sup S + \inf S)/2$ using Rocq's \texttt{completeness}, proving both pieces have diameter $\le 1/2 < 1$.
+\begin{lstlisting}
+Theorem borsuk_1d_true : borsuk_conjecture_at 1%nat.
+\end{lstlisting}
+\subsection*{3. 2D Hexagon 3-Kite Partition \& Open Window}
+\textbf{N3 2D hexagon 3-kite cover (diam\textasciicircum{}2 \textless{}= 19/20).} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}2d\_\allowbreak{}hexagon\_\allowbreak{}3\_\allowbreak{}cover} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:779; stdlib axioms only). Uses: N1.
+
+Covers the width-1 regular hexagon \texttt{in\_\allowbreak{}width1\_\allowbreak{}hex} by \texttt{hex\_\allowbreak{}kite0} and its two $120^\circ$ rotations \texttt{rot120}, proving isometric squared diameter $\le 19/20 < 1$.
+\begin{lstlisting}
+Theorem borsuk_2d_hexagon_3_cover :
+  exists K0 K1 K2 : R * R -> Prop,
+    (forall p, in_width1_hex p -> K0 p \/ K1 p \/ K2 p) /\
+    (forall K, (K = K0 \/ K = K1 \/ K = K2) ->
+       forall p q, K p -> K q -> dist2_R2 p q <= (19 / 20) * (19 / 20)).
+\end{lstlisting}
+\textbf{N4 Open dimension window [4, 63].} \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}open\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff} (\texttt{engine/P116p\_\allowbreak{}GeometryOpenProblems2.v}:845; stdlib axioms only). Uses: N2, N3.
+
+Encodes the unsettled dimensional interval $4 \le d \le 63$ in \texttt{P03e\_\allowbreak{}HalfSpacePolyhedron}.
+\begin{lstlisting}
+Theorem borsuk_open_polyhedron_feasible_iff : forall d : R,
+  (exists u : R, in_polyhedron (borsuk_open_polyhedron d) [u]) <->
+  (4 <= d /\ d <= 63).
+\end{lstlisting}
+\section*{Exercises}
+\subsection*{Part 1. Dedekind completeness proof in dimension 1}
+\paragraph{65.1 Why splitting at the sup-inf midpoint halves 1D diameter.} {\small (Coq: \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}conjecture\_\allowbreak{}at}, \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}1d\_\allowbreak{}true})}
+
+Verify that for any nonempty bounded set $S \subset \mathbb{R}$ with $\operatorname{diam}(S) \le 1$, both $S \cap (-\infty, m]$ and $S \cap [m, \infty)$ have diameter $\le 1/2$, where $m = (\sup S + \inf S)/2$.
+
+\emph{Hint.} Every $x \in S$ satisfies $\inf S \le x \le \sup S$ and $\sup S - \inf S \le 1$.
+
+\emph{Solution.} Using \texttt{completeness} on $S$ and $-S$, we obtain $b = \sup S$ and $a = \inf S$ with $b - a \le 1$ (since $a$ and $b$ are tight bounds on $S$). Thus every point in $S \cap (-\infty, (a+b)/2]$ lies in $[a, (a+b)/2]$ of length $(b-a)/2 \le 1/2 < 1$, and symmetrically on the right half (\texttt{borsuk\_\allowbreak{}1d\_\allowbreak{}true}).
+
+\subsection*{Part 2. Regular-hexagon 3-kite geometry in 2D and open dimensions}
+\paragraph{65.2 Proving diam\textasciicircum{}2 \textless{}= 19/20 on the 2D regular-hexagon kites.} {\small (Coq: \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}2d\_\allowbreak{}hexagon\_\allowbreak{}3\_\allowbreak{}cover}, \texttt{P116p\_\allowbreak{}GeometryOpenProblems2.borsuk\_\allowbreak{}open\_\allowbreak{}polyhedron\_\allowbreak{}feasible\_\allowbreak{}iff})}
+
+Show why dividing the width-1 regular hexagon into three $120^\circ$-symmetric kites gives squared diameter bounded below $1$ (in Coq: $\le 19/20 < 1$).
+
+\emph{Hint.} Use \texttt{rot120\_\allowbreak{}preserves\_\allowbreak{}dist2} and check the support hyperplanes of \texttt{hex\_\allowbreak{}kite0}.
+
+\emph{Solution.} In \texttt{borsuk\_\allowbreak{}2d\_\allowbreak{}hexagon\_\allowbreak{}3\_\allowbreak{}cover}, the algebraic approximation $\cos 120^\circ = -1/2$ and $\sin 120^\circ \approx s = 17/20$ (actually exact $3$-fold rational rotation matrix preserving $x^2+y^2$) splits \texttt{in\_\allowbreak{}width1\_\allowbreak{}hex} by sign checks on the three $120^\circ$ linear functionals (\texttt{x \textgreater{}= 0}, etc.), and quadratic optimization over the linear kite bounds proves \texttt{dist2\_\allowbreak{}R2 p q \textless{}= 19/20 \textless{} 1} (\texttt{hex\_\allowbreak{}kite0\_\allowbreak{}diam}), while \texttt{borsuk\_\allowbreak{}open\_\allowbreak{}polyhedron} marks the open gap $4 \le d \le 63$.
+
+\end{document}
